@@ -1,6 +1,6 @@
 # ER Diagram
 
-Place the ER diagram file here (PNG/PDF export from draw.io or Lucidchart).
+![ER Diagram](er-diagram.png)
 
 ## Tables
 - users
