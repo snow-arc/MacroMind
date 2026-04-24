@@ -1,17 +1,22 @@
 # Use Case Diagram
 
-Place exported use case diagram file here.
+![Use Case Diagram](use-case-diagram.png)
 
 ## Actors
-- User
+- User (primary)
+- Nutritionix API (external)
+- AI Model (external)
 
 ## Use Cases
 - Register / Login / Logout
-- Setup Profile & Goals
+- Setup Profile → includes Calculate Daily Calorie Target
+- Update Profile
 - Search Food
-- Log Meal Manually
+- Log Meal Manually → includes Search Food
+- Edit Meal Log / Delete Meal Log
 - View Daily Dashboard
-- Upload Food Photo (AI Scan)
-- Confirm / Edit AI Result
+- Scan Food with AI → includes View AI Prediction
+- Confirm AI Result → extends Scan Food with AI
+- Edit AI Result → extends Scan Food with AI
 - View Meal History
 - View Weekly Analytics
