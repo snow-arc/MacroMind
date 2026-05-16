@@ -2,7 +2,7 @@ name: "Non-Functional CI — Security Scan (Bandit)"
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, "feature/docs"]
   pull_request:
     branches: [main, develop]
 
