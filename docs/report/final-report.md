@@ -213,7 +213,7 @@ Table 2.1 summarizes the feature coverage of the four reviewed applications agai
 | AI food scanner | Basic | No | No | Basic | EfficientNet-B3 |
 | Confidence-aware AI output | No | No | No | No | Yes |
 | Manual food search | Yes | Yes | No | Yes | Yes |
-| Barcode scanning | Yes | Yes | No | Yes | No (planned GP2) |
+| Barcode scanning | Yes | Yes | No | Yes | No |
 | Strength tracking (1RM) | No | No | Yes | No | Yes |
 | Strength progression trends | No | No | Yes | No | Yes |
 | Body composition integration | No | No | No | No | Yes (InBody) |
