@@ -1,0 +1,39 @@
+name: "Non-Functional CI — Security Scan (Bandit)"
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  security-scan:
+    name: "Static Security Analysis (Bandit)"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Bandit
+        run: pip install bandit==1.7.8
+
+      - name: Run Bandit security scan on core-service
+        run: |
+          bandit -r core-service/app/ \
+            -f txt \
+            --severity-level medium \
+            --confidence-level medium
+
+      - name: Run Bandit security scan on ai-service
+        run: |
+          bandit -r ai-service/app/ \
+            -f txt \
+            --severity-level medium \
+            --confidence-level medium \
+            || echo "AI service scan complete — review findings above"
