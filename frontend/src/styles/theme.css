@@ -1,0 +1,235 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* MacroMind brand palette — navy (primary), teal (nutrition), orange (strength) */
+  --navy: #1a2e4a;
+  --navy-deep: #122036;
+  --teal: #00897b;
+  --orange: #e65100;
+
+  --background: #f6f8fb;
+  --foreground: #1c2b3d;
+  --card: #ffffff;
+  --card-foreground: #1c2b3d;
+  --popover: #ffffff;
+  --popover-foreground: #1c2b3d;
+  --primary: #1a2e4a;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf0f6;
+  --secondary-foreground: #1a2e4a;
+  --muted: #eef1f6;
+  --muted-foreground: #64748b;
+  --accent: #e1f3f1;
+  --accent-foreground: #00665c;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(26, 46, 74, 0.09);
+  --input: transparent;
+  --input-background: #f2f5f9;
+  --switch-background: #cbd3dd;
+  --font-weight-medium: 560;
+  --font-weight-normal: 400;
+  --ring: #1a2e4a;
+  --chart-1: #1a2e4a;
+  --chart-2: #00897b;
+  --chart-3: #e65100;
+  --chart-4: #5b8def;
+  --chart-5: #f2b705;
+  --radius: 1rem;
+  --sidebar: #16273f;
+  --sidebar-foreground: #ccd7e6;
+  --sidebar-primary: #1fb3a3;
+  --sidebar-primary-foreground: #0d1b2c;
+  --sidebar-accent: rgba(255, 255, 255, 0.07);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.085);
+  --sidebar-ring: #1fb3a3;
+
+  /* Feature-domain accents: nutrition leans teal, strength leans orange */
+  --nutrition: #00897b;
+  --nutrition-foreground: #ffffff;
+  --nutrition-soft: #e1f3f1;
+  --strength: #e65100;
+  --strength-foreground: #ffffff;
+  --strength-soft: #fce7da;
+}
+
+.dark {
+  --background: #0e1826;
+  --foreground: #e6edf6;
+  --card: #16243a;
+  --card-foreground: #e6edf6;
+  --popover: #16243a;
+  --popover-foreground: #e6edf6;
+  --primary: #4fc3b6;
+  --primary-foreground: #0c1826;
+  --secondary: #1d2d44;
+  --secondary-foreground: #e6edf6;
+  --muted: #1d2d44;
+  --muted-foreground: #94a6bd;
+  --accent: #1c3935;
+  --accent-foreground: #6fd9cb;
+  --destructive: #6f2230;
+  --destructive-foreground: #ffb4c0;
+  --border: rgba(230, 237, 246, 0.08);
+  --input: #1d2d44;
+  --input-background: #1d2d44;
+  --switch-background: #34455c;
+  --font-weight-medium: 560;
+  --font-weight-normal: 400;
+  --ring: #4fc3b6;
+  --chart-1: #7badec;
+  --chart-2: #4fd6c7;
+  --chart-3: #ff9c5a;
+  --chart-4: #9bb4f7;
+  --chart-5: #f7d061;
+  --sidebar: #0a1421;
+  --sidebar-foreground: #aebdd1;
+  --sidebar-primary: #4fc3b6;
+  --sidebar-primary-foreground: #0a1421;
+  --sidebar-accent: rgba(255, 255, 255, 0.05);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-ring: #4fc3b6;
+
+  --nutrition: #4fd6c7;
+  --nutrition-foreground: #0c1826;
+  --nutrition-soft: #16332f;
+  --strength: #ff9c5a;
+  --strength-foreground: #0c1826;
+  --strength-soft: #3a2616;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-teal: var(--teal);
+  --color-orange: var(--orange);
+  --color-nutrition: var(--nutrition);
+  --color-nutrition-foreground: var(--nutrition-foreground);
+  --color-nutrition-soft: var(--nutrition-soft);
+  --color-strength: var(--strength);
+  --color-strength-foreground: var(--strength-foreground);
+  --color-strength-soft: var(--strength-soft);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-card text-card-foreground rounded-2xl border border-border/60 shadow-[0_1px_2px_rgba(15,32,54,0.04),0_8px_24px_-12px_rgba(15,32,54,0.12)] transition-all duration-200;
+  }
+
+  .surface-card-hover {
+    @apply hover:shadow-[0_4px_10px_rgba(15,32,54,0.06),0_16px_36px_-14px_rgba(15,32,54,0.18)] hover:-translate-y-0.5;
+  }
+}
