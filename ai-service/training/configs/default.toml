@@ -1,0 +1,42 @@
+classes = [
+    "falafel",
+    "tabbouleh",
+    "fattoush",
+    "mujadara",
+    "musakhan",
+    "maqluba",
+    "shawarma",
+    "sayadieh",
+    "makmoura",
+    "zarb",
+]
+
+[paths]
+data_root = "/home/sand/macromind-ai/datasets/jordanian-raw"
+manifest = "/home/sand/macromind-ai/datasets/jordanian-raw/manifest.csv"
+features = "/home/sand/macromind-ai/features"
+runs = "/home/sand/macromind-ai/runs"
+
+[device]
+name = "cuda"
+amp = true
+tf32 = true
+cudnn_benchmark = true
+workers = 8
+
+[features]
+batch_size = 64
+backbones = ["effnet_b3", "dinov2_b14", "siglip_b16", "clip_l14"]
+
+[folds]
+k = 5
+seed = 42
+group_phash_distance = 10
+
+[probe]
+c = 1.0
+max_iter = 5000
+class_weight = "balanced"
+
+[report]
+top_confusions = 8
