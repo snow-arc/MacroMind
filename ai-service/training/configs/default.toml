@@ -55,6 +55,23 @@ prefixes = [
 ]
 skip = ["depth_color.png"]
 
+[sources.usda]
+root = "/home/sand/macromind-ai/datasets/usda"
+base = "https://fdc.nal.usda.gov/fdc-datasets/"
+files = [
+    "FoodData_Central_survey_food_csv_2024-10-31.zip",
+    "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+]
+
+[nutrition]
+map = "nutrition_map.toml"
+fndds = "FoodData_Central_survey_food_csv_2024-10-31"
+sr = "FoodData_Central_sr_legacy_food_csv_2018-04"
+fndds_codes = { kcal = "208", protein = "203", fat = "204", carbs = "205" }
+sr_codes = { kcal = "1008", protein = "1003", fat = "1004", carbs = "1005" }
+default_portion = "Quantity not specified"
+table = "/home/sand/macromind-ai/models/nutrition.json"
+
 [merge]
 "mena150/bukaj-baklava" = "baklava"
 "mena150/shawarma-egypt" = "shawarma"

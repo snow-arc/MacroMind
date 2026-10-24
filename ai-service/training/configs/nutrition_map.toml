@@ -1,0 +1,935 @@
+[foods]
+
+[foods.apple_pie]
+kind = "exact"
+parts = [[2707995, 1.0]]
+
+[foods.baba_ghanoush]
+kind = "exact"
+parts = [[2710049, 1.0]]
+
+[foods.baby_back_ribs]
+kind = "exact"
+parts = [[2705894, 1.0]]
+
+[foods.baklava]
+kind = "exact"
+parts = [[2708044, 1.0]]
+
+[foods.beef_tartare]
+kind = "exact"
+parts = [[2706394, 1.0]]
+
+[foods.beignets]
+kind = "exact"
+parts = [[2708071, 1.0]]
+
+[foods.bibimbap]
+kind = "exact"
+parts = [[2708950, 1.0]]
+
+[foods.bread_pudding]
+kind = "exact"
+parts = [[2705680, 1.0]]
+
+[foods.breakfast_burrito]
+kind = "exact"
+parts = [[2707343, 1.0]]
+
+[foods.bruschetta]
+kind = "exact"
+serving = 130
+parts = [[2707652, 1.0]]
+
+[foods.carrot_cake]
+kind = "exact"
+parts = [[2707859, 1.0]]
+
+[foods.ceviche]
+kind = "exact"
+parts = [[2706463, 1.0]]
+
+[foods.cheesecake]
+kind = "exact"
+parts = [[2707861, 1.0]]
+
+[foods.chicken_curry]
+kind = "exact"
+parts = [[2706437, 1.0]]
+
+[foods.chicken_quesadilla]
+kind = "exact"
+parts = [[2708593, 1.0]]
+
+[foods.chicken_wings]
+kind = "exact"
+parts = [[2706068, 1.0]]
+
+[foods.chocolate_cake]
+kind = "exact"
+parts = [[2707866, 1.0]]
+
+[foods.churros]
+kind = "exact"
+parts = [[2708070, 1.0]]
+
+[foods.clam_chowder]
+kind = "exact"
+parts = [[2707139, 1.0]]
+
+[foods.club_sandwich]
+kind = "exact"
+parts = [[2706997, 1.0]]
+
+[foods.crab_cakes]
+kind = "exact"
+parts = [[2706549, 1.0]]
+
+[foods.creme_brulee]
+kind = "exact"
+parts = [[2705684, 1.0]]
+
+[foods.cup_cakes]
+kind = "exact"
+parts = [[2707891, 1.0]]
+
+[foods.dajaj_mashwi]
+kind = "exact"
+parts = [[2705942, 1.0]]
+
+[foods.dal_adas]
+kind = "exact"
+parts = [[2707427, 1.0]]
+
+[foods.deviled_eggs]
+kind = "exact"
+serving = 120
+parts = [[2707181, 1.0]]
+
+[foods.donuts]
+kind = "exact"
+parts = [[2708062, 1.0]]
+
+[foods.dumplings]
+kind = "exact"
+parts = [[2708708, 1.0]]
+
+[foods.edamame]
+kind = "exact"
+parts = [[2707436, 1.0]]
+
+[foods.eggs_benedict]
+kind = "exact"
+parts = [[2707180, 1.0]]
+
+[foods.escargots]
+kind = "exact"
+parts = [[2706368, 1.0]]
+
+[foods.falafel]
+kind = "exact"
+serving = 100
+parts = [[172455, 1.0]]
+
+[foods.fekkas]
+kind = "exact"
+parts = [[2707902, 1.0]]
+
+[foods.filet_mignon]
+kind = "exact"
+parts = [[2705841, 1.0]]
+
+[foods.french_fries]
+kind = "exact"
+parts = [[2709462, 1.0]]
+
+[foods.french_onion_soup]
+kind = "exact"
+parts = [[2710108, 1.0]]
+
+[foods.french_toast]
+kind = "exact"
+parts = [[2708331, 1.0]]
+
+[foods.fried_calamari]
+kind = "exact"
+parts = [[2706334, 1.0]]
+
+[foods.fried_rice]
+kind = "exact"
+parts = [[2708952, 1.0]]
+
+[foods.frozen_yogurt]
+kind = "exact"
+parts = [[2705451, 1.0]]
+
+[foods.garlic_bread]
+kind = "exact"
+parts = [[2707626, 1.0]]
+
+[foods.gnocchi]
+kind = "exact"
+parts = [[2708722, 1.0]]
+
+[foods.grilled_cheese_sandwich]
+kind = "exact"
+parts = [[2705801, 1.0]]
+
+[foods.grilled_salmon]
+kind = "exact"
+parts = [[2706287, 1.0]]
+
+[foods.guacamole]
+kind = "exact"
+parts = [[2709307, 1.0]]
+
+[foods.gyoza]
+kind = "exact"
+parts = [[2708705, 1.0]]
+
+[foods.hamburger]
+kind = "exact"
+parts = [[2706920, 1.0]]
+
+[foods.hasa_adas]
+kind = "exact"
+parts = [[2707460, 1.0]]
+
+[foods.hot_and_sour_soup]
+kind = "exact"
+parts = [[2707136, 1.0]]
+
+[foods.hot_dog]
+kind = "exact"
+parts = [[2707056, 1.0]]
+
+[foods.huevos_rancheros]
+kind = "exact"
+parts = [[2707191, 1.0]]
+
+[foods.hummus]
+kind = "exact"
+parts = [[2707402, 1.0]]
+
+[foods.ice_cream]
+kind = "exact"
+parts = [[2705629, 1.0]]
+
+[foods.lasagna]
+kind = "exact"
+parts = [[2708750, 1.0]]
+
+[foods.lobster_bisque]
+kind = "exact"
+parts = [[2707140, 1.0]]
+
+[foods.macaroni_and_cheese]
+kind = "exact"
+parts = [[2708811, 1.0]]
+
+[foods.malfuf]
+kind = "exact"
+parts = [[2706620, 1.0]]
+
+[foods.miso_soup]
+kind = "exact"
+parts = [[2707455, 1.0]]
+
+[foods.mussels]
+kind = "exact"
+parts = [[2706350, 1.0]]
+
+[foods.nachos]
+kind = "exact"
+parts = [[2708576, 1.0]]
+
+[foods.omelette]
+kind = "exact"
+parts = [[2707198, 1.0]]
+
+[foods.onion_rings]
+kind = "exact"
+parts = [[2710055, 1.0]]
+
+[foods.oysters]
+kind = "exact"
+parts = [[2706351, 1.0]]
+
+[foods.pad_thai]
+kind = "exact"
+parts = [[2708804, 1.0]]
+
+[foods.paella]
+kind = "exact"
+parts = [[2706723, 1.0]]
+
+[foods.pancakes]
+kind = "exact"
+parts = [[2708294, 1.0]]
+
+[foods.peking_duck]
+kind = "exact"
+parts = [[2706141, 1.0]]
+
+[foods.pho]
+kind = "exact"
+parts = [[2707124, 1.0]]
+
+[foods.pizza]
+kind = "exact"
+parts = [[2708614, 1.0]]
+
+[foods.pork_chop]
+kind = "exact"
+parts = [[2705867, 1.0]]
+
+[foods.pulled_pork_sandwich]
+kind = "exact"
+parts = [[2706976, 1.0]]
+
+[foods.ramen]
+kind = "exact"
+parts = [[2709153, 1.0]]
+
+[foods.ravioli]
+kind = "exact"
+parts = [[2708761, 1.0]]
+
+[foods.red_velvet_cake]
+kind = "exact"
+parts = [[2707884, 1.0]]
+
+[foods.samak_mashwi]
+kind = "exact"
+parts = [[2706225, 1.0]]
+
+[foods.samosa]
+kind = "exact"
+parts = [[2708730, 1.0]]
+
+[foods.sashimi]
+kind = "exact"
+parts = [[2706223, 1.0]]
+
+[foods.scallops]
+kind = "exact"
+parts = [[2706356, 1.0]]
+
+[foods.shir_birinj]
+kind = "exact"
+parts = [[2705685, 1.0]]
+
+[foods.shirazi_salad]
+kind = "exact"
+parts = [[2709756, 1.0]]
+
+[foods.steak]
+kind = "exact"
+parts = [[2705824, 1.0]]
+
+[foods.strawberry_shortcake]
+kind = "exact"
+parts = [[2707896, 1.0]]
+
+[foods.sushi]
+kind = "exact"
+parts = [[2708959, 1.0]]
+
+[foods.tabbouleh]
+kind = "exact"
+parts = [[2709131, 1.0]]
+
+[foods.tacos]
+kind = "exact"
+parts = [[2708514, 1.0]]
+
+[foods.tahini]
+kind = "exact"
+parts = [[2707587, 1.0]]
+
+[foods.tiramisu]
+kind = "exact"
+parts = [[2705702, 1.0]]
+
+[foods.toum]
+kind = "exact"
+parts = [[2710169, 1.0]]
+
+[foods.waffles]
+kind = "exact"
+parts = [[2708312, 1.0]]
+
+[foods.warak_enab]
+kind = "exact"
+parts = [[2706621, 1.0]]
+
+[foods.baghali_ghatogh]
+kind = "proxy"
+parts = [[2707367, 1.0]]
+
+[foods.bambalouni]
+kind = "proxy"
+parts = [[2708062, 1.0]]
+
+[foods.bastani_sonnati]
+kind = "proxy"
+parts = [[2705629, 1.0]]
+
+[foods.batata_harra]
+kind = "proxy"
+parts = [[2709472, 1.0]]
+
+[foods.beef_carpaccio]
+kind = "proxy"
+parts = [[2705841, 1.0]]
+
+[foods.bessara]
+kind = "proxy"
+parts = [[2707367, 1.0]]
+
+[foods.brik]
+kind = "proxy"
+parts = [[2708702, 1.0]]
+
+[foods.briouat]
+kind = "proxy"
+parts = [[2708702, 1.0]]
+
+[foods.cake_yazdi]
+kind = "proxy"
+parts = [[2707895, 1.0]]
+
+[foods.cheese_plate]
+kind = "proxy"
+serving = 100
+parts = [[2705704, 1.0]]
+
+[foods.chocolate_mousse]
+kind = "proxy"
+parts = [[2705698, 1.0]]
+
+[foods.chorba_beida]
+kind = "proxy"
+parts = [[2709149, 1.0]]
+
+[foods.dande_kabab]
+kind = "proxy"
+parts = [[2706730, 1.0]]
+
+[foods.eggah]
+kind = "proxy"
+parts = [[2707198, 1.0]]
+
+[foods.faloodeh]
+kind = "proxy"
+parts = [[2709314, 1.0]]
+
+[foods.fattet_hummus]
+kind = "proxy"
+parts = [[2707402, 1.0]]
+
+[foods.foie_gras]
+kind = "proxy"
+parts = [[2706155, 1.0]]
+
+[foods.ful_medames]
+kind = "proxy"
+parts = [[2707367, 1.0]]
+
+[foods.gers_ogaily]
+kind = "proxy"
+parts = [[2707895, 1.0]]
+
+[foods.gheymeh_nesar]
+kind = "proxy"
+parts = [[2706657, 1.0]]
+
+[foods.halawet_el_jeben]
+kind = "proxy"
+parts = [[2708044, 1.0]]
+
+[foods.kaak]
+kind = "proxy"
+parts = [[2707684, 1.0]]
+
+[foods.kabab_barg]
+kind = "proxy"
+parts = [[2706730, 1.0]]
+
+[foods.kabab_torsh]
+kind = "proxy"
+parts = [[2706730, 1.0]]
+
+[foods.kabsa]
+kind = "proxy"
+parts = [[2706541, 1.0]]
+
+[foods.kalb_el_louz]
+kind = "proxy"
+parts = [[2707895, 1.0]]
+
+[foods.kamounia_tunisia]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.kebda_eskandarani]
+kind = "proxy"
+parts = [[2706153, 1.0]]
+
+[foods.kesra]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.khobz]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.khoresh_bademjan]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_bamieh]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_gheimeh]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_kadu]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_karafs]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_lubia_sabz]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.khoresh_qarch]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.kibbeh_nayyeh]
+kind = "proxy"
+parts = [[2706394, 1.0]]
+
+[foods.koloocheh]
+kind = "proxy"
+parts = [[2707929, 1.0]]
+
+[foods.kousa_mahshi]
+kind = "proxy"
+parts = [[2709073, 1.0]]
+
+[foods.kufteh_tabrizi]
+kind = "proxy"
+parts = [[2706467, 1.0]]
+
+[foods.kuku_sabzi]
+kind = "proxy"
+parts = [[2707198, 1.0]]
+
+[foods.kuku_sib_zamini]
+kind = "proxy"
+parts = [[2709552, 1.0]]
+
+[foods.kunafah]
+kind = "proxy"
+parts = [[2708044, 1.0]]
+
+[foods.kushari]
+kind = "proxy"
+parts = [[2707432, 1.0]]
+
+[foods.lablabi]
+kind = "proxy"
+parts = [[2707414, 1.0]]
+
+[foods.lham_lahlou]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.loubia]
+kind = "proxy"
+parts = [[2707353, 1.0]]
+
+[foods.luqmat_al_qadi]
+kind = "proxy"
+serving = 90
+parts = [[2708069, 1.0]]
+
+[foods.maakouda]
+kind = "proxy"
+parts = [[2709552, 1.0]]
+
+[foods.maamoul_saudi_arabia]
+kind = "proxy"
+parts = [[2707929, 1.0]]
+
+[foods.machboos_laham]
+kind = "proxy"
+parts = [[2706657, 1.0]]
+
+[foods.makanek]
+kind = "proxy"
+parts = [[2706190, 1.0]]
+
+[foods.makroud_el_louse]
+kind = "proxy"
+parts = [[2707929, 1.0]]
+
+[foods.malooga]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.mandi]
+kind = "proxy"
+parts = [[2706537, 1.0]]
+
+[foods.mbatan_batata]
+kind = "proxy"
+parts = [[2709552, 1.0]]
+
+[foods.mbesses]
+kind = "proxy"
+parts = [[2707895, 1.0]]
+
+[foods.meygoo_polo]
+kind = "proxy"
+parts = [[2708956, 1.0]]
+
+[foods.mirza_ghassemi]
+kind = "proxy"
+parts = [[2710048, 1.0]]
+
+[foods.moroccan_cigars]
+kind = "proxy"
+parts = [[2708702, 1.0]]
+
+[foods.mrouzia]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.mutabbaq_samak]
+kind = "proxy"
+parts = [[2706573, 1.0]]
+
+[foods.naan_berenji]
+kind = "proxy"
+parts = [[2707902, 1.0]]
+
+[foods.nan_e_barbari]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.nan_e_sangak]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.nan_e_shirmal]
+kind = "proxy"
+parts = [[2707598, 1.0]]
+
+[foods.nan_e_taftoon]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.panna_cotta]
+kind = "proxy"
+parts = [[2705682, 1.0]]
+
+[foods.pastilla]
+kind = "proxy"
+parts = [[2706703, 1.0]]
+
+[foods.poutine]
+kind = "proxy"
+parts = [[2709469, 1.0]]
+
+[foods.prime_rib]
+kind = "proxy"
+parts = [[2705847, 1.0]]
+
+[foods.quzi]
+kind = "proxy"
+parts = [[2706656, 1.0]]
+
+[foods.saloona]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.saltah]
+kind = "proxy"
+parts = [[2706592, 1.0]]
+
+[foods.samoon]
+kind = "proxy"
+parts = [[2707616, 1.0]]
+
+[foods.seaweed_salad]
+kind = "proxy"
+serving = 100
+parts = [[2709990, 1.0]]
+
+[foods.sfenj]
+kind = "proxy"
+parts = [[2708062, 1.0]]
+
+[foods.shawarma]
+kind = "proxy"
+parts = [[2706962, 1.0]]
+
+[foods.sholeh_zard]
+kind = "proxy"
+parts = [[2705685, 1.0]]
+
+[foods.spring_rolls]
+kind = "proxy"
+parts = [[2708702, 1.0]]
+
+[foods.swar_as_sitt]
+kind = "proxy"
+parts = [[2708044, 1.0]]
+
+[foods.tajin_mahshi]
+kind = "proxy"
+parts = [[2706678, 1.0]]
+
+[foods.tajine_zitoune]
+kind = "proxy"
+parts = [[2706678, 1.0]]
+
+[foods.tepsi_baytinijan]
+kind = "proxy"
+parts = [[2710048, 1.0]]
+
+[foods.tuna_tartare]
+kind = "proxy"
+parts = [[2706308, 1.0]]
+
+[foods.umm_ali]
+kind = "proxy"
+parts = [[2705680, 1.0]]
+
+[foods.warbat]
+kind = "proxy"
+parts = [[2708044, 1.0]]
+
+[foods.zereshk_polow]
+kind = "proxy"
+parts = [[2706537, 1.0]]
+
+[foods.zeytoon_parvardeh]
+kind = "proxy"
+serving = 50
+parts = [[2710088, 1.0]]
+
+[foods.znoud_el_sit]
+kind = "proxy"
+parts = [[2708044, 1.0]]
+
+[foods.zulbia]
+kind = "proxy"
+parts = [[2708349, 1.0]]
+
+[foods.arayes]
+kind = "recipe"
+serving = 250
+parts = [
+    [2707616, 0.40],
+    [2705907, 0.50],
+    [2710186, 0.10],
+]
+
+[foods.caesar_salad]
+kind = "recipe"
+serving = 250
+parts = [
+    [2709591, 0.85],
+    [2710199, 0.15],
+]
+
+[foods.caprese_salad]
+kind = "recipe"
+serving = 200
+parts = [
+    [2709719, 0.55],
+    [2705722, 0.35],
+    [2710186, 0.10],
+]
+
+[foods.chelow_kebab]
+kind = "recipe"
+serving = 400
+parts = [
+    [2708407, 0.50],
+    [2706730, 0.50],
+]
+
+[foods.couscous_algeria]
+kind = "recipe"
+serving = 400
+parts = [
+    [2708441, 0.55],
+    [2706592, 0.45],
+]
+
+[foods.fattoush]
+kind = "recipe"
+serving = 250
+parts = [
+    [2709756, 0.80],
+    [2708215, 0.15],
+    [2710186, 0.05],
+]
+
+[foods.fish_and_chips]
+kind = "recipe"
+serving = 350
+parts = [
+    [2706227, 0.50],
+    [2709456, 0.50],
+]
+
+[foods.greek_salad]
+kind = "recipe"
+serving = 250
+parts = [
+    [2709830, 0.85],
+    [2710203, 0.15],
+]
+
+[foods.hawawshi]
+kind = "recipe"
+serving = 250
+parts = [
+    [2707616, 0.40],
+    [2705907, 0.50],
+    [2710186, 0.10],
+]
+
+[foods.kibbeh]
+kind = "recipe"
+serving = 200
+parts = [
+    [2708440, 0.45],
+    [2705907, 0.35],
+    [2710186, 0.10],
+    [2709951, 0.10],
+]
+
+[foods.kubbah_labaniyah]
+kind = "recipe"
+serving = 350
+parts = [
+    [2708440, 0.22],
+    [2705907, 0.18],
+    [2710186, 0.05],
+    [2705417, 0.55],
+]
+
+[foods.lobster_roll_sandwich]
+kind = "recipe"
+serving = 200
+parts = [
+    [2706825, 0.65],
+    [2707598, 0.35],
+]
+
+[foods.makmoura]
+kind = "recipe"
+serving = 300
+parts = [
+    [2707598, 0.35],
+    [2705942, 0.30],
+    [2709951, 0.25],
+    [2710186, 0.08],
+    [2707526, 0.02],
+]
+
+[foods.manakish]
+kind = "recipe"
+serving = 150
+parts = [
+    [2707616, 0.85],
+    [2710186, 0.15],
+]
+
+[foods.mansaf]
+kind = "recipe"
+serving = 450
+parts = [
+    [2708408, 0.40],
+    [2705905, 0.35],
+    [2705417, 0.17],
+    [2710168, 0.05],
+    [2707616, 0.03],
+]
+
+[foods.maqluba]
+kind = "recipe"
+serving = 400
+parts = [
+    [2708408, 0.45],
+    [2705942, 0.25],
+    [2710048, 0.15],
+    [2710032, 0.10],
+    [2707485, 0.02],
+    [2710186, 0.03],
+]
+
+[foods.mujadara]
+kind = "recipe"
+serving = 300
+parts = [
+    [2707425, 0.42],
+    [2708408, 0.38],
+    [2709951, 0.12],
+    [2710186, 0.08],
+]
+
+[foods.musakhan]
+kind = "recipe"
+serving = 350
+parts = [
+    [2707616, 0.30],
+    [2705942, 0.35],
+    [2709951, 0.25],
+    [2710186, 0.08],
+    [2707526, 0.02],
+]
+
+[foods.sayadieh]
+kind = "recipe"
+serving = 400
+parts = [
+    [2708408, 0.50],
+    [2706227, 0.30],
+    [2709951, 0.12],
+    [2710186, 0.05],
+    [2707485, 0.03],
+]
+
+[foods.shishbarak]
+kind = "recipe"
+serving = 300
+parts = [
+    [2705417, 0.55],
+    [2708763, 0.40],
+    [2710154, 0.05],
+]
+
+[foods.zarb]
+kind = "recipe"
+serving = 450
+parts = [
+    [2705905, 0.30],
+    [2705942, 0.20],
+    [2709402, 0.20],
+    [2710793, 0.10],
+    [2709951, 0.05],
+    [2708408, 0.15],
+]

@@ -133,3 +133,61 @@ footer {
   margin-top: 24px;
   text-align: center;
 }
+
+.card {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #d8d0c3;
+  border-radius: 14px;
+  background: #fffdf8;
+}
+
+.nut-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nut-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eef5ec;
+  color: #3d6b3a;
+  font-size: 12px;
+}
+
+.kcal {
+  margin: 10px 0 6px;
+  font-size: 18px;
+}
+
+.kcal b {
+  font-size: 36px;
+  color: #3d6b3a;
+}
+
+.macros {
+  display: flex;
+  justify-content: space-between;
+  color: #6b6358;
+  font-size: 14px;
+}
+
+.grams {
+  display: block;
+  margin-top: 14px;
+  color: #6b6358;
+  font-size: 14px;
+}
+
+.grams input {
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #3d6b3a;
+}

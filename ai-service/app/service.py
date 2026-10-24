@@ -10,6 +10,7 @@ from macromind_ai.data.world import load_world
 from macromind_ai.feedback.store import (append_feature, append_log,
                                          read_log, save_image)
 from macromind_ai.infer.predictor import embed_one, load_head, top_k
+from macromind_ai.nutrition.lookup import for_dish, load_table
 from macromind_ai.runtime import setup_device
 from macromind_ai.train.export import save_model
 from macromind_ai.train.head import fit_head
@@ -19,6 +20,7 @@ class Service:
     def __init__(self, cfg):
         self.cfg = cfg
         self.names = load_names(cfg)
+        self.nutrition = load_table(cfg)
         self.bundle = load_backbone(cfg["world"]["backbone"],
                                     setup_device(cfg))
         self.model = load_head(cfg["app"]["model"], self.bundle["device"])
@@ -26,8 +28,10 @@ class Service:
 
     def predict(self, image_bytes):
         feature = embed_one(self.bundle, image_bytes, self.cfg)
-        top = [dict(p, name=display(self.names, p["label"])) for p in
-               top_k(self.model, feature, self.cfg, self.cfg["app"]["top_k"])]
+        top = [dict(p, name=display(self.names, p["label"]),
+                    nutrition=for_dish(self.nutrition, p["label"]))
+               for p in top_k(self.model, feature, self.cfg,
+                              self.cfg["app"]["top_k"])]
         token = uuid.uuid4().hex
         self.pending[token] = {"bytes": image_bytes, "feature": feature[0],
                                "top": top}
@@ -47,7 +51,8 @@ class Service:
         append_log(self.cfg, {"file": rel, "label": label,
                               "predicted": best["label"],
                               "confidence": round(best["confidence"], 4)})
-        return self.stats()
+        return dict(self.stats(), name=display(self.names, label),
+                    nutrition=for_dish(self.nutrition, label))
 
     def retrain(self):
         app = self.cfg["app"]

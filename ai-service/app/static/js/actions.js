@@ -1,5 +1,6 @@
 import { api, byId, setMessage } from "./api.js";
 import { resolve } from "./input.js";
+import { showNutrition } from "./nutrition.js";
 import { showChoices, showStats } from "./view.js";
 
 const state = { token: null };
@@ -28,6 +29,7 @@ export async function predictFrom(raw) {
   setMessage("لحظة...");
   const data = await api("/predict", { method: "POST", body: form });
   state.token = data.token;
+  showNutrition(data.predictions[0].nutrition, data.predictions[0].name);
   showChoices(data.predictions,
     (label, shown) => guard(() => sendFeedback(label, shown)),
     data.confident);
@@ -46,6 +48,7 @@ export async function sendFeedback(label, shown) {
   state.token = null;
   byId("result").hidden = true;
   showStats(stats);
+  showNutrition(stats.nutrition, stats.name);
   setMessage(`حُفظت باسم ${shown || label}. أرسل الصورة التالية`);
 }
 

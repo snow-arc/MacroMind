@@ -28,6 +28,24 @@
       <button id="not-food" class="ghost">ليس طعاماً</button>
     </div>
   </section>
+  <section id="nutrition" class="card" hidden>
+    <div class="nut-head">
+      <h2 id="nut-title"></h2>
+      <span id="nut-kind" class="badge"></span>
+    </div>
+    <p class="kcal"><b id="nut-kcal"></b> سعرة</p>
+    <div class="macros">
+      <span>بروتين <b id="nut-protein"></b> غ</span>
+      <span>كربوهيدرات <b id="nut-carbs"></b> غ</span>
+      <span>دهون <b id="nut-fat"></b> غ</span>
+    </div>
+    <label class="grams">الكمية <b id="nut-grams"></b> غ
+      <input id="nut-slider" type="range" min="10" max="1000" step="10">
+    </label>
+  </section>
+  <p id="nut-missing" class="card" hidden>
+    لا تتوفر بيانات سعرات لهذا الطبق بعد
+  </p>
   <p id="message"></p>
   <footer>
     <button id="retrain" class="ghost">إعادة التدريب</button>

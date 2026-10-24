@@ -47,6 +47,27 @@ The retrain button trains the model again with all saved answers. It takes
 a few seconds. The line at the top shows how often the model was right on
 your photos, counted before it learned from each one.
 
+## Calories
+
+```
+.venv/bin/python -m macromind_ai.cli.fetch_usda
+.venv/bin/python -m macromind_ai.cli.build_nutrition
+```
+
+`fetch_usda` downloads FNDDS and SR Legacy from FoodData Central.
+`build_nutrition` reads `training/configs/nutrition_map.toml` and writes
+calories, protein, carbs and fat per 100 g plus a default serving for each
+dish. Each dish is one of three kinds:
+
+| kind   | meaning                                               |
+|--------|-------------------------------------------------------|
+| exact  | the same dish exists in USDA data                     |
+| recipe | parts of the dish by weight, each part from USDA data |
+| proxy  | a similar dish, shown in the app as approximate       |
+
+Dishes with no reasonable match have no entry, and the app says so instead
+of showing a number.
+
 ## Results
 
 ### All 256 classes

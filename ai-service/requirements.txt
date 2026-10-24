@@ -11,5 +11,5 @@ uvicorn==0.54.0
 python-multipart==0.0.32
 transformers==5.20.2
 sentencepiece==0.2.2
-requests
-ddgs
+requests==2.34.2
+ddgs==9.14.0
