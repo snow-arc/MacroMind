@@ -36,4 +36,5 @@ def load_backbone(name, device):
     else:
         model, transform, forward = _clip(arch, extra)
     model.to(device).eval()
-    return {"transform": transform, "forward": forward}
+    return {"name": name, "device": device, "transform": transform,
+            "forward": forward}

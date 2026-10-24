@@ -1,3 +1,10 @@
+[paths]
+features = "/home/sand/macromind-ai/features"
+runs = "/home/sand/macromind-ai/runs"
+
+[sources.jordanian]
+root = "/home/sand/macromind-ai/datasets/jordanian-raw"
+manifest = "/home/sand/macromind-ai/datasets/jordanian-raw/manifest.csv"
 classes = [
     "falafel",
     "tabbouleh",
@@ -11,11 +18,16 @@ classes = [
     "zarb",
 ]
 
-[paths]
-data_root = "/home/sand/macromind-ai/datasets/jordanian-raw"
-manifest = "/home/sand/macromind-ai/datasets/jordanian-raw/manifest.csv"
-features = "/home/sand/macromind-ai/features"
-runs = "/home/sand/macromind-ai/runs"
+[sources.food101]
+root = "/home/sand/macromind-ai/datasets/food-101"
+
+[sources.mena150]
+root = "/home/sand/macromind-ai/datasets/mena150"
+
+[merge]
+"mena150/bukaj-baklava" = "baklava"
+"mena150/shawarma-egypt" = "shawarma"
+"mena150/maqluba-iraq" = "maqluba"
 
 [device]
 name = "cuda"
@@ -25,8 +37,9 @@ cudnn_benchmark = true
 workers = 8
 
 [features]
-batch_size = 64
+batch_size = 128
 backbones = ["effnet_b3", "dinov2_b14", "siglip_b16", "clip_l14"]
+sources = ["jordanian", "food101", "mena150"]
 
 [folds]
 k = 5
@@ -37,6 +50,16 @@ group_phash_distance = 10
 c = 1.0
 max_iter = 5000
 class_weight = "balanced"
+
+[world]
+backbone = "siglip_b16"
+sources = ["food101", "mena150", "jordanian"]
+
+[head]
+epochs = 40
+batch_size = 1024
+lr = 0.001
+weight_decay = 0.0001
 
 [report]
 top_confusions = 8

@@ -20,9 +20,9 @@ class ImageFiles(Dataset):
         return self.transform(Image.open(path).convert("RGB"))
 
 
-def embed_images(bundle, files, cfg, device):
-    dataset = ImageFiles(cfg["paths"]["data_root"], files,
-                         bundle["transform"])
+def embed_images(bundle, root, files, cfg):
+    device = bundle["device"]
+    dataset = ImageFiles(root, files, bundle["transform"])
     loader = DataLoader(dataset, batch_size=cfg["features"]["batch_size"],
                         num_workers=cfg["device"]["workers"],
                         pin_memory=True)

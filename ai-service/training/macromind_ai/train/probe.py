@@ -13,7 +13,7 @@ def build_probe(cfg):
 
 def cross_validate(features, labels, folds, cfg):
     labels = np.asarray(labels)
-    prob = np.zeros((len(labels), len(cfg["classes"])))
+    prob = np.zeros((len(labels), int(labels.max()) + 1))
     for train_idx, test_idx in folds:
         probe = build_probe(cfg).fit(features[train_idx], labels[train_idx])
         cols = probe.classes_

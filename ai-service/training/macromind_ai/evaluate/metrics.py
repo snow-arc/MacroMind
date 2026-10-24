@@ -10,13 +10,16 @@ def _top_k(labels, prob, k):
 def summarize(labels, pred, prob, classes):
     labels = np.asarray(labels)
     conf = confusion_matrix(labels, pred, labels=list(range(len(classes))))
-    recall = conf.diagonal() / np.maximum(conf.sum(axis=1), 1)
+    support = conf.sum(axis=1)
+    recall = conf.diagonal() / np.maximum(support, 1)
+    present = np.nonzero(support)[0]
     return {
         "images": int(len(labels)),
         "accuracy": float(np.mean(labels == pred)),
-        "balanced_accuracy": float(recall.mean()),
+        "balanced_accuracy": float(recall[present].mean()),
         "top3_accuracy": _top_k(labels, prob, 3),
-        "per_class_recall": dict(zip(classes, recall.round(4).tolist())),
+        "per_class_recall": {classes[i]: round(float(recall[i]), 4)
+                             for i in present},
         "confusion": conf.tolist(),
     }
 
