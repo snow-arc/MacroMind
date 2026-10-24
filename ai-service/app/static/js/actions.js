@@ -1,4 +1,5 @@
 import { api, byId, setMessage } from "./api.js";
+import { resolve } from "./input.js";
 import { pretty, showChoices, showStats } from "./view.js";
 
 const state = { token: null };
@@ -11,13 +12,20 @@ export async function guard(task) {
   }
 }
 
-export async function upload(file) {
-  byId("preview").src = URL.createObjectURL(file);
+export async function predictFrom(raw) {
+  const source = await resolve(raw);
+  const form = new FormData();
+  if (typeof source === "string") {
+    form.append("url", source);
+  } else {
+    form.append("file", source, source.name || "image.jpg");
+  }
+  byId("preview").src = typeof source === "string"
+    ? source
+    : URL.createObjectURL(source);
   byId("preview").hidden = false;
   byId("hint").hidden = true;
   setMessage("لحظة...");
-  const form = new FormData();
-  form.append("file", file);
   const data = await api("/predict", { method: "POST", body: form });
   state.token = data.token;
   showChoices(data.predictions, (label) => guard(() => sendFeedback(label)));

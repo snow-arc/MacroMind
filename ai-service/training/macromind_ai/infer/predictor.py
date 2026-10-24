@@ -9,8 +9,11 @@ from macromind_ai.train.head import predict_head
 
 
 def open_image(image_bytes):
-    image = Image.open(io.BytesIO(image_bytes))
-    return ImageOps.exif_transpose(image).convert("RGB")
+    try:
+        image = Image.open(io.BytesIO(image_bytes))
+        return ImageOps.exif_transpose(image).convert("RGB")
+    except (OSError, SyntaxError) as err:
+        raise ValueError("هذا الملف ليس صورة") from err
 
 
 def load_head(path, device):
