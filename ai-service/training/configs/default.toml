@@ -3,6 +3,8 @@ features = "/home/sand/macromind-ai/features"
 runs = "/home/sand/macromind-ai/runs"
 
 [sources.jordanian]
+layout = "folders"
+split = "cv"
 root = "/home/sand/macromind-ai/datasets/jordanian-raw"
 manifest = "/home/sand/macromind-ai/datasets/jordanian-raw/manifest.csv"
 classes = [
@@ -19,14 +21,39 @@ classes = [
 ]
 
 [sources.food101]
+layout = "food101"
 root = "/home/sand/macromind-ai/datasets/food-101"
 
+[sources.food101web]
+layout = "folders"
+split = "train"
+root = "/home/sand/macromind-ai/datasets/food101-web"
+rejected = "/home/sand/macromind-ai/datasets/food101-web-rejected"
+
+[sources.moderntest]
+layout = "folders"
+split = "test"
+root = "/home/sand/macromind-ai/datasets/modern-test"
+
 [sources.mena150]
+layout = "mena150"
 root = "/home/sand/macromind-ai/datasets/mena150"
 
 [sources.feedback]
+layout = "folders"
+split = "feedback"
 root = "/home/sand/macromind-ai/datasets/feedback"
 log = "/home/sand/macromind-ai/datasets/feedback/log.csv"
+
+[sources.nutrition5k]
+root = "/home/sand/macromind-ai/datasets/nutrition5k"
+bucket = "nutrition5k_dataset"
+prefixes = [
+    "nutrition5k_dataset/metadata/",
+    "nutrition5k_dataset/dish_ids/",
+    "nutrition5k_dataset/imagery/realsense_overhead/",
+]
+skip = ["depth_color.png"]
 
 [merge]
 "mena150/bukaj-baklava" = "baklava"
@@ -57,8 +84,24 @@ class_weight = "balanced"
 
 [world]
 backbone = "siglip_b16"
-sources = ["food101", "mena150", "jordanian", "feedback"]
-optional = ["feedback"]
+sources = [
+    "food101",
+    "food101web",
+    "mena150",
+    "jordanian",
+    "moderntest",
+    "feedback",
+]
+optional = ["food101web", "feedback"]
+
+[collect]
+templates = ["{name}", "{name} dish", "{name} recipe"]
+per_query = 60
+per_class = 100
+min_side = 400
+workers = 12
+zero_shot_top = 3
+duplicate_cosine = 0.95
 
 [head]
 epochs = 40
