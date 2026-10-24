@@ -1,0 +1,39 @@
+import io
+
+import numpy as np
+import torch
+from PIL import Image, ImageOps
+from torch import nn
+
+from macromind_ai.train.head import predict_head
+
+
+def open_image(image_bytes):
+    image = Image.open(io.BytesIO(image_bytes))
+    return ImageOps.exif_transpose(image).convert("RGB")
+
+
+def load_head(path, device):
+    saved = torch.load(path, map_location=device)
+    weight = saved["state_dict"]["weight"]
+    head = nn.Linear(weight.shape[1], weight.shape[0]).to(device)
+    head.load_state_dict(saved["state_dict"])
+    return {"head": head.eval(), "classes": saved["classes"],
+            "stats": (saved["mean"].to(device), saved["std"].to(device)),
+            "backbone": saved["backbone"],
+            "feedback_count": saved.get("feedback_count", 0)}
+
+
+def embed_one(bundle, image_bytes, cfg):
+    x = bundle["transform"](open_image(image_bytes)).unsqueeze(0)
+    x = x.to(bundle["device"])
+    with torch.no_grad(), torch.autocast(bundle["device"].type,
+                                         enabled=cfg["device"]["amp"]):
+        return bundle["forward"](x).float().cpu().numpy()
+
+
+def top_k(model, feature, cfg, k):
+    prob = predict_head(model, feature, cfg)[0]
+    best = np.argsort(prob)[::-1][:k]
+    return [{"label": model["classes"][i], "confidence": float(prob[i])}
+            for i in best]

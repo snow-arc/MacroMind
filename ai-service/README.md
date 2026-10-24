@@ -13,6 +13,7 @@ Python 3.12 and an NVIDIA GPU.
 ```
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -e training
 ```
 
 ## Usage
@@ -31,6 +32,20 @@ cd training
 config. `bakeoff` compares the backbones on our dishes only. `world` trains
 the full 256 class model on the GPU, tests it, and saves `model.pt` in a new
 folder under the runs path.
+
+## Web app
+
+```
+.venv/bin/python -m macromind_ai.cli.serve
+```
+
+Open http://127.0.0.1:8800, drop a food photo and pick the right dish.
+Every answer is saved with its photo. You can also type a dish that is not
+in the list to add it as a new class, or mark the photo as not food.
+
+The retrain button trains the model again with all saved answers. It takes
+a few seconds. The line at the top shows how often the model was right on
+your photos, counted before it learned from each one.
 
 ## Results
 

@@ -35,8 +35,19 @@ def _mena150(spec):
     return entries
 
 
+def _feedback(spec):
+    entries = []
+    root = spec["root"]
+    labels = sorted(os.listdir(root)) if os.path.isdir(root) else []
+    for cls in labels:
+        if os.path.isdir(os.path.join(root, cls)):
+            for name in sorted(os.listdir(os.path.join(root, cls))):
+                entries.append((cls + "/" + name, cls, "feedback"))
+    return entries
+
+
 READERS = {"jordanian": _jordanian, "food101": _food101,
-           "mena150": _mena150}
+           "mena150": _mena150, "feedback": _feedback}
 
 
 def list_source(cfg, name):

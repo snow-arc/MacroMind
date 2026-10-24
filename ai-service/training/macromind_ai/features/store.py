@@ -13,6 +13,10 @@ def save_features(cfg, backbone, source, payload):
     np.savez_compressed(path, **payload)
 
 
+def has_features(cfg, backbone, source):
+    return os.path.exists(feature_path(cfg, backbone, source))
+
+
 def load_features(cfg, backbone, source):
     path = feature_path(cfg, backbone, source)
     if not os.path.exists(path):

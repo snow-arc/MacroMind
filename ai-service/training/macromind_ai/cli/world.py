@@ -28,7 +28,8 @@ def train_final(cfg, world, run_dir):
     rows = (world["split"] != "test").nonzero()[0]
     model = fit_head(world["features"][rows], world["labels"][rows],
                      len(world["classes"]), cfg)
-    return save_model(run_dir, model, world["classes"], cfg)
+    return save_model(os.path.join(run_dir, "model.pt"), model,
+                      world["classes"], cfg)
 
 
 def print_ours(cfg, result, classes):

@@ -24,6 +24,10 @@ root = "/home/sand/macromind-ai/datasets/food-101"
 [sources.mena150]
 root = "/home/sand/macromind-ai/datasets/mena150"
 
+[sources.feedback]
+root = "/home/sand/macromind-ai/datasets/feedback"
+log = "/home/sand/macromind-ai/datasets/feedback/log.csv"
+
 [merge]
 "mena150/bukaj-baklava" = "baklava"
 "mena150/shawarma-egypt" = "shawarma"
@@ -53,7 +57,8 @@ class_weight = "balanced"
 
 [world]
 backbone = "siglip_b16"
-sources = ["food101", "mena150", "jordanian"]
+sources = ["food101", "mena150", "jordanian", "feedback"]
+optional = ["feedback"]
 
 [head]
 epochs = 40
@@ -63,3 +68,11 @@ weight_decay = 0.0001
 
 [report]
 top_confusions = 8
+
+[app]
+model = "/home/sand/macromind-ai/models/current.pt"
+backup = "/home/sand/macromind-ai/models/previous.pt"
+top_k = 3
+pending = 200
+host = "127.0.0.1"
+port = 8800
