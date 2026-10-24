@@ -4,6 +4,8 @@ from macromind_ai.data.folds import make_folds, phash_groups
 from macromind_ai.data.manifest import load_phashes
 from macromind_ai.train.head import fit_head, predict_head
 
+HELD_OUT = ["test", "feedback"]
+
 
 def jordanian_folds(cfg, world):
     rows = np.nonzero(world["source"] == "jordanian")[0]
@@ -17,7 +19,7 @@ def jordanian_folds(cfg, world):
 def cross_world(cfg, world):
     count = len(world["classes"])
     public = np.nonzero(world["split"] == "train")[0]
-    tests = np.nonzero(world["split"] == "test")[0]
+    tests = np.nonzero(np.isin(world["split"], HELD_OUT))[0]
     prob = np.zeros((len(world["labels"]), count), dtype=np.float32)
     for k, (train_j, test_j) in enumerate(jordanian_folds(cfg, world)):
         rows = np.concatenate([public, train_j])
@@ -34,8 +36,9 @@ def cross_world(cfg, world):
 
 def subset_rows(world):
     subsets = {}
-    for source in np.unique(world["source"]):
-        mask = (world["source"] == source) & (world["split"] != "train")
-        label = source + (" cv" if source == "jordanian" else " test")
-        subsets[label] = np.nonzero(mask)[0]
+    tested = np.isin(world["split"], HELD_OUT) | \
+        (world["source"] == "jordanian")
+    for source in np.unique(world["source"][tested]):
+        rows = np.nonzero(tested & (world["source"] == source))[0]
+        subsets[source + (" cv" if source == "jordanian" else " test")] = rows
     return subsets

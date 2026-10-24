@@ -28,6 +28,7 @@ def train_final(cfg, world, run_dir):
     rows = (world["split"] != "test").nonzero()[0]
     model = fit_head(world["features"][rows], world["labels"][rows],
                      len(world["classes"]), cfg)
+    model["feedback_count"] = int((world["source"] == "feedback").sum())
     return save_model(os.path.join(run_dir, "model.pt"), model,
                       world["classes"], cfg)
 
