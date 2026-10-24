@@ -42,9 +42,9 @@ function init() {
   bindDrop();
   bindPaste();
   byId("send-other").addEventListener("click", () =>
-    guard(() => sendFeedback(byId("other").value)));
+    guard(() => sendFeedback(byId("other").value, byId("other").value)));
   byId("not-food").addEventListener("click", () =>
-    guard(() => sendFeedback("not_food")));
+    guard(() => sendFeedback("not_food", "ليس طعاماً")));
   byId("retrain").addEventListener("click", () => guard(retrain));
   guard(async () => showStats(await api("/stats")));
 }

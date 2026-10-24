@@ -2,8 +2,8 @@ import json
 import os
 import tomllib
 
-DEFAULT_CONFIG = os.path.join(os.path.dirname(__file__), "..", "configs",
-                              "default.toml")
+CONFIG_DIR = os.path.join(os.path.dirname(__file__), "..", "configs")
+DEFAULT_CONFIG = os.path.join(CONFIG_DIR, "default.toml")
 
 
 def load_config(path):

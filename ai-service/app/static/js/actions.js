@@ -1,6 +1,6 @@
 import { api, byId, setMessage } from "./api.js";
 import { resolve } from "./input.js";
-import { pretty, showChoices, showStats } from "./view.js";
+import { showChoices, showStats } from "./view.js";
 
 const state = { token: null };
 
@@ -28,11 +28,13 @@ export async function predictFrom(raw) {
   setMessage("لحظة...");
   const data = await api("/predict", { method: "POST", body: form });
   state.token = data.token;
-  showChoices(data.predictions, (label) => guard(() => sendFeedback(label)));
+  showChoices(data.predictions,
+    (label, shown) => guard(() => sendFeedback(label, shown)),
+    data.confident);
   setMessage("");
 }
 
-export async function sendFeedback(label) {
+export async function sendFeedback(label, shown) {
   if (!state.token || !label.trim()) {
     return;
   }
@@ -44,7 +46,7 @@ export async function sendFeedback(label) {
   state.token = null;
   byId("result").hidden = true;
   showStats(stats);
-  setMessage(`حُفظت باسم ${pretty(label)}. أرسل الصورة التالية`);
+  setMessage(`حُفظت باسم ${shown || label}. أرسل الصورة التالية`);
 }
 
 export async function retrain() {

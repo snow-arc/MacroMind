@@ -1,9 +1,5 @@
 import { byId } from "./api.js";
 
-export function pretty(label) {
-  return label.replaceAll("_", " ");
-}
-
 export function showStats(stats) {
   const pct = stats.photos
     ? Math.round((100 * stats.correct) / stats.photos)
@@ -25,16 +21,20 @@ function choiceButton(prediction, onPick) {
   const value = document.createElement("b");
   const bar = document.createElement("i");
   button.className = "choice";
-  name.textContent = pretty(prediction.label);
+  name.textContent = prediction.name;
   value.textContent = `${pct}%`;
   bar.style.width = `${pct}%`;
   button.append(bar, name, value);
-  button.addEventListener("click", () => onPick(prediction.label));
+  button.addEventListener("click",
+    () => onPick(prediction.label, prediction.name));
   return button;
 }
 
-export function showChoices(predictions, onPick) {
+export function showChoices(predictions, onPick, confident) {
   const box = byId("choices");
+  byId("question").textContent = confident
+    ? "اختر الطبق الصحيح"
+    : "لست متأكداً، اختر الطبق الصحيح";
   box.replaceChildren(...predictions.map((p) => choiceButton(p, onPick)));
   byId("other").value = "";
   byId("result").hidden = false;
