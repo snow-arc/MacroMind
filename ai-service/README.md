@@ -1,7 +1,8 @@
 # AI Service
 
-Food image classifier. It is trained on Food-101, MENA-150 and our own
-collection of Jordanian dishes, 256 classes in total.
+Food image classifier. It is trained on Food-101, Food-101N, MENA-150,
+modern web photos of the Food-101 dishes and our own collection of
+Jordanian dishes, 257 classes in total.
 
 Our dishes are falafel, tabbouleh, fattoush, mujadara, musakhan, maqluba,
 shawarma, sayadieh, makmoura and zarb.
@@ -23,15 +24,25 @@ All settings, including the image folder paths, are in
 
 ```
 cd training
+../.venv/bin/python -m macromind_ai.cli.fetch_food101n
+../.venv/bin/python -m macromind_ai.cli.collect_web
 ../.venv/bin/python -m macromind_ai.cli.extract
+../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip_b16 \
+    --sources food101web food101n moderntest
+../.venv/bin/python -m macromind_ai.cli.filter_web --source food101web
+../.venv/bin/python -m macromind_ai.cli.filter_web --source food101n
 ../.venv/bin/python -m macromind_ai.cli.bakeoff
 ../.venv/bin/python -m macromind_ai.cli.world
 ```
 
-`extract` computes image features for each backbone and dataset in the
-config. `bakeoff` compares the backbones on our dishes only. `world` trains
-the full 256 class model on the GPU, tests it, and saves `model.pt` in a new
-folder under the runs path.
+`fetch_food101n` downloads the 7.9 GB Food-101N archive with curl and keeps
+only the photos whose labels were checked by people. `collect_web`
+downloads modern photos of the Food-101 dishes. `extract` computes image
+features for each backbone and dataset. `filter_web` removes repeated
+photos and copies of Food-101 or modern test photos, and for our web photos
+also photos of the wrong dish. `bakeoff` compares the backbones on our
+dishes only. `world` trains the full 257 class model on the GPU, tests it,
+and saves `model.pt` in a new folder under the runs path.
 
 ## Web app
 
@@ -70,15 +81,22 @@ of showing a number.
 
 ## Results
 
-### All 256 classes
+### All 257 classes
 
-Linear classifier on frozen SigLIP B/16 features, 155978 images.
+Linear classifier on frozen SigLIP B/16 features, 210393 images.
 
 | test set           | images | accuracy | top 3 |
 |--------------------|--------|----------|-------|
-| Food-101 test      | 25250  | 92.0%    | 97.8% |
-| MENA-150 test      | 7500   | 88.1%    | 96.9% |
-| Our dishes, 5 fold | 1891   | 92.3%    | 97.7% |
+| Food-101 test      | 25250  | 92.0%    | 97.9% |
+| MENA-150 test      | 7500   | 86.9%    | 96.5% |
+| Our dishes, 5 fold | 1891   | 91.8%    | 97.6% |
+| Modern photos      | 320    | 91.2%    | 98.4% |
+
+Modern photos are 320 recent web photos of eight Western dishes that are
+never used for training. Food-101 photos date from 2014, and before we
+added newer photos the model got 50.9% on this set. In our runs Food-101N
+alone reached 76.2%, our filtered web photos alone about 90%, and both
+together about 91.5%. Adding Food-101N costs about 0.7 points on MENA-150.
 
 ### Our ten dishes only
 
