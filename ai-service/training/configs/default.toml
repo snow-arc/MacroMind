@@ -78,6 +78,27 @@ metadata = [
 train = "nutrition5k_dataset/dish_ids/splits/depth_train_ids.txt"
 test = "nutrition5k_dataset/dish_ids/splits/depth_test_ids.txt"
 
+[sources.nutritionverse]
+url = """\
+    https://www.kaggle.com/api/v1/datasets/download/\
+    nutritionverse/nutritionverse-real"""
+archives = "/home/sand/macromind-ai/datasets/archives"
+archive = "nutritionverse-real.zip"
+root = "/home/sand/macromind-ai/datasets/nutritionverse-real"
+layout = "nutritionverse"
+images = "nutritionverse-manual/nutritionverse-manual/images"
+splits = """\
+    nutritionverse-manual/nutritionverse-manual/\
+    updated-manual-dataset-splits.csv"""
+metadata = "nutritionverse_dish_metadata3.csv"
+names = { Train = "train", Val = "test" }
+
+[sources.asa24]
+url = "https://asa24.nci.nih.gov/Asa24PortionImages.zip"
+archives = "/home/sand/macromind-ai/datasets/archives"
+archive = "asa24-portion-images.zip"
+root = "/home/sand/macromind-ai/datasets/asa24"
+
 [sources.usda]
 root = "/home/sand/macromind-ai/datasets/usda"
 base = "https://fdc.nal.usda.gov/fdc-datasets/"
@@ -111,7 +132,7 @@ workers = 8
 batch_size = 128
 backbones = ["effnet_b3", "dinov2_b14", "siglip_b16", "clip_l14"]
 sources = ["jordanian", "food101", "mena150"]
-square = ["nutrition5k"]
+square = ["nutrition5k", "nutritionverse"]
 
 [folds]
 k = 5
@@ -155,7 +176,6 @@ lr = 0.001
 weight_decay = 0.0001
 
 [portion]
-source = "nutrition5k"
 backbones = ["dinov2_b14", "siglip_b16"]
 hidden = [0, 512]
 epochs = 300
@@ -163,6 +183,18 @@ batch_size = 256
 lr = 0.001
 weight_decay = 0.0001
 seed = 42
+
+[[portion.runs]]
+train = ["nutrition5k"]
+test = ["nutrition5k", "nutritionverse"]
+
+[[portion.runs]]
+train = ["nutritionverse"]
+test = ["nutritionverse"]
+
+[[portion.runs]]
+train = ["nutrition5k", "nutritionverse"]
+test = ["nutrition5k", "nutritionverse"]
 
 [report]
 top_confusions = 8

@@ -13,8 +13,7 @@ def download(url, folder, name):
     return path
 
 
-def extract(path):
-    target = path[:-len(".zip")]
+def extract(path, target):
     if not os.path.isdir(target):
         with zipfile.ZipFile(path) as archive:
             archive.extractall(target)

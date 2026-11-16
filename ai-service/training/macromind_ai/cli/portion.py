@@ -10,39 +10,41 @@ from macromind_ai.features.store import load_features
 from macromind_ai.runtime import new_run_dir, setup_device
 from macromind_ai.train.regress import fit_regressor, predict_regressor
 
-HEADER = ("| backbone | head | mass MAE | of mean | per dish "
-          "| kcal MAE | of mean | per dish |\n"
-          "|---|---|---|---|---|---|---|---|")
-ROW = "| %s | %s | %.1f g | %.1f%% | %.1f%% | %.1f | %.1f%% | %.1f%% |"
+HEADER = ("| train | test | backbone | head | images | weight MAE | of mean "
+          "| mean guess | kcal MAE | of mean | mean guess |\n"
+          "|---|---|---|---|---|---|---|---|---|---|---|")
+ROW = ("| %s | %s | %s | %s | %d | %.1f g | %.1f%% | %.1f g "
+       "| %.1f | %.1f%% | %.1f |")
 
 
-def load_rows(cfg, backbone):
-    source = cfg["portion"]["source"]
+def load_rows(cfg, backbone, source):
     data = load_features(cfg, backbone, source)
     targets = load_targets(cfg["sources"][source])
     y = np.array([targets[str(d)] for d in data["raw"]], dtype=np.float32)
     return data["features"].astype(np.float32), y, data["split"]
 
 
-def baseline(cfg):
-    _, y, split = load_rows(cfg, cfg["portion"]["backbones"][0])
-    test = split == "test"
-    mean = y[split == "train"].mean(axis=0)
-    return regression_summary(y[test], np.tile(mean, (int(test.sum()), 1)))
+def stack(cfg, backbone, sources, split):
+    parts = [load_rows(cfg, backbone, source) for source in sources]
+    return (np.concatenate([x[s == split] for x, _, s in parts]),
+            np.concatenate([y[s == split] for _, y, s in parts]))
 
 
-def evaluate(cfg, backbone, hidden):
-    x, y, split = load_rows(cfg, backbone)
-    train, test = split == "train", split == "test"
-    model = fit_regressor(x[train], y[train], hidden, cfg)
-    return regression_summary(y[test], predict_regressor(model, x[test],
-                                                         cfg))
-
-
-def line(name, head, result):
-    mass, kcal = result["mass"], result["kcal"]
-    return ROW % (name, head, mass["mae"], mass["of_mean"], mass["per_dish"],
-                  kcal["mae"], kcal["of_mean"], kcal["per_dish"])
+def evaluate(cfg, run, backbone, hidden):
+    x, y = stack(cfg, backbone, run["train"], "train")
+    model = fit_regressor(x, y, hidden, cfg)
+    head = "mlp %d" % hidden if hidden else "linear"
+    lines = []
+    for source in run["test"]:
+        tx, ty = stack(cfg, backbone, [source], "test")
+        got = regression_summary(ty, predict_regressor(model, tx, cfg))
+        guess = regression_summary(ty, np.tile(y.mean(axis=0), (len(ty), 1)))
+        lines.append(ROW % ("+".join(run["train"]), source, backbone, head,
+                            len(ty), got["mass"]["mae"],
+                            got["mass"]["of_mean"], guess["mass"]["mae"],
+                            got["kcal"]["mae"], got["kcal"]["of_mean"],
+                            guess["kcal"]["mae"]))
+    return lines
 
 
 def main():
@@ -50,12 +52,12 @@ def main():
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     cfg = load_config(parser.parse_args().config)
     setup_device(cfg)
-    lines = [HEADER, line("mean of train", "none", baseline(cfg))]
-    for backbone in cfg["portion"]["backbones"]:
-        for hidden in cfg["portion"]["hidden"]:
-            head = "mlp %d" % hidden if hidden else "linear"
-            lines.append(line(backbone, head,
-                              evaluate(cfg, backbone, hidden)))
+    spec = cfg["portion"]
+    lines = [HEADER]
+    for run in spec["runs"]:
+        for backbone in spec["backbones"]:
+            for hidden in spec["hidden"]:
+                lines += evaluate(cfg, run, backbone, hidden)
     text = "\n".join(lines)
     with open(os.path.join(new_run_dir(cfg, "portion"), "results.md"),
               "w") as fh:

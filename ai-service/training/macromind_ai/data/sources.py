@@ -1,5 +1,7 @@
 import os
 
+from macromind_ai.data.portion_sources import read_nutritionverse
+
 MENA_SPLITS = (("train", "training_exif"), ("test", "testing_exif"))
 
 
@@ -56,6 +58,7 @@ READERS = {
     "food101": _food101,
     "mena150": _mena150,
     "nutrition5k": _nutrition5k,
+    "nutritionverse": read_nutritionverse,
 }
 
 
