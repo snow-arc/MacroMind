@@ -7,8 +7,7 @@ from collections import OrderedDict
 from macromind_ai.backbones.registry import load_backbone
 from macromind_ai.data.names import display, load_names, resolve_label
 from macromind_ai.data.world import load_world
-from macromind_ai.feedback.store import (append_feature, append_log,
-                                         read_log, save_image)
+from macromind_ai.feedback.store import read_log, store_answer
 from macromind_ai.infer.predictor import embed_one, load_head, top_k
 from macromind_ai.nutrition.lookup import for_dish, load_table
 from macromind_ai.runtime import setup_device
@@ -44,13 +43,10 @@ class Service:
     def feedback(self, token, label):
         item = self.pending.pop(token)
         label = resolve_label(self.names, label)
-        rel = save_image(self.cfg, label, item["bytes"])
-        append_feature(self.cfg, self.cfg["world"]["backbone"], {
-            "file": rel, "label": label, "feature": item["feature"]})
         best = item["top"][0]
-        append_log(self.cfg, {"file": rel, "label": label,
-                              "predicted": best["label"],
-                              "confidence": round(best["confidence"], 4)})
+        store_answer(self.cfg, item["bytes"], item["feature"], {
+            "label": label, "predicted": best["label"],
+            "confidence": round(best["confidence"], 4)})
         return dict(self.stats(), name=display(self.names, label),
                     nutrition=for_dish(self.nutrition, label))
 

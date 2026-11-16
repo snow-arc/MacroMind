@@ -5,15 +5,14 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from macromind_ai.config import DEFAULT_CONFIG, load_config
+from macromind_ai.feedback.review import read_queue
 from macromind_ai.infer.fetch import download_image
-from service import Service
+from review_routes import router
+from state import STATIC, service
 
-STATIC = os.path.join(os.path.dirname(__file__), "static")
-service = Service(load_config(os.environ.get("MACROMIND_CONFIG",
-                                             DEFAULT_CONFIG)))
 app = FastAPI(title="MacroMind AI")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.include_router(router)
 
 
 class Feedback(BaseModel):
@@ -50,9 +49,11 @@ def feedback(body: Feedback):
 
 @app.post("/retrain")
 def retrain():
-    return service.retrain()
+    service.retrain()
+    return stats()
 
 
 @app.get("/stats")
 def stats():
-    return service.stats()
+    return dict(service.stats(), role="admin",
+                queued=len(read_queue(service.cfg["share"])))

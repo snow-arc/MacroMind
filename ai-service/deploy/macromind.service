@@ -1,0 +1,10 @@
+[Unit]
+Description=MacroMind web app
+
+[Service]
+ExecStart=%h/macromind-ai/.venv/bin/python -m macromind_ai.cli.serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

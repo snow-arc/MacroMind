@@ -1,0 +1,13 @@
+[Unit]
+Description=MacroMind link for friends
+Wants=macromind.service
+After=macromind.service
+
+[Service]
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate \
+    --metrics 127.0.0.1:20291 --url http://127.0.0.1:8801
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

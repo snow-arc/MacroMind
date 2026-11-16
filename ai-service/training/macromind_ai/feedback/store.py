@@ -51,6 +51,14 @@ def append_log(cfg, record):
         writer.writerow(dict(record, time=time.strftime("%Y-%m-%d %H:%M")))
 
 
+def store_answer(cfg, image_bytes, feature, record):
+    rel = save_image(cfg, record["label"], image_bytes)
+    append_feature(cfg, cfg["world"]["backbone"], {
+        "file": rel, "label": record["label"], "feature": feature})
+    append_log(cfg, dict(record, file=rel))
+    return rel
+
+
 def read_log(cfg):
     path = cfg["sources"]["feedback"]["log"]
     if not os.path.exists(path):
