@@ -55,8 +55,35 @@ Every answer is saved with its photo. You can also type a dish that is not
 in the list to add it as a new class, or mark the photo as not food.
 
 The retrain button trains the model again with all saved answers. It takes
-a few seconds. The line at the top shows how often the model was right on
-your photos, counted before it learned from each one.
+a few seconds. The score at the top shows how often the model was right on
+your photos, counted before it learned from each one. Icons come from
+Lucide (ISC license).
+
+## Sharing with friends
+
+The app runs two servers in one process. Port 8800 is the full app for the
+owner. Port 8801 serves friends under a secret path and can only show
+predictions and collect answers. Friends cannot retrain the model or make
+the server download links. Their answers wait in a review queue, and
+nothing they send is used for training until the owner approves it.
+
+```
+mkdir -p ~/.config/systemd/user
+cp deploy/*.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now macromind.service macromind-tunnel.service
+loginctl enable-linger "$USER"
+```
+
+Both services start with the computer, even before anyone logs in. The
+second one opens a free Cloudflare quick tunnel to port 8801. Its address
+changes every time it starts, so the owner page shows the current friends
+link with a copy button. The secret part of the link is kept in the file
+set by `share.token`. Delete that file and restart to change it.
+
+On the review page, tap every photo whose answer is wrong, then approve the
+rest. Photos where the model is confident but the answer disagrees come
+first. Approved photos are used by the next retrain.
 
 ## Calories
 
