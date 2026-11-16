@@ -9,7 +9,7 @@ def _class_weights(labels, count, device):
     return torch.tensor(weights, device=device)
 
 
-def _prepare(features, stats, device):
+def prepare_features(features, stats, device):
     x = torch.tensor(features, dtype=torch.float32, device=device)
     x = nn.functional.normalize(x, dim=1)
     if stats is None:
@@ -20,7 +20,7 @@ def _prepare(features, stats, device):
 def fit_head(features, labels, count, cfg):
     spec = cfg["head"]
     device = torch.device(cfg["device"]["name"])
-    x, stats = _prepare(features, None, device)
+    x, stats = prepare_features(features, None, device)
     y = torch.tensor(labels, dtype=torch.long, device=device)
     head = nn.Linear(x.shape[1], count).to(device)
     opt = torch.optim.AdamW(head.parameters(), lr=spec["lr"],
@@ -39,6 +39,6 @@ def fit_head(features, labels, count, cfg):
 
 def predict_head(model, features, cfg):
     device = torch.device(cfg["device"]["name"])
-    x, _ = _prepare(features, model["stats"], device)
+    x, _ = prepare_features(features, model["stats"], device)
     with torch.no_grad():
         return torch.softmax(model["head"](x), dim=1).cpu().numpy()

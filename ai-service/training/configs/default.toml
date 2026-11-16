@@ -66,6 +66,17 @@ prefixes = [
     "nutrition5k_dataset/imagery/realsense_overhead/",
 ]
 skip = ["depth_color.png"]
+layout = "nutrition5k"
+overhead = "nutrition5k_dataset/imagery/realsense_overhead"
+image = "rgb.png"
+metadata = [
+    "nutrition5k_dataset/metadata/dish_metadata_cafe1.csv",
+    "nutrition5k_dataset/metadata/dish_metadata_cafe2.csv",
+]
+
+[sources.nutrition5k.splits]
+train = "nutrition5k_dataset/dish_ids/splits/depth_train_ids.txt"
+test = "nutrition5k_dataset/dish_ids/splits/depth_test_ids.txt"
 
 [sources.usda]
 root = "/home/sand/macromind-ai/datasets/usda"
@@ -100,6 +111,7 @@ workers = 8
 batch_size = 128
 backbones = ["effnet_b3", "dinov2_b14", "siglip_b16", "clip_l14"]
 sources = ["jordanian", "food101", "mena150"]
+square = ["nutrition5k"]
 
 [folds]
 k = 5
@@ -141,6 +153,16 @@ epochs = 40
 batch_size = 1024
 lr = 0.001
 weight_decay = 0.0001
+
+[portion]
+source = "nutrition5k"
+backbones = ["dinov2_b14", "siglip_b16"]
+hidden = [0, 512]
+epochs = 300
+batch_size = 256
+lr = 0.001
+weight_decay = 0.0001
+seed = 42
 
 [report]
 top_confusions = 8

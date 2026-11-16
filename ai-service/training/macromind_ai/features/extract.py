@@ -20,6 +20,18 @@ class ImageFiles(Dataset):
         return self.transform(Image.open(path).convert("RGB"))
 
 
+class SquarePad:
+    def __init__(self, transform):
+        self.transform = transform
+
+    def __call__(self, image):
+        side = max(image.size)
+        canvas = Image.new("RGB", (side, side))
+        canvas.paste(image, ((side - image.width) // 2,
+                             (side - image.height) // 2))
+        return self.transform(canvas)
+
+
 def embed_images(bundle, root, files, cfg):
     device = bundle["device"]
     dataset = ImageFiles(root, files, bundle["transform"])

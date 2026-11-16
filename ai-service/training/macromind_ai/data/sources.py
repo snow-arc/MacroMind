@@ -40,7 +40,23 @@ def _mena150(spec):
     return entries
 
 
-READERS = {"folders": _folders, "food101": _food101, "mena150": _mena150}
+def _nutrition5k(spec):
+    entries = []
+    for split, name in spec["splits"].items():
+        with open(os.path.join(spec["root"], name), encoding="utf-8") as fh:
+            for dish in fh.read().split():
+                rel = spec["overhead"] + "/" + dish + "/" + spec["image"]
+                if os.path.exists(os.path.join(spec["root"], rel)):
+                    entries.append((rel, dish, split))
+    return entries
+
+
+READERS = {
+    "folders": _folders,
+    "food101": _food101,
+    "mena150": _mena150,
+    "nutrition5k": _nutrition5k,
+}
 
 
 def list_source(cfg, name):

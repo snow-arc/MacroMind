@@ -7,7 +7,7 @@ import torch
 from macromind_ai.backbones.registry import load_backbone
 from macromind_ai.config import DEFAULT_CONFIG, load_config
 from macromind_ai.data.sources import list_source
-from macromind_ai.features.extract import embed_images
+from macromind_ai.features.extract import SquarePad, embed_images
 from macromind_ai.features.store import save_features
 from macromind_ai.runtime import setup_device
 
@@ -15,6 +15,8 @@ from macromind_ai.runtime import setup_device
 def extract_source(cfg, bundle, source):
     entries = list_source(cfg, source)
     files = [entry[0] for entry in entries]
+    if source in cfg["features"]["square"]:
+        bundle = dict(bundle, transform=SquarePad(bundle["transform"]))
     start = time.time()
     feats = embed_images(bundle, cfg["sources"][source]["root"], files, cfg)
     save_features(cfg, bundle["name"], source, {
