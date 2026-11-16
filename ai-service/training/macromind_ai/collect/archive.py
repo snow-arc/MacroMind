@@ -1,20 +1,15 @@
 import os
+import subprocess
 import zipfile
 
-import requests
 
-
-def download(url, folder):
-    path = os.path.join(folder, url.rsplit("/", 1)[-1])
-    if os.path.exists(path):
-        return path
-    os.makedirs(folder, exist_ok=True)
-    with requests.get(url, stream=True, timeout=60) as res:
-        res.raise_for_status()
-        with open(path + ".part", "wb") as fh:
-            for chunk in res.iter_content(1 << 20):
-                fh.write(chunk)
-    os.replace(path + ".part", path)
+def download(url, folder, name):
+    path = os.path.join(folder, name)
+    if not os.path.exists(path):
+        os.makedirs(folder, exist_ok=True)
+        subprocess.run(["curl", "-sSfL", "--retry", "5", "-C", "-",
+                        "-o", path + ".part", url], check=True)
+        os.replace(path + ".part", path)
     return path
 
 

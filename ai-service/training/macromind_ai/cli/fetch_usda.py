@@ -9,7 +9,7 @@ def main():
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     spec = load_config(parser.parse_args().config)["sources"]["usda"]
     for name in spec["files"]:
-        folder = extract(download(spec["base"] + name, spec["root"]))
+        folder = extract(download(spec["base"] + name, spec["root"], name))
         print("ready: " + folder, flush=True)
 
 

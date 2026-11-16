@@ -29,8 +29,11 @@ def zero_shot_keep(feats, labels, text, top):
     return np.array([label in row for label, row in zip(labels, ranks)])
 
 
-def near_duplicates(feats, others, threshold):
-    return (_unit(feats) @ _unit(others).T).max(axis=1) >= threshold
+def near_duplicates(feats, others, threshold, chunk):
+    unit, other = _unit(feats), _unit(others).T
+    best = [(unit[start:start + chunk] @ other).max(axis=1)
+            for start in range(0, len(unit), chunk)]
+    return np.concatenate(best) >= threshold
 
 
 def duplicates_within(feats, labels, threshold):

@@ -45,9 +45,11 @@ def main():
     parser = argparse.ArgumentParser(description="train the world model")
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     parser.add_argument("--backbone")
+    parser.add_argument("--sources", nargs="*")
     args = parser.parse_args()
     cfg = load_config(args.config)
     cfg["world"]["backbone"] = args.backbone or cfg["world"]["backbone"]
+    cfg["world"]["sources"] = args.sources or cfg["world"]["sources"]
     setup_device(cfg)
     world = load_world(cfg, cfg["world"]["backbone"])
     print("%d images, %d classes" % (len(world["labels"]),

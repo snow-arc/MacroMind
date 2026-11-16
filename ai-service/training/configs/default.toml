@@ -29,6 +29,18 @@ layout = "folders"
 split = "train"
 root = "/home/sand/macromind-ai/datasets/food101-web"
 rejected = "/home/sand/macromind-ai/datasets/food101-web-rejected"
+zero_shot = true
+
+[sources.food101n]
+layout = "folders"
+split = "train"
+root = "/home/sand/macromind-ai/datasets/food101n"
+rejected = "/home/sand/macromind-ai/datasets/food101n-rejected"
+url = "https://www.kaggle.com/api/v1/datasets/download/kuanghueilee/food-101n"
+archives = "/home/sand/macromind-ai/datasets/archives"
+archive = "food-101n.zip"
+verified = ["meta/verified_train.tsv", "meta/verified_val.tsv"]
+zero_shot = false
 
 [sources.moderntest]
 layout = "folders"
@@ -104,12 +116,13 @@ backbone = "siglip_b16"
 sources = [
     "food101",
     "food101web",
+    "food101n",
     "mena150",
     "jordanian",
     "moderntest",
     "feedback",
 ]
-optional = ["food101web", "feedback"]
+optional = ["food101web", "food101n", "feedback"]
 
 [collect]
 templates = ["{name}", "{name} dish", "{name} recipe"]
@@ -120,6 +133,8 @@ workers = 12
 zero_shot_top = 3
 duplicate_cosine = 0.95
 self_duplicate_cosine = 0.97
+guard = ["moderntest", "food101"]
+chunk = 4096
 
 [head]
 epochs = 40
