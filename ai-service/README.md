@@ -102,9 +102,34 @@ plate stays in view.
 | SigLIP B/16 | MLP 512 | 41.2 g       | 67.6 kcal     |
 
 The Nutrition5k paper reports 40.4 g and 70.6 kcal from the photo alone.
-These numbers hold only for the Nutrition5k cafeteria camera. A recent
-study found that such models lose their gram scale on photos from other
-cameras, so the next step is testing on photos from other datasets.
+These numbers hold only for the Nutrition5k cafeteria camera.
+
+To test other cameras we use NutritionVerse-Real: 889 iPhone photos of 225
+weighed dishes taken from random angles. Its official split keeps all
+photos of a dish on one side, 158 dishes for training and 67 for testing.
+
+```
+../.venv/bin/python -m macromind_ai.cli.fetch_archive --source nutritionverse
+../.venv/bin/python -m macromind_ai.cli.extract --backbones dinov2_b14 \
+    siglip_b16 --sources nutritionverse
+../.venv/bin/python -m macromind_ai.cli.portion
+```
+
+Tested on the NutritionVerse phone photos, DINOv2 B/14 with the MLP head:
+
+| trained on          | weight error | always guessing the mean |
+|---------------------|--------------|--------------------------|
+| Nutrition5k         | 219.5 g      | 241.5 g                  |
+| NutritionVerse      | 120.5 g      | 185.5 g                  |
+| both                | 127.8 g      | 218.9 g                  |
+
+A model trained only on Nutrition5k is barely better than guessing on phone
+photos. A few hundred photos from the same kind of camera cut the error
+almost in half. The test dishes weigh 426 g on average.
+
+ASA24 portion images can be downloaded with `fetch_archive` but are not
+used yet. Their food codes come from FNDDS 2007-2008 and only half of them
+exist in the current FNDDS, so their weights cannot be checked.
 
 ## Results
 
