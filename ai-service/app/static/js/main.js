@@ -1,11 +1,13 @@
 import { api, byId, setMessage } from "./api.js";
-import { guard, predictFrom, retrain, sendFeedback } from "./actions.js";
+import {
+  guard, predictFrom, retrain, sendFeedback, state,
+} from "./actions.js";
 import { imageFrom } from "./input.js";
-import { showStats } from "./view.js";
+import { showAdmin, showStats } from "./view.js";
 
 function take(source) {
   if (!source) {
-    setMessage("لم أجد صورة. جرّب «نسخ الصورة» ثم الصقها هنا");
+    setMessage("لم أجد صورة. انسخ الصورة نفسها ثم الصقها هنا");
     return;
   }
   guard(() => predictFrom(source));
@@ -38,15 +40,30 @@ function bindPaste() {
   });
 }
 
+async function setup() {
+  const stats = await api("stats");
+  state.role = stats.role;
+  showStats(stats);
+  if (stats.role === "admin") {
+    showAdmin(stats, (await api("review/link")).url);
+  }
+}
+
 function init() {
+  const other = byId("other");
+  const save = () => guard(() => sendFeedback(other.value, other.value));
   bindDrop();
   bindPaste();
-  byId("send-other").addEventListener("click", () =>
-    guard(() => sendFeedback(byId("other").value, byId("other").value)));
+  byId("show-other").addEventListener("click", () => {
+    byId("other-box").hidden = false;
+    other.focus();
+  });
+  byId("send-other").addEventListener("click", save);
+  other.addEventListener("keydown", (e) => e.key === "Enter" && save());
   byId("not-food").addEventListener("click", () =>
     guard(() => sendFeedback("not_food", "ليس طعاماً")));
   byId("retrain").addEventListener("click", () => guard(retrain));
-  guard(async () => showStats(await api("/stats")));
+  guard(setup);
 }
 
 init();

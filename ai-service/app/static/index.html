@@ -4,28 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MacroMind</title>
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="static/style.css">
 </head>
 <body>
 <main>
   <header>
-    <h1>MacroMind</h1>
-    <p id="stats"></p>
+    <div class="brand">
+      <span class="logo">
+        <svg class="icon"><use href="static/icons.svg#utensils"/></svg>
+      </span>
+      <h1>MacroMind</h1>
+    </div>
+    <span id="score" class="chip">
+      <svg class="icon"><use href="static/icons.svg#target"/></svg>
+      <b id="score-value">0%</b>
+    </span>
   </header>
+  <nav id="admin" class="admin" hidden>
+    <a class="chip" href="review/" title="مراجعة إجابات الأصدقاء">
+      <svg class="icon"><use href="static/icons.svg#inbox"/></svg>
+      <b id="queued">0</b>
+    </a>
+    <button id="share" class="chip" type="button">
+      <svg class="icon"><use href="static/icons.svg#link"/></svg>
+      <span id="share-state">رابط الأصدقاء</span>
+    </button>
+    <button id="retrain" class="chip" type="button" title="أعد التدريب">
+      <svg class="icon"><use href="static/icons.svg#refresh"/></svg>
+      <b id="new-count">0</b>
+    </button>
+  </nav>
   <label id="drop" class="drop">
     <input id="file" type="file" accept="image/*" hidden>
     <img id="preview" alt="" hidden>
-    <span id="hint">اسحب صورة طعام هنا، أو الصقها بـ Ctrl+V، أو اضغط
-      لاختيارها</span>
+    <span id="hint" class="hint">
+      <svg class="icon big"><use href="static/icons.svg#camera"/></svg>
+      <span>صوّر طبقك أو اسحب صورته</span>
+    </span>
   </label>
   <section id="result" hidden>
-    <h2 id="question">اختر الطبق الصحيح</h2>
+    <p id="question" class="question"></p>
     <div id="choices"></div>
-    <div class="other">
-      <input id="other" list="classes" placeholder="طبق آخر؟ اكتب اسمه">
+    <div class="actions">
+      <button id="show-other" class="round" type="button" title="طبق آخر">
+        <svg class="icon"><use href="static/icons.svg#pencil"/></svg>
+      </button>
+      <button id="not-food" class="round" type="button" title="ليس طعاماً">
+        <svg class="icon"><use href="static/icons.svg#ban"/></svg>
+      </button>
+    </div>
+    <div id="other-box" class="other" hidden>
+      <input id="other" list="classes" placeholder="اسم الطبق">
       <datalist id="classes"></datalist>
-      <button id="send-other">حفظ</button>
-      <button id="not-food" class="ghost">ليس طعاماً</button>
+      <button id="send-other" class="round solid" type="button" title="حفظ">
+        <svg class="icon"><use href="static/icons.svg#check"/></svg>
+      </button>
     </div>
   </section>
   <section id="nutrition" class="card" hidden>
@@ -33,24 +66,26 @@
       <h2 id="nut-title"></h2>
       <span id="nut-kind" class="badge"></span>
     </div>
-    <p class="kcal"><b id="nut-kcal"></b> سعرة</p>
+    <p class="kcal">
+      <svg class="icon"><use href="static/icons.svg#flame"/></svg>
+      <b id="nut-kcal"></b><span>سعرة</span>
+    </p>
     <div class="macros">
-      <span>بروتين <b id="nut-protein"></b> غ</span>
-      <span>كربوهيدرات <b id="nut-carbs"></b> غ</span>
-      <span>دهون <b id="nut-fat"></b> غ</span>
+      <span><i class="dot protein"></i>بروتين <b id="nut-protein"></b>غ</span>
+      <span><i class="dot carbs"></i>كربوهيدرات <b id="nut-carbs"></b>غ</span>
+      <span><i class="dot fat"></i>دهون <b id="nut-fat"></b>غ</span>
     </div>
-    <label class="grams">الكمية <b id="nut-grams"></b> غ
+    <label class="grams">
+      <svg class="icon"><use href="static/icons.svg#scale"/></svg>
       <input id="nut-slider" type="range" min="10" max="1000" step="10">
+      <b><span id="nut-grams"></span>غ</b>
     </label>
   </section>
-  <p id="nut-missing" class="card" hidden>
-    لا تتوفر بيانات سعرات لهذا الطبق بعد
+  <p id="nut-missing" class="card muted" hidden>
+    لا تتوفر سعرات لهذا الطبق بعد
   </p>
-  <p id="message"></p>
-  <footer>
-    <button id="retrain" class="ghost">إعادة التدريب</button>
-  </footer>
+  <p id="message" class="message"></p>
 </main>
-<script type="module" src="/static/js/main.js"></script>
+<script type="module" src="static/js/main.js"></script>
 </body>
 </html>

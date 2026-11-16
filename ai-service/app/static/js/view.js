@@ -4,12 +4,9 @@ export function showStats(stats) {
   const pct = stats.photos
     ? Math.round((100 * stats.correct) / stats.photos)
     : 0;
-  byId("stats").textContent = stats.photos
-    ? `صورك ${stats.photos}، أصاب في ${stats.correct} منها (${pct}%)`
-    : "لم ترسل أي صورة بعد";
-  byId("retrain").textContent = stats.new
-    ? `إعادة التدريب (${stats.new} جديدة)`
-    : "إعادة التدريب";
+  byId("score-value").textContent = `${pct}%`;
+  byId("score").title = `أصاب في ${stats.correct} من ${stats.photos} صورة`;
+  byId("new-count").textContent = stats.new || 0;
   const list = byId("classes");
   list.replaceChildren(...stats.classes.map((name) => new Option(name)));
 }
@@ -31,11 +28,30 @@ function choiceButton(prediction, onPick) {
 }
 
 export function showChoices(predictions, onPick, confident) {
-  const box = byId("choices");
   byId("question").textContent = confident
-    ? "اختر الطبق الصحيح"
-    : "لست متأكداً، اختر الطبق الصحيح";
-  box.replaceChildren(...predictions.map((p) => choiceButton(p, onPick)));
+    ? "أيّها طبقك؟"
+    : "لست متأكداً، أيّها طبقك؟";
+  byId("choices").replaceChildren(
+    ...predictions.map((p) => choiceButton(p, onPick)));
   byId("other").value = "";
+  byId("other-box").hidden = true;
   byId("result").hidden = false;
+}
+
+export function showPreview(source) {
+  byId("preview").src = typeof source === "string"
+    ? source
+    : URL.createObjectURL(source);
+  byId("preview").hidden = false;
+  byId("hint").hidden = true;
+}
+
+export function showAdmin(stats, url) {
+  const share = byId("share");
+  byId("admin").hidden = false;
+  byId("queued").textContent = stats.queued;
+  share.disabled = !url;
+  share.title = url || "الرابط غير متاح الآن";
+  share.onclick = () => navigator.clipboard.writeText(url)
+    .then(() => { byId("share-state").textContent = "نُسخ"; });
 }

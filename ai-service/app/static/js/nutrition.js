@@ -1,9 +1,9 @@
 import { byId } from "./api.js";
 
 const KIND = {
-  exact: "من قاعدة USDA",
-  recipe: "محسوب من الوصفة",
-  proxy: "تقريبي من طبق مشابه",
+  exact: "USDA",
+  recipe: "وصفة",
+  proxy: "تقريبي",
 };
 
 function render(info, grams) {

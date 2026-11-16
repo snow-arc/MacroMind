@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacroMind</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<main class="wide">
+  <header>
+    <h1 class="title">
+      <svg class="icon"><use href="../static/icons.svg#inbox"/></svg>
+      <span id="summary"></span>
+    </h1>
+    <a class="chip" href="../" title="العودة">
+      <svg class="icon"><use href="../static/icons.svg#back"/></svg>
+    </a>
+  </header>
+  <p class="legend">
+    <span><i class="dot warn"></i>النموذج يخالف الإجابة</span>
+    <span>
+      <svg class="icon"><use href="../static/icons.svg#x"/></svg>
+      المس الصورة الخاطئة
+    </span>
+  </p>
+  <div id="grid" class="grid"></div>
+  <p id="message" class="message"></p>
+  <div class="bar">
+    <button id="approve" class="solid" type="button">
+      <svg class="icon"><use href="../static/icons.svg#check"/></svg>
+      <span id="approve-label"></span>
+    </button>
+  </div>
+</main>
+<script type="module" src="../static/js/review.js"></script>
+</body>
+</html>
