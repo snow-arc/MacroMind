@@ -79,6 +79,33 @@ dish. Each dish is one of three kinds:
 Dishes with no reasonable match have no entry, and the app says so instead
 of showing a number.
 
+## Portions
+
+```
+cd training
+../.venv/bin/python -m macromind_ai.cli.extract --backbones dinov2_b14 \
+    siglip_b16 --sources nutrition5k
+../.venv/bin/python -m macromind_ai.cli.portion
+```
+
+`portion` trains a small head that predicts the weight and calories of a
+dish from one overhead Nutrition5k photo, and tests it on the official test
+split of 507 dishes. Each photo is padded to a square first so the whole
+plate stays in view.
+
+| backbone    | head    | weight error | calorie error |
+|-------------|---------|--------------|---------------|
+| none (mean) |         | 121.9 g      | 168.5 kcal    |
+| DINOv2 B/14 | linear  | 52.4 g       | 83.1 kcal     |
+| DINOv2 B/14 | MLP 512 | 38.5 g       | 65.8 kcal     |
+| SigLIP B/16 | linear  | 51.4 g       | 78.8 kcal     |
+| SigLIP B/16 | MLP 512 | 41.2 g       | 67.6 kcal     |
+
+The Nutrition5k paper reports 40.4 g and 70.6 kcal from the photo alone.
+These numbers hold only for the Nutrition5k cafeteria camera. A recent
+study found that such models lose their gram scale on photos from other
+cameras, so the next step is testing on photos from other datasets.
+
 ## Results
 
 ### All 257 classes
