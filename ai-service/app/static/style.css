@@ -345,6 +345,43 @@ button:disabled {
   color: var(--ink);
 }
 
+.range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.range .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--green);
+}
+
+.known {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.known > .icon {
+  color: var(--green);
+}
+
+.known input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+
 .message {
   min-height: 24px;
   margin-top: 16px;

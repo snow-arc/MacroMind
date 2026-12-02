@@ -129,6 +129,10 @@ files = [
     "FoodData_Central_sr_legacy_food_csv_2018-04.zip",
 ]
 
+[sources.calibration]
+root = "/home/sand/macromind-ai/datasets/calibration"
+log = "/home/sand/macromind-ai/datasets/calibration/log.csv"
+
 [nutrition]
 map = "nutrition_map.toml"
 fndds = "FoodData_Central_survey_food_csv_2024-10-31"
@@ -236,6 +240,19 @@ split = "official"
 train = ["fpb"]
 test = ["fpb", "nutritionverse"]
 split = "portion"
+
+[weight]
+backbone = "siglip_b16"
+sources = ["nutrition5k", "nutritionverse"]
+calibration = "calibration"
+calibration_rows = 1000
+min_copies = 10
+max_copies = 100
+hidden = 512
+model = "/home/sand/macromind-ai/models/weight.pt"
+minimum = 10
+maximum = 5000
+spreads = [[0, 0.6], [3, 0.5], [10, 0.45], [40, 0.4]]
 
 [report]
 top_confusions = 8

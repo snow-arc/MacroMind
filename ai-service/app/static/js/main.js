@@ -1,6 +1,6 @@
 import { api, byId, setMessage } from "./api.js";
 import {
-  guard, predictFrom, retrain, sendFeedback, state,
+  guard, predictFrom, retrain, sendFeedback, sendWeight, state,
 } from "./actions.js";
 import { imageFrom } from "./input.js";
 import { showAdmin, showStats } from "./view.js";
@@ -52,6 +52,7 @@ async function setup() {
 function init() {
   const other = byId("other");
   const save = () => guard(() => sendFeedback(other.value, other.value));
+  const weigh = () => guard(sendWeight);
   bindDrop();
   bindPaste();
   byId("show-other").addEventListener("click", () => {
@@ -60,6 +61,9 @@ function init() {
   });
   byId("send-other").addEventListener("click", save);
   other.addEventListener("keydown", (e) => e.key === "Enter" && save());
+  byId("send-known").addEventListener("click", weigh);
+  byId("known-grams").addEventListener("keydown",
+    (e) => e.key === "Enter" && weigh());
   byId("not-food").addEventListener("click", () =>
     guard(() => sendFeedback("not_food", "ليس طعاماً")));
   byId("retrain").addEventListener("click", () => guard(retrain));

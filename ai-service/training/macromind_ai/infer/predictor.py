@@ -5,6 +5,7 @@ import torch
 from PIL import Image, ImageOps
 from torch import nn
 
+from macromind_ai.features.extract import SquarePad
 from macromind_ai.train.head import predict_head
 
 
@@ -33,6 +34,16 @@ def embed_one(bundle, image_bytes, cfg):
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
         return bundle["forward"](x).float().cpu().numpy()
+
+
+def embed_pair(bundle, image_bytes, cfg):
+    image = open_image(image_bytes)
+    square = SquarePad(bundle["transform"])
+    x = torch.stack([bundle["transform"](image), square(image)])
+    with torch.no_grad(), torch.autocast(bundle["device"].type,
+                                         enabled=cfg["device"]["amp"]):
+        out = bundle["forward"](x.to(bundle["device"])).float()
+    return out[:1].cpu().numpy(), out[1:].cpu().numpy()
 
 
 def top_k(model, feature, cfg, k):

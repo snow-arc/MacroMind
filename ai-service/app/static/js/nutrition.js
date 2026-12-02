@@ -5,6 +5,19 @@ const KIND = {
   recipe: "وصفة",
   proxy: "تقريبي",
 };
+let portion = null;
+
+export function setPortion(value) {
+  portion = value;
+}
+
+function showRange() {
+  byId("nut-range").hidden = !portion;
+  if (portion) {
+    byId("nut-range-text").textContent =
+      `من الصورة: بين ${portion.low} و${portion.high} غ`;
+  }
+}
 
 function render(info, grams) {
   const part = grams / 100;
@@ -24,7 +37,8 @@ export function showNutrition(info, name) {
   const slider = byId("nut-slider");
   byId("nut-title").textContent = name;
   byId("nut-kind").textContent = KIND[info.kind] || "";
-  slider.value = info.serving_g;
+  slider.value = portion ? portion.grams : info.serving_g;
   slider.oninput = () => render(info, Number(slider.value));
-  render(info, info.serving_g);
+  render(info, Number(slider.value));
+  showRange();
 }

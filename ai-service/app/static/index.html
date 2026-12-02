@@ -77,13 +77,26 @@
     </div>
     <label class="grams">
       <svg class="icon"><use href="static/icons.svg#scale"/></svg>
-      <input id="nut-slider" type="range" min="10" max="1000" step="10">
+      <input id="nut-slider" type="range" min="10" max="2000" step="10">
       <b><span id="nut-grams"></span>غ</b>
     </label>
+    <p id="nut-range" class="range" hidden>
+      <svg class="icon"><use href="static/icons.svg#camera"/></svg>
+      <span id="nut-range-text"></span>
+    </p>
   </section>
   <p id="nut-missing" class="card muted" hidden>
     لا تتوفر سعرات لهذا الطبق بعد
   </p>
+  <section id="known" class="card known" hidden>
+    <svg class="icon"><use href="static/icons.svg#scale"/></svg>
+    <input id="known-grams" type="number" min="1" inputmode="decimal"
+           placeholder="أعرف الوزن بالغرام">
+    <button id="send-known" class="round solid" type="button"
+            title="احفظ الوزن">
+      <svg class="icon"><use href="static/icons.svg#check"/></svg>
+    </button>
+  </section>
   <p id="message" class="message"></p>
 </main>
 <script type="module" src="static/js/main.js"></script>

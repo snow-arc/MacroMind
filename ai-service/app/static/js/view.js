@@ -6,7 +6,8 @@ export function showStats(stats) {
     : 0;
   byId("score-value").textContent = `${pct}%`;
   byId("score").title = `أصاب في ${stats.correct} من ${stats.photos} صورة`;
-  byId("new-count").textContent = stats.new || 0;
+  byId("new-count").textContent = (stats.new || 0) +
+    (stats.new_weights || 0);
   const list = byId("classes");
   list.replaceChildren(...stats.classes.map((name) => new Option(name)));
 }

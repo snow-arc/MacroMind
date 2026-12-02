@@ -1,9 +1,9 @@
 import { api, byId, setMessage } from "./api.js";
 import { resolve } from "./input.js";
-import { showNutrition } from "./nutrition.js";
+import { setPortion, showNutrition } from "./nutrition.js";
 import { showChoices, showPreview, showStats } from "./view.js";
 
-export const state = { token: null, role: "admin" };
+export const state = { token: null, photo: null, role: "admin" };
 
 export async function guard(task) {
   try {
@@ -28,7 +28,10 @@ export async function predictFrom(raw) {
   setMessage("لحظة...");
   const data = await api("predict", { method: "POST", body: form });
   state.token = data.token;
+  state.photo = data.token;
+  setPortion(data.portion);
   showNutrition(data.predictions[0].nutrition, data.predictions[0].name);
+  byId("known").hidden = state.role !== "admin";
   showChoices(data.predictions,
     (label, shown) => guard(() => sendFeedback(label, shown)),
     data.confident);
@@ -53,6 +56,25 @@ export async function sendFeedback(label, shown) {
   }
   showStats(data);
   setMessage(`حُفظت باسم ${shown || label}`);
+}
+
+export async function sendWeight() {
+  const input = byId("known-grams");
+  const grams = Number(input.value);
+  if (!state.photo || !(grams > 0)) {
+    return;
+  }
+  const data = await api("weight", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token: state.photo, grams: grams }),
+  });
+  input.value = "";
+  showStats(await api("stats"));
+  const error = data.weight_error === null
+    ? ""
+    : `، وخطؤه على صورك الموزونة ${data.weight_error}%`;
+  setMessage(`حُفظ الوزن. صار عندك ${data.weighed} صورة موزونة${error}`);
 }
 
 export async function retrain() {

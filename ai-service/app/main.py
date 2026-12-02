@@ -9,10 +9,12 @@ from macromind_ai.feedback.review import read_queue
 from macromind_ai.infer.fetch import download_image
 from review_routes import router
 from state import STATIC, service
+from weight_routes import router as weight_router
 
 app = FastAPI(title="MacroMind AI")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(router)
+app.include_router(weight_router)
 
 
 class Feedback(BaseModel):
