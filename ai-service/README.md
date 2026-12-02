@@ -59,6 +59,12 @@ a few seconds. The score at the top shows how often the model was right on
 your photos, counted before it learned from each one. Icons come from
 Lucide (ISC license).
 
+Each prediction also estimates the weight of the whole plate from the photo.
+The gram slider starts there and a range is shown under it. On the owner
+page a scale field takes the real weight of the food in the photo, such as
+the weight printed on a package. Weighed photos are used by the next
+retrain.
+
 ## Sharing with friends
 
 The app runs two servers in one process. Port 8800 is the full app for the
@@ -189,6 +195,71 @@ and camera setup, though, and its gram scale does not carry over to other
 photos. NutritionVerse-Real weighed each food item once and reused it, so
 every item type there has a single weight. We use it only as a test of
 other cameras.
+
+### Finding the items
+
+The item head needs a box around each food. We tested two detectors on the
+FPB validation split and on NutritionVerse, where a box counts when its IoU
+with a labelled box is at least 0.5.
+
+| detector                 | test           | items found | boxes right |
+|--------------------------|----------------|-------------|-------------|
+| FPB YOLOv12-M at 0.25    | FPB validation | 92.0%       | 89.2%       |
+| FPB YOLOv12-M at 0.25    | NutritionVerse | 41.5%       | 61.6%       |
+| OWLv2, food prompts, 0.2 | FPB validation | 65.7%       | 35.6%       |
+| OWLv2, food prompts, 0.2 | NutritionVerse | 61.4%       | 47.8%       |
+
+The FPB model also predicts a weight for each box. On the same boxes our
+item head is more accurate. The FPB paper reports 90.95 g on its test split.
+
+| weights             | test           | item error    | plate error   |
+|---------------------|----------------|---------------|---------------|
+| FPB model           | FPB validation | 108.8 g (49%) | 235.1 g (44%) |
+| FPB boxes, our head | FPB validation | 48.0 g (22%)  | 136.6 g (25%) |
+| FPB model           | NutritionVerse | 134.4 g (92%) | 246.9 g (73%) |
+| FPB boxes, our head | NutritionVerse | 105.6 g (72%) | 218.8 g (65%) |
+
+The FPB detector finds most items in its own lab but less than half in
+another kitchen. On our own photos it often split one dish into several
+boxes or found nothing, so the app does not use item boxes yet. The FPB code
+is under AGPL-3.0. It was run from a separate folder for this test only, and
+none of it is in this repository.
+
+## Weight in the app
+
+```
+../.venv/bin/python -m macromind_ai.cli.weights
+```
+
+`weights` trains a head that predicts the weight of the whole plate from the
+full photo, padded to a square. It uses all of Nutrition5k and
+NutritionVerse-Real plus every photo weighed in the app, and saves
+`models/weight.pt`. The app retrains it together with the classifier.
+
+A model trained in one kitchen does not carry its gram scale to another, so
+the app learns the owner's kitchen from weighed photos. We measured this on
+NutritionVerse: train on Nutrition5k, add a few weighed photos of other
+NutritionVerse dishes, and test on its 67 test dishes, which weigh 426 g on
+average. Each number is the mean of five random draws, and draws can differ
+by 20 g or more.
+
+| weighed photos | learned correction factor | photos added to training |
+|----------------|---------------------------|--------------------------|
+| 0              | 275 g                     | 275 g                    |
+| 3              | 309 g                     | 190 g                    |
+| 10             | 182 g                     | 166 g                    |
+| 40             | 194 g                     | 152 g                    |
+| 158            | 190 g                     | 144 g                    |
+
+Training on all NutritionVerse training dishes without Nutrition5k gives
+112 g. Adding weighed photos to training beats a correction factor and keeps
+improving with more photos. Together they count as about 1000 training
+rows, so each one is repeated between 10 and 100 times. The range shown in
+the app follows these errors: 60% with no weighed photos, 50% from 3, 45%
+from 10 and 40% from 40.
+
+NutritionVerse-Real is licensed CC BY-NC-SA 4.0, so a weight model trained
+on it can only be shared for noncommercial use under the same license.
 
 ## Results
 
