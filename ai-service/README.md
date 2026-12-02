@@ -158,6 +158,38 @@ ASA24 portion images can be downloaded with `fetch_archive` but are not
 used yet. Their food codes come from FNDDS 2007-2008 and only half of them
 exist in the current FNDDS, so their weights cannot be checked.
 
+## Item weights
+
+```
+../.venv/bin/python -m macromind_ai.cli.fetch_hf --source fpb
+../.venv/bin/python -m macromind_ai.cli.extract_items
+../.venv/bin/python -m macromind_ai.cli.items
+```
+
+Food Portion Benchmark (CC BY-NC 4.0) has 14,083 photos of Central Asian
+dishes in 138 classes, such as rice, plov, doner, bread and kebab. Every
+food item has a box and a weight measured in a lab, and each food was
+photographed in several portion sizes. `items` crops every item, adds the
+size of its box, and trains a small head to predict its weight. Items with
+no recorded weight are skipped.
+
+The official validation split shows the same portions as the training
+split from other angles, so we also hold out whole portions that the model
+never sees in training. SigLIP B/16 with the MLP head:
+
+| test                            | mean item | error          | median error |
+|---------------------------------|-----------|----------------|--------------|
+| official validation split       | 221 g     | 49.9 g (23%)   | 36.3 g       |
+| portions never seen in training | 221 g     | 66.7 g (30%)   | 49.9 g       |
+| NutritionVerse phone photos     | 112 g     | 100.4 g (89%)  | 90.4 g       |
+
+Knowing only the average portion of each food gives 108.5 g on the unseen
+portions, so the model does learn amounts. It learns them for one kitchen
+and camera setup, though, and its gram scale does not carry over to other
+photos. NutritionVerse-Real weighed each food item once and reused it, so
+every item type there has a single weight. We use it only as a test of
+other cameras.
+
 ## Results
 
 ### All 257 classes
