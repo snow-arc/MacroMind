@@ -92,12 +92,34 @@ splits = """\
     updated-manual-dataset-splits.csv"""
 metadata = "nutritionverse_dish_metadata3.csv"
 names = { Train = "train", Val = "test" }
+coco = """\
+    nutritionverse-manual/nutritionverse-manual/images/\
+    _annotations.coco.json"""
+max_items = 7
 
 [sources.asa24]
 url = "https://asa24.nci.nih.gov/Asa24PortionImages.zip"
 archives = "/home/sand/macromind-ai/datasets/archives"
 archive = "asa24-portion-images.zip"
 root = "/home/sand/macromind-ai/datasets/asa24"
+
+[sources.nvsynth]
+url = """\
+    https://www.kaggle.com/api/v1/datasets/download/\
+    nutritionverse/nutritionverse-synth-masks-and-metadata"""
+archives = "/home/sand/macromind-ai/datasets/archives"
+archive = "nutritionverse-synth-masks-and-metadata.zip"
+root = "/home/sand/macromind-ai/datasets/nvsynth"
+
+[sources.fpb]
+repo = "issai/Food_Portion_Benchmark"
+patterns = ["FPB_Dataset/*", "README.md"]
+root = "/home/sand/macromind-ai/datasets/fpb"
+workers = 16
+layout = "fpb"
+base = "FPB_Dataset/RGB"
+splits = { train = "train", val = "test" }
+folds = 5
 
 [sources.usda]
 root = "/home/sand/macromind-ai/datasets/usda"
@@ -195,6 +217,25 @@ test = ["nutritionverse"]
 [[portion.runs]]
 train = ["nutrition5k", "nutritionverse"]
 test = ["nutrition5k", "nutritionverse"]
+
+[items]
+backbones = ["dinov2_b14", "siglip_b16"]
+sources = ["fpb", "nutritionverse"]
+pad = 0.1
+decode = 1024
+geometry_scale = 0.01
+hidden = [0, 512]
+mode = "official"
+
+[[items.runs]]
+train = ["fpb"]
+test = ["fpb"]
+split = "official"
+
+[[items.runs]]
+train = ["fpb"]
+test = ["fpb", "nutritionverse"]
+split = "portion"
 
 [report]
 top_confusions = 8

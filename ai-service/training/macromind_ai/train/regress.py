@@ -4,11 +4,11 @@ from torch import nn
 from macromind_ai.train.head import prepare_features
 
 
-def _build(dim, hidden):
+def _build(dim, hidden, out):
     if not hidden:
-        return nn.Linear(dim, 2)
+        return nn.Linear(dim, out)
     return nn.Sequential(nn.Linear(dim, hidden), nn.GELU(),
-                         nn.Linear(hidden, 2))
+                         nn.Linear(hidden, out))
 
 
 def fit_regressor(features, targets, hidden, cfg):
@@ -18,7 +18,7 @@ def fit_regressor(features, targets, hidden, cfg):
     x, stats = prepare_features(features, None, device)
     scale = torch.tensor(targets.mean(axis=0), device=device)
     y = torch.tensor(targets, device=device) / scale
-    head = _build(x.shape[1], hidden).to(device)
+    head = _build(x.shape[1], hidden, targets.shape[1]).to(device)
     opt = torch.optim.AdamW(head.parameters(), lr=spec["lr"],
                             weight_decay=spec["weight_decay"])
     for _ in range(spec["epochs"]):

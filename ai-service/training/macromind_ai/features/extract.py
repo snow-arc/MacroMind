@@ -32,9 +32,45 @@ class SquarePad:
         return self.transform(canvas)
 
 
+def _pixel_box(box, size, pad):
+    x, y, w, h = box
+    half_w, half_h = w * (0.5 + pad), h * (0.5 + pad)
+    return (max(0.0, (x - half_w) * size[0]), max(0.0, (y - half_h) * size[1]),
+            min(size[0], (x + half_w) * size[0]),
+            min(size[1], (y + half_h) * size[1]))
+
+
+class CropFiles(Dataset):
+    def __init__(self, root, items, transform, spec):
+        self.root = root
+        self.items = items
+        self.transform = transform
+        self.spec = spec
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, idx):
+        item = self.items[idx]
+        image = Image.open(os.path.join(self.root, item["file"]))
+        image.draft("RGB", (self.spec["decode"], self.spec["decode"]))
+        image = image.convert("RGB")
+        box = _pixel_box(item["box"], image.size, self.spec["pad"])
+        return self.transform(image.crop(box))
+
+
+def embed_crops(bundle, root, items, cfg):
+    crops = CropFiles(root, items, SquarePad(bundle["transform"]),
+                      cfg["items"])
+    return _embed(bundle, crops, cfg)
+
+
 def embed_images(bundle, root, files, cfg):
+    return _embed(bundle, ImageFiles(root, files, bundle["transform"]), cfg)
+
+
+def _embed(bundle, dataset, cfg):
     device = bundle["device"]
-    dataset = ImageFiles(root, files, bundle["transform"])
     loader = DataLoader(dataset, batch_size=cfg["features"]["batch_size"],
                         num_workers=cfg["device"]["workers"],
                         pin_memory=True)
