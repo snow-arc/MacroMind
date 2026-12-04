@@ -109,8 +109,18 @@ dish. Each dish is one of three kinds:
 | recipe | parts of the dish by weight, each part from USDA data |
 | proxy  | a similar dish, shown in the app as approximate       |
 
-Dishes with no reasonable match have no entry, and the app says so instead
-of showing a number.
+Most Middle Eastern and North African dishes are not in USDA data, so they
+are recipes. Their parts and shares follow a typical home recipe, so they
+are estimates and not lab values. Water has no calories and is left out of
+the parts. All classes have an entry except `daheen`, whose recipe we could
+not confirm, and `not_food`. When a dish has no entry the app says so
+instead of showing a number.
+
+| kind   | dishes |
+|--------|--------|
+| exact  | 92     |
+| recipe | 71     |
+| proxy  | 93     |
 
 ## Portions
 
