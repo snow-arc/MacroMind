@@ -254,6 +254,18 @@ minimum = 10
 maximum = 5000
 spreads = [[0, 0.6], [3, 0.5], [10, 0.45], [40, 0.4]]
 
+[crop]
+enabled = true
+model = "IDEA-Research/grounding-dino-tiny"
+prompt = "food."
+threshold = 0.25
+text_threshold = 0.2
+max_side = 1333
+margin = 0.15
+full_area = 0.8
+join = "union"
+for_weight = false
+
 [report]
 top_confusions = 8
 

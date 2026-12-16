@@ -6,6 +6,7 @@ from PIL import Image, ImageOps
 from torch import nn
 
 from macromind_ai.features.extract import SquarePad
+from macromind_ai.infer.crop import crop_food
 from macromind_ai.train.head import predict_head
 
 
@@ -28,18 +29,20 @@ def load_head(path, device):
             "feedback_count": saved.get("feedback_count", 0)}
 
 
-def embed_one(bundle, image_bytes, cfg):
-    x = bundle["transform"](open_image(image_bytes)).unsqueeze(0)
-    x = x.to(bundle["device"])
+def embed_one(bundle, image_bytes, cfg, detector=None):
+    image = crop_food(detector, open_image(image_bytes))
+    x = bundle["transform"](image).unsqueeze(0).to(bundle["device"])
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
         return bundle["forward"](x).float().cpu().numpy()
 
 
-def embed_pair(bundle, image_bytes, cfg):
+def embed_pair(bundle, image_bytes, cfg, detector=None):
     image = open_image(image_bytes)
+    food = crop_food(detector, image)
+    weigh = food if cfg["crop"]["for_weight"] else image
     square = SquarePad(bundle["transform"])
-    x = torch.stack([bundle["transform"](image), square(image)])
+    x = torch.stack([bundle["transform"](food), square(weigh)])
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
         out = bundle["forward"](x.to(bundle["device"])).float()

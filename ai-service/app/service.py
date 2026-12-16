@@ -8,6 +8,7 @@ from macromind_ai.backbones.registry import load_backbone
 from macromind_ai.data.names import display, load_names, resolve_label
 from macromind_ai.data.world import load_world
 from macromind_ai.feedback.store import read_log, store_answer
+from macromind_ai.infer.crop import load_detector
 from macromind_ai.infer.predictor import embed_pair, load_head, top_k
 from macromind_ai.nutrition.lookup import for_dish, load_table
 from macromind_ai.runtime import setup_device
@@ -25,10 +26,12 @@ class Service:
                                     setup_device(cfg))
         self.model = load_head(cfg["app"]["model"], self.bundle["device"])
         self.portions = Portions(cfg, self.bundle["device"])
+        self.detector = load_detector(cfg["crop"], self.bundle["device"])
         self.pending = OrderedDict()
 
     def predict(self, image_bytes):
-        feature, square = embed_pair(self.bundle, image_bytes, self.cfg)
+        feature, square = embed_pair(self.bundle, image_bytes, self.cfg,
+                                     self.detector)
         top = [dict(p, name=display(self.names, p["label"]),
                     nutrition=for_dish(self.nutrition, p["label"]))
                for p in top_k(self.model, feature, self.cfg,

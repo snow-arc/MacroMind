@@ -52,7 +52,8 @@ class Review:
         path = os.path.join(self.spec["queue"], row["file"])
         with open(path, "rb") as fh:
             data = fh.read()
-        feature = embed_one(self.service.bundle, data, self.service.cfg)[0]
+        feature = embed_one(self.service.bundle, data, self.service.cfg,
+                            self.service.detector)[0]
         store_answer(self.service.cfg, data, feature, {
             "label": row["label"], "predicted": row["predicted"],
             "confidence": row["confidence"]})
