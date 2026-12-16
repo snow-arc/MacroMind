@@ -271,6 +271,45 @@ from 10 and 40% from 40.
 NutritionVerse-Real is licensed CC BY-NC-SA 4.0, so a weight model trained
 on it can only be shared for noncommercial use under the same license.
 
+## Finding the food
+
+Before recognition the app looks for the food with Grounding DINO tiny
+(`IDEA-Research/grounding-dino-tiny`, Apache-2.0), asked for "food.". It
+takes the union of all boxes it finds, adds a 15% margin and crops the photo
+to it. The photo stays whole when the boxes cover 80% of it or more, or when
+nothing is found. The weight head still sees the whole photo, because on 150
+FPB photos cropping raised its error from 169 g to 202 g. The settings are
+in the `[crop]` section of `configs/default.toml`, and the detector adds
+about 0.4 GB of GPU memory.
+
+We chose the union over the single best box on 450 development photos, 150
+each from FPB training, Food-101 test and MENA-150 test:
+
+| policy         | FPB | Food-101 | MENA-150 | total |
+|----------------|-----|----------|----------|-------|
+| whole photo    | 29  | 142      | 130      | 301   |
+| best box       | 55  | 132      | 130      | 317   |
+| union of boxes | 48  | 141      | 132      | 321   |
+
+Results on our three fixed tests, sent to the app itself:
+
+| test                                   | photos | whole photo | cropped |
+|----------------------------------------|--------|-------------|---------|
+| web photos, the food fills the frame   | 99     | 80          | 81      |
+| scenes, the food among other things    | 200    | 135         | 148     |
+| FPB trays, dishes among our classes    | 85     | 11          | 41      |
+
+The scene test has 200 web photos of a dish on a table among other things:
+40 of our dishes, 80 MENA-150 and 80 Food-101. Every photo was checked by
+eye before the model saw it, and compared with all training photos to
+exclude copies.
+
+On the FPB trays the calorie error went from 55% to 59% while recognition
+improved. The grams are the same in both runs, 127 g against a true mean of
+206 g. The wrong dishes were denser, 316 kcal per 100 g against a true 271,
+and that hid part of the missing grams. With cropping the app picks 266, so
+the error left is the gram error alone.
+
 ## Results
 
 ### All 257 classes
