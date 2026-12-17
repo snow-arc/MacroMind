@@ -7,6 +7,7 @@ SPECS = {
                    {"img_size": 224}),
     "siglip_b16": ("clip", "ViT-B-16-SigLIP", "webli"),
     "clip_l14": ("clip", "ViT-L-14", "laion2b_s32b_b82k"),
+    "siglip2_so400m": ("clip_half", "ViT-SO400M-14-SigLIP2", "webli"),
 }
 
 
@@ -20,10 +21,13 @@ def _timm(arch, kwargs):
     return model, timm.data.create_transform(**data_cfg), model.forward
 
 
-def _clip(arch, weights):
+def _clip(arch, weights, half):
     model, _, transform = open_clip.create_model_and_transforms(
         arch, pretrained=weights)
-    return model, transform, model.encode_image
+    if not half:
+        return model, transform, model.encode_image
+    vision = model.visual.half()
+    return vision, transform, vision
 
 
 def load_backbone(name, device):
@@ -34,7 +38,7 @@ def load_backbone(name, device):
     if kind == "timm":
         model, transform, forward = _timm(arch, extra)
     else:
-        model, transform, forward = _clip(arch, extra)
+        model, transform, forward = _clip(arch, extra, kind == "clip_half")
     model.to(device).eval()
     return {"name": name, "device": device, "transform": transform,
             "forward": forward}
