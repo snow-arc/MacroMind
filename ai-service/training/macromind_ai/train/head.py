@@ -11,10 +11,10 @@ def _class_weights(labels, count, device):
 
 def prepare_features(features, stats, device):
     x = torch.tensor(features, dtype=torch.float32, device=device)
-    x = nn.functional.normalize(x, dim=1)
+    x.div_(x.norm(dim=1, keepdim=True).clamp_min(1e-12))
     if stats is None:
         stats = (x.mean(dim=0), x.std(dim=0) + 1e-6)
-    return (x - stats[0]) / stats[1], stats
+    return x.sub_(stats[0]).div_(stats[1]), stats
 
 
 def fit_head(features, labels, count, cfg):
