@@ -32,6 +32,9 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.filter_web --source food101web
 ../.venv/bin/python -m macromind_ai.cli.filter_web --source food101n
 ../.venv/bin/python -m macromind_ai.cli.bakeoff
+../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_so400m \
+    --sources food101 food101web food101n mena150 jordanian moderntest \
+    feedback nutrition5k nutritionverse
 ../.venv/bin/python -m macromind_ai.cli.world
 ```
 
@@ -143,6 +146,8 @@ plate stays in view.
 | DINOv2 B/14 | MLP 512 | 38.5 g       | 65.8 kcal     |
 | SigLIP B/16 | linear  | 51.4 g       | 78.8 kcal     |
 | SigLIP B/16 | MLP 512 | 41.2 g       | 67.6 kcal     |
+| SigLIP 2 So400m/14 | linear  | 45.4 g | 75.1 kcal |
+| SigLIP 2 So400m/14 | MLP 512 | 35.9 g | 61.7 kcal |
 
 The Nutrition5k paper reports 40.4 g and 70.6 kcal from the photo alone.
 These numbers hold only for the Nutrition5k cafeteria camera.
@@ -310,17 +315,48 @@ improved. The grams are the same in both runs, 127 g against a true mean of
 and that hid part of the missing grams. With cropping the app picks 266, so
 the error left is the gram error alone.
 
+## A larger backbone
+
+Recognition and weight now share SigLIP 2 So400m/14 (`ViT-SO400M-14-SigLIP2`
+from open_clip, webli weights) instead of SigLIP B/16. Only the image tower
+is loaded, in half precision, so it takes about as much GPU memory as the
+old model did. We first compared three backbones on a development set of
+39,478 photos and moved on because the larger one won on every test.
+
+| test                                    | photos | SigLIP B/16 | SigLIP 2 So400m |
+|-----------------------------------------|--------|-------------|-----------------|
+| Food-101 test                           | 25250  | 92.0%       | 95.3%           |
+| MENA-150 test                           | 7500   | 86.9%       | 89.5%           |
+| Our dishes, 5 fold                      | 1891   | 91.8%       | 94.4%           |
+| Modern photos                           | 320    | 91.2%       | 91.2%           |
+| new web photos of our ten dishes        | 188    | 147         | 154             |
+| web photos, the food fills the frame    | 99     | 81          | 84              |
+| scenes, the food among other things     | 200    | 148         | 154             |
+| FPB trays, dishes among our classes     | 85     | 41          | 55              |
+
+The last four rows are sent to the app itself with cropping on. The test of
+our ten dishes has 20 new web photos of each, except makmoura with 12 and
+zarb with 16, because no more distinct photos could be found. Every photo
+was checked by eye before the model saw it and compared with all training
+photos and the other tests to exclude copies. Zarb (8 of 16) and makmoura
+(5 of 12) are still the weakest, and they have the fewest training photos.
+
+The weight head trained on Nutrition5k and NutritionVerse together now
+misses by 38.7 g on Nutrition5k and 101.5 g on NutritionVerse, against
+46.0 g and 119.9 g before. On the FPB trays the gram error stays near 57%,
+and the shown range holds the true weight for 50 of 96 photos instead of 34.
+
 ## Results
 
 ### All 257 classes
 
-Linear classifier on frozen SigLIP B/16 features, 210393 images.
+Linear classifier on frozen SigLIP 2 So400m/14 features, 210396 images.
 
 | test set           | images | accuracy | top 3 |
 |--------------------|--------|----------|-------|
-| Food-101 test      | 25250  | 92.0%    | 97.9% |
-| MENA-150 test      | 7500   | 86.9%    | 96.5% |
-| Our dishes, 5 fold | 1891   | 91.8%    | 97.6% |
+| Food-101 test      | 25250  | 95.3%    | 99.0% |
+| MENA-150 test      | 7500   | 89.5%    | 97.3% |
+| Our dishes, 5 fold | 1891   | 94.4%    | 98.9% |
 | Modern photos      | 320    | 91.2%    | 98.4% |
 
 Modern photos are 320 recent web photos of eight Western dishes that are
