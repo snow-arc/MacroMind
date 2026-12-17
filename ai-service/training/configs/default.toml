@@ -171,7 +171,7 @@ max_iter = 5000
 class_weight = "balanced"
 
 [world]
-backbone = "siglip_b16"
+backbone = "siglip2_so400m"
 sources = [
     "food101",
     "food101web",
@@ -242,7 +242,7 @@ test = ["fpb", "nutritionverse"]
 split = "portion"
 
 [weight]
-backbone = "siglip_b16"
+backbone = "siglip2_so400m"
 sources = ["nutrition5k", "nutritionverse"]
 calibration = "calibration"
 calibration_rows = 1000
