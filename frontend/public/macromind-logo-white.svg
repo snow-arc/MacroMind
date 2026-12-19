@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="560" height="128" role="img" aria-label="MacroMind">
+  <rect width="64" height="64" rx="14" fill="#fff"/>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 46V19L32 37" stroke="#00897B"/>
+    <path d="M32 37L48 19V46" stroke="#E65100"/>
+  </g>
+  <circle cx="32" cy="48" r="3" fill="#1B2D4B"/>
+  <text x="80" y="43" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.5" fill="#fff">MacroMind</text>
+</svg>
