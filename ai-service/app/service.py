@@ -23,7 +23,7 @@ class Service:
         self.names = load_names(cfg)
         self.nutrition = load_table(cfg)
         self.bundle = load_backbone(cfg["world"]["backbone"],
-                                    setup_device(cfg))
+                                    setup_device(cfg), cfg["tune"]["model"])
         self.model = load_head(cfg["app"]["model"], self.bundle["device"])
         self.portions = Portions(cfg, self.bundle["device"])
         self.detector = load_detector(cfg["crop"], self.bundle["device"])

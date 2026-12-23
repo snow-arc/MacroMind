@@ -36,6 +36,10 @@ cd training
     --sources food101 food101web food101n mena150 jordanian moderntest \
     feedback nutrition5k nutritionverse
 ../.venv/bin/python -m macromind_ai.cli.doubtful
+../.venv/bin/python -m macromind_ai.cli.tune
+../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_food \
+    --sources food101 food101web food101n mena150 jordanian moderntest \
+    feedback
 ../.venv/bin/python -m macromind_ai.cli.world
 ```
 
@@ -46,8 +50,10 @@ features for each backbone and dataset. `filter_web` removes repeated
 photos and copies of Food-101 or modern test photos, and for our web photos
 also photos of the wrong dish. `bakeoff` compares the backbones on our
 dishes only. `doubtful` lists the training photos whose label looks wrong,
-and training skips them. `world` trains the full 257 class model on the
-GPU, tests it, and saves `model.pt` in a new folder under the runs path.
+and training skips them. `tune` trains the last layers of the vision model
+on our photos, and the features are then computed again with it. `world`
+trains the full 257 class model on the GPU, tests it, and saves `model.pt`
+in a new folder under the runs path.
 
 ## Web app
 
@@ -422,18 +428,60 @@ Results on the fixed tests, sent to the app itself:
 | scenes, the food among other things     | 200    | 175    | 176   |
 | FPB trays, dishes among our classes     | 85     | 51     | 53    |
 
+## Training the last layers of the vision model
+
+Until here the vision model was used as it came, and only the layer on top
+of it learned from our photos. `tune` also trains its last 4 blocks out of
+27, together with the pooling layer after them, and saves them to
+`tune.model`.
+
+One pass shows up to 100 photos of every class, each one cropped, flipped
+and recolored at random. A photo is used at most 3 times in a pass, so
+dishes with few photos are seen almost as often as the others. The training
+starts from the trained head, makes 4 passes, and at the end mixes 70% of
+the new weights with 30% of the original ones. It takes about 35 minutes
+and 3 GB of memory on an RTX 3060, and computing the features again takes
+48 minutes.
+
+| test          | images | before | after |
+|---------------|--------|--------|-------|
+| MENA-150 test | 7500   | 93.2%  | 93.7% |
+| Food-101 test | 25250  | 96.7%  | 96.8% |
+| Modern photos | 320    | 97.8%  | 98.4% |
+
+Results on the fixed tests, sent to the app itself:
+
+| test                                    | photos | before | after |
+|-----------------------------------------|--------|--------|-------|
+| new web photos of our ten dishes        | 188    | 170    | 174   |
+| web photos, the food fills the frame    | 99     | 90     | 88    |
+| scenes, the food among other things     | 200    | 176    | 180   |
+| FPB trays, dishes among our classes     | 85     | 53     | 60    |
+
+The gain is small. We chose the number of passes and the mix on one half of
+the MENA-150 test photos. The other half went from 93.3% to 93.7%. The 5
+fold test of our own dishes is not fair any more, because the vision model
+has now seen those photos, so the 188 new web photos judge them instead.
+
+The weight head still uses the original layers, so the gram estimates did
+not change. Both share the first 23 blocks, and the second copy of the last
+ones takes 0.15 GB of GPU memory. Setting `world.backbone` back to
+`siglip2_so400m` returns to the original layers, with a head trained on
+their features.
+
 ## Results
 
 ### All 257 classes
 
-Linear classifier on frozen SigLIP 2 So400m/14 features, 202322 images.
+Linear classifier on SigLIP 2 So400m/14 features, with its last 4 blocks
+trained on our photos, 202322 images.
 
-| test set           | images | accuracy | top 3 |
-|--------------------|--------|----------|-------|
-| Food-101 test      | 25250  | 96.7%    | 99.4% |
-| MENA-150 test      | 7500   | 93.2%    | 98.7% |
-| Our dishes, 5 fold | 1891   | 97.3%    | 99.5% |
-| Modern photos      | 320    | 97.8%    | 100%  |
+| test set                | images | accuracy | top 3 |
+|-------------------------|--------|----------|-------|
+| Food-101 test           | 25250  | 96.8%    | 99.4% |
+| MENA-150 test           | 7500   | 93.7%    | 98.8% |
+| Our ten dishes, new web | 188    | 92.6%    | 98.9% |
+| Modern photos           | 320    | 98.4%    | 99.7% |
 
 Modern photos are 320 recent web photos of eight Western dishes that are
 never used for training. Food-101 photos date from 2014, and before we

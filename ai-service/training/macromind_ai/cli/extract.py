@@ -41,7 +41,7 @@ def main():
     cfg = load_config(args.config)
     device = setup_device(cfg)
     for name in args.backbones or cfg["features"]["backbones"]:
-        bundle = load_backbone(name, device)
+        bundle = load_backbone(name, device, cfg["tune"]["model"])
         for source in args.sources or cfg["features"]["sources"]:
             extract_source(cfg, bundle, source)
         del bundle

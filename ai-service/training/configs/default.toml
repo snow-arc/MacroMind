@@ -171,7 +171,7 @@ max_iter = 5000
 class_weight = "balanced"
 
 [world]
-backbone = "siglip2_so400m"
+backbone = "siglip2_food"
 sources = [
     "food101",
     "food101web",
@@ -204,6 +204,30 @@ seed = 3
 rank = 5
 sure = 0.8
 list = "/home/sand/macromind-ai/datasets/doubtful.txt"
+
+[tune]
+base = "siglip2_so400m"
+model = "/home/sand/macromind-ai/models/tuned.pt"
+depth = 4
+epochs = 4
+per_class = 100
+repeat = 3
+batch_size = 64
+micro = 16
+size = 224
+decode = 480
+scale = [0.4, 1.0]
+ratio = [0.67, 1.5]
+jitter = [0.25, 0.25, 0.25, 0.02]
+lr = 0.00005
+head_lr = 0.0001
+decay = 0.8
+weight_decay = 0.05
+smoothing = 0.1
+warmup = 0.05
+clip = 1.0
+blend = 0.7
+seed = 7
 
 [head]
 epochs = 5

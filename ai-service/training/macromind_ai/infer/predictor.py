@@ -45,8 +45,8 @@ def embed_pair(bundle, image_bytes, cfg, detector=None):
     x = torch.stack([bundle["transform"](food), square(weigh)])
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
-        out = bundle["forward"](x.to(bundle["device"])).float()
-    return out[:1].cpu().numpy(), out[1:].cpu().numpy(), box
+        dish, plate = bundle["pair"](x.to(bundle["device"]))
+    return (dish.float().cpu().numpy(), plate.float().cpu().numpy(), box)
 
 
 def top_k(model, feature, cfg, k):
