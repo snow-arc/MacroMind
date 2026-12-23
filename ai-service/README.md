@@ -346,6 +346,36 @@ misses by 38.7 g on Nutrition5k and 101.5 g on NutritionVerse, against
 46.0 g and 119.9 g before. On the FPB trays the gram error stays near 57%,
 and the shown range holds the true weight for 50 of 96 photos instead of 34.
 
+## Fewer training passes
+
+The head used to train for 40 passes over the data, and that was too many.
+We chose the number by five fold cross validation on the training photos
+alone, so no test photo took part in the choice:
+
+| passes | our dishes | MENA-150 | Food-101 |
+|--------|------------|----------|----------|
+| 40     | 95.4%      | 73.2%    | 92.8%    |
+| 10     | 96.6%      | 75.8%    | 93.8%    |
+| 5      | 96.5%      | 76.7%    | 94.0%    |
+| 3      | 96.1%      | 76.4%    | 94.1%    |
+
+With 5 passes the answers are also less overconfident, so `app.confident`
+moved from 0.65 to 0.5, which keeps the share of confident answers on our
+dishes about the same, 96% and 97%. On the 188 web photos of our ten
+dishes, wrong answers given with confidence fell from 18 to 6.
+
+Results on the fixed tests, sent to the app itself:
+
+| test                                    | photos | 40 passes | 5 passes |
+|-----------------------------------------|--------|-----------|----------|
+| new web photos of our ten dishes        | 188    | 154       | 169      |
+| web photos, the food fills the frame    | 99     | 84        | 87       |
+| scenes, the food among other things     | 200    | 154       | 175      |
+| FPB trays, dishes among our classes     | 85     | 55        | 51       |
+
+Zarb went from 8 to 11 of 16, makmoura from 5 to 7 of 12 and sayadieh from
+12 to 17 of 20. The FPB trays are the only test that did not improve.
+
 ## Results
 
 ### All 257 classes
@@ -354,10 +384,10 @@ Linear classifier on frozen SigLIP 2 So400m/14 features, 210396 images.
 
 | test set           | images | accuracy | top 3 |
 |--------------------|--------|----------|-------|
-| Food-101 test      | 25250  | 95.3%    | 99.0% |
-| MENA-150 test      | 7500   | 89.5%    | 97.3% |
-| Our dishes, 5 fold | 1891   | 94.4%    | 98.9% |
-| Modern photos      | 320    | 91.2%    | 98.4% |
+| Food-101 test      | 25250  | 96.6%    | 99.4% |
+| MENA-150 test      | 7500   | 91.3%    | 98.3% |
+| Our dishes, 5 fold | 1891   | 96.5%    | 99.4% |
+| Modern photos      | 320    | 97.8%    | 99.7% |
 
 Modern photos are 320 recent web photos of eight Western dishes that are
 never used for training. Food-101 photos date from 2014, and before we
