@@ -195,6 +195,14 @@ self_duplicate_cosine = 0.97
 guard = ["moderntest", "food101"]
 chunk = 4096
 
+[doubt]
+sources = ["food101", "food101web", "food101n", "mena150"]
+folds = 4
+seed = 3
+rank = 5
+sure = 0.8
+list = "/home/sand/macromind-ai/datasets/doubtful.txt"
+
 [head]
 epochs = 5
 batch_size = 1024

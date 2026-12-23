@@ -1,3 +1,5 @@
+import math
+
 import numpy as np
 import torch
 from torch import nn
@@ -27,6 +29,8 @@ def fit_head(features, labels, count, cfg):
                             weight_decay=spec["weight_decay"])
     loss_fn = nn.CrossEntropyLoss(
         weight=_class_weights(labels, count, device))
+    steps = spec["epochs"] * math.ceil(len(y) / spec["batch_size"])
+    fade = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
     for _ in range(spec["epochs"]):
         order = torch.randperm(len(y), device=device)
         for start in range(0, len(y), spec["batch_size"]):
@@ -34,6 +38,7 @@ def fit_head(features, labels, count, cfg):
             opt.zero_grad()
             loss_fn(head(x[idx]), y[idx]).backward()
             opt.step()
+            fade.step()
     return {"head": head, "stats": stats}
 
 
