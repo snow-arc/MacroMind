@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--config", default=DEFAULT_CONFIG)
     cfg = load_config(parser.parse_args().config)
     setup_device(cfg)
-    world = load_everything(cfg, cfg["world"]["backbone"])
+    world = load_everything(cfg, cfg["doubt"]["backbone"])
     rows = find_doubtful(cfg, world)
     write_doubtful(cfg, [world["source"][i] + "/" + world["files"][i]
                          for i in rows])

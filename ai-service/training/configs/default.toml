@@ -184,6 +184,7 @@ sources = [
 optional = ["food101web", "food101n", "feedback"]
 
 [collect]
+backbone = "siglip_b16"
 templates = ["{name}", "{name} dish", "{name} recipe"]
 per_query = 60
 per_class = 100
@@ -196,6 +197,7 @@ guard = ["moderntest", "food101"]
 chunk = 4096
 
 [doubt]
+backbone = "siglip2_so400m"
 sources = ["food101", "food101web", "food101n", "mena150"]
 folds = 4
 seed = 3

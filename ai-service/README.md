@@ -413,6 +413,15 @@ Before that, two runs on the same photos could differ by half a point.
 We chose the two limits on one half of the MENA-150 test photos. The other
 half, which took no part in the choice, went from 91.3% to 93.1%.
 
+Results on the fixed tests, sent to the app itself:
+
+| test                                    | photos | before | after |
+|-----------------------------------------|--------|--------|-------|
+| new web photos of our ten dishes        | 188    | 169    | 170   |
+| web photos, the food fills the frame    | 99     | 87     | 90    |
+| scenes, the food among other things     | 200    | 175    | 176   |
+| FPB trays, dishes among our classes     | 85     | 51     | 53    |
+
 ## Results
 
 ### All 257 classes

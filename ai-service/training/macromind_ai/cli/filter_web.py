@@ -21,7 +21,7 @@ def move_rejected(spec, files):
 def guard_features(cfg):
     rows = []
     for source in cfg["collect"]["guard"]:
-        data = load_features(cfg, cfg["world"]["backbone"], source)
+        data = load_features(cfg, cfg["collect"]["backbone"], source)
         rows.append(data["features"][data["split"] == "test"])
     return np.concatenate(rows).astype(np.float32)
 
@@ -37,7 +37,7 @@ def reject_masks(cfg, spec, web, feats):
             feats, labels, collect["self_duplicate_cosine"]),
     }
     if spec["zero_shot"]:
-        text = text_embeddings(list(classes), cfg["world"]["backbone"],
+        text = text_embeddings(list(classes), collect["backbone"],
                                setup_device(cfg))
         masks["wrong dish"] = ~zero_shot_keep(feats, labels, text,
                                               collect["zero_shot_top"])
@@ -50,7 +50,7 @@ def main():
     parser.add_argument("--source", required=True)
     args = parser.parse_args()
     cfg = load_config(args.config)
-    backbone = cfg["world"]["backbone"]
+    backbone = cfg["collect"]["backbone"]
     web = load_features(cfg, backbone, args.source)
     masks = reject_masks(cfg, cfg["sources"][args.source], web,
                          web["features"].astype(np.float32))
