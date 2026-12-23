@@ -43,14 +43,14 @@ def area(image, box):
 
 
 def crop_food(detector, image):
-    if detector is None:
-        return image
-    boxes = find_food(detector, image)
+    boxes = find_food(detector, image) if detector else []
     if not boxes:
-        return image
+        return image, None
     box = boxes[0] if detector["spec"]["join"] == "top" else [
         min(b[0] for b in boxes), min(b[1] for b in boxes),
         max(b[2] for b in boxes), max(b[3] for b in boxes)]
+    place = [min(1.0, max(0.0, v / side))
+             for v, side in zip(box, image.size * 2)]
     if area(image, box) >= detector["spec"]["full_area"]:
-        return image
-    return cut(image, box, detector["spec"]["margin"])
+        return image, place
+    return cut(image, box, detector["spec"]["margin"]), place

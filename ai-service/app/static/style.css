@@ -5,6 +5,7 @@
   --muted: #8a8277;
   --green: #2f7a4b;
   --green-soft: #e7f2ea;
+  --mark: #2fd36b;
   --warn: #e39b3a;
   --red: #d65a4a;
   --shadow: 0 6px 24px rgba(42, 38, 32, 0.08);
@@ -146,10 +147,52 @@ button:disabled {
   color: var(--green);
 }
 
+.frame {
+  position: relative;
+  width: min(100%, calc(440px * var(--ratio, 0)));
+}
+
 #preview {
+  display: block;
   width: 100%;
-  max-height: 440px;
-  object-fit: cover;
+}
+
+.box {
+  position: absolute;
+  border: 3px solid var(--mark);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+  animation: mark 0.35s ease-out;
+}
+
+.box b {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  padding: 2px 10px 4px;
+  border-radius: 8px;
+  background: var(--mark);
+  color: #06250f;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.box.left b {
+  right: auto;
+  left: 0;
+}
+
+.box.inside b {
+  top: 6px;
+  bottom: auto;
+  margin: 0 6px;
+}
+
+@keyframes mark {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
 }
 
 .question {

@@ -57,6 +57,9 @@ Open http://127.0.0.1:8800, drop a food photo and pick the right dish.
 Every answer is saved with its photo. You can also type a dish that is not
 in the list to add it as a new class, or mark the photo as not food.
 
+The page draws a green box around the food the model found, with the name of
+the dish on it. The name follows your answer when you pick another dish.
+
 The retrain button trains the model again with all saved answers. It takes
 a few seconds. The score at the top shows how often the model was right on
 your photos, counted before it learned from each one. Icons come from
@@ -286,6 +289,10 @@ nothing is found. The weight head still sees the whole photo, because on 150
 FPB photos cropping raised its error from 169 g to 202 g. The settings are
 in the `[crop]` section of `configs/default.toml`, and the detector adds
 about 0.4 GB of GPU memory.
+
+The reply of `/predict` gives the place of the food in `box`: left, top,
+right and bottom as fractions of the upright photo, before the margin is
+added. It is null when nothing was found or the photo is not food.
 
 We chose the union over the single best box on 450 development photos, 150
 each from FPB training, Food-101 test and MENA-150 test:

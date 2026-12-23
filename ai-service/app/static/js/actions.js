@@ -1,7 +1,8 @@
 import { api, byId, setMessage } from "./api.js";
 import { resolve } from "./input.js";
 import { setPortion, showNutrition } from "./nutrition.js";
-import { showChoices, showPreview, showStats } from "./view.js";
+import { showBox, showPreview } from "./preview.js";
+import { showChoices, showStats } from "./view.js";
 
 export const state = { token: null, photo: null, role: "admin" };
 
@@ -29,6 +30,7 @@ export async function predictFrom(raw) {
   const data = await api("predict", { method: "POST", body: form });
   state.token = data.token;
   state.photo = data.token;
+  showBox(data.box, data.predictions[0].name);
   setPortion(data.portion);
   showNutrition(data.predictions[0].nutrition, data.predictions[0].name);
   byId("known").hidden = state.role !== "admin";
@@ -49,6 +51,10 @@ export async function sendFeedback(label, shown) {
   });
   state.token = null;
   byId("result").hidden = true;
+  byId("box-name").textContent = data.name;
+  if (label === "not_food") {
+    showBox(null);
+  }
   showNutrition(data.nutrition, data.name);
   if (state.role === "guest") {
     setMessage("شكراً! ستُراجَع إجابتك قبل أن يتعلّم منها");

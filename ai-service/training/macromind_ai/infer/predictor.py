@@ -30,7 +30,7 @@ def load_head(path, device):
 
 
 def embed_one(bundle, image_bytes, cfg, detector=None):
-    image = crop_food(detector, open_image(image_bytes))
+    image, _ = crop_food(detector, open_image(image_bytes))
     x = bundle["transform"](image).unsqueeze(0).to(bundle["device"])
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
@@ -39,14 +39,14 @@ def embed_one(bundle, image_bytes, cfg, detector=None):
 
 def embed_pair(bundle, image_bytes, cfg, detector=None):
     image = open_image(image_bytes)
-    food = crop_food(detector, image)
+    food, box = crop_food(detector, image)
     weigh = food if cfg["crop"]["for_weight"] else image
     square = SquarePad(bundle["transform"])
     x = torch.stack([bundle["transform"](food), square(weigh)])
     with torch.no_grad(), torch.autocast(bundle["device"].type,
                                          enabled=cfg["device"]["amp"]):
         out = bundle["forward"](x.to(bundle["device"])).float()
-    return out[:1].cpu().numpy(), out[1:].cpu().numpy()
+    return out[:1].cpu().numpy(), out[1:].cpu().numpy(), box
 
 
 def top_k(model, feature, cfg, k):

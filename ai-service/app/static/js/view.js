@@ -39,14 +39,6 @@ export function showChoices(predictions, onPick, confident) {
   byId("result").hidden = false;
 }
 
-export function showPreview(source) {
-  byId("preview").src = typeof source === "string"
-    ? source
-    : URL.createObjectURL(source);
-  byId("preview").hidden = false;
-  byId("hint").hidden = true;
-}
-
 export function showAdmin(stats, url) {
   const share = byId("share");
   byId("admin").hidden = false;

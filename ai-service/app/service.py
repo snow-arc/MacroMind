@@ -30,8 +30,8 @@ class Service:
         self.pending = OrderedDict()
 
     def predict(self, image_bytes):
-        feature, square = embed_pair(self.bundle, image_bytes, self.cfg,
-                                     self.detector)
+        feature, square, box = embed_pair(self.bundle, image_bytes, self.cfg,
+                                          self.detector)
         top = [dict(p, name=display(self.names, p["label"]),
                     nutrition=for_dish(self.nutrition, p["label"]))
                for p in top_k(self.model, feature, self.cfg,
@@ -44,6 +44,7 @@ class Service:
         while len(self.pending) > self.cfg["app"]["pending"]:
             self.pending.popitem(last=False)
         return {"token": token, "predictions": top, "portion": portion,
+                "box": None if top[0]["label"] == "not_food" else box,
                 "confident": top[0]["confidence"] >= self.cfg["app"]
                 ["confident"]}
 
