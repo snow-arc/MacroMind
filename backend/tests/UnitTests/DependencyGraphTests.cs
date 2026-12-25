@@ -17,15 +17,10 @@ public class DependencyGraphTests
             ["Api"] = References("Api")
         };
 
+        Assert.Equal(new[] { "Domain" }, refs["Application"].OrderBy(x => x));
+        Assert.Equal(new[] { "Application", "Domain" }, refs["Infrastructure"].OrderBy(x => x));
+        Assert.Equal(new[] { "Application", "Infrastructure" }, refs["Api"].OrderBy(x => x));
         Assert.Empty(refs["Domain"]);
-        Assert.Contains("Domain", refs["Application"]);
-        Assert.Contains("Application", refs["Infrastructure"]);
-        Assert.Contains("Domain", refs["Infrastructure"]);
-        Assert.Contains("Application", refs["Api"]);
-        Assert.Contains("Infrastructure", refs["Api"]);
-        Assert.DoesNotContain("Api", refs["Domain"]);
-        Assert.DoesNotContain("Api", refs["Application"]);
-        Assert.DoesNotContain("Api", refs["Infrastructure"]);
 
         HashSet<string> References(string name)
         {

@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
 using Xunit;
 
 namespace MacroMind.IntegrationTests;
@@ -20,7 +21,7 @@ public class PublicEndpointsTests
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var body = await response.Content.ReadAsStringAsync();
         using var json = JsonDocument.Parse(body);
-        Assert.Contains("healthy", json.RootElement.ToString(), StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("Healthy", json.RootElement.GetProperty("status").GetString());
     }
 
     [Fact]
@@ -37,6 +38,36 @@ public class PublicEndpointsTests
         Assert.True(json.RootElement.TryGetProperty("openapi", out var version));
         Assert.StartsWith("3.", version.GetString());
         Assert.True(json.RootElement.TryGetProperty("paths", out _));
+        var paths = json.RootElement.GetProperty("paths");
+        Assert.True(paths.TryGetProperty("/api/health", out var health));
+        Assert.True(health.TryGetProperty("get", out _));
+        Assert.Single(health.EnumerateObject());
+    }
+
+    [Fact]
+    public async Task Readiness_without_database_configuration_returns_sanitized_503()
+    {
+        using var factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Development");
+                builder.ConfigureAppConfiguration((_, config) =>
+                    config.AddInMemoryCollection(new Dictionary<string, string?>
+                    {
+                        ["ConnectionStrings:MacroMind"] = null,
+                        ["Redis:ConnectionString"] = null
+                    }));
+            });
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/api/health/ready");
+
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        var body = await response.Content.ReadAsStringAsync();
+        Assert.DoesNotContain("stack", body, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("exception", body, StringComparison.OrdinalIgnoreCase);
+        using var json = JsonDocument.Parse(body);
+        Assert.Equal("Unhealthy", json.RootElement.GetProperty("status").GetString());
     }
 
     [Fact]
