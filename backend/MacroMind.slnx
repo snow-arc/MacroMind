@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MacroMind.Api/MacroMind.Api.csproj" />
+    <Project Path="src/MacroMind.Application/MacroMind.Application.csproj" />
+    <Project Path="src/MacroMind.Domain/MacroMind.Domain.csproj" />
+    <Project Path="src/MacroMind.Infrastructure/MacroMind.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
+    <Project Path="tests/UnitTests/UnitTests.csproj" />
+  </Folder>
+</Solution>
