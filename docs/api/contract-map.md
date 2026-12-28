@@ -36,12 +36,65 @@ Source: [`backend/src/MacroMind.Api/Program.cs`](../../backend/src/MacroMind.Api
 
 The readiness implementation is
 [`backend/src/MacroMind.Infrastructure/Health/DependencyReadiness.cs`](../../backend/src/MacroMind.Infrastructure/Health/DependencyReadiness.cs):
-it probes PostgreSQL and Redis and reports ready only when both probes succeed.
+it concurrently probes PostgreSQL, general Redis and dedicated volatile auth
+Redis, and reports ready only when all three probes succeed.
 The readiness 200/503 behavior is in endpoint source; OpenAPI 200 in Development
 and 404 in Production are specified by the current README and conditional route
 mapping. These are source-documented behaviors, not runtime test results. The
-README documents host port 5080; a running host was not verified. No .NET auth,
-nutrition/feature, or AI-proxy endpoints are established by these files.
+README documents host port 5080. See the MM-002 auth routes below; no .NET
+nutrition/feature or AI-proxy endpoints are established by these files.
+
+## MM-002 authentication contract
+
+This is the backend implementation contract, not a claim of end-to-end
+frontend integration. Requests and responses use UTF-8 JSON where indicated;
+auth never issues or reads cookies. All responses under `/api/auth` send
+`Cache-Control: no-store`.
+
+| Method and path | Request | Success | Other endpoint statuses |
+|---|---|---|---|
+| POST `/api/auth/register` | JSON `{name,email,password}`; anonymous | `201 {id,name,email}` | `400` invalid JSON/fields, `409` duplicate normalized email, `415` non-JSON, `429` throttled, `503` database unavailable |
+| POST `/api/auth/login` | JSON `{email,password}`; anonymous | `200 {accessToken,refreshToken}` | `400` malformed JSON, `401` generic invalid credentials (same response for unknown email and wrong password), `415` non-JSON, `429` throttled, `503` dependency unavailable |
+| POST `/api/auth/refresh` | JSON `{refreshToken}`; anonymous | `200 {accessToken,refreshToken}` | `401` missing, malformed, expired, revoked or already-used credential, `429` throttled, `503` store unavailable |
+| POST `/api/auth/logout` | `Authorization: Bearer <accessToken>`; no body required | `204` known session deleted | `401` not authenticated or session not active (including failed live check), `503` if deletion status is indeterminate |
+| GET `/api/auth/me` | `Authorization: Bearer <accessToken>` | `200 {id,name,email}` | `401` missing/invalid bearer, user or live session (including failed live check), `503` database unavailable |
+
+Anonymous routes ignore bearer headers. An explicit unlisted `Origin` is
+rejected with `403` before auth side effects, including on otherwise valid
+requests. Exact configured origins are allowed by CORS without credentials;
+calls without `Origin` (e.g. non-browser clients) are allowed and still require
+the appropriate explicit credential. Cookies, HTML form submissions and ambient
+browser credentials do not authenticate any route.
+
+Registration trims names and email, uses invariant case normalization for the
+database uniqueness check, and stores bcrypt cost-12 hashes only. Names are
+bounded to 100 characters and trimmed email to 254 characters. Registration
+passwords require at least 8 characters and at most 72 UTF-8 bytes; login also
+enforces the 72-byte limit. JSON auth bodies are bounded to 4 KiB.
+
+Access tokens use HS256 with exact configured issuer/audience, 900 seconds
+from issue to expiry, and zero clock skew. Protected calls also require a live
+same-user session via Redis primary; JWT expiry alone does not confer access.
+The refresh token is opaque to clients. Redis stores only its hash, bound to
+the user and session, with a fixed seven-day TTL from login. A refresh atomically
+replaces the hash without extending that TTL. Two uses of one token cannot
+both succeed; clients must replace their token pair on success. Logout deletes
+the session without a blacklist and renders its access and refresh tokens
+unusable. After a lost response or timeout a write may already have reached
+Redis; an indeterminate result never counts as a successful refresh or logout.
+Auth sessions use only `AuthRedis:ConnectionString`, never general Redis.
+The supported store is a dedicated standalone Redis 7+ primary that starts
+empty on every process restart; persistent recovery, snapshots, proxies and
+replica failover are excluded. A restart intentionally requires new logins:
+it cannot be used as a way to restore sessions. See the
+[deployment requirements](../../README.md#optional-local-postgresql-and-redis-instances)
+for the external-store constraints and fixture procedure.
+
+Register, login and refresh are limited independently to 3, 5 and 12 requests
+per minute respectively per immediate client IP, without a waiting queue.
+These fixed-window limits are in-memory and **per API instance**. Forwarded
+IP headers are not trusted; a proxy/NAT can cause clients to share a limit,
+and the limits are not a distributed abuse control.
 
 ## Frontend source contract (not a .NET contract)
 
@@ -64,8 +117,13 @@ Default Axios base URL is `http://localhost:4000/api` (overridden by
 The request interceptor adds `Authorization: Bearer <mm_access>` when present.
 The app’s route guard only tests presence of `mm_refresh`. The mock returns
 HTTP 200 token-shaped objects for login/refresh; this is a placeholder, not a
-server response or validation. No matching .NET auth routes exist in the
-inspected backend source.
+server response or validation. MM-002 implements the JSON transport above
+without changing the client. Refresh is shared within one page, not across tabs;
+tabs can race on the same refresh token, and the failed refresh clears local
+tokens and redirects to login. The UI logout still only clears local state and
+does not revoke the server session. Both tokens are readable by JavaScript in
+`localStorage`, so an XSS compromise can steal them; the lack of cookie
+authentication mitigates ambient-credential CSRF, not XSS.
 
 ## Frontend feature calls and mocks
 
@@ -120,8 +178,8 @@ ownership.
 
 ## Handoff gaps / evidence needed
 
-1. Registration and backend auth behavior remain absent in the observed
-   frontend/.NET sources; confirm desired contract and auth decision owner.
+1. The observed frontend has no registration or server logout call; neither
+   action is integrated with that client.
 2. At develop SHA `363184eca2572681a134149c95e91d03629765e5`, the recursive tree
    shows `auth-service/src/routes/.gitkeep` only (no route implementation).
    Legacy auth method/path/DTO behavior is therefore a placeholder/absent, not

@@ -9,6 +9,7 @@ namespace MacroMind.IntegrationTests;
 
 public sealed class RedisReadinessTests
 {
+    private const string TestSigningKey = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
     [Fact]
     public async Task Readiness_returns_sanitized_503_when_redis_accepts_but_never_replies()
     {
@@ -28,6 +29,11 @@ public sealed class RedisReadinessTests
                     builder.ConfigureAppConfiguration((_, config) =>
                         config.AddInMemoryCollection(new Dictionary<string, string?>
                         {
+                            ["Auth:SigningKeyBase64"] = TestSigningKey,
+                            ["Auth:Issuer"] = "macromind-tests",
+                            ["Auth:Audience"] = "macromind-tests",
+                            ["Auth:AllowedOrigins:0"] = "https://app.example.test",
+                            ["AuthRedis:ConnectionString"] = $"127.0.0.1:{redisPort},connectTimeout=1000",
                             ["ConnectionStrings:MacroMind"] =
                                 "Host=127.0.0.1;Port=1;Database=readiness_test;Username=test;Password=test",
                             ["Redis:ConnectionString"] = $"127.0.0.1:{redisPort},connectTimeout=1000"

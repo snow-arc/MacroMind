@@ -1,4 +1,5 @@
 using System.Net;
+using MacroMind.Infrastructure.Auth;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
 using StackExchange.Redis;
@@ -13,18 +14,16 @@ public sealed class DependencyReadiness(IConfiguration configuration)
     {
         var postgres = configuration.GetConnectionString("MacroMind");
         var redis = configuration["Redis:ConnectionString"];
-        if (string.IsNullOrWhiteSpace(postgres) || string.IsNullOrWhiteSpace(redis))
-            return false;
-
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(TimeSpan.FromSeconds(3));
         try
         {
             var results = await Task.WhenAll(
-                CheckPostgresAsync(postgres, deadline.Token),
-                CheckRedisAsync(redis, deadline.Token)).WaitAsync(deadline.Token);
+                string.IsNullOrWhiteSpace(postgres) ? Task.FromResult(false) : CheckPostgresAsync(postgres, deadline.Token),
+                string.IsNullOrWhiteSpace(redis) ? Task.FromResult(false) : CheckRedisAsync(redis, deadline.Token),
+                CheckAuthRedisAsync(deadline.Token)).WaitAsync(deadline.Token);
             deadline.Token.ThrowIfCancellationRequested();
-            return results[0] && results[1];
+            return results.All(ready => ready);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -37,6 +36,19 @@ public sealed class DependencyReadiness(IConfiguration configuration)
         }
     }
 
+    private async Task<bool> CheckAuthRedisAsync(CancellationToken cancellationToken)
+    {
+        var options = AuthRedisConfiguration.Parse(configuration);
+        options.AbortOnConnectFail = true;
+        options.ConnectRetry = 0;
+        options.ConnectTimeout = DependencyTimeoutSeconds * 1000;
+        options.AsyncTimeout = DependencyTimeoutSeconds * 1000;
+
+        cancellationToken.ThrowIfCancellationRequested();
+        using var connection = await ConnectionMultiplexer.ConnectAsync(options);
+        return await AuthRedisConfiguration.IsVolatilePrimaryAsync(connection).WaitAsync(cancellationToken);
+    }
+
     private static async Task<bool> CheckPostgresAsync(string connectionString, CancellationToken cancellationToken)
     {
         var options = new NpgsqlConnectionStringBuilder(connectionString)
@@ -44,7 +56,9 @@ public sealed class DependencyReadiness(IConfiguration configuration)
             Timeout = DependencyTimeoutSeconds,
             CommandTimeout = DependencyTimeoutSeconds,
             CancellationTimeout = 1000,
-            Pooling = false
+            Pooling = false,
+            IncludeErrorDetail = false,
+            LogParameters = false
         };
 
         await using var connection = new NpgsqlConnection(options.ConnectionString);

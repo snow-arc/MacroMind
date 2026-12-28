@@ -9,11 +9,27 @@ namespace MacroMind.IntegrationTests;
 
 public class PublicEndpointsTests
 {
+    private const string TestSigningKey = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=";
+    private const string TestOrigin = "https://app.example.test";
+
+    private static void AddSyntheticAuthConfiguration(IWebHostBuilder builder) =>
+        builder.ConfigureAppConfiguration((_, config) =>
+            config.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Auth:SigningKeyBase64"] = TestSigningKey,
+                ["Auth:Issuer"] = "macromind-tests",
+                ["Auth:Audience"] = "macromind-tests",
+                ["Auth:AllowedOrigins:0"] = TestOrigin
+            }));
     [Fact]
     public async Task Health_is_public_and_reports_healthy_without_external_services()
     {
         using var factory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Development");
+                AddSyntheticAuthConfiguration(builder);
+            });
         using var client = factory.CreateClient();
 
         using var response = await client.GetAsync("/api/health");
@@ -28,7 +44,11 @@ public class PublicEndpointsTests
     public async Task OpenApi_document_is_valid_and_public_in_development()
     {
         using var factory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Development");
+                AddSyntheticAuthConfiguration(builder);
+            });
         using var client = factory.CreateClient();
 
         using var response = await client.GetAsync("/openapi/v1.json");
@@ -51,6 +71,7 @@ public class PublicEndpointsTests
             .WithWebHostBuilder(builder =>
             {
                 builder.UseEnvironment("Development");
+                AddSyntheticAuthConfiguration(builder);
                 builder.ConfigureAppConfiguration((_, config) =>
                     config.AddInMemoryCollection(new Dictionary<string, string?>
                     {
@@ -74,7 +95,11 @@ public class PublicEndpointsTests
     public async Task OpenApi_document_is_not_exposed_in_production()
     {
         using var factory = new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Production");
+                AddSyntheticAuthConfiguration(builder);
+            });
         using var client = factory.CreateClient();
 
         using var response = await client.GetAsync("/openapi/v1.json");

@@ -1,3 +1,5 @@
+using MacroMind.Api.Auth;
+using MacroMind.Application.Auth;
 using MacroMind.Infrastructure;
 using MacroMind.Infrastructure.Health;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -5,6 +7,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddMacroMindAuth();
 
 if (builder.Environment.IsDevelopment())
 {
@@ -12,9 +15,24 @@ if (builder.Environment.IsDevelopment())
 }
 
 var app = builder.Build();
+app.UseAuthResponseHeaders();
 app.UseExceptionHandler();
+app.UseMacroMindAuth();
+app.Use(async (context, next) =>
+{
+    try
+    {
+        await next(context);
+    }
+    catch (AuthDependencyUnavailableException) when (!context.Response.HasStarted)
+    {
+        await Results.Problem(statusCode: StatusCodes.Status503ServiceUnavailable,
+            title: "Authentication temporarily unavailable.").ExecuteAsync(context);
+    }
+});
+app.MapMacroMindAuth();
 
-app.MapGet("/api/health", () => TypedResults.Ok(new { status = "Healthy" }));
+app.MapGet("/api/health", () => TypedResults.Ok(new { status = "Healthy" })).AllowAnonymous();
 
 app.MapGet("/api/health/ready",
     async Task<Results<Ok<ReadinessResponse>, JsonHttpResult<ReadinessResponse>>>
@@ -26,11 +44,11 @@ app.MapGet("/api/health/ready",
         return TypedResults.Json(new ReadinessResponse("Unhealthy"),
             statusCode: StatusCodes.Status503ServiceUnavailable);
     })
-    .Produces<ReadinessResponse>(StatusCodes.Status503ServiceUnavailable);
+    .Produces<ReadinessResponse>(StatusCodes.Status503ServiceUnavailable).AllowAnonymous();
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi("/openapi/{documentName}.json");
+    app.MapOpenApi("/openapi/{documentName}.json").AllowAnonymous();
 }
 
 app.Run();
