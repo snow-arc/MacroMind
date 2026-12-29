@@ -176,9 +176,44 @@ Use HTTPS outside local development and store production secrets outside source
 control. See the [auth contract](docs/api/contract-map.md#mm-002-authentication-contract)
 for routes, statuses, session behavior and client storage risks.
 
+### Profile revisions (MM-003)
+
+The [profile contract](docs/api/contract-map.md#mm-003-profile-contract) is
+backend-only: authenticated users can replace their own profile or read their
+current or date-qualified revision. A changed PUT appends history; an identical
+PUT returns the existing revision without advancing timestamps or dates. The
+server stores the UTC instant and the date in the submitted IANA time zone.
+The effective date never moves backward across a time zone change. Unknown lean
+mass stays null; a later measurement does not fill old revisions.
+
+Calorie targets are explicitly unavailable (`policyNotApproved`, `kcal: null`)
+until an eligibility and safety policy is approved. Goal preferences are not
+recommendations. The internal synthetic-only formula has no runtime callers
+or activity-factor mapping and never receives a user's profile. It retains
+decimal precision through BMR, TDEE and the synthetic goal adjustment, then
+rounds once to a whole kcal, midpoint away from zero.
+
+From `backend/`, run the profile-only offline checks and (separately) the
+standalone persistence suite:
+
+```powershell
+dotnet test tests/IntegrationTests/IntegrationTests.csproj --filter 'FullyQualifiedName~Profile'
+dotnet test tests/AuthIntegrationTests/AuthIntegrationTests.csproj --filter 'FullyQualifiedName~ProfilePersistenceTests'
+```
+
+The standalone suite is not in the solution. Before running it, an operator
+must provision a disposable PostgreSQL database, general Redis and a separate
+volatile auth Redis, apply both migrations to that database, and provide
+`MM002_TEST_POSTGRES`, `MM002_TEST_REDIS` and `MM002_TEST_AUTH_REDIS` pointing
+only to those resources. Use synthetic accounts and keep connection strings
+out of logs. Do not run the standalone suite against shared services.
+
 ### EF Core migrations
 
 `InitialUserSchema` creates `Users` and a unique index on `NormalizedEmail`.
+`AddProfileRevisions` only adds `ProfileRevisions` with an owner/revision key,
+a foreign key to `Users`, and an index for as-of reads; it does not backfill or
+modify existing users. Rolling it back drops profile history.
 Run from `backend/`; set `ConnectionStrings__MacroMind` to the intended
 database (use a dedicated disposable database for verification). Apply the
 checked-in migration explicitly rather than creating the schema at startup:
@@ -193,6 +228,12 @@ if ($LASTEXITCODE -ne 0) { throw "Database migration failed (exit $LASTEXITCODE)
 The local manifest pins `dotnet-ef` to the solution's EF Core version. EF tracks
 applied migrations; repeating `database update` is the verification step for
 an already migrated database.
+
+To review the additive SQL without connecting to a database, run from `backend/`:
+
+```powershell
+dotnet ef migrations script InitialUserSchema AddProfileRevisions --project src/MacroMind.Infrastructure --startup-project src/MacroMind.Api --context MacroMindDbContext
+```
 
 The standalone auth suite is outside `MacroMind.slnx` so solution CI remains
 Docker-free.

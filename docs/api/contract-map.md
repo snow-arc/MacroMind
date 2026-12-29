@@ -41,8 +41,8 @@ Redis, and reports ready only when all three probes succeed.
 The readiness 200/503 behavior is in endpoint source; OpenAPI 200 in Development
 and 404 in Production are specified by the current README and conditional route
 mapping. These are source-documented behaviors, not runtime test results. The
-README documents host port 5080. See the MM-002 auth routes below; no .NET
-nutrition/feature or AI-proxy endpoints are established by these files.
+README documents host port 5080. See the MM-002 auth and MM-003 profile routes
+below; no .NET nutrition logging or AI-proxy endpoints are established here.
 
 ## MM-002 authentication contract
 
@@ -95,6 +95,50 @@ per minute respectively per immediate client IP, without a waiting queue.
 These fixed-window limits are in-memory and **per API instance**. Forwarded
 IP headers are not trusted; a proxy/NAT can cause clients to share a limit,
 and the limits are not a distributed abuse control.
+
+## MM-003 profile contract
+
+The pinned frontend has no profile API call; this is a backend contract, not
+an integration claim. Both operations require an active bearer `AuthSubject`
+and operate only on that subject's profile. Responses, including errors, are
+`Cache-Control: no-store`. The exact configured `Auth:AllowedOrigins` may use
+GET and PUT with `Authorization` and `Content-Type`, without credentials.
+An explicit hostile `Origin` receives `403` before authentication or
+persistence; calls without `Origin` still require a bearer. Auth route CORS
+does not gain PUT.
+
+| Method and path | Request | Success | Other statuses |
+|---|---|---|---|
+| GET `/api/profile` | No query, or one `asOf=YYYY-MM-DD` | `200` current or latest qualifying revision | `400` invalid, duplicate or unknown query; `401` unauthenticated; `403` forbidden origin; `404` no qualifying revision; `503` storage unavailable |
+| PUT `/api/profile` | No query; full UTF-8 JSON object, at most 4 KiB | `200` resulting revision | `400` invalid or oversized payload; `401` unauthenticated; `403` forbidden origin; `404` owner account absent; `415` non-JSON; `503` storage unavailable |
+
+Each of these keys is required exactly once and is case-sensitive:
+
+| Key | Value |
+|---|---|
+| `timeZone` | IANA time-zone ID supported by the host, including `UTC` |
+| `ageYears` | JSON integer, 1–130 inclusive |
+| `heightCm` | JSON fixed-point number, greater than 0 and at most 300 |
+| `weightKg` | JSON fixed-point number, greater than 0 and at most 1000 |
+| `biologicalSex` | `female`, `male` or JSON `null` |
+| `goalPreference` | `lose`, `maintain` or `gain` |
+| `leanMassKg` | JSON `null`, or a fixed-point number greater than 0 and at most `weightKg` |
+
+Fixed-point values have at most two fractional digits; quoted numbers and
+exponents are not accepted. Unknown or duplicate fields, including ownership,
+dates or targets, are rejected. The response includes those seven fields,
+`recordedAtUtc` (ISO UTC), `localDate`, `effectiveDate` (both `YYYY-MM-DD`), and
+`target: {"status":"unavailable","reason":"policyNotApproved","kcal":null}`.
+No identity is returned. No user data is evaluated by the synthetic formula,
+and neither current nor historical responses provide a numerical target.
+
+Changed writes append immutable revisions and serialize per owner. For each
+new revision the server derives `localDate` from its UTC instant and the
+submitted zone; `effectiveDate` is the later of that local date and the previous
+effective date. A zone change cannot backdate history. GET `asOf` chooses the
+latest effective date at or before the requested date, breaking same-day ties
+by newest revision. Identical PUTs return the existing revision without date
+changes. Null lean mass means unknown, not zero or the previous measurement.
 
 ## Frontend source contract (not a .NET contract)
 

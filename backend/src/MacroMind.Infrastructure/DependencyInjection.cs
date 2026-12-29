@@ -1,11 +1,14 @@
 using MacroMind.Application.Auth;
+using MacroMind.Application.Profiles;
 using MacroMind.Infrastructure.Auth;
 using MacroMind.Infrastructure.Health;
 using MacroMind.Infrastructure.Persistence;
+using MacroMind.Infrastructure.Profiles;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
 
 namespace MacroMind.Infrastructure;
@@ -29,6 +32,8 @@ public static class DependencyInjection
         services.AddSingleton<IAuthSessionStore, RedisAuthSessions>();
         services.AddScoped<AccountService>();
         services.AddScoped<SessionService>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<IProfileRevisions, PostgresProfileRevisions>();
 
         return services;
     }

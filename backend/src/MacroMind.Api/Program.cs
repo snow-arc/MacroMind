@@ -1,13 +1,20 @@
 using MacroMind.Api.Auth;
+using MacroMind.Api.Extensions;
 using MacroMind.Application.Auth;
+using MacroMind.Application.Profiles;
 using MacroMind.Infrastructure;
 using MacroMind.Infrastructure.Health;
 using Microsoft.AspNetCore.Http.HttpResults;
 
 var builder = WebApplication.CreateBuilder(args);
+// The hosting start/finish messages include raw query strings, even for rejected profile requests.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddProblemDetails();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddMacroMindAuth();
+builder.Services.AddProfileCors();
+builder.Services.AddControllers();
+builder.Services.AddScoped<IProfileService, ProfileService>();
 
 if (builder.Environment.IsDevelopment())
 {
@@ -16,6 +23,7 @@ if (builder.Environment.IsDevelopment())
 
 var app = builder.Build();
 app.UseAuthResponseHeaders();
+app.UseProfileResponseHeadersAndOriginGuard();
 app.UseExceptionHandler();
 app.UseMacroMindAuth();
 app.Use(async (context, next) =>
@@ -31,6 +39,8 @@ app.Use(async (context, next) =>
     }
 });
 app.MapMacroMindAuth();
+app.MapControllers();
+app.MapProfileOptions();
 
 app.MapGet("/api/health", () => TypedResults.Ok(new { status = "Healthy" })).AllowAnonymous();
 
