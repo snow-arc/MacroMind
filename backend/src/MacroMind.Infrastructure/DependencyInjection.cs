@@ -1,4 +1,5 @@
 using MacroMind.Application.Auth;
+using MacroMind.Application.Interfaces.Health;
 using MacroMind.Application.Profiles;
 using MacroMind.Infrastructure.Auth;
 using MacroMind.Infrastructure.Health;
@@ -8,7 +9,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Npgsql;
 
 namespace MacroMind.Infrastructure;
@@ -18,7 +18,7 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddSingleton<DependencyReadiness>();
+        services.AddSingleton<IDependencyReadiness, DependencyReadiness>();
         services.AddDbContext<MacroMindDbContext>(options =>
         {
             options.UseNpgsql(GetRedactedConnectionString(configuration), postgres => postgres.CommandTimeout(5))
@@ -30,9 +30,6 @@ public static class DependencyInjection
         services.AddScoped<IUserAccounts, PostgresUserAccounts>();
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
         services.AddSingleton<IAuthSessionStore, RedisAuthSessions>();
-        services.AddScoped<AccountService>();
-        services.AddScoped<SessionService>();
-        services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<IProfileRevisions, PostgresProfileRevisions>();
 
         return services;

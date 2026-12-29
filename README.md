@@ -49,7 +49,7 @@ feature/*   → one feature per branch
 ## .NET Backend Foundation
 
 Use the .NET 10 SDK (10.0.400 or a compatible later .NET 10 SDK) from `backend/`.
-Startup, liveness, OpenAPI and the solution's test suite do not require Docker,
+Startup, liveness, Swagger UI, OpenAPI and the solution's test suite do not require Docker,
 PostgreSQL or Redis. The running API requires valid auth settings at startup;
 the solution tests supply synthetic settings in their host factories.
 
@@ -84,8 +84,11 @@ and the dedicated volatile auth Redis concurrently; it returns HTTP 200
 `{"status":"Healthy"}` only if all three succeed. Missing/invalid
 configuration, unavailable dependencies, or a probe exceeding the three-second
 readiness deadline return HTTP 503 `{"status":"Unhealthy"}`, with no diagnostic
-details. `GET /openapi/v1.json` returns the OpenAPI document in Development
-only; other environments return 404.
+details. In Development, open [Swagger UI](http://127.0.0.1:5080/swagger/index.html)
+to browse the API and try the health endpoints. The UI uses bundled assets and
+reads the existing OpenAPI document at `/openapi/v1.json`. The UI, its assets,
+and the OpenAPI document are public in Development only; other environments
+return 404. The UI does not change API authentication requirements.
 
 ### Optional local PostgreSQL and Redis instances
 
@@ -237,6 +240,29 @@ dotnet ef migrations script InitialUserSchema AddProfileRevisions --project src/
 
 The standalone auth suite is outside `MacroMind.slnx` so solution CI remains
 Docker-free.
+
+### Standalone integration CI plan
+
+This is a proposed separate CI job, not implemented or verified in RF-001.
+Keep the existing Docker-free solution job unchanged.
+
+1. Use a fresh Ubuntu runner, the backend's pinned .NET SDK, and a unique
+   Compose project name per job attempt. Start only PostgreSQL, general Redis,
+   and the distinct volatile auth Redis. Publish separate free ports on
+   `127.0.0.1` only. Generate synthetic per-job database and auth settings;
+   do not use shared services or print connection strings, passwords or keys.
+2. Bound the job and each readiness check. Allow up to 60 seconds total for
+   an authenticated PostgreSQL `SELECT 1` and `PING` on each Redis; fail
+   before migration or tests if any service is not ready.
+3. From `backend/`, restore the pinned EF tool and apply the checked-in
+   migrations once to the disposable database using `ConnectionStrings__MacroMind`.
+   Set `MM002_TEST_POSTGRES`, `MM002_TEST_REDIS`, and `MM002_TEST_AUTH_REDIS`
+   to the three isolated endpoints. Run the full standalone suite without
+   filters: `dotnet test tests/AuthIntegrationTests/AuthIntegrationTests.csproj`.
+4. Always run bounded cleanup, even if setup, readiness, migration or tests
+   fail. Bring down only the same job-owned Compose project and its volumes
+   and remove its temporary settings. Do not prune Docker or touch other
+   projects.
 
 ### Disposable auth verification fixture
 

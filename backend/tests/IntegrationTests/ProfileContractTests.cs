@@ -112,7 +112,7 @@ public sealed class ProfileContractTests
     }
 
     [Fact]
-    public void Profile_get_and_put_are_controller_backed_but_auth_and_health_are_not()
+    public void Health_and_profile_actions_are_controller_backed_while_auth_actions_are_minimal()
     {
         using var factory = CreateFactory();
         var endpoints = factory.Services.GetRequiredService<Microsoft.AspNetCore.Routing.EndpointDataSource>()
@@ -128,12 +128,13 @@ public sealed class ProfileContractTests
 
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/profile", "GET")));
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/profile", "PUT")));
-        Assert.DoesNotContain(
-            endpoints.Where(endpoint => endpoint.RoutePattern.RawText?.Contains("/api/auth", StringComparison.OrdinalIgnoreCase) == true),
-            IsControllerBacked);
-        Assert.DoesNotContain(
-            endpoints.Where(endpoint => endpoint.RoutePattern.RawText?.Contains("/api/health", StringComparison.OrdinalIgnoreCase) == true),
-            IsControllerBacked);
+        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/register", "POST")));
+        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/login", "POST")));
+        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/refresh", "POST")));
+        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/logout", "POST")));
+        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/me", "GET")));
+        Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/health", "GET")));
+        Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/health/ready", "GET")));
     }
 
     [Fact]

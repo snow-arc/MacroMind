@@ -128,6 +128,15 @@ public sealed class AuthContractTests
         using var response = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken = token });
 
         Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+        AssertNoStore(response);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        using var problem = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(503, problem.RootElement.GetProperty("status").GetInt32());
+        Assert.Equal("Authentication temporarily unavailable.", problem.RootElement.GetProperty("title").GetString());
+        var body = problem.RootElement.GetRawText();
+        Assert.DoesNotContain("127.0.0.1", body, StringComparison.Ordinal);
+        Assert.DoesNotContain(port.ToString(), body, StringComparison.Ordinal);
+        Assert.DoesNotContain("exception", body, StringComparison.OrdinalIgnoreCase);
         Assert.False(peer.Pending(), "Auth session operations must not connect to the general Redis endpoint.");
     }
 

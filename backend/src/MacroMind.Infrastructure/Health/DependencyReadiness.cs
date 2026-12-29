@@ -1,4 +1,5 @@
 using System.Net;
+using MacroMind.Application.Interfaces.Health;
 using MacroMind.Infrastructure.Auth;
 using Microsoft.Extensions.Configuration;
 using Npgsql;
@@ -6,7 +7,7 @@ using StackExchange.Redis;
 
 namespace MacroMind.Infrastructure.Health;
 
-public sealed class DependencyReadiness(IConfiguration configuration)
+public sealed class DependencyReadiness(IConfiguration configuration) : IDependencyReadiness
 {
     private const int DependencyTimeoutSeconds = 2;
 
