@@ -1,0 +1,229 @@
+name: CI-001 one-off missing auth Redis verification
+
+on:
+  push:
+    branches:
+      - 'ci-001-verify-78dc983619'
+    paths:
+      - '.github/workflows/ci001-missing-auth-redis.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  missing-auth-redis:
+    runs-on: ubuntu-latest
+    # Two minutes beyond the sum of step bounds, including cleanup.
+    timeout-minutes: 13
+    env:
+      CI_COMPOSE_PROJECT: mm-ci-${{ github.run_id }}-${{ github.run_attempt }}-missing-auth-redis
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+        timeout-minutes: 2
+        with:
+          ref: '1e1a21d5b3ea65e19f38ea505275438af0f6dcec'
+          persist-credentials: false
+
+      - name: Start job-owned dependencies without auth Redis
+        timeout-minutes: 4
+        run: |
+          if ! timeout --kill-after=1s 5s psql --version > /dev/null 2>&1; then
+            echo "::error::The Ubuntu runner requires a working psql client for standalone readiness."
+            exit 1
+          fi
+
+          umask 077
+          fixture="$RUNNER_TEMP/$CI_COMPOSE_PROJECT"
+          mkdir -- "$fixture"
+          ports=$(python3 - <<'PY'
+          import socket
+
+          sockets = [socket.socket(socket.AF_INET) for _ in range(3)]
+          for sock in sockets:
+              sock.bind(("127.0.0.1", 0))
+          print(*(sock.getsockname()[1] for sock in sockets))
+          PY
+          )
+          read -r pg_port redis_port auth_redis_port <<< "$ports"
+          password=$(openssl rand -hex 32)
+          printf '::add-mask::%s\n' "$password"
+          postgres="Host=127.0.0.1;Port=$pg_port;Database=macromind_backend;Username=macromind_backend;Password=$password"
+          redis="127.0.0.1:$redis_port"
+          auth_redis="127.0.0.1:$auth_redis_port"
+          printf '::add-mask::%s\n' "$postgres" "$redis" "$auth_redis"
+
+          # Only generated hex, port numbers and fixed strings go into this file.
+          printf '%s\n' \
+            "MACROMIND_POSTGRES_PASSWORD=$password" \
+            "MACROMIND_POSTGRES_PORT=$pg_port" \
+            "MACROMIND_REDIS_PORT=$redis_port" \
+            "MACROMIND_AUTH_REDIS_PORT=$auth_redis_port" \
+            "MM002_TEST_POSTGRES='$postgres'" \
+            "MM002_TEST_REDIS='$redis'" \
+            "MM002_TEST_AUTH_REDIS='$auth_redis'" > "$fixture/fixture.env"
+
+          if ! timeout --kill-after=5s 180s docker compose \
+            --file compose.yaml --project-name "$CI_COMPOSE_PROJECT" --env-file "$fixture/fixture.env" \
+            up -d postgres redis > /dev/null 2>&1; then
+            echo "::error::Standalone dependency startup failed or timed out."
+            exit 1
+          fi
+
+      - name: Require the healthy readiness gate to time out without auth Redis
+        timeout-minutes: 2
+        run: |
+          umask 077
+          if ! python3 - 2>/dev/null <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+
+          project = os.environ["CI_COMPOSE_PROJECT"]
+          fixture = Path(os.environ["RUNNER_TEMP"]) / project
+
+          def inventory_matches():
+              try:
+                  inventory = subprocess.run(
+                      ["docker", "ps", "--all", "--filter", f"label=com.docker.compose.project={project}",
+                       "--format", '{{.Label "com.docker.compose.service"}}'],
+                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10, check=False,
+                  )
+              except (OSError, subprocess.TimeoutExpired):
+                  return False
+              return inventory.returncode == 0 and sorted(inventory.stdout.splitlines()) == [b"postgres", b"redis"]
+
+          if not inventory_matches():
+              print("::error::Pre-readiness inventory did not verify exactly PostgreSQL and general Redis.")
+              raise SystemExit(1)
+          print("Pre-readiness inventory: PostgreSQL and general Redis only; auth Redis absent (all states).", flush=True)
+
+          # Healthy readiness run block, including its final LF.
+          readiness = br"""if ! timeout --kill-after=1s 59s bash -eu -o pipefail 2>/dev/null <<'BASH'
+          fixture_env="$RUNNER_TEMP/$CI_COMPOSE_PROJECT/fixture.env"
+          source "$fixture_env"
+          compose=(docker compose --file compose.yaml --project-name "$CI_COMPOSE_PROJECT"
+                   --env-file "$fixture_env")
+
+          query() {
+            LC_ALL=C PGCONNECT_TIMEOUT=2 PGSSLMODE=disable PGPASSWORD="$1" \
+              timeout --foreground --kill-after=1s 4s psql -XAtw -v ON_ERROR_STOP=1 \
+                -h 127.0.0.1 -p "$MACROMIND_POSTGRES_PORT" \
+                -U macromind_backend -d macromind_backend -c "SELECT 1"
+          }
+          until postgres=$(query "$MACROMIND_POSTGRES_PASSWORD") && [[ "$postgres" == 1 ]]; do
+            sleep 1
+          done
+          echo "Published PostgreSQL endpoint: SELECT 1 passed with the fixture password."
+
+          wrong_exit=0
+          wrong_result=$(query 'deliberately-invalid-ci-password' 2>&1) || wrong_exit=$?
+          if [[ "$wrong_exit" != 2 ||
+                "$wrong_result" != *'password authentication failed for user "macromind_backend"'* ]]; then
+            echo "::error::Published PostgreSQL endpoint did not prove wrong-password rejection."
+            exit 1
+          fi
+          echo "Published PostgreSQL endpoint: wrong password rejected by authentication."
+
+          redis_ready() {
+            local pong
+            pong=$(timeout --foreground --kill-after=1s 4s "${compose[@]}" \
+              exec -T "$1" redis-cli ping) && [[ "$pong" == PONG ]]
+          }
+          until redis_ready redis; do sleep 1; done
+          echo "General Redis: PONG."
+          until redis_ready auth-redis; do sleep 1; done
+          echo "Auth Redis: PONG."
+          BASH
+          then
+            echo "::error::Standalone dependency readiness failed within the shared 60-second budget."
+            exit 1
+          fi
+          echo "Standalone dependencies ready: PostgreSQL, general Redis, auth Redis."
+          """
+          expected = (
+              b"Published PostgreSQL endpoint: SELECT 1 passed with the fixture password.\n"
+              b"Published PostgreSQL endpoint: wrong password rejected by authentication.\n"
+              b"General Redis: PONG.\n"
+              b"::error::Standalone dependency readiness failed within the shared 60-second budget.\n"
+          )
+          matched = False
+          elapsed = None
+          try:
+              with (fixture / "negative-readiness.log").open("x+b") as capture:
+                  started = time.monotonic()
+                  try:
+                      result = subprocess.run(
+                          ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-s"],
+                          input=readiness, stdout=capture, stderr=subprocess.STDOUT, timeout=65, check=False,
+                      )
+                  finally:
+                      elapsed = time.monotonic() - started
+                  capture.seek(0)
+                  matched = (result.returncode == 1 and 58.5 <= elapsed <= 60.0
+                             and capture.read(len(expected) + 1) == expected)
+          except (OSError, subprocess.TimeoutExpired):
+              pass
+
+          post_matches = inventory_matches()
+          if elapsed is not None:
+              print(f"Readiness elapsed: {elapsed:.3f}s.")
+          if not post_matches:
+              print("::error::Post-readiness inventory did not verify exactly PostgreSQL and general Redis.")
+          else:
+              print("Post-readiness inventory: PostgreSQL and general Redis only; auth Redis absent (all states).")
+          if not matched:
+              print("::error::Readiness did not match the expected missing-auth-Redis timeout evidence.")
+          if not (post_matches and matched):
+              raise SystemExit(1)
+          print("Expected negative result: correct-password SELECT 1, wrong-password rejection, general Redis PONG,"
+                " and readiness exit 1 at the shared deadline without auth Redis readiness.")
+          print("Migrations and standalone tests: NOT RUN (not present in this experiment).")
+          PY
+          then
+            echo "::error::Missing-auth-Redis verification failed."
+            exit 1
+          fi
+
+      - name: Remove and verify the exact job-owned fixture
+        if: ${{ always() }}
+        timeout-minutes: 3
+        run: |
+          fixture="$RUNNER_TEMP/$CI_COMPOSE_PROJECT"
+          failed=0
+          if [[ -f "$fixture/fixture.env" ]]; then
+            if ! timeout --kill-after=5s 75s docker compose \
+              --file compose.yaml --project-name "$CI_COMPOSE_PROJECT" --env-file "$fixture/fixture.env" \
+              down --volumes --remove-orphans --timeout 10 > /dev/null 2>&1; then
+              echo "::error::Job-owned Compose teardown failed or timed out."
+              failed=1
+            fi
+          fi
+
+          verify_empty() {
+            local kind=$1 remaining
+            shift
+            if ! remaining=$(timeout --kill-after=2s 10s docker "$@" \
+              --filter "label=com.docker.compose.project=$CI_COMPOSE_PROJECT" 2>/dev/null); then
+              echo "::error::Could not verify job-owned Docker $kind."
+              failed=1
+            elif [[ -n "$remaining" ]]; then
+              echo "::error::Job-owned Docker $kind remain after teardown."
+              failed=1
+            fi
+          }
+          verify_empty containers ps -aq
+          verify_empty volumes volume ls -q
+          verify_empty networks network ls -q
+
+          if ! rm -rf -- "$fixture" 2>/dev/null || [[ -e "$fixture" || -L "$fixture" ]]; then
+            echo "::error::Could not remove private fixture settings and test results."
+            failed=1
+          fi
+          if (( failed == 0 )); then
+            echo "Verified job-owned containers, volumes, networks and private files are absent."
+          fi
+          exit "$failed"
