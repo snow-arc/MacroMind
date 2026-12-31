@@ -140,6 +140,17 @@ jobs:
           fi
           echo "Standalone dependencies ready: PostgreSQL, general Redis, auth Redis."
 
+      - name: Restore standalone NuGet project graph
+        timeout-minutes: 3
+        working-directory: backend
+        run: |
+          restore_exit=0
+          dotnet restore tests/AuthIntegrationTests/AuthIntegrationTests.csproj > /dev/null 2>&1 || restore_exit=$?
+          if (( restore_exit != 0 )); then
+            echo "::error::Standalone NuGet project restore failed."
+            exit "$restore_exit"
+          fi
+
       - name: Restore pinned EF tool and apply migrations once
         timeout-minutes: 5
         working-directory: backend
@@ -258,7 +269,7 @@ jobs:
           results="$RUNNER_TEMP/$CI_COMPOSE_PROJECT/results"
           mkdir -- "$results"
           test_exit=0
-          dotnet test tests/AuthIntegrationTests/AuthIntegrationTests.csproj \
+          dotnet test tests/AuthIntegrationTests/AuthIntegrationTests.csproj --no-restore \
             --results-directory "$results" --logger trx > /dev/null 2>&1 || test_exit=$?
           echo "Standalone test command exit: $test_exit"
 
