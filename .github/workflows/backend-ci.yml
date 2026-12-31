@@ -144,21 +144,108 @@ jobs:
         timeout-minutes: 5
         working-directory: backend
         run: |
+          umask 077
           source "$RUNNER_TEMP/$CI_COMPOSE_PROJECT/fixture.env"
           signing_key=$(openssl rand -base64 32)
           printf '::add-mask::%s\n' "$signing_key"
           export Auth__SigningKeyBase64="$signing_key" Auth__Issuer=macromind-ci Auth__Audience=macromind-ci
           export Auth__AllowedOrigins__0=http://127.0.0.1 ConnectionStrings__MacroMind="$MM002_TEST_POSTGRES"
 
-          if ! dotnet tool restore > /dev/null 2>&1; then
+          restore_exit=0
+          dotnet tool restore > /dev/null 2>&1 || restore_exit=$?
+          if (( restore_exit != 0 )); then
             echo "::error::Pinned EF tool restore failed."
-            exit 1
+            exit "$restore_exit"
           fi
-          if ! dotnet ef database update --project src/MacroMind.Infrastructure \
-            --startup-project src/MacroMind.Api --context MacroMindDbContext > /dev/null 2>&1; then
-            echo "::error::Standalone fixture migration failed."
-            exit 1
+
+          capture="$RUNNER_TEMP/$CI_COMPOSE_PROJECT/ef-update.log"
+          build_capture="$RUNNER_TEMP/$CI_COMPOSE_PROJECT/ef-diagnostic-build.log"
+          ef_exit=0
+          dotnet ef database update --project src/MacroMind.Infrastructure \
+            --startup-project src/MacroMind.Api --context MacroMindDbContext > "$capture" 2>&1 || ef_exit=$?
+          if (( ef_exit != 0 )); then
+            if ! python3 - "$capture" "$build_capture" 2>/dev/null <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          def read_tail(path):
+              try:
+                  with open(path, "rb") as log:
+                      end = log.seek(0, os.SEEK_END)
+                      log.seek(max(0, end - 1024 * 1024))
+                      return log.read(1024 * 1024).decode("utf-8", errors="replace")
+              except OSError:
+                  return ""
+
+          def build_errors(text):
+              return set(re.findall(r"\berror\s+((?:NU|MSB|NETSDK|CS)[0-9]{4})\s*:", text))
+
+          log = read_tail(sys.argv[1])
+          codes = build_errors(log)
+          build_failed = "Build failed. Use dotnet build to see the errors." in log
+          if build_failed and not codes:
+              # EF can hide its build output. Build once for diagnostics, never retry the update.
+              try:
+                  with open(sys.argv[2], "wb") as capture:
+                      subprocess.run(
+                          ["timeout", "--kill-after=2s", "30s", "dotnet", "build", "src/MacroMind.Api"],
+                          stdout=capture, stderr=subprocess.STDOUT, check=False,
+                      )
+              except OSError:
+                  pass
+              codes = build_errors(read_tail(sys.argv[2]))
+
+          sqlstate = re.search(r"Npgsql\.PostgresException(?: \([^\r\n)]*\))?:[ \t]+([0-9A-Z]{5}):", log)
+          state = sqlstate.group(1) if sqlstate else ""
+          if build_failed or codes:
+              category = "ef-build-restore"
+          elif re.search(r"PendingModelChangesWarning|requires a primary key to be defined|"
+                         r"The migration '[^'\r\n]+' was not found", log):
+              category = "ef-migration-model"
+          elif state in {"28000", "28P01"}:
+              category = "postgres-auth"
+          elif state.startswith("08") or state == "57P03" or re.search(
+              r"Npgsql\.NpgsqlException[^\r\n]*(?:Failed to connect|Exception while performing SSL handshake)", log
+          ):
+              category = "postgres-connectivity"
+          elif state or "Failed executing DbCommand" in log:
+              category = "postgres-sql"
+          elif re.search(
+              r"OptionsValidationException|An error occurred while accessing the Microsoft.Extensions.Hosting services|"
+              r"Unable to resolve service for type|No database provider has been configured|"
+              r"The ConnectionString property has not been initialized|No DbContext named", log
+          ):
+              category = "ef-host-config-auth"
+          else:
+              category = "unclassified"
+
+          allowed = {
+              "NU1101", "NU1102", "NU1301", "NU1605", "NU1901", "NU1902", "NU1903", "NU1904",
+              "MSB4018", "MSB4236", "NETSDK1004", "NETSDK1045", "NETSDK1064",
+              "CS0006", "CS0012", "CS0234", "CS0246", "CS1513",
+              "28000", "28P01", "08001", "08006", "57P03", "23505", "42501", "42P01", "42P07",
+          }
+          print(f"::error::Standalone fixture migration failed. category={category}")
+          print("Allowlisted codes: " + (",".join(sorted((codes | {state}) & allowed)) or "none"))
+          names = (
+              "ConnectionStrings__MacroMind", "Redis__ConnectionString", "AuthRedis__ConnectionString",
+              "MM002_TEST_POSTGRES", "MM002_TEST_REDIS", "MM002_TEST_AUTH_REDIS",
+              "Auth__SigningKeyBase64", "Auth__Issuer", "Auth__Audience", "Auth__AllowedOrigins__0",
+              "DOTNET_ENVIRONMENT", "ASPNETCORE_ENVIRONMENT",
+          )
+          print("Environment variable presence: " + " ".join(
+              f"{name}={'true' if name in os.environ else 'false'}" for name in names
+          ))
+          PY
+            then
+              echo "::error::Standalone fixture migration failed. category=unclassified"
+            fi
           fi
+          # Exact-project cleanup also removes these files if the step is interrupted.
+          rm -f -- "$capture" "$build_capture" > /dev/null 2>&1 || :
+          if (( ef_exit != 0 )); then exit "$ef_exit"; fi
           echo "Checked-in migrations applied to the standalone fixture."
 
       - name: Run the full standalone suite and verify fresh TRX
