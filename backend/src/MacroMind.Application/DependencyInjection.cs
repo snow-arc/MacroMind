@@ -11,6 +11,7 @@ public static class DependencyInjection
     {
         services.AddScoped<AccountService>();
         services.AddScoped<SessionService>();
+        services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IProfileService, ProfileService>();
         services.TryAddSingleton(TimeProvider.System);
         return services;

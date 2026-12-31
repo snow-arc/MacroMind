@@ -1,11 +1,12 @@
 using MacroMind.Application.Auth;
+using MacroMind.Infrastructure.Options;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace MacroMind.Api.Auth;
+namespace MacroMind.Infrastructure.Auth;
 
-internal sealed class AccessTokens(IOptions<AuthOptions> settings)
+internal sealed class JwtAccessTokenIssuer(IOptions<AuthOptions> settings) : IAccessTokenIssuer
 {
     private readonly AuthOptions _settings = settings.Value;
     private readonly SigningCredentials _signing = new(new SymmetricSecurityKey(settings.Value.DecodeKey()),

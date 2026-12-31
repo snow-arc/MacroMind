@@ -49,5 +49,3 @@ public sealed class SessionService(IAuthSessionStore store)
     private static string Hash(string credential) =>
         Convert.ToHexString(SHA256.HashData(Encoding.ASCII.GetBytes(credential)));
 }
-
-public sealed record SessionGrant(AuthSubject Subject, string RefreshToken);

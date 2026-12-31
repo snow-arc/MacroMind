@@ -1,4 +1,3 @@
-using MacroMind.Api.Auth;
 using MacroMind.Api.Extensions;
 using MacroMind.Api.Middleware;
 using MacroMind.Application;
@@ -23,7 +22,6 @@ app.UseProfileResponseHeadersAndOriginGuard();
 app.UseExceptionHandler();
 app.UseMacroMindAuth();
 app.UseMiddleware<AuthDependencyExceptionMiddleware>();
-app.MapMacroMindAuth();
 app.MapControllers();
 app.MapProfileOptions();
 

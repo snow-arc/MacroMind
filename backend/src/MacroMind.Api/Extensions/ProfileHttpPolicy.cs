@@ -1,4 +1,5 @@
 using MacroMind.Api.Auth;
+using MacroMind.Infrastructure.Options;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.Extensions.Options;
 

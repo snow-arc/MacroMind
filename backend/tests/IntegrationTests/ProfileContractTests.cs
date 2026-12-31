@@ -1,6 +1,8 @@
 using System.Net;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.Metadata;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Routing;
@@ -112,7 +114,7 @@ public sealed class ProfileContractTests
     }
 
     [Fact]
-    public void Health_and_profile_actions_are_controller_backed_while_auth_actions_are_minimal()
+    public void Health_and_profile_actions_are_controller_backed_and_auth_has_exact_routes()
     {
         using var factory = CreateFactory();
         var endpoints = factory.Services.GetRequiredService<Microsoft.AspNetCore.Routing.EndpointDataSource>()
@@ -128,11 +130,45 @@ public sealed class ProfileContractTests
 
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/profile", "GET")));
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/profile", "PUT")));
-        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/register", "POST")));
-        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/login", "POST")));
-        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/refresh", "POST")));
-        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/logout", "POST")));
-        Assert.False(IsControllerBacked(EndpointFor(endpoints, "/api/auth/me", "GET")));
+        static string? NormalizedRoute(RouteEndpoint endpoint) =>
+            endpoint.RoutePattern.RawText?.TrimStart('/');
+
+        var authRoutes = endpoints.Where(endpoint =>
+            NormalizedRoute(endpoint)?.StartsWith("api/auth/", StringComparison.OrdinalIgnoreCase) == true)
+            .Select(endpoint => (Path: NormalizedRoute(endpoint), Method:
+                endpoint.Metadata.GetMetadata<HttpMethodMetadata>()?.HttpMethods.SingleOrDefault()))
+            .OrderBy(route => route.Path, StringComparer.Ordinal)
+            .ToArray();
+        Assert.Equal(new[]
+        {
+            ("api/auth/login", "POST"),
+            ("api/auth/logout", "POST"),
+            ("api/auth/me", "GET"),
+            ("api/auth/refresh", "POST"),
+            ("api/auth/register", "POST")
+        }.OrderBy(route => route.Item1, StringComparer.Ordinal),
+            authRoutes.Select(route => (route.Path!, route.Method!)).OrderBy(route => route.Item1, StringComparer.Ordinal));
+        Assert.All(authRoutes, route => Assert.True(IsControllerBacked(EndpointFor(endpoints, route.Path!, route.Method!))));
+        foreach (var route in authRoutes.Where(route =>
+                     route.Path is "api/auth/register" or "api/auth/login" or "api/auth/refresh"))
+            Assert.NotNull(EndpointFor(endpoints, route.Path!, route.Method!)
+                .Metadata.GetMetadata<IAllowAnonymous>());
+        foreach (var route in authRoutes.Where(route =>
+                     route.Path is "api/auth/me" or "api/auth/logout"))
+        {
+            var authorization = EndpointFor(endpoints, route.Path!, route.Method!)
+                .Metadata.GetOrderedMetadata<IAuthorizeData>();
+            Assert.Contains(authorization, data => data.Policy == "AuthSubject");
+        }
+        foreach (var route in authRoutes.Where(route =>
+                     route.Path is "api/auth/register" or "api/auth/login"))
+        {
+            var accepts = EndpointFor(endpoints, route.Path!, route.Method!)
+                .Metadata.GetMetadata<IAcceptsMetadata>();
+            Assert.NotNull(accepts);
+            Assert.Contains("application/json", accepts!.ContentTypes, StringComparer.OrdinalIgnoreCase);
+        }
+        Assert.Null(EndpointFor(endpoints, "api/auth/refresh", "POST").Metadata.GetMetadata<IAcceptsMetadata>());
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/health", "GET")));
         Assert.True(IsControllerBacked(EndpointFor(endpoints, "/api/health/ready", "GET")));
     }

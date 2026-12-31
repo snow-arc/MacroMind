@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.AddScoped<IUserAccounts, PostgresUserAccounts>();
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
         services.AddSingleton<IAuthSessionStore, RedisAuthSessions>();
+        services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
         services.AddScoped<IProfileRevisions, PostgresProfileRevisions>();
 
         return services;

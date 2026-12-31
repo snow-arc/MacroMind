@@ -1,6 +1,6 @@
-namespace MacroMind.Api.Auth;
+namespace MacroMind.Infrastructure.Options;
 
-internal sealed class AuthOptions
+public sealed class AuthOptions
 {
     public string? SigningKeyBase64 { get; set; }
     public string? Issuer { get; set; }

@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 using System.Net.Sockets;
 using System.Collections.Concurrent;
@@ -104,6 +106,144 @@ public sealed class AuthContractTests
     }
 
     [Fact]
+    public async Task Refresh_malformed_payloads_are_empty_401_responses()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+        var malformed = new[]
+        {
+            new StringContent("{}", Encoding.UTF8, "application/json"),
+            new StringContent("{\"refreshToken\":42}", Encoding.UTF8, "application/json"),
+            new StringContent("{", Encoding.UTF8, "application/json"),
+            new StringContent(new string('x', 4097), Encoding.UTF8, "application/json"),
+            new StringContent("{}", Encoding.UTF8, "text/plain")
+        };
+
+        foreach (var content in malformed)
+        {
+            using (content)
+            using (var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/refresh") { Content = content })
+            {
+                request.Headers.Accept.ParseAdd("text/plain");
+                using var response = await client.SendAsync(request);
+                Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+                Assert.Equal(string.Empty, await response.Content.ReadAsStringAsync());
+                AssertNoStore(response);
+            }
+        }
+
+        using var absentBody = await client.PostAsync("/api/auth/refresh", content: null);
+        Assert.Equal(HttpStatusCode.Unauthorized, absentBody.StatusCode);
+        Assert.Equal(string.Empty, await absentBody.Content.ReadAsStringAsync());
+        AssertNoStore(absentBody);
+    }
+
+    [Fact]
+    public async Task Register_and_login_wrong_media_type_are_manual_empty_415_responses()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+        foreach (var path in new[] { "/api/auth/register", "/api/auth/login" })
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, path)
+            {
+                Content = new StringContent("{}", Encoding.UTF8, "text/plain")
+            };
+            request.Headers.Accept.ParseAdd("text/plain");
+            using var response = await client.SendAsync(request);
+            Assert.Equal(HttpStatusCode.UnsupportedMediaType, response.StatusCode);
+            Assert.Equal(string.Empty, await response.Content.ReadAsStringAsync());
+            AssertNoStore(response);
+
+            using var absentBody = await client.PostAsync(path, content: null);
+            Assert.Equal(HttpStatusCode.UnsupportedMediaType, absentBody.StatusCode);
+            Assert.Equal(string.Empty, await absentBody.Content.ReadAsStringAsync());
+            AssertNoStore(absentBody);
+        }
+    }
+
+    [Fact]
+    public async Task Login_json_size_limit_distinguishes_exact_cap_from_over_cap()
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+        var exactLimitJson = "{}" + new string(' ', 4094);
+        var overLimitJson = "{}" + new string(' ', 4095);
+        Assert.Equal(4096, Encoding.UTF8.GetByteCount(exactLimitJson));
+        Assert.Equal(4097, Encoding.UTF8.GetByteCount(overLimitJson));
+        using var atLimitRequest = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+        {
+            Content = new StringContent(exactLimitJson, Encoding.UTF8, "application/json")
+        };
+        atLimitRequest.Headers.Accept.ParseAdd("text/plain");
+        using var atLimit = await client.SendAsync(atLimitRequest);
+        Assert.Equal(HttpStatusCode.Unauthorized, atLimit.StatusCode);
+        Assert.Equal(string.Empty, await atLimit.Content.ReadAsStringAsync());
+        AssertNoStore(atLimit);
+
+        using var overLimitRequest = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+        {
+            Content = new StringContent(overLimitJson, Encoding.UTF8, "application/json")
+        };
+        overLimitRequest.Headers.Accept.ParseAdd("text/plain");
+        using var overLimit = await client.SendAsync(overLimitRequest);
+        Assert.Equal(HttpStatusCode.BadRequest, overLimit.StatusCode);
+        Assert.Equal(string.Empty, await overLimit.Content.ReadAsStringAsync());
+        AssertNoStore(overLimit);
+    }
+
+    [Fact]
+    public async Task Refresh_json_size_limit_distinguishes_dependency_error_from_over_cap_rejection()
+    {
+        using var factory = CreateFactory(disableAuthRedis: true);
+        using var client = factory.CreateClient();
+        var syntheticCredential = $"{Guid.NewGuid():N}.{Guid.NewGuid():N}.{new string('a', 64)}";
+        var json = JsonSerializer.Serialize(new { refreshToken = syntheticCredential });
+        Assert.True(Encoding.UTF8.GetByteCount(json) < 4096);
+        Assert.Equal(4096, Encoding.UTF8.GetByteCount(json + new string(' ', 4096 - json.Length)));
+        Assert.Equal(4097, Encoding.UTF8.GetByteCount(json + new string(' ', 4097 - json.Length)));
+
+        using var atLimit = await client.PostAsync("/api/auth/refresh",
+            new StringContent(json + new string(' ', 4096 - json.Length), Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, atLimit.StatusCode);
+        AssertNoStore(atLimit);
+        Assert.Equal("application/problem+json", atLimit.Content.Headers.ContentType?.MediaType);
+        var problemBody = await atLimit.Content.ReadAsStringAsync();
+        Assert.DoesNotContain("exception", problemBody, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("redis", problemBody, StringComparison.OrdinalIgnoreCase);
+
+        using var overLimit = await client.PostAsync("/api/auth/refresh",
+            new StringContent(json + new string(' ', 4097 - json.Length), Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.Unauthorized, overLimit.StatusCode);
+        Assert.Equal(string.Empty, await overLimit.Content.ReadAsStringAsync());
+        AssertNoStore(overLimit);
+    }
+
+    [Theory]
+    [InlineData("/api/auth/register", 3, HttpStatusCode.BadRequest)]
+    [InlineData("/api/auth/login", 5, HttpStatusCode.BadRequest)]
+    [InlineData("/api/auth/refresh", 12, HttpStatusCode.Unauthorized)]
+    public async Task Invalid_json_consumes_each_auth_route_fixed_window_budget(
+        string path, int permitLimit, HttpStatusCode malformedStatus)
+    {
+        using var factory = CreateFactory();
+        using var client = factory.CreateClient();
+
+        for (var requestNumber = 0; requestNumber < permitLimit; requestNumber++)
+        {
+            using var malformed = await client.PostAsync(path,
+                new StringContent("{", Encoding.UTF8, "application/json"));
+            Assert.Equal(malformedStatus, malformed.StatusCode);
+            AssertNoStore(malformed);
+        }
+
+        using var limited = await client.PostAsync(path,
+            new StringContent("{", Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, limited.StatusCode);
+        AssertNoStore(limited);
+    }
+
+    [Fact]
     public async Task General_redis_is_not_used_as_auth_session_store_when_dedicated_auth_redis_is_missing()
     {
         using var peer = new TcpListener(IPAddress.Loopback, 0);
@@ -177,6 +317,12 @@ public sealed class AuthContractTests
             registrationJson.RootElement.EnumerateObject().Select(x => x.Name).OrderBy(name => name, StringComparer.Ordinal).ToArray());
         Assert.DoesNotContain("Synthetic-password-938!", registrationJson.RootElement.ToString(), StringComparison.Ordinal);
 
+        var secondEmail = $"second-{suffix}@example.test";
+        using var secondRegistration = await client.PostAsJsonAsync("/api/auth/register",
+            new { name = "Second Synthetic User", email = secondEmail, password = "Synthetic-password-938!" });
+        Assert.Equal(HttpStatusCode.Created, secondRegistration.StatusCode);
+        AssertNoStore(secondRegistration);
+
         using var duplicate = await client.PostAsJsonAsync("/api/auth/register", new { name = "Other", email = $" {email.ToUpperInvariant()} ", password = "Synthetic-password-938!" });
         Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);
         var duplicateBody = await duplicate.Content.ReadAsStringAsync();
@@ -206,6 +352,13 @@ public sealed class AuthContractTests
         Assert.False(login.Headers.Contains("Set-Cookie"));
         AssertJwtLifetimeAndAudience(access);
 
+        using var secondLogin = await client.PostAsJsonAsync("/api/auth/login",
+            new { email = secondEmail, password = "Synthetic-password-938!" });
+        Assert.Equal(HttpStatusCode.OK, secondLogin.StatusCode);
+        AssertNoStore(secondLogin);
+        using var secondTokens = JsonDocument.Parse(await secondLogin.Content.ReadAsStringAsync());
+        var secondAccess = secondTokens.RootElement.GetProperty("accessToken").GetString()!;
+
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access);
         using var me = await client.GetAsync("/api/auth/me");
         Assert.Equal(HttpStatusCode.OK, me.StatusCode);
@@ -215,10 +368,53 @@ public sealed class AuthContractTests
             identity.RootElement.EnumerateObject().Select(x => x.Name).OrderBy(name => name, StringComparer.Ordinal).ToArray());
         Assert.DoesNotContain("password", identity.RootElement.ToString(), StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("token", identity.RootElement.ToString(), StringComparison.OrdinalIgnoreCase);
+
+        var invalidAccessTokens = new[]
+        {
+            CreateSyntheticAccessToken(access, signingKey: Convert.ToBase64String(Enumerable.Repeat((byte)0x5a, 32).ToArray())),
+            CreateSyntheticAccessToken(access, issuer: "wrong-issuer"),
+            CreateSyntheticAccessToken(access, audience: "wrong-audience"),
+            CreateSyntheticAccessToken(access, expires: DateTime.UtcNow.AddMinutes(-10))
+        };
+        var syntheticPositiveControl = CreateSyntheticAccessToken(access);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", syntheticPositiveControl);
+        using (var acceptedSynthetic = await client.GetAsync("/api/auth/me"))
+        {
+            Assert.Equal(HttpStatusCode.OK, acceptedSynthetic.StatusCode);
+            AssertNoStore(acceptedSynthetic);
+        }
+
+        foreach (var invalidAccessToken in invalidAccessTokens)
+        {
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", invalidAccessToken);
+            using var rejected = await client.GetAsync("/api/auth/me");
+            Assert.Equal(HttpStatusCode.Unauthorized, rejected.StatusCode);
+            AssertNoStore(rejected);
+        }
+
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access);
+        using var stillValid = await client.GetAsync("/api/auth/me");
+        Assert.Equal(HttpStatusCode.OK, stillValid.StatusCode);
+        AssertNoStore(stillValid);
+
+        var mismatchedSubjectToken = CreateSyntheticAccessToken(access, subject: GetTokenClaim(secondAccess, "sub"));
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", mismatchedSubjectToken);
+        using (var mismatchedSubject = await client.GetAsync("/api/auth/me"))
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, mismatchedSubject.StatusCode);
+            AssertNoStore(mismatchedSubject);
+        }
+
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access);
         using var logout = await client.PostAsync("/api/auth/logout", null);
         Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
+        AssertNoStore(logout);
         using var revoked = await client.GetAsync("/api/auth/me");
         Assert.Equal(HttpStatusCode.Unauthorized, revoked.StatusCode);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", secondAccess);
+        using var secondStillValid = await client.GetAsync("/api/auth/me");
+        Assert.Equal(HttpStatusCode.OK, secondStillValid.StatusCode);
+        AssertNoStore(secondStillValid);
         client.DefaultRequestHeaders.Authorization = null;
 
         using var rotate = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
@@ -290,7 +486,8 @@ public sealed class AuthContractTests
     private static WebApplicationFactory<Program> CreateFactory(
         bool requireDependencies = false,
         ILoggerProvider? loggerProvider = null,
-        bool verbosePostgresErrors = false)
+        bool verbosePostgresErrors = false,
+        bool disableAuthRedis = false)
     {
         var database = Environment.GetEnvironmentVariable("MM002_TEST_POSTGRES");
         var redis = Environment.GetEnvironmentVariable("MM002_TEST_REDIS");
@@ -322,7 +519,7 @@ public sealed class AuthContractTests
                 ["Auth:AllowedOrigins:0"] = Origin,
                 ["ConnectionStrings:MacroMind"] = databaseForTest,
                 ["Redis:ConnectionString"] = redis,
-                ["AuthRedis:ConnectionString"] = authRedis
+                ["AuthRedis:ConnectionString"] = disableAuthRedis ? null : authRedis
             }));
         });
     }
@@ -366,6 +563,46 @@ public sealed class AuthContractTests
         Assert.Equal(900, root.GetProperty("exp").GetInt64() - root.GetProperty("iat").GetInt64());
         Assert.True(root.TryGetProperty("sub", out _));
         Assert.True(root.TryGetProperty("sid", out _));
+    }
+
+    private static string CreateSyntheticAccessToken(
+        string positiveControlToken,
+        string? signingKey = null,
+        string? issuer = null,
+        string? audience = null,
+        DateTime? expires = null,
+        string? subject = null)
+    {
+        var segments = positiveControlToken.Split('.');
+        using var payload = JsonDocument.Parse(DecodeBase64Url(segments[1]));
+        var claims = new Dictionary<string, object>
+        {
+            ["sub"] = subject ?? payload.RootElement.GetProperty("sub").GetString()!,
+            ["sid"] = payload.RootElement.GetProperty("sid").GetString()!,
+            ["jti"] = Guid.NewGuid().ToString("N")
+        };
+        var key = Convert.FromBase64String(signingKey ?? SigningKey);
+        var issuedAt = expires is { } requestedExpiry && requestedExpiry <= DateTime.UtcNow
+            ? requestedExpiry.AddMinutes(-20)
+            : DateTime.UtcNow;
+        return new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
+        {
+            Issuer = issuer ?? "macromind-tests",
+            Audience = audience ?? "macromind-tests",
+            IssuedAt = issuedAt,
+            NotBefore = issuedAt,
+            Expires = expires ?? issuedAt.AddMinutes(15),
+            Claims = claims,
+            SigningCredentials = new SigningCredentials(
+                new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256)
+        });
+    }
+
+    private static string GetTokenClaim(string token, string claim)
+    {
+        var segments = token.Split('.');
+        using var payload = JsonDocument.Parse(DecodeBase64Url(segments[1]));
+        return payload.RootElement.GetProperty(claim).GetString()!;
     }
 
     private static byte[] DecodeBase64Url(string value)

@@ -99,6 +99,57 @@ public class PublicEndpointsTests
     }
 
     [Fact]
+    public async Task OpenApi_auth_operations_preserve_baseline_contract_metadata()
+    {
+        using var factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.UseEnvironment("Development");
+                AddSyntheticAuthConfiguration(builder);
+            });
+        using var client = factory.CreateClient();
+        using var response = await client.GetAsync("/openapi/v1.json");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var paths = document.RootElement.GetProperty("paths");
+
+        var authRoutes = paths.EnumerateObject()
+            .Where(path => path.Name.StartsWith("/api/auth/", StringComparison.Ordinal))
+            .SelectMany(path => path.Value.EnumerateObject()
+                .Select(operation => (Path: path.Name, Method: operation.Name)))
+            .OrderBy(route => route.Path, StringComparer.Ordinal)
+            .ThenBy(route => route.Method, StringComparer.Ordinal)
+            .ToArray();
+        Assert.Equal(new[]
+        {
+            ("/api/auth/login", "post"),
+            ("/api/auth/logout", "post"),
+            ("/api/auth/me", "get"),
+            ("/api/auth/refresh", "post"),
+            ("/api/auth/register", "post")
+        }.OrderBy(route => route.Item1, StringComparer.Ordinal)
+            .ThenBy(route => route.Item2, StringComparer.Ordinal),
+            authRoutes);
+
+        var registerOperation = paths.GetProperty("/api/auth/register").GetProperty("post");
+        var loginOperation = paths.GetProperty("/api/auth/login").GetProperty("post");
+        var refreshOperation = paths.GetProperty("/api/auth/refresh").GetProperty("post");
+        var logoutOperation = paths.GetProperty("/api/auth/logout").GetProperty("post");
+        var meOperation = paths.GetProperty("/api/auth/me").GetProperty("get");
+
+        AssertResponseSchema(document.RootElement, registerOperation, "201", ("id", "string", false), ("name", "string", false), ("email", "string", false));
+        AssertResponseSchema(document.RootElement, loginOperation, "200", ("accessToken", "string", false), ("refreshToken", "string", false));
+        AssertResponseSchema(document.RootElement, refreshOperation, "200", ("accessToken", "string", false), ("refreshToken", "string", false));
+        AssertResponseSchema(document.RootElement, meOperation, "200", ("id", "string", false), ("name", "string", false), ("email", "string", false));
+        Assert.True(logoutOperation.GetProperty("responses").TryGetProperty("204", out _));
+
+        AssertRequestSchema(document.RootElement, registerOperation, ("name", "string", true), ("email", "string", true), ("password", "string", true));
+        AssertRequestSchema(document.RootElement, loginOperation, ("email", "string", true), ("password", "string", true));
+        Assert.False(refreshOperation.TryGetProperty("requestBody", out _));
+        Assert.Contains("Send JSON", refreshOperation.GetProperty("description").GetString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Development_exposes_swagger_ui_and_openapi_json()
     {
         using var factory = new WebApplicationFactory<Program>()
@@ -173,6 +224,71 @@ public class PublicEndpointsTests
 
         Assert.True(schema.GetProperty("properties").TryGetProperty("status", out var status));
         Assert.Equal("string", status.GetProperty("type").GetString());
+    }
+
+    private static void AssertResponseSchema(
+        JsonElement document,
+        JsonElement operation,
+        string statusCode,
+        params (string Name, string Type, bool Nullable)[] properties)
+    {
+        var response = operation.GetProperty("responses").GetProperty(statusCode);
+        var content = response.GetProperty("content");
+        Assert.True(content.TryGetProperty("application/json", out var json), $"Response {statusCode} must document application/json.");
+        AssertSchemaProperties(document, json.GetProperty("schema"), properties);
+    }
+
+    private static void AssertRequestSchema(
+        JsonElement document,
+        JsonElement operation,
+        params (string Name, string Type, bool Nullable)[] properties)
+    {
+        var content = operation.GetProperty("requestBody").GetProperty("content");
+        Assert.True(content.TryGetProperty("application/json", out var json), "Auth request must document application/json.");
+        AssertSchemaProperties(document, json.GetProperty("schema"), properties);
+    }
+
+    private static void AssertSchemaProperties(
+        JsonElement document,
+        JsonElement schema,
+        (string Name, string Type, bool Nullable)[] properties)
+    {
+        while (schema.TryGetProperty("$ref", out var reference))
+        {
+            const string prefix = "#/components/schemas/";
+            var pointer = reference.GetString();
+            Assert.StartsWith(prefix, pointer, StringComparison.Ordinal);
+            var name = pointer![prefix.Length..].Replace("~1", "/", StringComparison.Ordinal)
+                .Replace("~0", "~", StringComparison.Ordinal);
+            schema = document.GetProperty("components").GetProperty("schemas").GetProperty(name);
+        }
+
+        var documentedProperties = schema.GetProperty("properties");
+        Assert.Equal(properties.Select(property => property.Name).OrderBy(name => name, StringComparer.Ordinal),
+            documentedProperties.EnumerateObject().Select(property => property.Name).OrderBy(name => name, StringComparer.Ordinal));
+        foreach (var (name, type, nullable) in properties)
+        {
+            var propertySchema = documentedProperties.GetProperty(name);
+            var declaredType = propertySchema.GetProperty("type");
+            bool actualNullable;
+            if (declaredType.ValueKind == JsonValueKind.String)
+            {
+                Assert.Equal(type, declaredType.GetString());
+                actualNullable = propertySchema.TryGetProperty("nullable", out var nullableValue) &&
+                    nullableValue.ValueKind == JsonValueKind.True;
+            }
+            else
+            {
+                Assert.Equal(JsonValueKind.Array, declaredType.ValueKind);
+                var types = declaredType.EnumerateArray().Select(item => item.GetString()).ToArray();
+                Assert.Equal((nullable ? new[] { type, "null" } : new[] { type })
+                    .OrderBy(value => value, StringComparer.Ordinal),
+                    types.OrderBy(value => value, StringComparer.Ordinal));
+                actualNullable = types.Contains("null", StringComparer.Ordinal);
+            }
+
+            Assert.Equal(nullable, actualNullable);
+        }
     }
 
     [Fact]
