@@ -1,15 +1,17 @@
 from threading import Lock
 
+from macromind_ai.infer.look import NOT_FOOD
 from macromind_ai.nutrition.answer_input import read_answers
 from macromind_ai.nutrition.answers import adjust
-from macromind_ai.nutrition.named import (count_pieces, read_named,
-                                          share_answers)
+from macromind_ai.nutrition.named import (count_pieces, guess_people,
+                                          read_named, share_answers)
 from macromind_ai.nutrition.questions import meal_questions, questions
 from macromind_ai.nutrition.total import add_up
 from pending import Pending
-from reader import NOT_FOOD, Reader
+from reader import Reader
 
 KEPT = 1024
+WHOLE = ("people", "eaten")
 
 
 class Plates:
@@ -21,13 +23,14 @@ class Plates:
 
     def predict(self, image_bytes, raw, told=None):
         answers = read_answers(raw, self.spec)
-        named = read_named(told, self.reader.model["classes"],
+        named = read_named(told, self.reader.eyes["model"]["classes"],
                            self.spec["limits"]["pieces"])
         with self.turn:
             foods = self.reader.look(image_bytes, named)
         for food in foods:
             food["crop"].thumbnail((KEPT, KEPT))
-        item = {"foods": foods, "people": answers.pop("people", None)}
+        item = dict({key: answers.pop(key, None) for key in WHOLE},
+                    foods=foods)
         share_answers(foods, named, answers)
         return dict(self.reply(item), token=self.pending.keep(item))
 
@@ -41,29 +44,33 @@ class Plates:
                     change["label"])["label"]
                 self.reader.weigh(food)
                 food["gone"] = food["label"] == NOT_FOOD
-            item["people"] = answers.pop("people", None)
+            item.update({key: answers.pop(key, None) for key in WHOLE})
             food["answers"] = answers
             return dict(self.reply(item), token=token)
 
     def reply(self, item):
-        foods = [self.show(place, food, item["people"])
-                 for place, food in enumerate(item["foods"])
-                 if not food.get("gone")]
+        kept = [(place, food) for place, food in enumerate(item["foods"])
+                if not food.get("gone")]
+        foods = [self.show(*one, item["people"]) for one in kept]
+        guess = None if item["people"] else guess_people(
+            [food for _, food in kept], self.spec)
         return {"foods": foods, "people": item["people"],
+                "eaten": item["eaten"], "family": guess is not None,
                 "total": add_up([f["estimate"] for f in foods],
-                                item["people"] or 1),
-                "questions": meal_questions(self.spec) if foods else []}
+                                item["people"] or 1, item["eaten"] or 1),
+                "questions": meal_questions(self.spec, guess)
+                if foods else []}
 
     def show(self, place, food, people):
         answers = dict(food["answers"], **(
             {"people": people} if people else {}))
-        estimate, used = adjust(food["photo"], food["dish"], answers,
-                                self.spec)
+        dish = food["dish"]
+        estimate, used = adjust(food["photo"], dish, answers, self.spec)
+        pieces = count_pieces(estimate["grams"], dish, answers.get("pieces"))
         return {"id": place, "box": food["box"], "label": food["label"],
                 "name": self.reader.naming.show(food["label"]),
                 "confident": food["sure"], "known": food["known"],
                 "predictions": food["top"],
-                "estimate": dict(estimate, pieces=count_pieces(
-                    estimate["grams"], food["dish"])),
+                "estimate": dict(estimate, pieces=pieces),
                 "used_answers": used,
-                "questions": questions(food["dish"], self.spec)}
+                "questions": questions(dish, self.spec, pieces)}

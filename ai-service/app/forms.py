@@ -2,7 +2,7 @@ from fastapi import HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 NAME = r"^[\w\s-]*\w[\w\s-]*$"
-ANSWERS = ("size", "pieces", "cups", "oil", "people")
+ANSWERS = ("size", "pieces", "cups", "oil", "people", "grams", "eaten")
 
 
 class Answers(BaseModel):
@@ -15,6 +15,10 @@ class Answers(BaseModel):
     oil: str | None = Field(None, description="low, normal or high")
     people: str | None = Field(None, description="1 to 20: how many share "
                                "the plate")
+    grams: str | None = Field(None, description="weight of the food when "
+                              "the user knows it")
+    eaten: str | None = Field(None, description="how much one person ate: "
+                              "0.5 is half of the share, 2 is two plates")
 
     def raw(self):
         return {name: getattr(self, name) for name in ANSWERS}

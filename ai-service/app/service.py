@@ -6,7 +6,7 @@ from macromind_ai.assistant.talk import Assistant
 from macromind_ai.data.world import load_world
 from macromind_ai.feedback.store import read_log, store_answer
 from macromind_ai.train.export import save_model
-from macromind_ai.train.head import fit_head
+from macromind_ai.train.eyes import fit_head
 from plates import Plates
 
 
@@ -41,9 +41,11 @@ class Service:
         return self.stats()
 
     def stats(self):
-        rows, model = read_log(self.cfg), self.reader.model
-        hits = sum(1 for row in rows if row["predicted"] == row["label"])
-        return dict(self.reader.meals.stats(), photos=len(rows),
-                    correct=hits, new=len(rows) - model["feedback_count"],
+        model = self.reader.eyes["model"]
+        rows = read_log(self.cfg)[model["feedback_count"]:]
+        hits = sum(row["predicted"] == row["label"] for row in rows)
+        enough = len(rows) >= self.cfg["app"]["judged"]
+        return dict(self.reader.meals.stats(), new=len(rows), correct=hits,
+                    score=round(100 * hits / len(rows)) if enough else None,
                     classes=[self.reader.naming.show(c)
                              for c in model["classes"]])

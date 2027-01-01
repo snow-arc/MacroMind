@@ -1,15 +1,16 @@
 import { byId, postJson } from "./api.js";
 import { ideaCard } from "./ideas.js";
 import { button, el } from "./dom.js";
-import { renameFrom } from "./edits.js";
+import { applyChanges } from "./edits.js";
 import { guard } from "./guard.js";
-import { meal } from "./state.js";
+import { chosenFood, meal } from "./state.js";
 
 const HELLO = {
   text: "أهلاً! قبل الصورة، شو الأكلة؟ الجواب اختياري، وبيخلّي الرقم أدق.",
   choices: ["بدي أصوّر أكلي", "اقترحلي أكلة", "كم سعرة بالمقلوبة؟"],
   cards: [],
 };
+const FAMILY = [1, 2, 4, 6];
 let state = null;
 let waiting = false;
 
@@ -34,8 +35,10 @@ function seenPhoto() {
     return null;
   }
   const { kcal, protein, carbs, fat } = data.total.per_person;
-  const foods = data.foods.map((food) => food.label).slice(0, 8);
-  return { foods, kcal, protein, carbs, fat };
+  const first = chosenFood()?.label ?? data.foods[0].label;
+  const foods = new Set([first, ...data.foods.map((food) => food.label)]);
+  const guess = data.family ? data.questions[0].start : null;
+  return { foods: [...foods].slice(0, 8), kcal, protein, carbs, fat, guess };
 }
 
 async function send(text) {
@@ -51,12 +54,22 @@ async function send(text) {
     state = reply.state;
     meal.told = reply.photo || {};
     show(reply);
-    if (reply.change) {
-      await renameFrom(reply.change);
+    if (await applyChanges(reply.changes)) {
+      bubble("helper", `صارت تقريباً ${perPerson(meal.data)}.`);
     }
   } finally {
     waiting = false;
   }
+}
+
+function perPerson(data) {
+  const whom = Number(data.people) > 1 || data.eaten ? " للشخص" : "";
+  return `${Math.round(data.total.per_person.kcal)} سعرة${whom}`;
+}
+
+function forPeople(count) {
+  const few = { 1: "لشخص واحد", 2: "لشخصين" };
+  return few[count] || `لـ${count} ${count > 10 ? "شخصاً" : "أشخاص"}`;
 }
 
 export function greetPhoto(data) {
@@ -65,14 +78,14 @@ export function greetPhoto(data) {
   }
   const sure = data.foods.filter((food) => food.confident)
     .map((food) => food.name).join(" و");
-  const whom = Number(data.people) > 1 ? " للشخص" : "";
-  const kcal = Math.round(data.total.per_person.kcal);
-  show({
-    text: `وصلت الصورة${sure ? `: ${sure}` : ""}. تقريباً ${kcal} سعرة${whom}.`
-      + " إذا في إشي غلط احكيلي وبعدّله.",
-    choices: ["كم بروتين فيها؟", "شو أتعشى؟"],
-    cards: [],
-  });
+  const text = `وصلت الصورة${sure ? `: ${sure}` : ""}.`
+    + ` تقريباً ${perPerson(data)}. `;
+  const guess = data.questions[0]?.start;
+  show(data.family
+    ? { text: `${text}شكلها ${forPeople(guess)}. صح؟`,
+      choices: [...new Set([guess, ...FAMILY])].map(forPeople), cards: [] }
+    : { text: `${text}إذا في إشي غلط احكيلي وبعدّله.`,
+      choices: ["كم بروتين فيها؟", "شو أتعشى؟"], cards: [] });
 }
 
 export function openChat() {

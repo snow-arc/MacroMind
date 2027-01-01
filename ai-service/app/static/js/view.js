@@ -1,11 +1,10 @@
 import { byId } from "./api.js";
 
 export function showStats(stats) {
-  const pct = stats.photos
-    ? Math.round((100 * stats.correct) / stats.photos)
-    : 0;
-  byId("score-value").textContent = `${pct}%`;
-  byId("score").title = `أصاب في ${stats.correct} من ${stats.photos} صورة`;
+  byId("score").hidden = stats.score === null;
+  byId("score-value").textContent = `${stats.score}%`;
+  byId("score").title = `أصاب في ${stats.correct} من ${stats.new} صورة`
+    + " منذ آخر تعلّم";
   byId("new-count").textContent = (stats.new || 0) +
     (stats.new_weights || 0);
   const list = byId("classes");

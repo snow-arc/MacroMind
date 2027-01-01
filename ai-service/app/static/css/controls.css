@@ -134,6 +134,16 @@
   font-size: 18px;
 }
 
+.counter .guess {
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px dashed var(--green);
+  border-radius: 12px;
+  background: none;
+  color: var(--green);
+  font-size: 18px;
+}
+
 .step {
   width: 42px;
   height: 42px;

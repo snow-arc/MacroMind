@@ -49,7 +49,8 @@ class Review:
         path = os.path.join(self.spec["queue"], row["file"])
         with open(path, "rb") as fh:
             crop = open_image(fh.read())
-        feature = embed_crop(self.reader.bundle, crop, self.service.cfg)[0]
+        feature = embed_crop(self.reader.eyes["bundle"], crop,
+                             self.service.cfg)[0]
         store_answer(self.service.cfg, crop, feature, {
             "label": row["label"], "predicted": row["predicted"],
             "confidence": row["confidence"]})

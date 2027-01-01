@@ -3,6 +3,7 @@ export const meal = {
   data: null,
   chosen: null,
   people: "",
+  eaten: "",
   role: "admin",
   told: {},
   running: 0,
@@ -14,6 +15,7 @@ export function startMeal(data) {
   meal.token = data.token;
   meal.data = data;
   meal.people = "";
+  meal.eaten = "";
   meal.running = 0;
   meal.chosen = data.foods.length ? data.foods[0].id : null;
   meal.first = new Map(data.foods.map((food) => [food.id, food]));

@@ -27,7 +27,7 @@ function drawChosen(data) {
 function drawParts(data) {
   drawMarks(data.foods, meal.chosen, handlers.choose);
   drawTotal(data);
-  drawPeople(data.questions, meal.people, handlers.people);
+  drawPeople(data, meal.people, handlers.people);
   drawChips(data.foods, meal.chosen, handlers.choose);
   drawChosen(data);
   byId("known").hidden = meal.role !== "admin";

@@ -9,8 +9,8 @@ function body(id) {
   const { label, answers } = meal.memory.get(id);
   return {
     token: meal.token, food: id, label,
-    size: "", pieces: "", cups: "", oil: "",
-    ...answers, people: meal.people,
+    size: "", pieces: "", cups: "", oil: "", grams: "",
+    ...answers, people: meal.people, eaten: meal.eaten,
   };
 }
 

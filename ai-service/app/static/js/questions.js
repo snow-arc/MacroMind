@@ -10,17 +10,19 @@ function pick(asked, choice, value, onChange) {
 }
 
 function nextValue(asked, value, way) {
-  if (!value) {
+  if (!value && !asked.start) {
     return 1;
   }
-  const moved = Number(value) + way * asked.step;
-  return Math.min(asked.max, Math.max(asked.min, moved));
+  const from = Number(value || asked.start);
+  const step = from < 3 ? asked.step : Math.max(1, asked.step);
+  return Math.min(asked.max, Math.max(asked.min, from + way * step));
 }
 
 function step(asked, value, way, onChange) {
+  const now = value || asked.start || "";
   const off = way < 0
-    ? !value || Number(value) <= asked.min
-    : Number(value) >= asked.max;
+    ? !now || Number(now) <= asked.min
+    : Number(now) >= asked.max;
   const node = button("step", `${asked.field}${way}`, () => {
     if (!off) {
       onChange(String(nextValue(asked, value, way)));
@@ -32,13 +34,23 @@ function step(asked, value, way, onChange) {
   return node;
 }
 
+function shown(asked, value, onChange) {
+  if (value || !asked.start) {
+    return el("b", "", value || "؟");
+  }
+  const node = button("guess", `${asked.field}=`,
+    () => onChange(String(asked.start)), `${asked.start}؟`);
+  node.setAttribute("aria-label", `نعم، ${asked.start}`);
+  return node;
+}
+
 function control(asked, value, onChange) {
   if (asked.choices) {
     return el("div", "picks", ...asked.choices.map(
       (choice) => pick(asked, choice, value, onChange)));
   }
   return el("div", "counter", step(asked, value, -1, onChange),
-    el("b", "", value || "؟"), step(asked, value, 1, onChange));
+    shown(asked, value, onChange), step(asked, value, 1, onChange));
 }
 
 export function question(asked, value, onChange) {

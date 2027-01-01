@@ -22,7 +22,8 @@ class Portion(Estimate):
 
 
 class Total(Estimate):
-    per_person: Values
+    per_person: Values = Field(description="what one person ate: the total "
+                               "divided by people, times eaten")
 
 
 class Per100(BaseModel):
@@ -57,6 +58,8 @@ class Question(BaseModel):
     min: float | None = None
     max: float | None = None
     step: float | None = None
+    start: float | None = Field(None, description="what the service thinks: "
+                                "show it as a guess and step from it")
 
 
 class Food(BaseModel):
@@ -78,6 +81,9 @@ class Meal(BaseModel):
     token: str = Field(description="names this photo in /estimate")
     foods: list[Food]
     people: int | None
+    eaten: float | None
+    family: bool = Field(description="true: looks like more than one person "
+                         "eats from it, ask for people first")
     total: Total | None = Field(description="null when no food was found")
     questions: list[Question]
 
@@ -94,8 +100,11 @@ class Card(Values):
 
 
 class Change(BaseModel):
-    old: str = Field(description="label of the food to rename")
-    label: str = Field(description="its right label, for /estimate")
+    old: str = Field(description="label of the food in the photo")
+    label: str = Field(description="its right label, the same when only the "
+                       "amount changed")
+    answers: dict[str, str] = Field(description="fields of /estimate: people, "
+                                    "eaten, size, pieces, cups, oil, grams")
 
 
 class Talk(BaseModel):
@@ -109,8 +118,8 @@ class Talk(BaseModel):
                                   "photo to /predict")
     goal_kcal: int | None = Field(None, description="calories a day, when "
                                   "the user asked how much to eat")
-    change: Change | None = Field(None, description="the user corrected the "
-                                  "name of the food")
+    changes: list[Change] = Field([], description="what the user corrected "
+                                  "in the photo: send each one to /estimate")
     state: Memory = Field(description="send it back with the next text")
 
 

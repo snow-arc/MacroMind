@@ -48,6 +48,11 @@
   margin: 0;
 }
 
+.people.wanted {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
 .foods {
   display: flex;
   flex-wrap: wrap;

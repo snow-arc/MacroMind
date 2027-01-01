@@ -64,10 +64,28 @@ export async function rename(label, shown) {
   }
 }
 
-export async function renameFrom({ old, label }) {
-  const food = meal.data?.foods.find((one) => one.label === old);
-  if (food) {
-    meal.chosen = food.id;
+async function change(food, { old, label, answers }) {
+  const { people, eaten, ...amounts } = answers;
+  meal.chosen = food.id;
+  if (label !== old) {
     await rename(label, "");
   }
+  Object.assign(meal.memory.get(food.id).answers, amounts);
+  meal.people = people || meal.people;
+  meal.eaten = eaten || meal.eaten;
+  if (Object.keys(answers).length) {
+    await estimate(food.id);
+  }
+}
+
+export async function applyChanges(changes) {
+  let done = false;
+  for (const one of changes) {
+    const food = meal.data?.foods.find((seen) => seen.label === one.old);
+    if (food) {
+      await change(food, one);
+      done = true;
+    }
+  }
+  return done;
 }

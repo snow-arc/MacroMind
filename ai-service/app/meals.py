@@ -1,7 +1,8 @@
 import torch
 
 from macromind_ai.feedback.calibration import read_weights, store_weight
-from macromind_ai.meal.estimate import (dish_trust, lean_on_table,
+from macromind_ai.meal.estimate import (by_pieces, dish_trust,
+                                        is_counted, lean_on_table,
                                         read_photo)
 from macromind_ai.meal.model import load_meal
 from macromind_ai.meal.train import train_meal
@@ -13,10 +14,13 @@ class Meals:
         self.device = device
         self.model = load_meal(cfg["meal"]["model"], device)
 
-    def look(self, food, near, per100):
+    def look(self, food, near, about):
+        dish, per100 = about
         views = [torch.tensor(food[v], device=self.device)
                  for v in ("view", "full")]
         photo = read_photo(self.model, views, food["share"])
+        if is_counted(self.model, dish, food["label"]):
+            photo = by_pieces(photo, dish["unit"]["grams"])
         trust = dish_trust(near, self.cfg["meal"]["known"])
         if per100 is None or trust == 0:
             return photo, False
