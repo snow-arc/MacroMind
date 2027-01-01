@@ -24,11 +24,10 @@ def apply_pieces(state, dish, answers, spec):
     if dish["unit"]:
         if count is None:
             return False
-        if count == 0:
-            scale(state, 1e-6)
-            return True
-        scale(state, pull(count * dish["unit"]["grams"], state["grams"],
-                          spec["trust"]["pieces"], spec["unit_band"]))
+        told = max(count * dish["unit"]["grams"], 1e-6)
+        scale(state, told if state["counted"] or count == 0 else pull(
+            told, state["grams"], spec["trust"]["pieces"],
+            spec["unit_band"]))
         return True
     if not dish["protein"]:
         return False

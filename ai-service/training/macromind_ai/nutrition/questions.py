@@ -2,17 +2,19 @@ from macromind_ai.nutrition.answer_math import piece_grams
 from macromind_ai.nutrition.question_items import choices, number
 
 
-def meal_questions(spec):
-    return [number("people", spec["texts"]["people"],
-                   spec["limits"]["people"])]
+def meal_questions(spec, guess=None):
+    text = spec["texts"]["family" if guess else "people"]
+    asked = number("people", text, spec["limits"]["people"])
+    return [dict(asked, start=guess) if guess else asked]
 
 
-def questions(dish, spec):
-    texts = spec["texts"]
+def questions(dish, spec, seen=None):
+    texts, pieces = spec["texts"], _pieces(dish, spec)
+    if pieces is not None and dish["unit"] and seen is not None:
+        pieces = dict(pieces, start=seen)
     if dish is not None and dish["drink"]:
-        return [_pieces(dish, spec)]
-    found = [_size(dish, spec),
-             _pieces(dish, spec), _cups(dish, spec),
+        return [pieces]
+    found = [_size(dish, spec), pieces, _cups(dish, spec),
              choices("oil", texts["oil"], spec["oils"], texts["oils"])]
     return [item for item in found if item is not None]
 

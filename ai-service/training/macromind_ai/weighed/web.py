@@ -4,6 +4,7 @@ import os
 from macromind_ai.weighed.record import EMPTY, row
 
 KEYS = ("protein", "carbs", "fat")
+SEEN = ("label", "pieces", "people")
 
 
 def _load(path):
@@ -30,5 +31,7 @@ def read(cfg, rng):
         entry = table.get(photo.get("label"))
         macros = EMPTY if entry is None else [
             grams * entry["per100"][key] / 100 for key in KEYS]
-        rows.append(row("web", path, photo["group"], (grams, *macros)))
+        rows.append(dict(
+            row("web", path, photo["group"], (grams, *macros)),
+            **{key: photo.get(key) for key in SEEN}))
     return rows

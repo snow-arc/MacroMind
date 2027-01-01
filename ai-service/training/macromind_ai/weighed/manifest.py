@@ -7,7 +7,7 @@ from macromind_ai.weighed.guard import refuse_kitchen, refuse_paths, relative
 from macromind_ai.weighed.record import EMPTY
 from macromind_ai.weighed.registry import reader
 
-VALUES = ("grams", "protein", "carbs", "fat")
+VALUES = ("grams", "protein", "carbs", "fat", "pieces", "people")
 
 
 def _kept(cfg, name, rows):
@@ -48,7 +48,7 @@ def save(cfg, rows, path):
             refuse_kitchen(entry["kitchen"])
             relative(cfg["weighed"]["root"],
                      cfg["weighed"]["root"] + "/" + entry["file"])
-            writer.writerow("" if entry[key] is None else entry[key]
+            writer.writerow("" if entry.get(key) is None else entry[key]
                             for key in columns)
 
 
@@ -57,7 +57,8 @@ def load(cfg, path):
     rows = []
     with open(path, encoding="utf-8", newline="") as fh:
         for cells in csv.DictReader(fh):
-            entry = {key: cells[name] for key, name in columns.items()}
+            entry = {key: cells.get(name, "")
+                     for key, name in columns.items()}
             refuse_kitchen(entry["kitchen"])
             for key in VALUES:
                 entry[key] = float(entry[key]) if entry[key] else None

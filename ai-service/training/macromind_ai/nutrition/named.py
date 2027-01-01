@@ -27,11 +27,24 @@ def share_answers(foods, named, answers):
             food["answers"]["pieces"] = named[food["label"]]
 
 
-def count_pieces(grams, dish):
+def count_pieces(grams, dish, told=None):
     if dish is None or not dish["unit"]:
         return None
+    if told is not None:
+        return told
     count = grams / dish["unit"]["grams"]
     return max(0.5, round(2 * count) / 2) if count < 2.75 else round(count)
+
+
+def guess_people(foods, spec):
+    trays = [food for food in foods
+             if food["photo"].get("family", 0) >= spec["family"]]
+    if not trays:
+        return None
+    usual = [food["photo"]["grams"] / food["dish"]["portion_g"]
+             for food in trays if food["dish"]]
+    return min(max(2, round(max(usual, default=4))),
+               spec["limits"]["people"])
 
 
 def one_cup(dish, per100):

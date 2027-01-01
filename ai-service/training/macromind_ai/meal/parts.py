@@ -8,6 +8,12 @@ def area_share(box, owner):
     return area / np.bincount(owner, area)[owner]
 
 
+def main_parts(box, owner):
+    share = area_share(box, owner)
+    order = np.lexsort((share, owner))
+    return order[np.append(np.diff(owner[order]) > 0, True)]
+
+
 def tensors(rows, device):
     owner = rows["owner"]
     share = area_share(rows["box"], owner).astype(np.float32)

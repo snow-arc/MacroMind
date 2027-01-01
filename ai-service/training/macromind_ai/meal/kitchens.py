@@ -1,7 +1,8 @@
 import numpy as np
 import torch
 
-from macromind_ai.meal.fit import ALBUM, fit_meal
+from macromind_ai.meal.fit import fit_meal
+from macromind_ai.meal.heads import ALBUM
 from macromind_ai.meal.parts import add_parts, tensors
 from macromind_ai.meal.rows import take
 
@@ -13,7 +14,7 @@ def answer(model, rows, device):
     with torch.no_grad():
         got = model(*tensors(rows, device)).cpu().numpy()
     got = add_parts(got, rows["owner"], len(rows["grams"]))
-    return with_energy(got[:, 0], got[:, 1:])
+    return with_energy(got[:, 0], got[:, 1:4])
 
 
 def with_energy(grams, macros):

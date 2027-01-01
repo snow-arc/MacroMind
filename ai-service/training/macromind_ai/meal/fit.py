@@ -1,13 +1,12 @@
 import numpy as np
-import torch
-from sklearn.linear_model import Ridge
 
+from macromind_ai.meal.heads import (ALBUM, counted, counted_labels,
+                                     fit_heads)
+from macromind_ai.meal.lines import fit_line
 from macromind_ai.meal.model import MealModel
 from macromind_ai.meal.net import fit_nets
 from macromind_ai.meal.parts import split_total, tensors
-
-ALBUM = "web"
-USER = "user"
+from macromind_ai.meal.rows import USER, take
 
 
 def row_weights(kitchen, album_share, spec):
@@ -26,15 +25,6 @@ def row_weights(kitchen, album_share, spec):
     return weight
 
 
-def fit_line(layer, x, y, job):
-    weight, strength = job
-    found = Ridge(strength).fit(x, y, sample_weight=weight)
-    with torch.no_grad():
-        layer.weight.copy_(torch.tensor(np.atleast_2d(found.coef_)))
-        layer.bias.copy_(torch.tensor(np.atleast_1d(found.intercept_)))
-    return found
-
-
 def fit_grams(model, x, rows, spec):
     owner, flat = rows["owner"], x.cpu().numpy()
     count = np.bincount(owner)[owner]
@@ -49,7 +39,7 @@ def fit_grams(model, x, rows, spec):
         line = fit_line(model.line, flat, np.log(target),
                         (weight, spec["ridge"]))
     fit_nets(model, x, np.log(target), weight)
-    return target
+    return line
 
 
 def fit_values(model, x, rows, grams):
@@ -74,11 +64,16 @@ def fit_values(model, x, rows, grams):
 
 
 def fit_meal(rows, spec, device):
+    spec = dict(spec, counted=counted_labels(rows))
     model = MealModel(rows["food"].shape[1], spec).to(device)
     food, full, share = tensors(rows, device)
     model.learn_scale("food", food)
     model.learn_scale("full", full)
     x = model.inputs(food, full, share)
-    grams = fit_grams(model, x, rows, spec)
+    plain, flat = ~counted(rows), x.cpu().numpy()
+    line = fit_grams(model, x[plain[rows["owner"]]], take(rows, plain), spec)
+    fit_heads(model, flat, rows)
+    grams = split_total(np.exp(line.predict(flat)), rows["grams"],
+                        rows["owner"])
     fit_values(model, x[:, :food.shape[1]], rows, grams)
     return model.eval()

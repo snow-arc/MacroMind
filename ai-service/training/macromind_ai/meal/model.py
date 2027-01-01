@@ -6,6 +6,8 @@ from torch import nn
 from macromind_ai.meal.scale import prepare
 
 VIEWS = ("food", "full")
+HEADS = ("switch", "family", "pieces")
+NEVER = -20.0
 
 
 def build_net(size, spec):
@@ -24,6 +26,10 @@ class MealModel(nn.Module):
         self.nets = nn.ModuleList(build_net(size, spec["net"])
                                   for _ in range(spec["net"]["count"]))
         self.values = nn.Linear(dim, 3)
+        for head in HEADS:
+            setattr(self, head, nn.Linear(size, 1))
+            nn.init.zeros_(getattr(self, head).weight)
+            nn.init.constant_(getattr(self, head).bias, NEVER)
         self.register_buffer("middle", torch.zeros(1))
         for view in VIEWS:
             self.register_buffer(view + "_mean", torch.zeros(dim))
@@ -45,12 +51,14 @@ class MealModel(nn.Module):
     def forward(self, food, full, share):
         x = self.inputs(food, full, share)
         logs = [self.line(x)] + [net(x) + self.middle for net in self.nets]
-        grams = torch.stack(logs).mean(dim=0).exp()
+        plate, tray = torch.stack(logs).mean(dim=0), self.family(x)
+        chance = self.switch(x).sigmoid()
+        grams = (plate + chance * (tray - plate).clamp_min(0)).exp()
         soft = self.spec["soft"]
         macros = self.values(x[:, :food.shape[1]]).exp() * (
             grams + soft["grams"])
-        return torch.cat([grams, (macros - soft["macros"]).clamp_min(0)],
-                         dim=1)
+        return torch.cat([grams, (macros - soft["macros"]).clamp_min(0),
+                          self.pieces(x).exp(), chance], dim=1)
 
 
 def save_meal(path, model, backbone, count):
