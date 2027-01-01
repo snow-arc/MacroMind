@@ -1,7 +1,9 @@
 using MacroMind.Application.Auth;
+using MacroMind.Application.Foods;
 using MacroMind.Application.Interfaces.Health;
 using MacroMind.Application.Profiles;
 using MacroMind.Infrastructure.Auth;
+using MacroMind.Infrastructure.Foods;
 using MacroMind.Infrastructure.Health;
 using MacroMind.Infrastructure.Persistence;
 using MacroMind.Infrastructure.Profiles;
@@ -32,6 +34,7 @@ public static class DependencyInjection
         services.AddSingleton<IAuthSessionStore, RedisAuthSessions>();
         services.AddSingleton<IAccessTokenIssuer, JwtAccessTokenIssuer>();
         services.AddScoped<IProfileRevisions, PostgresProfileRevisions>();
+        services.AddScoped<IFoodCatalog, PostgresFoodCatalog>();
 
         return services;
     }

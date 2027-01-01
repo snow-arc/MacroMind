@@ -140,6 +140,71 @@ latest effective date at or before the requested date, breaking same-day ties
 by newest revision. Identical PUTs return the existing revision without date
 changes. Null lean mass means unknown, not zero or the previous measurement.
 
+## MM-004 food catalog contract
+
+This approved backend contract supersedes the pinned frontend Foods call.
+Replace legacy `GET /api/foods/search` with `GET /api/foods`, read the
+paginated `items`, and use nested `per100g` instead of flat nutrients. There is
+no legacy alias, and `/api/meals` is out of scope.
+
+Every food operation requires an active bearer, except browser CORS preflight.
+The food CORS policy allows exact `Auth:AllowedOrigins` with `Authorization`
+and `Content-Type`, without credentials; an explicit unlisted origin gets
+`403`. Food responses, including errors and preflight, use `Cache-Control:
+no-store`.
+
+| Method and path | Request | Success |
+|---|---|---|
+| GET `/api/foods` | Optional `q`, `page`, `pageSize`; no duplicates or unknown keys | `200 {items,page,pageSize,hasNext}` |
+| GET `/api/foods/{id}` | Food UUID | `200 Food` |
+| GET `/api/foods/barcode/{gtin}` | ASCII GTIN-8, UPC-A, GTIN-13 or GTIN-14 with valid check digit | `200 Food` |
+| POST `/api/foods/custom` | Food write JSON | `201 Food` and detail `Location` |
+| PUT `/api/foods/custom/{id}` | Food UUID and full replacement JSON | `200 Food` |
+| DELETE `/api/foods/custom/{id}` | Food UUID | `204` |
+
+Page numbers are 1-based (default 1, max 1000), with size default 20 and max
+50. An explicit `q` must contain searchable text and be at most 120 characters.
+Search matches all PostgreSQL `simple` full-text terms over name plus brand,
+filters to shared and caller-owned rows before paging, and orders by name then
+UUID. For barcode lookup, equivalent codes normalize to 14 characters with
+leading zeros; a caller-owned match takes precedence over a shared match.
+
+`Food` contains `{id,name,brand,gtin,isCustom,source,sourceId,per100g}`. A write
+accepts only `{name,brand?,gtin?,per100g}` (UTF-8 JSON, at most 4 KiB). Name
+is trimmed to 1–160 characters; a non-null brand is trimmed to 1–120.
+Ownership and provenance are server controlled: custom rows have source
+`manual` and null `sourceId`. A shared food is read-only through this API.
+
+`per100g` requires `energyKcal` (0–1000); `proteinG`, `carbohydrateG`, and
+`fatG` (0–100); and `carbohydrateBasis` (`total` or `available`). Optional
+`fiberG` and `sugarsG` range from 0–100; `sodiumMg` from 0–100000. Numeric
+fields are JSON fixed-point numbers with at most three fractional digits.
+Omitted or null optional nutrients mean unknown; explicit zero stays zero.
+
+Invalid input yields `400`, non-JSON writes `415`, and missing or inactive
+authentication `401`. Missing and inaccessible foods yield the same `404`;
+a valid unmatched barcode also yields `404` (offer custom creation rather than
+inventing data). An own-GTIN uniqueness conflict is `409`; food storage
+unavailability is `503`. Other users' GTINs cannot cause that conflict.
+
+### Isolated fixture handoff
+
+After applying `20270101000000_AddFoodCatalog` to the dedicated disposable
+test database, seed synthetic shared rows using a parameterized insert into
+`"Foods"` with `"OwnerId"` null. Supply fixed test UUIDs, a synthetic `"Source"`
+and distinct `"SourceId"` values, `"Name"`, `"EnergyKcal"`, `"ProteinG"`,
+`"CarbohydrateG"`, `"FatG"` and `"CarbohydrateBasis"`; optionally supply
+`"Brand"`, canonical `"Gtin"`, `"FiberG"`, `"SugarsG"` and `"SodiumMg"`. Omit
+`"SearchVector"`: PostgreSQL generates it. Commit before HTTP requests and
+clean up by the fixture's IDs or dispose the fixture database; do not seed a
+shared or production environment. There is no API for shared inserts.
+
+The GIN index is `"IX_Foods_SearchVector"`, the owner index is
+`"IX_Foods_OwnerId"`, and the partial unique indexes are `"UX_Foods_SharedGtin"`,
+`"UX_Foods_CustomGtin"` and `"UX_Foods_SharedSource"`. Search plan/timing needs a
+live synthetic dataset and an unforced `EXPLAIN (ANALYZE, BUFFERS)`; the
+migration and index definitions alone are not evidence of index use.
+
 ## Frontend source contract (not a .NET contract)
 
 Frontend snapshot:
@@ -187,7 +252,8 @@ Evidence paths: frontend `src/pages/{Dashboard,Foods,Scanner,Workouts,Strength,A
 [frontend SHA `32e7db33281f87ee3c04c8dd85dfedad9663a747`](https://github.com/snow-arc/MacroMind/tree/32e7db33281f87ee3c04c8dd85dfedad9663a747/frontend).
 Mock adapter resolves configured demo calls with status 200; unknown mock URLs
 reject with 404. These mock behaviors do not prove corresponding server routes.
-No matching feature routes were found in inspected .NET endpoint source.
+No matching feature routes were found at the original review baseline.
+See MM-004 above for the new .NET food catalog contract.
 
 ## AI service source versus frontend scanner
 

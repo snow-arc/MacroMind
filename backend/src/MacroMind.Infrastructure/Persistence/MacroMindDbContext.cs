@@ -1,5 +1,6 @@
 using MacroMind.Application.Auth;
 using MacroMind.Domain.Auth;
+using MacroMind.Domain.Foods;
 using MacroMind.Domain.Profiles;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,7 @@ public sealed class MacroMindDbContext(DbContextOptions<MacroMindDbContext> opti
     internal const string NormalizedEmailIndex = "IX_Users_NormalizedEmail";
     public DbSet<UserAccount> Users => Set<UserAccount>();
     public DbSet<ProfileRevision> ProfileRevisions => Set<ProfileRevision>();
+    public DbSet<Food> Foods => Set<Food>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -34,5 +36,7 @@ public sealed class MacroMindDbContext(DbContextOptions<MacroMindDbContext> opti
         profile.Property(row => row.LeanMassKg).HasPrecision(6, 2);
         profile.Property(row => row.BiologicalSex).HasMaxLength(6);
         profile.Property(row => row.GoalPreference).HasMaxLength(8);
+
+        modelBuilder.ApplyConfiguration(new FoodConfiguration());
     }
 }

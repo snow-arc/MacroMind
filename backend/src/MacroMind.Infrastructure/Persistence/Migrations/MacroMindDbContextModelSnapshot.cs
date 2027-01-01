@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
+using NpgsqlTypes;
 
 #nullable disable
 
@@ -54,6 +55,42 @@ namespace MacroMind.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("IX_Users_NormalizedEmail");
 
                     b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("MacroMind.Domain.Foods.Food", b =>
+                {
+                    b.Property<Guid>("Id").HasColumnType("uuid");
+                    b.Property<string>("Brand").HasMaxLength(120).HasColumnType("character varying(120)");
+                    b.Property<string>("CarbohydrateBasis").IsRequired().HasMaxLength(9)
+                        .HasColumnType("character varying(9)");
+                    b.Property<decimal>("CarbohydrateG").HasPrecision(6, 3).HasColumnType("numeric(6,3)");
+                    b.Property<decimal>("EnergyKcal").HasPrecision(7, 3).HasColumnType("numeric(7,3)");
+                    b.Property<decimal>("FatG").HasPrecision(6, 3).HasColumnType("numeric(6,3)");
+                    b.Property<decimal?>("FiberG").HasPrecision(6, 3).HasColumnType("numeric(6,3)");
+                    b.Property<string>("Gtin").HasMaxLength(14).HasColumnType("character varying(14)");
+                    b.Property<string>("Name").IsRequired().HasMaxLength(160).HasColumnType("character varying(160)");
+                    b.Property<Guid?>("OwnerId").HasColumnType("uuid");
+                    b.Property<decimal>("ProteinG").HasPrecision(6, 3).HasColumnType("numeric(6,3)");
+                    b.Property<NpgsqlTsVector>("SearchVector").IsRequired().ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("tsvector").HasComputedColumnSql(
+                            """to_tsvector('pg_catalog.simple'::regconfig, "Name" || ' ' || coalesce("Brand", ''))""", true);
+                    b.Property<decimal?>("SodiumMg").HasPrecision(9, 3).HasColumnType("numeric(9,3)");
+                    b.Property<string>("Source").IsRequired().HasColumnType("text");
+                    b.Property<string>("SourceId").HasColumnType("text");
+                    b.Property<decimal?>("SugarsG").HasPrecision(6, 3).HasColumnType("numeric(6,3)");
+
+                    b.HasKey("Id");
+                    b.HasIndex("Gtin").IsUnique().HasDatabaseName("UX_Foods_SharedGtin")
+                        .HasFilter("\"OwnerId\" IS NULL AND \"Gtin\" IS NOT NULL");
+                    b.HasIndex("OwnerId");
+                    b.HasIndex("SearchVector").HasMethod("gin");
+                    b.HasIndex("OwnerId", "Gtin").IsUnique().HasDatabaseName("UX_Foods_CustomGtin")
+                        .HasFilter("\"OwnerId\" IS NOT NULL AND \"Gtin\" IS NOT NULL");
+                    b.HasIndex("Source", "SourceId").IsUnique().HasDatabaseName("UX_Foods_SharedSource")
+                        .HasFilter("\"OwnerId\" IS NULL AND \"SourceId\" IS NOT NULL");
+
+                    b.ToTable("Foods", t => t.HasCheckConstraint("CK_Foods_CustomProvenance",
+                        "\"OwnerId\" IS NULL OR (\"Source\" = 'manual' AND \"SourceId\" IS NULL)"));
                 });
 
             modelBuilder.Entity("MacroMind.Domain.Profiles.ProfileRevision", b =>
@@ -108,6 +145,14 @@ namespace MacroMind.Infrastructure.Persistence.Migrations
                         .IsDescending(false, true, true);
 
                     b.ToTable("ProfileRevisions", (string)null);
+                });
+
+            modelBuilder.Entity("MacroMind.Domain.Foods.Food", b =>
+                {
+                    b.HasOne("MacroMind.Domain.Auth.UserAccount", null)
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("MacroMind.Domain.Profiles.ProfileRevision", b =>

@@ -9,6 +9,7 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddMacroMindAuth();
 builder.Services.AddProfileCors();
+builder.Services.AddFoodCors();
 builder.Services.AddControllers();
 
 if (builder.Environment.IsDevelopment())
@@ -19,11 +20,13 @@ if (builder.Environment.IsDevelopment())
 var app = builder.Build();
 app.UseAuthResponseHeaders();
 app.UseProfileResponseHeadersAndOriginGuard();
+app.UseFoodResponseHeadersAndOriginGuard();
 app.UseExceptionHandler();
 app.UseMacroMindAuth();
 app.UseMiddleware<AuthDependencyExceptionMiddleware>();
 app.MapControllers();
 app.MapProfileOptions();
+app.MapFoodOptions();
 
 if (app.Environment.IsDevelopment())
 {
