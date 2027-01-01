@@ -10,7 +10,7 @@ from macromind_ai.infer.foods import cut_foods
 from macromind_ai.runtime import mixed
 from macromind_ai.train.head import predict_head
 
-FORMATS = ("JPEG", "MPO", "PNG", "WEBP", "BMP", "GIF")
+FORMATS = ("JPEG", "PNG", "WEBP", "BMP", "GIF")
 
 
 def open_image(image_bytes):
