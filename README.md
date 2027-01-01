@@ -241,28 +241,41 @@ dotnet ef migrations script InitialUserSchema AddProfileRevisions --project src/
 The standalone auth suite is outside `MacroMind.slnx` so solution CI remains
 Docker-free.
 
-### Standalone integration CI plan
+### Standalone integration CI
 
-This is a proposed separate CI job, not implemented or verified in RF-001.
-Keep the existing Docker-free solution job unchanged.
+Backend CI has two separate jobs: the unchanged Docker-free solution job and a
+standalone integration job on a disposable Ubuntu runner. The standalone job
+requires a working runner-side `psql` client. Within one 60-second readiness
+budget, the published PostgreSQL endpoint used by EF and the tests must accept
+`SELECT 1` with the fixture password and explicitly reject a wrong password,
+and both Redis services must return `PONG`. Only then does the job apply the
+checked-in migrations once and run the unfiltered standalone suite. It requires
+a zero test exit and exactly one fresh TRX with a positive, all-passing count
+(no skips). The prior 21/21 baseline is comparison evidence, not a gate. Hosted
+verification of both jobs and cleanup for this candidate: **NOT RUN**.
 
-1. Use a fresh Ubuntu runner, the backend's pinned .NET SDK, and a unique
-   Compose project name per job attempt. Start only PostgreSQL, general Redis,
-   and the distinct volatile auth Redis. Publish separate free ports on
-   `127.0.0.1` only. Generate synthetic per-job database and auth settings;
-   do not use shared services or print connection strings, passwords or keys.
-2. Bound the job and each readiness check. Allow up to 60 seconds total for
-   an authenticated PostgreSQL `SELECT 1` and `PING` on each Redis; fail
-   before migration or tests if any service is not ready.
-3. From `backend/`, restore the pinned EF tool and apply the checked-in
-   migrations once to the disposable database using `ConnectionStrings__MacroMind`.
-   Set `MM002_TEST_POSTGRES`, `MM002_TEST_REDIS`, and `MM002_TEST_AUTH_REDIS`
-   to the three isolated endpoints. Run the full standalone suite without
-   filters: `dotnet test tests/AuthIntegrationTests/AuthIntegrationTests.csproj`.
-4. Always run bounded cleanup, even if setup, readiness, migration or tests
-   fail. Bring down only the same job-owned Compose project and its volumes
-   and remove its temporary settings. Do not prune Docker or touch other
-   projects.
+The standalone job masks synthetic credentials, the PostgreSQL connection
+string, and both Redis endpoints before use. Steps read the generated private
+settings directly rather than sharing them through `GITHUB_ENV`. The job reports
+only stage outcomes, the test exit code, and numerical TRX counts. It does not
+print or upload raw PostgreSQL, Compose, EF, or test logs, fixture settings, or
+TRX files. Cleanup is scheduled with `always()`, but cannot be guaranteed on
+forced cancellation or runner loss. It reports failures, verifies no
+containers, volumes, or networks remain for the exact job-attempt project, and
+removes private temporary files. It does not prune.
+
+**Negative control (design only; NOT RUN):** With operator approval, use an
+isolated disposable Linux runner and the same reviewed readiness and cleanup
+commands. Withhold `auth-redis` from the initial Compose startup while starting
+PostgreSQL and general Redis normally; don't start then stop auth Redis or add
+a permanent workflow switch. Confirm auth Redis was never started for that
+project. Record startup success, `SELECT 1` with the correct password and
+authentication rejection with the wrong password at the published PostgreSQL
+endpoint, then general Redis `PONG`. Require the expected readiness failure
+within the shared budget while waiting for auth Redis, migrations and tests
+**NOT RUN**, and successful cleanup with no containers, volumes, networks, or
+private files remaining for the exact project. Do not publish an intentionally
+broken workflow.
 
 ### Disposable auth verification fixture
 
