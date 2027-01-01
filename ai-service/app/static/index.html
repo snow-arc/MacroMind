@@ -21,7 +21,8 @@
     </span>
   </header>
   <nav id="admin" class="admin" hidden>
-    <a class="chip" href="review/" title="مراجعة إجابات الأصدقاء">
+    <a class="chip" href="review/" title="مراجعة إجابات الأصدقاء"
+       aria-label="مراجعة إجابات الأصدقاء">
       <svg class="icon"><use href="static/icons.svg#inbox"/></svg>
       <b id="queued">0</b>
     </a>
@@ -29,78 +30,77 @@
       <svg class="icon"><use href="static/icons.svg#link"/></svg>
       <span id="share-state">رابط الأصدقاء</span>
     </button>
-    <button id="retrain" class="chip" type="button" title="أعد التدريب">
+    <button id="retrain" class="chip" type="button" title="أعد التدريب"
+            aria-label="أعد التدريب">
       <svg class="icon"><use href="static/icons.svg#refresh"/></svg>
       <b id="new-count">0</b>
     </button>
   </nav>
-  <label id="drop" class="drop">
-    <input id="file" type="file" accept="image/*" hidden>
-    <span id="frame" class="frame">
-      <img id="preview" alt="" hidden>
-      <span id="box" class="box" hidden><b id="box-name"></b></span>
-    </span>
-    <span id="hint" class="hint">
+  <section id="chat" class="card chat">
+    <div id="talk" class="talk" role="log" aria-live="polite"></div>
+    <div id="replies" class="picks"></div>
+    <form id="say" class="other">
+      <input id="said" maxlength="300" autocomplete="off"
+             placeholder="احكيلي شو الأكلة، أو اطلب اقتراح"
+             aria-label="رسالتك للمساعد">
+      <button class="round solid" type="submit" title="إرسال"
+              aria-label="إرسال">
+        <svg class="icon"><use href="static/icons.svg#send"/></svg>
+      </button>
+    </form>
+  </section>
+  <input id="file" type="file" accept="image/*" hidden>
+  <div id="drop" class="drop">
+    <div id="frame" class="frame" hidden>
+      <button class="shot" type="button" aria-label="اختر صورة أخرى">
+        <img id="preview" alt="">
+      </button>
+      <div id="marks" class="marks"></div>
+    </div>
+    <button id="hint" class="hint" type="button">
       <svg class="icon big"><use href="static/icons.svg#camera"/></svg>
       <span>صوّر طبقك أو اسحب صورته</span>
-    </span>
-  </label>
-  <section id="result" hidden>
-    <p id="question" class="question"></p>
-    <div id="choices"></div>
-    <div class="actions">
-      <button id="show-other" class="round" type="button" title="طبق آخر">
-        <svg class="icon"><use href="static/icons.svg#pencil"/></svg>
-      </button>
-      <button id="not-food" class="round" type="button" title="ليس طعاماً">
-        <svg class="icon"><use href="static/icons.svg#ban"/></svg>
-      </button>
-    </div>
-    <div id="other-box" class="other" hidden>
-      <input id="other" list="classes" placeholder="اسم الطبق">
-      <datalist id="classes"></datalist>
-      <button id="send-other" class="round solid" type="button" title="حفظ">
+    </button>
+  </div>
+  <div id="meal" hidden>
+    <section id="total" class="card" aria-live="polite"></section>
+    <section id="people" class="card people"></section>
+    <nav id="foods" class="foods" aria-label="الأطعمة في الصورة"></nav>
+    <section id="food" class="card food"></section>
+    <section id="names">
+      <p id="question" class="question"></p>
+      <div id="choices"></div>
+      <div class="actions">
+        <button id="show-other" class="round" type="button"
+                title="طبق آخر" aria-label="اكتب اسم الطبق">
+          <svg class="icon"><use href="static/icons.svg#pencil"/></svg>
+        </button>
+        <button id="not-food" class="round" type="button"
+                title="ليس طعاماً" aria-label="ليس طعاماً">
+          <svg class="icon"><use href="static/icons.svg#ban"/></svg>
+        </button>
+      </div>
+      <div id="other-box" class="other" hidden>
+        <input id="other" list="classes" maxlength="40"
+               placeholder="اسم الطبق" aria-label="اسم الطبق">
+        <datalist id="classes"></datalist>
+        <button id="send-other" class="round solid" type="button"
+                title="حفظ" aria-label="حفظ الاسم">
+          <svg class="icon"><use href="static/icons.svg#check"/></svg>
+        </button>
+      </div>
+    </section>
+    <section id="known" class="card known" hidden>
+      <svg class="icon"><use href="static/icons.svg#scale"/></svg>
+      <input id="known-grams" type="number" min="1" inputmode="decimal"
+             placeholder="أعرف الوزن بالغرام" aria-label="الوزن بالغرام">
+      <button id="send-known" class="round solid" type="button"
+              title="احفظ الوزن" aria-label="احفظ الوزن">
         <svg class="icon"><use href="static/icons.svg#check"/></svg>
       </button>
-    </div>
-  </section>
-  <section id="nutrition" class="card" hidden>
-    <div class="nut-head">
-      <h2 id="nut-title"></h2>
-      <span id="nut-kind" class="badge"></span>
-    </div>
-    <p class="kcal">
-      <svg class="icon"><use href="static/icons.svg#flame"/></svg>
-      <b id="nut-kcal"></b><span>سعرة</span>
-    </p>
-    <div class="macros">
-      <span><i class="dot protein"></i>بروتين <b id="nut-protein"></b>غ</span>
-      <span><i class="dot carbs"></i>كربوهيدرات <b id="nut-carbs"></b>غ</span>
-      <span><i class="dot fat"></i>دهون <b id="nut-fat"></b>غ</span>
-    </div>
-    <label class="grams">
-      <svg class="icon"><use href="static/icons.svg#scale"/></svg>
-      <input id="nut-slider" type="range" min="10" max="2000" step="10">
-      <b><span id="nut-grams"></span>غ</b>
-    </label>
-    <p id="nut-range" class="range" hidden>
-      <svg class="icon"><use href="static/icons.svg#camera"/></svg>
-      <span id="nut-range-text"></span>
-    </p>
-  </section>
-  <p id="nut-missing" class="card muted" hidden>
-    لا تتوفر سعرات لهذا الطبق بعد
-  </p>
-  <section id="known" class="card known" hidden>
-    <svg class="icon"><use href="static/icons.svg#scale"/></svg>
-    <input id="known-grams" type="number" min="1" inputmode="decimal"
-           placeholder="أعرف الوزن بالغرام">
-    <button id="send-known" class="round solid" type="button"
-            title="احفظ الوزن">
-      <svg class="icon"><use href="static/icons.svg#check"/></svg>
-    </button>
-  </section>
-  <p id="message" class="message"></p>
+    </section>
+  </div>
+  <p id="message" class="message" role="status"></p>
 </main>
 <script type="module" src="static/js/main.js"></script>
 </body>

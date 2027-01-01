@@ -1,8 +1,12 @@
 import { api, byId, setMessage } from "./api.js";
-import {
-  guard, predictFrom, retrain, sendFeedback, sendWeight, state,
-} from "./actions.js";
+import { predictFrom, retrain, sendWeight } from "./actions.js";
+import { openChat } from "./chat.js";
+import { answer, choose, rename, setPeople } from "./edits.js";
+import { guard } from "./guard.js";
 import { imageFrom } from "./input.js";
+import { watchMarks } from "./marks.js";
+import { setHandlers } from "./render.js";
+import { meal } from "./state.js";
 import { showAdmin, showStats } from "./view.js";
 
 function take(source) {
@@ -13,9 +17,23 @@ function take(source) {
   guard(() => predictFrom(source));
 }
 
+function bindPick() {
+  const file = byId("file");
+  byId("drop").addEventListener("click", (e) => {
+    if (!e.target.closest(".mark, .tag")) {
+      file.click();
+    }
+  });
+  file.addEventListener("change", () => {
+    if (file.files.length) {
+      take(file.files[0]);
+      file.value = "";
+    }
+  });
+}
+
 function bindDrop() {
   const drop = byId("drop");
-  byId("file").addEventListener("change", (e) => take(e.target.files[0]));
   drop.addEventListener("dragover", (e) => {
     e.preventDefault();
     drop.classList.add("over");
@@ -40,9 +58,33 @@ function bindPaste() {
   });
 }
 
+function onEnter(id, task) {
+  byId(id).addEventListener("keydown",
+    (e) => e.key === "Enter" && guard(task));
+}
+
+function onClick(id, task) {
+  byId(id).addEventListener("click", () => guard(task));
+}
+
+function bindButtons() {
+  const other = byId("other");
+  const save = () => rename(other.value, other.value);
+  byId("show-other").addEventListener("click", () => {
+    byId("other-box").hidden = false;
+    other.focus();
+  });
+  onClick("send-other", save);
+  onEnter("other", save);
+  onClick("send-known", sendWeight);
+  onEnter("known-grams", sendWeight);
+  onClick("not-food", () => rename("not_food", "ليس طعاماً"));
+  onClick("retrain", retrain);
+}
+
 async function setup() {
   const stats = await api("stats");
-  state.role = stats.role;
+  meal.role = stats.role;
   showStats(stats);
   if (stats.role === "admin") {
     showAdmin(stats, (await api("review/link")).url);
@@ -50,23 +92,18 @@ async function setup() {
 }
 
 function init() {
-  const other = byId("other");
-  const save = () => guard(() => sendFeedback(other.value, other.value));
-  const weigh = () => guard(sendWeight);
+  setHandlers({
+    choose,
+    answer: (field, value) => guard(() => answer(field, value)),
+    people: (value) => guard(() => setPeople(value)),
+    rename: (label, shown) => guard(() => rename(label, shown)),
+  });
+  bindPick();
   bindDrop();
   bindPaste();
-  byId("show-other").addEventListener("click", () => {
-    byId("other-box").hidden = false;
-    other.focus();
-  });
-  byId("send-other").addEventListener("click", save);
-  other.addEventListener("keydown", (e) => e.key === "Enter" && save());
-  byId("send-known").addEventListener("click", weigh);
-  byId("known-grams").addEventListener("keydown",
-    (e) => e.key === "Enter" && weigh());
-  byId("not-food").addEventListener("click", () =>
-    guard(() => sendFeedback("not_food", "ليس طعاماً")));
-  byId("retrain").addEventListener("click", () => guard(retrain));
+  bindButtons();
+  watchMarks();
+  openChat();
   guard(setup);
 }
 

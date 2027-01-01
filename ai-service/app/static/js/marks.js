@@ -1,0 +1,45 @@
+import { byId } from "./api.js";
+import { button, el } from "./dom.js";
+import { placeTags } from "./tags.js";
+import { isSure, titleOf } from "./state.js";
+
+function area(food) {
+  const [left, top, right, bottom] = food.box;
+  return (right - left) * (bottom - top);
+}
+
+function frame(food, on, onChoose) {
+  const node = button(on ? "mark on" : "mark", `mark-${food.id}`,
+    () => onChoose(food.id));
+  const [left, top, right, bottom] = food.box.map((side) => side * 100);
+  Object.assign(node.style, {
+    left: `${left}%`, top: `${top}%`,
+    width: `${right - left}%`, height: `${bottom - top}%`,
+  });
+  node.setAttribute("aria-label", titleOf(food));
+  node.setAttribute("aria-pressed", on);
+  return node;
+}
+
+function tag(food, on, onChoose) {
+  const node = el("span", on ? "tag on" : "tag",
+    isSure(food) ? food.name : "؟");
+  node.dataset.box = JSON.stringify(food.box);
+  node.addEventListener("click", () => onChoose(food.id));
+  return node;
+}
+
+export function drawMarks(foods, chosen, onChoose) {
+  const layer = byId("marks");
+  const boxed = foods.filter((food) => food.box)
+    .sort((a, b) => area(b) - area(a));
+  layer.classList.toggle("fresh", !layer.childElementCount);
+  layer.replaceChildren(
+    ...boxed.map((food) => frame(food, food.id === chosen, onChoose)),
+    ...boxed.map((food) => tag(food, food.id === chosen, onChoose)));
+  placeTags();
+}
+
+export function watchMarks() {
+  new ResizeObserver(placeTags).observe(byId("frame"));
+}

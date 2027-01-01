@@ -1,80 +1,57 @@
-import { api, byId, setMessage } from "./api.js";
+import { api, byId, postJson, setMessage } from "./api.js";
 import { resolve } from "./input.js";
-import { setPortion, showNutrition } from "./nutrition.js";
-import { showBox, showPreview } from "./preview.js";
-import { showChoices, showStats } from "./view.js";
+import { showPreview } from "./photo.js";
+import { draw, hideMeal } from "./render.js";
+import { clearMeal, meal, startMeal } from "./state.js";
+import { keepTold } from "./told.js";
+import { showStats } from "./view.js";
 
-export const state = { token: null, photo: null, role: "admin" };
+let lastShot = 0;
 
-export async function guard(task) {
-  try {
-    await task();
-  } catch (err) {
-    setMessage(`خطأ: ${err.message}`);
-  }
-}
-
-export async function predictFrom(raw) {
-  const source = await resolve(raw);
-  if (typeof source === "string" && state.role === "guest") {
-    throw new Error("ارفع الصورة نفسها أو الصقها");
-  }
+function formFor(source) {
   const form = new FormData();
   if (typeof source === "string") {
     form.append("url", source);
   } else {
     form.append("file", source, source.name || "image.jpg");
   }
-  showPreview(source);
-  setMessage("لحظة...");
-  const data = await api("predict", { method: "POST", body: form });
-  state.token = data.token;
-  state.photo = data.token;
-  showBox(data.box, data.predictions[0].name);
-  setPortion(data.portion);
-  showNutrition(data.predictions[0].nutrition, data.predictions[0].name);
-  byId("known").hidden = state.role !== "admin";
-  showChoices(data.predictions,
-    (label, shown) => guard(() => sendFeedback(label, shown)),
-    data.confident);
-  setMessage("");
+  Object.entries(meal.told).forEach(([name, value]) => {
+    form.append(name, value);
+  });
+  return form;
 }
 
-export async function sendFeedback(label, shown) {
-  if (!state.token || !label.trim()) {
-    return;
+export async function predictFrom(raw) {
+  lastShot += 1;
+  const mine = lastShot;
+  const source = await resolve(raw);
+  if (typeof source === "string" && meal.role === "guest") {
+    throw new Error("ارفع الصورة نفسها أو الصقها");
   }
-  const data = await api("feedback", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token: state.token, label: label }),
-  });
-  state.token = null;
-  byId("result").hidden = true;
-  byId("box-name").textContent = data.name;
-  if (label === "not_food") {
-    showBox(null);
+  clearMeal();
+  hideMeal();
+  showPreview(source);
+  setMessage("لحظة...");
+  const body = formFor(source);
+  const data = await api("predict", { method: "POST", body });
+  if (mine === lastShot) {
+    byId("drop").classList.remove("ready");
+    startMeal(data);
+    keepTold(meal.told);
+    meal.told = {};
+    setMessage("");
+    draw();
   }
-  showNutrition(data.nutrition, data.name);
-  if (state.role === "guest") {
-    setMessage("شكراً! ستُراجَع إجابتك قبل أن يتعلّم منها");
-    return;
-  }
-  showStats(data);
-  setMessage(`حُفظت باسم ${shown || label}`);
 }
 
 export async function sendWeight() {
   const input = byId("known-grams");
   const grams = Number(input.value);
-  if (!state.photo || !(grams > 0)) {
+  if (!meal.token || !(grams > 0)) {
     return;
   }
-  const data = await api("weight", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token: state.photo, grams: grams }),
-  });
+  const data = await postJson("weight",
+    { token: meal.token, food: meal.chosen, grams });
   input.value = "";
   showStats(await api("stats"));
   const error = data.weight_error === null

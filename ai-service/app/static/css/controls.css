@@ -1,0 +1,151 @@
+.question {
+  margin: 22px 6px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 17px;
+  overflow: hidden;
+}
+
+.choice.on {
+  border-color: var(--green);
+}
+
+.choice span,
+.choice b,
+.choice .icon {
+  position: relative;
+}
+
+.choice .icon {
+  color: var(--green);
+}
+
+.choice b {
+  margin-inline-start: auto;
+  color: var(--green);
+  font-size: 15px;
+}
+
+.choice i {
+  position: absolute;
+  inset: 0 0 0 auto;
+  background: var(--green-soft);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.other {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.other input,
+.known input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+}
+
+.other input {
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.known {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.known > .icon {
+  color: var(--green);
+}
+
+.known input {
+  background: var(--bg);
+}
+
+.ask {
+  padding: 12px 0;
+  border-top: 1px solid var(--bg);
+}
+
+.ask p {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pick {
+  min-height: 40px;
+  padding: 6px 16px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.pick.on {
+  background: var(--green);
+  color: #fff;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.counter b {
+  min-width: 34px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.step {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.step[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}

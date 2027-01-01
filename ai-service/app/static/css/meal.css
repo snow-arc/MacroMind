@@ -1,0 +1,83 @@
+.card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.head h2 {
+  margin: 0;
+  min-width: 0;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  flex: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12px;
+}
+
+.people .ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+}
+
+.people .ask p {
+  margin: 0;
+}
+
+.foods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.foods .chip {
+  max-width: 100%;
+  min-height: 42px;
+}
+
+.foods .chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.foods .chip small {
+  flex: none;
+  color: var(--muted);
+}
+
+.foods .chip.on,
+.foods .chip.on small {
+  background: var(--green);
+  color: #fff;
+}
+
+.asks h3 {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}

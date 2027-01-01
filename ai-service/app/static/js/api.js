@@ -27,3 +27,11 @@ export function icon(name) {
   svg.append(use);
   return svg;
 }
+
+export function postJson(path, data) {
+  return api(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+}
