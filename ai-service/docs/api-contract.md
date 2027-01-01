@@ -1,5 +1,7 @@
 # AI service API
 
+Version 1.0.0, 417 foods, written from the running service on 2027-01-01.
+
 One photo in, every food in it out: name, weight, calories, protein, carbohydrates and
 fat. The .NET backend calls this service inside the private network. It has no
 authentication, so never expose it to the internet.
@@ -12,7 +14,7 @@ Base URL in development: `http://127.0.0.1:8800`. Swagger UI: `/docs`. OpenAPI f
 | `POST /predict` | read a photo |
 | `POST /estimate` | correct a name or answer questions for the same photo, no upload |
 | `POST /chat` | the assistant: questions before the photo, values, ideas for a meal |
-| `GET /foods` | all supported foods with values per 100 g |
+| `GET /foods` | all supported foods with values per 100 g, also listed in [foods.md](foods.md) |
 | `GET /health` | ready check |
 
 ## POST /predict
@@ -44,21 +46,21 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
 
 ```json
 {
-  "token": "e48c123642e245e98875829f64873df5",
+  "token": "3b07b02e75694eec8dd4de294220e4f6",
   "foods": [
     {
       "id": 0,
+      "box": [0.1628, 0.1317, 0.7293, 0.8203],
+      "boxes": [[0.1628, 0.1317, 0.7293, 0.8203]],
       "label": "falafel",
       "name": "فلافل",
-      "box": [0.0011, 0.2213, 0.9945, 0.955],
-      "boxes": [[0.0011, 0.2213, 0.9945, 0.955]],
       "confident": true,
       "known": true,
       "predictions": [
         {
           "label": "falafel",
           "name": "فلافل",
-          "confidence": 0.9905,
+          "confidence": 0.8801,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 333.0, "protein": 13.3, "fat": 17.8, "carbs": 31.8},
@@ -67,14 +69,14 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         }
       ],
       "estimate": {
-        "grams": 188.0,
-        "kcal": 520,
-        "protein": 20.6,
-        "carbs": 42.6,
-        "fat": 29.7,
-        "low": 117,
-        "high": 260,
-        "pieces": 11.0
+        "grams": 174.0,
+        "kcal": 526,
+        "protein": 20.9,
+        "carbs": 47.1,
+        "fat": 28.2,
+        "low": 108,
+        "high": 240,
+        "pieces": 10.0
       },
       "used_answers": ["people"],
       "questions": [
@@ -84,7 +86,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
           "min": 0.0,
           "max": 20.0,
           "step": 0.5,
-          "start": 11.0
+          "start": 10.0
         },
         {
           "field": "oil",
@@ -98,14 +100,14 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
   "eaten": null,
   "family": false,
   "total": {
-    "grams": 188.0,
-    "kcal": 520,
-    "protein": 20.6,
-    "carbs": 42.6,
-    "fat": 29.7,
-    "low": 116,
-    "high": 260,
-    "per_person": {"grams": 94.0, "kcal": 260, "protein": 10.3, "carbs": 21.3, "fat": 14.8}
+    "grams": 174.0,
+    "kcal": 526,
+    "protein": 20.9,
+    "carbs": 47.1,
+    "fat": 28.2,
+    "low": 108,
+    "high": 240,
+    "per_person": {"grams": 87.0, "kcal": 263, "protein": 10.4, "carbs": 23.6, "fat": 14.1}
   },
   "questions": [
     {
@@ -252,3 +254,14 @@ that from the largest food until the page shows several foods:
 | default of 180 g | `foods[0].estimate.grams` |
 
 `nutrition` is `null` for the few labels without a table entry.
+
+## What can change
+
+This page, the list of foods and the OpenAPI file are written from the running service with
+every update, so this link always shows the present state.
+
+- A better model changes numbers and names, never the shape of a reply.
+- New fields and new foods can appear. Ignore fields you do not know, and do not treat the
+  list of foods as closed.
+- A field is never removed or renamed, and never changes its type, within version 1. A test
+  stops us from doing it by accident.

@@ -228,6 +228,11 @@ cd training
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
 | pack            | collects the six model files that serving needs in one folder        |
+| describe        | writes the pages in `docs/` from the running service, see below      |
+
+`describe` keeps the contract for the backend true: it asks the running service for a photo,
+the list of foods and the OpenAPI file, and it stops when a field of the reply would
+disappear.
 
 The tests need no model files:
 

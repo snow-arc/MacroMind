@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MacroMind AI",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "paths": {
     "/health": {
@@ -444,6 +444,17 @@
             "title": "Box",
             "description": "left, top, right, bottom as shares of the photo, 0 to 1"
           },
+          "boxes": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Boxes",
+            "description": "every place of this food, more than one when pieces lie apart"
+          },
           "label": {
             "type": "string",
             "title": "Label"
@@ -491,6 +502,7 @@
         "required": [
           "id",
           "box",
+          "boxes",
           "label",
           "name",
           "confident",
