@@ -1,0 +1,41 @@
+from macromind_ai.nutrition.answer_math import MACROS
+from macromind_ai.nutrition.answer_steps import (apply_cups, apply_oil,
+                                                 apply_pieces, apply_portion)
+
+
+def adjust(photo, dish, answers, spec):
+    state, used = solve(photo, dish, answers, spec)
+    spread = [s for n, s in spec["spreads"] if len(used) >= n][-1]
+    return _totals(state, spread), used
+
+
+def solve(photo, dish, answers, spec):
+    state = {key: float(photo[key]) for key in ("grams", *MACROS)}
+    state["grams"] = max(state["grams"], 1e-6)
+    apply_portion(state, dish, answers, spec)
+    used = ["size"] if "size" in answers else []
+    if apply_pieces(state, dish, answers, spec):
+        used.append("pieces")
+    if apply_cups(state, dish, answers, spec):
+        used.append("cups")
+    if "oil" in answers:
+        apply_oil(state, answers["oil"], spec)
+        used.append("oil")
+    if "people" in answers:
+        used.append("people")
+    for key in MACROS:
+        state[key] = max(state[key], 0.0)
+    state["grams"] = max(state["grams"], float(spec["minimum"]))
+    return state, used
+
+
+def _kcal(state):
+    return 4 * state["protein"] + 4 * state["carbs"] + 9 * state["fat"]
+
+
+def _totals(state, spread):
+    grams = state["grams"]
+    out = {"grams": round(grams), "low": round(grams * (1 - spread)),
+           "high": round(grams * (1 + spread)), "kcal": round(_kcal(state))}
+    out.update({key: round(state[key], 1) for key in MACROS})
+    return out
