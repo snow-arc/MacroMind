@@ -1,3 +1,5 @@
+const LIKELY = 0.3;
+
 export const meal = {
   token: null,
   data: null,
@@ -36,6 +38,14 @@ export function isSure(food) {
   return meal.memory.get(food.id).named || food.confident;
 }
 
+export function guessOf(food) {
+  if (isSure(food)) {
+    return food.name;
+  }
+  const [first] = food.predictions;
+  return first.confidence >= LIKELY ? `${first.name}؟` : "";
+}
+
 export function titleOf(food) {
-  return isSure(food) ? food.name : "طعام لا أعرف اسمه";
+  return guessOf(food) || "طعام لا أعرف اسمه";
 }

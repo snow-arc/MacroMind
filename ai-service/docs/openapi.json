@@ -1,0 +1,1811 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MacroMind AI",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/foods": {
+      "get": {
+        "summary": "Foods",
+        "operationId": "foods_foods_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat": {
+      "post": {
+        "summary": "Chat",
+        "operationId": "chat_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Said"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Talk"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Index",
+        "operationId": "index__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PhotoOrLink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad photo or answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "photo too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estimate": {
+      "post": {
+        "summary": "Estimate",
+        "operationId": "estimate_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Again"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Meal"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad photo or answer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "unknown or expired token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Again": {
+        "properties": {
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size",
+            "description": "very_small, small, normal, large or very_large: one person's portion"
+          },
+          "pieces": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pieces",
+            "description": "0 to 20 in steps of 0.5: pieces of meat, or of the dish itself"
+          },
+          "cups": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cups",
+            "description": "0 to 10 in steps of 0.5: cups of cooked rice, pasta or bulgur"
+          },
+          "oil": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oil",
+            "description": "low, normal or high"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People",
+            "description": "1 to 20: how many share the plate"
+          },
+          "grams": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grams",
+            "description": "weight of the food when the user knows it"
+          },
+          "eaten": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eaten",
+            "description": "how much one person ate: 0.5 is half of the share, 2 is two plates"
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Token",
+            "description": "token of the photo"
+          },
+          "food": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Food",
+            "description": "id of the food in the photo",
+            "default": 0
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "pattern": "^[\\w\\s-]*\\w[\\w\\s-]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label",
+            "description": "the name the user picked, if not the first one"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "Again"
+      },
+      "Card": {
+        "properties": {
+          "grams": {
+            "type": "number",
+            "title": "Grams"
+          },
+          "kcal": {
+            "type": "integer",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "foods": {
+            "items": {
+              "$ref": "#/components/schemas/Named"
+            },
+            "type": "array",
+            "title": "Foods"
+          },
+          "share": {
+            "type": "number",
+            "title": "Share",
+            "description": "part of the usual portion"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grams",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat",
+          "foods",
+          "share",
+          "note"
+        ],
+        "title": "Card"
+      },
+      "Change": {
+        "properties": {
+          "old": {
+            "type": "string",
+            "title": "Old",
+            "description": "label of the food in the photo"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "its right label, the same when only the amount changed"
+          },
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Answers",
+            "description": "fields of /estimate: people, eaten, size, pieces, cups, oil, grams"
+          }
+        },
+        "type": "object",
+        "required": [
+          "old",
+          "label",
+          "answers"
+        ],
+        "title": "Change"
+      },
+      "Choice": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "Choice"
+      },
+      "Food": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "description": "send it back as food in /estimate"
+          },
+          "box": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Box",
+            "description": "left, top, right, bottom as shares of the photo, 0 to 1"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "confident": {
+            "type": "boolean",
+            "title": "Confident",
+            "description": "false: ask the user for the name"
+          },
+          "known": {
+            "type": "boolean",
+            "title": "Known",
+            "description": "false: not one of the known dishes, values come from the photo alone"
+          },
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Guess"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "estimate": {
+            "$ref": "#/components/schemas/Portion"
+          },
+          "used_answers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Used Answers"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "box",
+          "label",
+          "name",
+          "confident",
+          "known",
+          "predictions",
+          "estimate",
+          "used_answers",
+          "questions"
+        ],
+        "title": "Food"
+      },
+      "Given": {
+        "properties": {
+          "size": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "very_small",
+                  "small",
+                  "normal",
+                  "large",
+                  "very_large"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size"
+          },
+          "cups": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cups"
+          },
+          "oil": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "normal",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oil"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "eaten": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 4.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eaten"
+          }
+        },
+        "type": "object",
+        "title": "Given"
+      },
+      "Guess": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Arabic name"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence",
+            "description": "0 to 1"
+          },
+          "nutrition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Nutrition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "name",
+          "confidence",
+          "nutrition"
+        ],
+        "title": "Guess"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Meal": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token",
+            "description": "names this photo in /estimate"
+          },
+          "foods": {
+            "items": {
+              "$ref": "#/components/schemas/Food"
+            },
+            "type": "array",
+            "title": "Foods"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
+          },
+          "eaten": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eaten"
+          },
+          "family": {
+            "type": "boolean",
+            "title": "Family",
+            "description": "true: looks like more than one person eats from it, ask for people first"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Total"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when no food was found"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "foods",
+          "people",
+          "eaten",
+          "family",
+          "total",
+          "questions"
+        ],
+        "title": "Meal"
+      },
+      "Memory": {
+        "properties": {
+          "turn": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Turn",
+            "default": 0
+          },
+          "asked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "food",
+                  "kind",
+                  "people",
+                  "size",
+                  "pieces",
+                  "cups",
+                  "oil",
+                  "sex",
+                  "age",
+                  "height",
+                  "weight",
+                  "move"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asked"
+          },
+          "foods": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Foods",
+            "default": []
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 20.0,
+              "minimum": 0.0
+            },
+            "propertyNames": {
+              "maxLength": 40
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Counts",
+            "default": {}
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number",
+              "maximum": 5000.0,
+              "exclusiveMinimum": 0.0
+            },
+            "propertyNames": {
+              "maxLength": 40
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Weights",
+            "default": {}
+          },
+          "given": {
+            "$ref": "#/components/schemas/Given",
+            "default": {}
+          },
+          "skipped": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "food",
+                "kind",
+                "people",
+                "size",
+                "pieces",
+                "cups",
+                "oil",
+                "sex",
+                "age",
+                "height",
+                "weight",
+                "move"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Skipped",
+            "default": []
+          },
+          "wants": {
+            "$ref": "#/components/schemas/Wants",
+            "default": {
+              "wish": [],
+              "avoid": [],
+              "include": [],
+              "vegetarian": false
+            }
+          },
+          "seen": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Seen",
+            "default": []
+          },
+          "offered": {
+            "items": {
+              "$ref": "#/components/schemas/Offer"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Offered",
+            "default": []
+          },
+          "about": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "About",
+            "default": []
+          },
+          "before": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Before",
+            "default": []
+          },
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "compare",
+                  "day",
+                  "values"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "careful": {
+            "type": "boolean",
+            "title": "Careful",
+            "default": false
+          },
+          "unsafe": {
+            "type": "boolean",
+            "title": "Unsafe",
+            "default": false
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done",
+            "default": false
+          },
+          "pictured": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pictured"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "need": {
+            "$ref": "#/components/schemas/Need",
+            "default": {}
+          },
+          "need_open": {
+            "type": "boolean",
+            "title": "Need Open",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Memory"
+      },
+      "Named": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "name"
+        ],
+        "title": "Named"
+      },
+      "Need": {
+        "properties": {
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m",
+                  "f"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 220.0,
+                "minimum": 120.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 250.0,
+                "minimum": 30.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight"
+          },
+          "move": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "light",
+                  "medium",
+                  "high"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Move"
+          }
+        },
+        "type": "object",
+        "title": "Need"
+      },
+      "Nutrition": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "exact, recipe, published or proxy"
+          },
+          "per100": {
+            "$ref": "#/components/schemas/Per100"
+          },
+          "serving_g": {
+            "type": "integer",
+            "title": "Serving G",
+            "description": "usual portion of one person"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "per100",
+          "serving_g"
+        ],
+        "title": "Nutrition"
+      },
+      "Offer": {
+        "properties": {
+          "foods": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Foods"
+          },
+          "share": {
+            "type": "number",
+            "maximum": 2.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Share",
+            "default": 1.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "foods"
+        ],
+        "title": "Offer"
+      },
+      "Per100": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kcal",
+          "protein",
+          "fat",
+          "carbs"
+        ],
+        "title": "Per100"
+      },
+      "PhotoOrLink": {
+        "properties": {
+          "size": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size",
+            "description": "very_small, small, normal, large or very_large: one person's portion"
+          },
+          "pieces": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pieces",
+            "description": "0 to 20 in steps of 0.5: pieces of meat, or of the dish itself"
+          },
+          "cups": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cups",
+            "description": "0 to 10 in steps of 0.5: cups of cooked rice, pasta or bulgur"
+          },
+          "oil": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oil",
+            "description": "low, normal or high"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People",
+            "description": "1 to 20: how many share the plate"
+          },
+          "grams": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grams",
+            "description": "weight of the food when the user knows it"
+          },
+          "eaten": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eaten",
+            "description": "how much one person ate: 0.5 is half of the share, 2 is two plates"
+          },
+          "file": {
+            "anyOf": [
+              {
+                "type": "string",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File",
+            "description": "the food photo"
+          },
+          "foods": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 400
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Foods",
+            "description": "what the user says is on the plate, as /chat returns it: label or label=pieces, comma separated"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url",
+            "description": "a link to the photo"
+          }
+        },
+        "type": "object",
+        "title": "PhotoOrLink"
+      },
+      "Pictured": {
+        "properties": {
+          "foods": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Foods",
+            "default": []
+          },
+          "kcal": {
+            "type": "number",
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Kcal",
+            "default": 0
+          },
+          "protein": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Protein",
+            "default": 0
+          },
+          "carbs": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Carbs",
+            "default": 0
+          },
+          "fat": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Fat",
+            "default": 0
+          },
+          "guess": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guess"
+          }
+        },
+        "type": "object",
+        "title": "Pictured"
+      },
+      "Portion": {
+        "properties": {
+          "grams": {
+            "type": "number",
+            "title": "Grams"
+          },
+          "kcal": {
+            "type": "integer",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low",
+            "description": "lower end of the likely weight, grams"
+          },
+          "high": {
+            "type": "integer",
+            "title": "High",
+            "description": "upper end of the likely weight, grams"
+          },
+          "pieces": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pieces",
+            "description": "about how many pieces that is, for foods that are counted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grams",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat",
+          "low",
+          "high"
+        ],
+        "title": "Portion"
+      },
+      "Problem": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "description": "Arabic text, ready to show"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "Problem"
+      },
+      "Question": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field",
+            "description": "size, pieces, cups, oil or people"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Arabic question, ready to show"
+          },
+          "choices": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Choice"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Choices"
+          },
+          "min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min"
+          },
+          "max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start",
+            "description": "what the service thinks: show it as a guess and step from it"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "text"
+        ],
+        "title": "Question"
+      },
+      "Said": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Memory"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "state of the last reply, null for a new talk"
+          },
+          "today": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Today"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "what the user has eaten today, kept by the caller"
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Pictured"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the last reply of /predict or /estimate: labels of its foods and the values of one person"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "Said"
+      },
+      "Talk": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Arabic reply, ready to show"
+          },
+          "choices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Choices",
+            "description": "buttons, each one is sent back as text"
+          },
+          "cards": {
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "type": "array",
+            "title": "Cards"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready",
+            "description": "true: ask for the photo now"
+          },
+          "photo": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Photo",
+            "description": "fields to send with the photo to /predict",
+            "default": {}
+          },
+          "goal_kcal": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Kcal",
+            "description": "calories a day, when the user asked how much to eat"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            },
+            "type": "array",
+            "title": "Changes",
+            "description": "what the user corrected in the photo: send each one to /estimate",
+            "default": []
+          },
+          "state": {
+            "$ref": "#/components/schemas/Memory",
+            "description": "send it back with the next text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "choices",
+          "cards",
+          "intent",
+          "ready",
+          "state"
+        ],
+        "title": "Talk"
+      },
+      "Today": {
+        "properties": {
+          "kcal": {
+            "type": "number",
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Kcal",
+            "default": 0
+          },
+          "protein": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Protein",
+            "default": 0
+          },
+          "carbs": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Carbs",
+            "default": 0
+          },
+          "fat": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Fat",
+            "default": 0
+          },
+          "goal_kcal": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 50000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Kcal"
+          }
+        },
+        "type": "object",
+        "title": "Today"
+      },
+      "Total": {
+        "properties": {
+          "grams": {
+            "type": "number",
+            "title": "Grams"
+          },
+          "kcal": {
+            "type": "integer",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          },
+          "low": {
+            "type": "integer",
+            "title": "Low",
+            "description": "lower end of the likely weight, grams"
+          },
+          "high": {
+            "type": "integer",
+            "title": "High",
+            "description": "upper end of the likely weight, grams"
+          },
+          "per_person": {
+            "$ref": "#/components/schemas/Values",
+            "description": "what one person ate: the total divided by people, times eaten"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grams",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat",
+          "low",
+          "high",
+          "per_person"
+        ],
+        "title": "Total"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Values": {
+        "properties": {
+          "grams": {
+            "type": "number",
+            "title": "Grams"
+          },
+          "kcal": {
+            "type": "integer",
+            "title": "Kcal"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein"
+          },
+          "carbs": {
+            "type": "number",
+            "title": "Carbs"
+          },
+          "fat": {
+            "type": "number",
+            "title": "Fat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grams",
+          "kcal",
+          "protein",
+          "carbs",
+          "fat"
+        ],
+        "title": "Values"
+      },
+      "Wants": {
+        "properties": {
+          "meal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal"
+          },
+          "wish": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Wish",
+            "default": []
+          },
+          "most_kcal": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 50.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Most Kcal"
+          },
+          "avoid": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Avoid",
+            "default": []
+          },
+          "include": {
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Include",
+            "default": []
+          },
+          "vegetarian": {
+            "type": "boolean",
+            "title": "Vegetarian",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Wants"
+      }
+    }
+  }
+}

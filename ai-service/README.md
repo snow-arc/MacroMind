@@ -51,7 +51,7 @@ docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
 ```
 
 `/data/models` needs six files: `vision.pt`, `detector.pt`, `current.pt`, `meal.pt`,
-`nutrition.json` and `intents.npz`, together 1 GB. Nothing is downloaded at the start. This
+`nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is downloaded at the start. This
 command collects them on the machine that trained the models:
 
 ```

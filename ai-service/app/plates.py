@@ -67,10 +67,12 @@ class Plates:
         dish = food["dish"]
         estimate, used = adjust(food["photo"], dish, answers, self.spec)
         pieces = count_pieces(estimate["grams"], dish, answers.get("pieces"))
-        return {"id": place, "box": food["box"], "label": food["label"],
+        return {"id": place, "label": food["label"],
+                "box": [round(edge, 4) for edge in food["box"]],
                 "name": self.reader.naming.show(food["label"]),
                 "confident": food["sure"], "known": food["known"],
-                "predictions": food["top"],
+                "predictions": [dict(guess, confidence=round(
+                    guess["confidence"], 4)) for guess in food["top"]],
                 "estimate": dict(estimate, pieces=pieces),
                 "used_answers": used,
                 "questions": questions(dish, self.spec, pieces)}

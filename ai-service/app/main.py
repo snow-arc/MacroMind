@@ -15,7 +15,7 @@ from review_routes import router as review_router
 from state import STATIC, service
 from weight_routes import router as weight_router
 
-app = FastAPI(title="MacroMind AI")
+app = FastAPI(title="MacroMind AI", version="1.0.0")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 for router in (info_router, chat_router()):
     app.include_router(router)

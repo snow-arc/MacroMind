@@ -1,7 +1,7 @@
 import { byId } from "./api.js";
 import { button, el } from "./dom.js";
 import { placeTags } from "./tags.js";
-import { isSure, titleOf } from "./state.js";
+import { guessOf, titleOf } from "./state.js";
 
 function area(food) {
   const [left, top, right, bottom] = food.box;
@@ -23,7 +23,7 @@ function frame(food, on, onChoose) {
 
 function tag(food, on, onChoose) {
   const node = el("span", on ? "tag on" : "tag",
-    isSure(food) ? food.name : "؟");
+    guessOf(food) || "؟");
   node.dataset.box = JSON.stringify(food.box);
   node.addEventListener("click", () => onChoose(food.id));
   return node;

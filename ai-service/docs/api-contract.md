@@ -5,7 +5,7 @@ fat. The .NET backend calls this service inside the private network. It has no
 authentication, so never expose it to the internet.
 
 Base URL in development: `http://127.0.0.1:8800`. Swagger UI: `/docs`. OpenAPI file:
-`/openapi.json`.
+`/openapi.json`, also saved here as [openapi.json](openapi.json).
 
 | Method and path | Use |
 |---|---|
@@ -44,37 +44,46 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
 
 ```json
 {
-  "token": "3b07b02e75694eec8dd4de294220e4f6",
+  "token": "e48c123642e245e98875829f64873df5",
   "foods": [
     {
       "id": 0,
-      "box": [0.42, 0.13, 0.97, 0.74],
-      "label": "saleeg",
-      "name": "سليق",
+      "label": "falafel",
+      "name": "فلافل",
+      "box": [0.0011, 0.2213, 0.9945, 0.955],
       "confident": true,
       "known": true,
       "predictions": [
         {
-          "label": "saleeg",
-          "name": "سليق",
-          "confidence": 0.90,
+          "label": "falafel",
+          "name": "فلافل",
+          "confidence": 0.9905,
           "nutrition": {
-            "kind": "recipe",
-            "per100": {"kcal": 144.7, "protein": 6.2, "fat": 5.8, "carbs": 16.4},
-            "serving_g": 450
+            "kind": "exact",
+            "per100": {"kcal": 333.0, "protein": 13.3, "fat": 17.8, "carbs": 31.8},
+            "serving_g": 102
           }
         }
       ],
       "estimate": {
-        "grams": 799, "low": 495, "high": 1103, "kcal": 1429,
-        "protein": 68.7, "carbs": 163.4, "fat": 55.7
+        "grams": 188.0,
+        "kcal": 520,
+        "protein": 20.6,
+        "carbs": 42.6,
+        "fat": 29.7,
+        "low": 117,
+        "high": 260,
+        "pieces": 11.0
       },
       "used_answers": ["people"],
       "questions": [
         {
           "field": "pieces",
-          "text": "كم قطعة دجاج في الصحن؟ (القطعة نحو 160 غ)",
-          "min": 0, "max": 20, "step": 0.5
+          "text": "كم حبة فلافل في الصحن؟ (نحو 17 غ لكل حبة فلافل)",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "start": 11.0
         },
         {
           "field": "oil",
@@ -88,14 +97,23 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
   "eaten": null,
   "family": false,
   "total": {
-    "grams": 1368, "low": 996, "high": 1740, "kcal": 1851,
-    "protein": 86.4, "carbs": 201.5, "fat": 77.8,
-    "per_person": {
-      "grams": 684, "kcal": 926, "protein": 43.2, "carbs": 100.8, "fat": 38.9
-    }
+    "grams": 188.0,
+    "kcal": 520,
+    "protein": 20.6,
+    "carbs": 42.6,
+    "fat": 29.7,
+    "low": 116,
+    "high": 260,
+    "per_person": {"grams": 94.0, "kcal": 260, "protein": 10.3, "carbs": 21.3, "fat": 14.8}
   },
   "questions": [
-    {"field": "people", "text": "لكم شخص هذا الصحن؟", "min": 1, "max": 20, "step": 1}
+    {
+      "field": "people",
+      "text": "لكم شخص هذا الصحن؟",
+      "min": 1.0,
+      "max": 20.0,
+      "step": 1.0
+    }
   ]
 }
 ```
@@ -103,7 +121,8 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
 - `foods` is sorted by weight, the largest first. It is empty and `total` is `null` when
   there is no food in the photo.
 - `box` is left, top, right, bottom as shares of the photo (0 to 1).
-- `confidence` is a number from 0 to 1. Each food has three `predictions`, best first.
+- `confidence` is a number from 0 to 1. Each food has three `predictions`, best first. The
+  sample above is shortened to one, and to one choice in the question about oil.
 - `confident: false` means the name is a guess: show the suggestions and let the user pick
   or type one. The weight and the values are still usable.
 - `known: false` means the food is not one of the supported ones, so its values come from
@@ -208,11 +227,11 @@ The Arabic `detail` of 400 and 404 can be shown to the user as it is.
 
 ## Time and limits
 
-- `/predict` takes about 4 s on a desktop CPU (i7-10700F, 8 threads). Set the client
-  timeout to at least 30 s on a CPU.
+- `/predict` takes about 3 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
+  3 GB of memory. Set the client timeout to at least 30 s on a CPU.
 - `/chat` answers in a few milliseconds.
-- The first request after a start is slower. Call `GET /health` until it answers 200 before
-  sending traffic: the models load first.
+- The service is ready about 7 s after the start. Call `GET /health` until it answers 200
+  before sending traffic: the models load first.
 - Requests may arrive in parallel, but photos are read one after another: the third of
   three photos sent together waits for the first two.
 
