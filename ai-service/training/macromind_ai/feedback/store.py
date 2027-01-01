@@ -1,5 +1,4 @@
 import csv
-import io
 import os
 import time
 import uuid
@@ -8,20 +7,16 @@ import numpy as np
 
 from macromind_ai.features.store import (has_features, load_features,
                                          save_features)
-from macromind_ai.infer.predictor import open_image
 
 LOG_FIELDS = ["time", "file", "predicted", "confidence", "label"]
 
 
-def save_image(cfg, label, image_bytes):
+def save_image(cfg, label, image):
     root = cfg["sources"]["feedback"]["root"]
     rel = label + "/" + time.strftime("%Y%m%d-%H%M%S-") + \
         uuid.uuid4().hex[:6] + ".jpg"
     os.makedirs(os.path.join(root, label), exist_ok=True)
-    buf = io.BytesIO()
-    open_image(image_bytes).save(buf, "JPEG", quality=95)
-    with open(os.path.join(root, rel), "wb") as fh:
-        fh.write(buf.getvalue())
+    image.save(os.path.join(root, rel), "JPEG", quality=95)
     return rel
 
 
@@ -51,8 +46,8 @@ def append_log(cfg, record):
         writer.writerow(dict(record, time=time.strftime("%Y-%m-%d %H:%M")))
 
 
-def store_answer(cfg, image_bytes, feature, record):
-    rel = save_image(cfg, record["label"], image_bytes)
+def store_answer(cfg, image, feature, record):
+    rel = save_image(cfg, record["label"], image)
     append_feature(cfg, cfg["world"]["backbone"], {
         "file": rel, "label": record["label"], "feature": feature})
     append_log(cfg, dict(record, file=rel))

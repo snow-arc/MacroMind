@@ -1,11 +1,8 @@
 import csv
-import io
 import os
 import re
 import time
 import uuid
-
-from macromind_ai.infer.predictor import open_image
 
 QUEUE_NAME = re.compile(r"[0-9a-f]{32}\.jpg")
 QUEUE_FIELDS = ["time", "file", "label", "predicted", "confidence"]
@@ -15,13 +12,10 @@ def _log(spec):
     return os.path.join(spec["queue"], "queue.csv")
 
 
-def queue_item(spec, image_bytes, record):
+def queue_item(spec, image, record):
     os.makedirs(spec["queue"], exist_ok=True)
     name = uuid.uuid4().hex + ".jpg"
-    buf = io.BytesIO()
-    open_image(image_bytes).save(buf, "JPEG", quality=92)
-    with open(os.path.join(spec["queue"], name), "wb") as fh:
-        fh.write(buf.getvalue())
+    image.save(os.path.join(spec["queue"], name), "JPEG", quality=92)
     new = not os.path.exists(_log(spec))
     with open(_log(spec), "a", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=QUEUE_FIELDS)
