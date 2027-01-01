@@ -1,0 +1,300 @@
+[[ideas]]
+foods = ["hummus", "falafel", "pita_bread"]
+meal = "breakfast"
+note = "فطور الجمعة اللي ما بيختلف عليه حدا."
+
+[[ideas]]
+foods = ["ful_medames", "pita_bread", "tomato"]
+meal = "breakfast"
+note = "صحن فول مع بندورة يبلش يومك صح."
+
+[[ideas]]
+foods = ["labneh", "zaatar_oil", "pita_bread", "cucumber"]
+meal = "breakfast"
+note = "فطور بيتي خفيف ولذيذ على الطريقة المعتادة."
+
+[[ideas]]
+foods = ["fried_egg", "pita_bread", "tomato"]
+meal = "breakfast"
+note = "بيضتين مع خبز وبندورة وبتمشي أمورك."
+
+[[ideas]]
+foods = ["shakshouka_egypt", "pita_bread", "olives"]
+meal = "breakfast"
+note = "شكشوكة سخنة بالمقلاية بتفتح النفس."
+
+[[ideas]]
+foods = ["boiled_egg", "cucumber", "brown_bread"]
+meal = "breakfast"
+note = "إشي بسيط وسريع قبل ما تطلع من البيت."
+
+[[ideas]]
+foods = ["white_cheese", "tomato", "cucumber", "pita_bread"]
+meal = "breakfast"
+note = "جبنة وخضرة، فطور رايق وعلى السريع."
+
+[[ideas]]
+foods = ["oatmeal", "banana"]
+meal = "breakfast"
+note = "شوفان مع موز، دافي ومشبع."
+
+[[ideas]]
+foods = ["plain_yogurt", "muesli", "strawberries"]
+meal = "breakfast"
+note = "كاسة لبن مع جرانولا وفراولة بتنعش الصبح."
+
+[[ideas]]
+foods = ["manakish", "labneh", "cucumber"]
+meal = "breakfast"
+note = "منقوشة طازة ومعها لبنة وخيار."
+
+[[ideas]]
+foods = ["fattet_hummus", "pickles"]
+meal = "breakfast"
+note = "فتة حمص لصباح فيه جوع حقيقي."
+
+[[ideas]]
+foods = ["fried_halloumi", "tomato", "brown_bread"]
+meal = "breakfast"
+note = "حلوم محمر مع بندورة، طعمه ما بينتسى."
+
+[[ideas]]
+foods = ["omelette", "green_salad", "toast_bread"]
+meal = "breakfast"
+note = "أومليت مع سلطة صغيرة، خفيف ومرتب."
+
+[[ideas]]
+foods = ["mansaf"]
+meal = "lunch"
+note = "منسف للمة العيلة والمناسبات الحلوة."
+
+[[ideas]]
+foods = ["maqluba", "plain_yogurt", "green_salad"]
+meal = "lunch"
+note = "اقلب الطنجرة وصحتين على الجميع."
+
+[[ideas]]
+foods = ["mujadara", "plain_yogurt", "green_salad", "pickles"]
+meal = "lunch"
+note = "مجدرة ولبن، أكلة نباتية بتشبع."
+
+[[ideas]]
+foods = ["mulukhiyah", "أرز", "chicken_pieces"]
+meal = "lunch"
+note = "ملوخية ورز ودجاج، ما في أطيب منها."
+
+[[ideas]]
+foods = ["kousa_mahshi", "plain_yogurt"]
+meal = "lunch"
+note = "محشي كوسا مع لبن لغدا على رواق."
+
+[[ideas]]
+foods = ["warak_enab", "plain_yogurt"]
+meal = "lunch"
+note = "ورق دوالي بياخد وقت بس بيستاهل."
+
+[[ideas]]
+foods = ["khoresh_bamieh", "أرز"]
+meal = "lunch"
+note = "طبيخ بامية مع رز، طعم البيت."
+
+[[ideas]]
+foods = ["loubia", "أرز", "pickles"]
+meal = "lunch"
+note = "فاصوليا ورز ومخلل، غدا شتوي دافي."
+
+[[ideas]]
+foods = ["musakhan", "plain_yogurt"]
+meal = "lunch"
+note = "مسخن بزيت وبصل وسماق، صحتين."
+
+[[ideas]]
+foods = ["kabsa", "green_salad"]
+meal = "lunch"
+note = "كبسة مع سلطة لغدا يكفي الكل."
+
+[[ideas]]
+foods = ["mandi", "plain_yogurt"]
+meal = "lunch"
+note = "مندي مع لبن، وخلي القيلولة بعده."
+
+[[ideas]]
+foods = ["chicken_potato_tray", "pita_bread", "plain_yogurt"]
+meal = "lunch"
+note = "صينية بالفرن وإنت مرتاح."
+
+[[ideas]]
+foods = ["kofta_tahini", "أرز"]
+meal = "lunch"
+note = "كفتة بالطحينة مع رز، دسمة وطيبة."
+
+[[ideas]]
+foods = ["kofta_tomato_potato", "pita_bread"]
+meal = "lunch"
+note = "صينية كفتة وغمّس بالخبز على كيفك."
+
+[[ideas]]
+foods = ["samak_mashwi", "sayadieh", "tahini", "green_salad"]
+meal = "lunch"
+note = "يوم السمك مع صيادية وطحينة."
+
+[[ideas]]
+foods = ["fried_fish", "tahini", "green_salad"]
+meal = "lunch"
+note = "سمك مقلي وطحينة، أكلة بتفرّح."
+
+[[ideas]]
+foods = ["grilled_chicken_breast", "green_salad", "boiled_potato"]
+meal = "lunch"
+note = "غدا مرتب لمين بده بروتين وخفة."
+
+[[ideas]]
+foods = ["freekeh_dish", "chicken_pieces", "plain_yogurt"]
+meal = "lunch"
+note = "فريكة مع دجاج، نكهة بلدية أصيلة."
+
+[[ideas]]
+foods = ["vegetable_stew", "أرز"]
+meal = "lunch"
+note = "يخنة خضار مع رز، بسيطة ومغذية."
+
+[[ideas]]
+foods = ["spinach_stew", "أرز"]
+meal = "lunch"
+note = "سبانخ ورز ومعها عصرة ليمون."
+
+[[ideas]]
+foods = ["peas_carrot_stew", "أرز"]
+meal = "lunch"
+note = "بازيلا وجزر، طبخة بيحبها الصغار."
+
+[[ideas]]
+foods = ["kubbah_labaniyah", "أرز"]
+meal = "lunch"
+note = "كبة باللبن، دافية وبتشبع."
+
+[[ideas]]
+foods = ["shawarma", "french_fries", "pickles"]
+meal = "lunch"
+note = "لما ما يكون إلك خلق تطبخ."
+
+[[ideas]]
+foods = ["hasa_adas", "pita_bread", "radish"]
+meal = "dinner"
+note = "شوربة عدس وفجل بليلة باردة."
+
+[[ideas]]
+foods = ["chicken_soup", "toast_bread"]
+meal = "dinner"
+note = "شوربة دجاج خفيفة ومريحة عالمعدة."
+
+[[ideas]]
+foods = ["vegetable_soup", "brown_bread"]
+meal = "dinner"
+note = "عشا خفيف ودافي قبل النوم."
+
+[[ideas]]
+foods = ["fattoush", "grilled_chicken_breast"]
+meal = "dinner"
+note = "فتوش منعش ومعه صدر دجاج."
+
+[[ideas]]
+foods = ["tabbouleh", "lentils"]
+meal = "dinner"
+note = "تبولة وعدس، عشا نباتي منعش."
+
+[[ideas]]
+foods = ["greek_salad", "canned_tuna"]
+meal = "dinner"
+note = "سلطة مع تونا، جاهزة بدقايق."
+
+[[ideas]]
+foods = ["labneh_sandwich", "cucumber", "olives"]
+meal = "dinner"
+note = "ساندويشة لبنة وخلصنا، أسهل عشا."
+
+[[ideas]]
+foods = ["kofta_skewers", "hummus", "green_salad", "pita_bread"]
+meal = "dinner"
+note = "سهرة مشاوي مع حمص وسلطة."
+
+[[ideas]]
+foods = ["shish_tawook", "toum", "green_salad"]
+meal = "dinner"
+note = "شيش طاووق مع ثومية، خيار ما بيخيّب."
+
+[[ideas]]
+foods = ["manakish", "green_salad"]
+meal = "dinner"
+note = "مناقيش عالعشا مع صحن سلطة."
+
+[[ideas]]
+foods = ["pasta_tomato_sauce", "green_salad"]
+meal = "dinner"
+note = "معكرونة حمرا سريعة وبترضي الكل."
+
+[[ideas]]
+foods = ["shrimp", "أرز", "green_salad"]
+meal = "dinner"
+note = "قريدس مع رز لعشا مميز."
+
+[[ideas]]
+foods = ["baba_ghanoush", "hummus", "pita_bread", "olives"]
+meal = "dinner"
+note = "مقبلات عالطاولة وكل واحد يغمّس."
+
+[[ideas]]
+foods = ["chicken_sandwich", "green_salad"]
+meal = "dinner"
+note = "ساندويشة دجاج مع سلطة جنبها."
+
+[[ideas]]
+foods = ["apple", "almonds"]
+meal = "snack"
+note = "تفاحة مع كم حبة لوز بتسد الجوعة."
+
+[[ideas]]
+foods = ["dates", "plain_yogurt"]
+meal = "snack"
+note = "تمر ولبن، خفيفة ومغذية."
+
+[[ideas]]
+foods = ["watermelon", "white_cheese"]
+meal = "snack"
+note = "بطيخ وجبنة، سهرة الصيف."
+
+[[ideas]]
+foods = ["banana", "walnuts"]
+meal = "snack"
+note = "موزة وجوز، طاقة سريعة."
+
+[[ideas]]
+foods = ["carrots", "cucumber", "hummus"]
+meal = "snack"
+note = "أصابع خضرة مع حمص بدل الشيبس."
+
+[[ideas]]
+foods = ["fruit_salad"]
+meal = "snack"
+note = "سلطة فواكه بتروي وبتحلّي."
+
+[[ideas]]
+foods = ["popcorn"]
+meal = "snack"
+note = "فشار للسهرة قدام الفيلم."
+
+[[ideas]]
+foods = ["corn"]
+meal = "snack"
+note = "عرنوس ذرة سخن، نقنقة حلوة."
+
+[[ideas]]
+foods = ["kunafah"]
+meal = "snack"
+note = "كنافة لما تحب تدلل حالك شوي."
+
+[[ideas]]
+foods = ["maamoul_saudi_arabia", "dates"]
+meal = "snack"
+note = "معمول مع القهوة بيحلّي القعدة."
+

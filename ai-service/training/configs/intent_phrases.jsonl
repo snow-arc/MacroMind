@@ -1,0 +1,2905 @@
+{"text": "مقلوبة", "intent": "tell_food"}
+{"text": "منسف", "intent": "tell_food"}
+{"text": "فلافل", "intent": "tell_food"}
+{"text": "كبسه", "intent": "tell_food"}
+{"text": "ملوخية ورز", "intent": "tell_food"}
+{"text": "شاورما دجاج", "intent": "tell_food"}
+{"text": "غداي مقلوبة", "intent": "tell_food"}
+{"text": "اليوم طابخين ملوخيه", "intent": "tell_food"}
+{"text": "أكلت ٣ حبات فلافل وخبزة", "intent": "tell_food"}
+{"text": "فطرت حمص وفول", "intent": "tell_food"}
+{"text": "تعشيت لبنة وزيت وزعتر", "intent": "tell_food"}
+{"text": "هاد صحن مجدرة", "intent": "tell_food"}
+{"text": "هاي كبسة لحم", "intent": "tell_food"}
+{"text": "صحن فتوش وشوية حمص", "intent": "tell_food"}
+{"text": "امي عاملة ورق عنب وكوسا", "intent": "tell_food"}
+{"text": "اكلت منسف عند دار عمي", "intent": "tell_food"}
+{"text": "ساندويش شاورما من المحل اللي جنبنا", "intent": "tell_food"}
+{"text": "بيضتين مقليات وخبز", "intent": "tell_food"}
+{"text": "شربت كاسة حليب مع تمرتين", "intent": "tell_food"}
+{"text": "فطوري اليوم منقوشة زعتر", "intent": "tell_food"}
+{"text": "منقوشه جبنه وكاسة شاي", "intent": "tell_food"}
+{"text": "عشاي خفيف، خيار وبندورة ولبنه", "intent": "tell_food"}
+{"text": "قدامي صحن مندي دجاج", "intent": "tell_food"}
+{"text": "هذا قدح قدر خليلي", "intent": "tell_food"}
+{"text": "الصحن فيه رز ودجاج مشوي", "intent": "tell_food"}
+{"text": "أكلت", "intent": "tell_food"}
+{"text": "اكلت تفاحة", "intent": "tell_food"}
+{"text": "موزه", "intent": "tell_food"}
+{"text": "حبة برتقال بعد الغدا", "intent": "tell_food"}
+{"text": "كنافة نابلسية قطعة صغيرة", "intent": "tell_food"}
+{"text": "تحليت قطايف بالجوز", "intent": "tell_food"}
+{"text": "ضربت وجبة برجر مع بطاطا", "intent": "tell_food"}
+{"text": "طلبنا بيتزا مارجريتا", "intent": "tell_food"}
+{"text": "صحن معكرونة بالبشاميل", "intent": "tell_food"}
+{"text": "عملت اندومي عالسريع", "intent": "tell_food"}
+{"text": "شوربة عدس مع ليمون", "intent": "tell_food"}
+{"text": "شوربة فريكة", "intent": "tell_food"}
+{"text": "يخنة بامية ورز", "intent": "tell_food"}
+{"text": "فاصوليا بيضا مع رز", "intent": "tell_food"}
+{"text": "طبيخ بازيلا وجزر", "intent": "tell_food"}
+{"text": "صينية كفتة بالطحينة", "intent": "tell_food"}
+{"text": "كفته وبطاطا بالفرن", "intent": "tell_food"}
+{"text": "مسخن جاج", "intent": "tell_food"}
+{"text": "اليوم الغدا مسخن وانا باكل قطعتين", "intent": "tell_food"}
+{"text": "رشوف", "intent": "tell_food"}
+{"text": "مكمورة اربد هاي", "intent": "tell_food"}
+{"text": "اكلنا جعاجيل باللبن", "intent": "tell_food"}
+{"text": "شيشبرك", "intent": "tell_food"}
+{"text": "كبة لبنية", "intent": "tell_food"}
+{"text": "كبه مقلية ٤ حبات", "intent": "tell_food"}
+{"text": "سمبوسك لحمة", "intent": "tell_food"}
+{"text": "فطاير سبانخ تنتين", "intent": "tell_food"}
+{"text": "صفيحة", "intent": "tell_food"}
+{"text": "عرايس لحمة", "intent": "tell_food"}
+{"text": "شيش طاووق مع ثومية", "intent": "tell_food"}
+{"text": "مشاوي مشكلة كباب وشقف", "intent": "tell_food"}
+{"text": "سمك مقلي ورز صيادية", "intent": "tell_food"}
+{"text": "صيادية", "intent": "tell_food"}
+{"text": "سلطة تونة", "intent": "tell_food"}
+{"text": "تونا مع ذرة", "intent": "tell_food"}
+{"text": "صدر دجاج مشوي وسلطة", "intent": "tell_food"}
+{"text": "دجاج محشي", "intent": "tell_food"}
+{"text": "زرب من رحلة البحر الميت", "intent": "tell_food"}
+{"text": "فتة حمص", "intent": "tell_food"}
+{"text": "تسقية", "intent": "tell_food"}
+{"text": "قلاية بندورة", "intent": "tell_food"}
+{"text": "قلايه بندوره مع لحمه", "intent": "tell_food"}
+{"text": "مفركة بطاطا وبيض", "intent": "tell_food"}
+{"text": "عجة", "intent": "tell_food"}
+{"text": "شكشوكة", "intent": "tell_food"}
+{"text": "زهرة مقلية مع طحينية", "intent": "tell_food"}
+{"text": "باذنجان مقلي ولبن", "intent": "tell_food"}
+{"text": "متبل وبابا غنوج", "intent": "tell_food"}
+{"text": "تبولة كتير", "intent": "tell_food"}
+{"text": "سلطه خضرا", "intent": "tell_food"}
+{"text": "جاط سلطة لحالي", "intent": "tell_food"}
+{"text": "اكلت شوفان بالحليب والموز", "intent": "tell_food"}
+{"text": "كورن فليكس", "intent": "tell_food"}
+{"text": "توست وجبنة صفرا", "intent": "tell_food"}
+{"text": "كرواسون شوكولاتة", "intent": "tell_food"}
+{"text": "دونتس", "intent": "tell_food"}
+{"text": "شكلاطة", "intent": "tell_food"}
+{"text": "حبة سنيكرز", "intent": "tell_food"}
+{"text": "كيس شيبس كبير", "intent": "tell_food"}
+{"text": "شوية مكسرات", "intent": "tell_food"}
+{"text": "بزر وقضامة وانا بحضر", "intent": "tell_food"}
+{"text": "عوامة", "intent": "tell_food"}
+{"text": "هريسه", "intent": "tell_food"}
+{"text": "بقلاوة", "intent": "tell_food"}
+{"text": "مهلبية", "intent": "tell_food"}
+{"text": "رز بحليب", "intent": "tell_food"}
+{"text": "جلي", "intent": "tell_food"}
+{"text": "بوظة عربية", "intent": "tell_food"}
+{"text": "عصير قصب", "intent": "tell_food"}
+{"text": "لبن عيران مع الغدا", "intent": "tell_food"}
+{"text": "كوكتيل فواكه", "intent": "tell_food"}
+{"text": "شربت قهوة بحليب وسكر", "intent": "tell_food"}
+{"text": "نسكافيه ٣ بواحد", "intent": "tell_food"}
+{"text": "اكلت سوشي أول مرة", "intent": "tell_food"}
+{"text": "صحن رامن", "intent": "tell_food"}
+{"text": "تاكو", "intent": "tell_food"}
+{"text": "نودلز خضار", "intent": "tell_food"}
+{"text": "برياني", "intent": "tell_food"}
+{"text": "برياني هندي حار", "intent": "tell_food"}
+{"text": "مسقعة", "intent": "tell_food"}
+{"text": "ستيك مع مشروم", "intent": "tell_food"}
+{"text": "لازانيا من عمايل اختي", "intent": "tell_food"}
+{"text": "ريزوتو", "intent": "tell_food"}
+{"text": "كشري", "intent": "tell_food"}
+{"text": "اكلت كشري عند المصري", "intent": "tell_food"}
+{"text": "فطير مشلتت", "intent": "tell_food"}
+{"text": "محشي كرنب", "intent": "tell_food"}
+{"text": "مفتول", "intent": "tell_food"}
+{"text": "المفتول تبع ستي", "intent": "tell_food"}
+{"text": "رقاق وعدس", "intent": "tell_food"}
+{"text": "مجدره برغل مع لبن", "intent": "tell_food"}
+{"text": "برغل ببندوره", "intent": "tell_food"}
+{"text": "فريكه بالدجاج", "intent": "tell_food"}
+{"text": "أوزي", "intent": "tell_food"}
+{"text": "قوزي لحمة", "intent": "tell_food"}
+{"text": "ملفوف محشي", "intent": "tell_food"}
+{"text": "يالنجي", "intent": "tell_food"}
+{"text": "دوالي على رز", "intent": "tell_food"}
+{"text": "خبيزه مطبوخه", "intent": "tell_food"}
+{"text": "زعمطوط", "intent": "tell_food"}
+{"text": "عكوب باللبن", "intent": "tell_food"}
+{"text": "علت مقلي", "intent": "tell_food"}
+{"text": "سبانخ وليمون", "intent": "tell_food"}
+{"text": "قرنبيط باللبن", "intent": "tell_food"}
+{"text": "كوسا بلبن", "intent": "tell_food"}
+{"text": "شيخ المحشي", "intent": "tell_food"}
+{"text": "داوود باشا", "intent": "tell_food"}
+{"text": "كباب هندي", "intent": "tell_food"}
+{"text": "مندي لحم مع صلصة حارة", "intent": "tell_food"}
+{"text": "مظبي", "intent": "tell_food"}
+{"text": "حنيذ", "intent": "tell_food"}
+{"text": "مضغوط", "intent": "tell_food"}
+{"text": "جريش", "intent": "tell_food"}
+{"text": "سليق", "intent": "tell_food"}
+{"text": "مرقوق", "intent": "tell_food"}
+{"text": "ثريد", "intent": "tell_food"}
+{"text": "هريس", "intent": "tell_food"}
+{"text": "فول مدمس بالطحينية", "intent": "tell_food"}
+{"text": "فلافل محشي", "intent": "tell_food"}
+{"text": "حمصية باللحمة", "intent": "tell_food"}
+{"text": "كبدة دجاج بالبصل", "intent": "tell_food"}
+{"text": "معلاق", "intent": "tell_food"}
+{"text": "كوارع", "intent": "tell_food"}
+{"text": "فوارغ ورز", "intent": "tell_food"}
+{"text": "سجق", "intent": "tell_food"}
+{"text": "نقانق مع خبز", "intent": "tell_food"}
+{"text": "مرتديلا وجبنة", "intent": "tell_food"}
+{"text": "بسطرمة وبيض", "intent": "tell_food"}
+{"text": "حلوم مشوي", "intent": "tell_food"}
+{"text": "جبنة بيضا وبطيخ", "intent": "tell_food"}
+{"text": "بطيخ", "intent": "tell_food"}
+{"text": "عنب وشوية تين", "intent": "tell_food"}
+{"text": "صبر", "intent": "tell_food"}
+{"text": "جوافة", "intent": "tell_food"}
+{"text": "اسكدنيا", "intent": "tell_food"}
+{"text": "ترمس", "intent": "tell_food"}
+{"text": "ذرة مسلوقة من العرباية", "intent": "tell_food"}
+{"text": "كعك القدس مع بيض", "intent": "tell_food"}
+{"text": "كعكه وفلافل وبيض", "intent": "tell_food"}
+{"text": "خبز طابون وزيت", "intent": "tell_food"}
+{"text": "اكلت رغيف كامل مع زعتر", "intent": "tell_food"}
+{"text": "بروستد عشر قطع تقاسمناها، انا اكلت ٣", "intent": "tell_food"}
+{"text": "بروستد", "intent": "tell_food"}
+{"text": "وجبة زنجر", "intent": "tell_food"}
+{"text": "سناك سريع: بسكوت وشاي", "intent": "tell_food"}
+{"text": "hummus and pita", "intent": "tell_food"}
+{"text": "اكلت burger و fries", "intent": "tell_food"}
+{"text": "chicken salad", "intent": "tell_food"}
+{"text": "عشاي كان pasta", "intent": "tell_food"}
+{"text": "تعشينا kabsa", "intent": "tell_food"}
+{"text": "protein shake بعد النادي", "intent": "tell_food"}
+{"text": "سكوب واي بروتين مع مي", "intent": "tell_food"}
+{"text": "protein bar", "intent": "tell_food"}
+{"text": "اكلت زبادي يوناني مع عسل", "intent": "tell_food"}
+{"text": "يا اخي اكلت منسف وخلص", "intent": "tell_food"}
+{"text": "يعني شو بدي احكي.. اكلت كل المقلوبه", "intent": "tell_food"}
+{"text": "للاسف اكلت كنافة بنص الليل", "intent": "tell_food"}
+{"text": "ما قدرت اقاوم، صحن معمول", "intent": "tell_food"}
+{"text": "رجعت من الدوام واكلت بايت امبارح، ملوخيه", "intent": "tell_food"}
+{"text": "عالسحور اكلنا قطايف وجبنه", "intent": "tell_food"}
+{"text": "فطرنا برمضان على شوربه وسمبوسه وتمر", "intent": "tell_food"}
+{"text": "عزومة اليوم، مناسف", "intent": "tell_food"}
+{"text": "بالعرس اكلت رز ولحمة", "intent": "tell_food"}
+{"text": "الولاد طلبوا ناجتس واكلت معهم", "intent": "tell_food"}
+{"text": "كنا بمطعم واخدت فتوش ومشاوي", "intent": "tell_food"}
+{"text": "من شوي خلصت صحن فاهيتا", "intent": "tell_food"}
+{"text": "هلأ قاعد باكل مناقيش", "intent": "tell_food"}
+{"text": "رح اتغدا محشي", "intent": "tell_food"}
+{"text": "بدي اسجل سندويشة لبنة", "intent": "tell_food"}
+{"text": "سجل عندك كاسة لبن", "intent": "tell_food"}
+{"text": "سجلي بيضة مسلوقة", "intent": "tell_food"}
+{"text": "ضيف حبة موز", "intent": "tell_food"}
+{"text": "حط فطوري: فول وزيت", "intent": "tell_food"}
+{"text": "هاد غدا اليوم: دجاج ورز ابيض", "intent": "tell_food"}
+{"text": "الوجبة عبارة عن خضار سوتيه وصدر جاج", "intent": "tell_food"}
+{"text": "في الصحن كبة نية", "intent": "tell_food"}
+{"text": "التبسي هاد صينية دجاج وبطاطا", "intent": "tell_food"}
+{"text": "هي شوية بطاطا مقلية", "intent": "tell_food"}
+{"text": "اكلت مقلوبه زهرة", "intent": "tell_food"}
+{"text": "مقلوبة باذنجان", "intent": "tell_food"}
+{"text": "مقلوبة لأربع أشخاص", "intent": "tell_food"}
+{"text": "منسف لحم بلدي لشخصين", "intent": "tell_food"}
+{"text": "صحن حمص كبير", "intent": "tell_food"}
+{"text": "نص رغيف شاورما عربي", "intent": "tell_food"}
+{"text": "كاستين عصير برتقال طبيعي", "intent": "tell_food"}
+{"text": "تلت ارباع صحن رز", "intent": "tell_food"}
+{"text": "وقيه لحمه مشويه", "intent": "tell_food"}
+{"text": "حبتين كبة وصحن لبن", "intent": "tell_food"}
+{"text": "٢ بيض ورغيف", "intent": "tell_food"}
+{"text": "5 تمرات", "intent": "tell_food"}
+{"text": "اكلت 2 slices pizza", "intent": "tell_food"}
+{"text": "قطعة كيك بمناسبة عيد ميلاد اخوي", "intent": "tell_food"}
+{"text": "ملعقتين طحينية وملعقة دبس", "intent": "tell_food"}
+{"text": "دبس وطحينه", "intent": "tell_food"}
+{"text": "زبده ومربى مشمش", "intent": "tell_food"}
+{"text": "عسل وقشطة", "intent": "tell_food"}
+{"text": "اليوم كان يوم طويل وما لحقت اكل غير ساندويش جبنة عالطريق", "intent": "tell_food"}
+{"text": "تغديت عند اهل خطيبتي وحطولي منسف وما قدرت احكي لأ فاكلت صحنين", "intent": "tell_food"}
+{"text": "فطرت متأخر، صحن فول صغير وبيضة ونص رغيف وكاسة شاي بدون سكر", "intent": "tell_food"}
+{"text": "امبارح بالليل اكلت 3 قطايف وكاسة تمرهندي بدي اسجلهم", "intent": "tell_food"}
+{"text": "هاد عشاي يا سيدي: شوربه وخبزتين محمصين", "intent": "tell_food"}
+{"text": "غدايي مجدره ولبن", "intent": "tell_food"}
+{"text": "تغدينا ملوخيه", "intent": "tell_food"}
+{"text": "اكلت مقلوبه", "intent": "tell_food"}
+{"text": "صحن مكرونه", "intent": "tell_food"}
+{"text": "فطوري لبنه وخيار", "intent": "tell_food"}
+{"text": "اتعشيت ساندويشه حلوم", "intent": "tell_food"}
+{"text": "kinafa", "intent": "tell_food"}
+{"text": "منسف عالغدا و كنافة بعده", "intent": "tell_food"}
+{"text": "طبخت اليوم فاصوليا خضرا بالزيت واكلت منها صحن مع رغيف خبز ابيض وشوية لبن جنبه", "intent": "tell_food"}
+{"text": "اكلت 2 حبة فلافل و3 معالق حمص", "intent": "tell_food"}
+{"text": "فطوري 3 بيضات", "intent": "tell_food"}
+{"text": "على الغدا اكلت 1 صحن كبسه و1 كاسه لبن", "intent": "tell_food"}
+{"text": "اتغديت مقلوبه بالدجاج وسلطه", "intent": "tell_food"}
+{"text": "عملنا اليوم محاشي", "intent": "tell_food"}
+{"text": "تعشيت خبزه وجبنه", "intent": "tell_food"}
+{"text": "اكلت شاورمة", "intent": "tell_food"}
+{"text": "فطرنا حمص وفلافل وفول متل كل جمعة", "intent": "tell_food"}
+{"text": "اكلتت منسف", "intent": "tell_food"}
+{"text": "تغديت ملوخيةة ورز", "intent": "tell_food"}
+{"text": "فطوري بيص مقلي وخبز", "intent": "tell_food"}
+{"text": "تعشيت شاورنا", "intent": "tell_food"}
+{"text": "اكلن فلافل", "intent": "tell_food"}
+{"text": "غدانا كبسع دجاج", "intent": "tell_food"}
+{"text": "لأربع أشخاص", "intent": "tell_amount"}
+{"text": "لشخصين", "intent": "tell_amount"}
+{"text": "لشخص واحد", "intent": "tell_amount"}
+{"text": "إلي لحالي", "intent": "tell_amount"}
+{"text": "الي بس", "intent": "tell_amount"}
+{"text": "انا لحالي اكلته", "intent": "tell_amount"}
+{"text": "احنا خمسة", "intent": "tell_amount"}
+{"text": "كنا ٣", "intent": "tell_amount"}
+{"text": "بين اتنين", "intent": "tell_amount"}
+{"text": "تقاسمته مع مرتي", "intent": "tell_amount"}
+{"text": "انا وجوزي نص بنص", "intent": "tell_amount"}
+{"text": "للعيلة كلها، ٧ انفار", "intent": "tell_amount"}
+{"text": "يكفي ستة", "intent": "tell_amount"}
+{"text": "حبتين", "intent": "tell_amount"}
+{"text": "٣ حبات", "intent": "tell_amount"}
+{"text": "حبة وحدة", "intent": "tell_amount"}
+{"text": "تلت حبات ونص", "intent": "tell_amount"}
+{"text": "قطعتين", "intent": "tell_amount"}
+{"text": "٤ قطع", "intent": "tell_amount"}
+{"text": "شقفة صغيرة", "intent": "tell_amount"}
+{"text": "رغيف", "intent": "tell_amount"}
+{"text": "رغيفين ونص", "intent": "tell_amount"}
+{"text": "نص رغيف", "intent": "tell_amount"}
+{"text": "ربع رغيف بس", "intent": "tell_amount"}
+{"text": "شريحتين", "intent": "tell_amount"}
+{"text": "3 شرايح", "intent": "tell_amount"}
+{"text": "ساندويشة وحدة", "intent": "tell_amount"}
+{"text": "تنتين", "intent": "tell_amount"}
+{"text": "كاسة", "intent": "tell_amount"}
+{"text": "كاستين", "intent": "tell_amount"}
+{"text": "نص كاسة", "intent": "tell_amount"}
+{"text": "فنجان", "intent": "tell_amount"}
+{"text": "كوب ونص", "intent": "tell_amount"}
+{"text": "ملعقة", "intent": "tell_amount"}
+{"text": "ملعقتين كبار", "intent": "tell_amount"}
+{"text": "٥ معالق", "intent": "tell_amount"}
+{"text": "معلقه صغيره", "intent": "tell_amount"}
+{"text": "صحن", "intent": "tell_amount"}
+{"text": "صحنين", "intent": "tell_amount"}
+{"text": "نص صحن", "intent": "tell_amount"}
+{"text": "ربع الصحن", "intent": "tell_amount"}
+{"text": "تلت تربع الصحن", "intent": "tell_amount"}
+{"text": "الصحن كله", "intent": "tell_amount"}
+{"text": "خلصته كله", "intent": "tell_amount"}
+{"text": "اكلت نصه بس", "intent": "tell_amount"}
+{"text": "تركت شوي منه", "intent": "tell_amount"}
+{"text": "ما خلصته، ضل نصو", "intent": "tell_amount"}
+{"text": "كبير", "intent": "tell_amount"}
+{"text": "صغير", "intent": "tell_amount"}
+{"text": "وسط", "intent": "tell_amount"}
+{"text": "الحجم وسط", "intent": "tell_amount"}
+{"text": "صحن كبير كتير", "intent": "tell_amount"}
+{"text": "صحن صغير تبع السلطة", "intent": "tell_amount"}
+{"text": "جاط غميق", "intent": "tell_amount"}
+{"text": "زبدية", "intent": "tell_amount"}
+{"text": "طبق عميق مليان", "intent": "tell_amount"}
+{"text": "مليان عالآخر", "intent": "tell_amount"}
+{"text": "مش مليان", "intent": "tell_amount"}
+{"text": "شوية", "intent": "tell_amount"}
+{"text": "كتير", "intent": "tell_amount"}
+{"text": "كمية قليلة", "intent": "tell_amount"}
+{"text": "اشي بسيط", "intent": "tell_amount"}
+{"text": "لقمتين تلاتة", "intent": "tell_amount"}
+{"text": "مقدار كف الايد", "intent": "tell_amount"}
+{"text": "قد قبضة ايدي", "intent": "tell_amount"}
+{"text": "الزيت قليل", "intent": "tell_amount"}
+{"text": "زيت كتير", "intent": "tell_amount"}
+{"text": "بدون زيت", "intent": "tell_amount"}
+{"text": "بلا زيت ابدا", "intent": "tell_amount"}
+{"text": "زيتها عادي", "intent": "tell_amount"}
+{"text": "زيت متوسط", "intent": "tell_amount"}
+{"text": "دهنه كتير", "intent": "tell_amount"}
+{"text": "سابحة بالزيت", "intent": "tell_amount"}
+{"text": "معلقة زيت زيتون وحدة", "intent": "tell_amount"}
+{"text": "رشة زيت", "intent": "tell_amount"}
+{"text": "مقلي مش مشوي", "intent": "tell_amount"}
+{"text": "بالاير فراير", "intent": "tell_amount"}
+{"text": "بالسمنة البلدية", "intent": "tell_amount"}
+{"text": "سمنة كتيرة", "intent": "tell_amount"}
+{"text": "٢٠٠ غرام", "intent": "tell_amount"}
+{"text": "200g", "intent": "tell_amount"}
+{"text": "250 جرام تقريبا", "intent": "tell_amount"}
+{"text": "حوالي ربع كيلو", "intent": "tell_amount"}
+{"text": "نص كيلو", "intent": "tell_amount"}
+{"text": "كيلو الا ربع", "intent": "tell_amount"}
+{"text": "150 غم", "intent": "tell_amount"}
+{"text": "وقيتين", "intent": "tell_amount"}
+{"text": "اوقية", "intent": "tell_amount"}
+{"text": "حوالي ٣٠٠ جم", "intent": "tell_amount"}
+{"text": "350ml", "intent": "tell_amount"}
+{"text": "لتر", "intent": "tell_amount"}
+{"text": "تقريبا 400", "intent": "tell_amount"}
+{"text": "اقل من 100 غرام", "intent": "tell_amount"}
+{"text": "يمكن ١٨٠ غرام", "intent": "tell_amount"}
+{"text": "وزنته طلع 220", "intent": "tell_amount"}
+{"text": "الميزان بحكي 310", "intent": "tell_amount"}
+{"text": "يعني شي حبتين", "intent": "tell_amount"}
+{"text": "زي ٣ معالق هيك", "intent": "tell_amount"}
+{"text": "اكتر من العادة", "intent": "tell_amount"}
+{"text": "اقل من العادي", "intent": "tell_amount"}
+{"text": "العادي", "intent": "tell_amount"}
+{"text": "حصة مطعم", "intent": "tell_amount"}
+{"text": "حصتين", "intent": "tell_amount"}
+{"text": "حصة ونص", "intent": "tell_amount"}
+{"text": "دبل", "intent": "tell_amount"}
+{"text": "سنجل", "intent": "tell_amount"}
+{"text": "وجبة كبيرة", "intent": "tell_amount"}
+{"text": "حجم عائلي", "intent": "tell_amount"}
+{"text": "لارج", "intent": "tell_amount"}
+{"text": "ميديم", "intent": "tell_amount"}
+{"text": "small", "intent": "tell_amount"}
+{"text": "large", "intent": "tell_amount"}
+{"text": "medium size", "intent": "tell_amount"}
+{"text": "for two", "intent": "tell_amount"}
+{"text": "2 people", "intent": "tell_amount"}
+{"text": "half plate", "intent": "tell_amount"}
+{"text": "one cup", "intent": "tell_amount"}
+{"text": "بس انا", "intent": "tell_amount"}
+{"text": "إلنا التنتين", "intent": "tell_amount"}
+{"text": "الي ولاخوي", "intent": "tell_amount"}
+{"text": "لتلت اشخاص تقريبا", "intent": "tell_amount"}
+{"text": "هو لستة بس انا اكلت حصة وحدة", "intent": "tell_amount"}
+{"text": "من اصل ٨ قطع اكلت ٢", "intent": "tell_amount"}
+{"text": "واحد", "intent": "tell_amount"}
+{"text": "تلاتة", "intent": "tell_amount"}
+{"text": "4", "intent": "tell_amount"}
+{"text": "٦", "intent": "tell_amount"}
+{"text": "خمس حبات صغار", "intent": "tell_amount"}
+{"text": "حبة كبيرة", "intent": "tell_amount"}
+{"text": "حبه متوسطه الحجم", "intent": "tell_amount"}
+{"text": "نتفة", "intent": "tell_amount"}
+{"text": "كمشة", "intent": "tell_amount"}
+{"text": "حفنة ايد", "intent": "tell_amount"}
+{"text": "قطعة قد علبة الكبريت", "intent": "tell_amount"}
+{"text": "دور تاني كمان", "intent": "tell_amount"}
+{"text": "اخدت مرتين منه", "intent": "tell_amount"}
+{"text": "سكبت مرتين", "intent": "tell_amount"}
+{"text": "صحن ونص", "intent": "tell_amount"}
+{"text": "رز كتير ولحمة قليلة", "intent": "tell_amount"}
+{"text": "الكمية كبيرة", "intent": "tell_amount"}
+{"text": "كميه صغيره", "intent": "tell_amount"}
+{"text": "لشخص جوعان", "intent": "tell_amount"}
+{"text": "لولد صغير", "intent": "tell_amount"}
+{"text": "لبنتي وانا", "intent": "tell_amount"}
+{"text": "للضيوف، عشرة", "intent": "tell_amount"}
+{"text": "احنا ١٢ عالسدر", "intent": "tell_amount"}
+{"text": "سدر لثمانية", "intent": "tell_amount"}
+{"text": "الي حصتي ربعه", "intent": "tell_amount"}
+{"text": "انا اكلت تلته", "intent": "tell_amount"}
+{"text": "وحدة بس والله", "intent": "tell_amount"}
+{"text": "تنين مش اكتر", "intent": "tell_amount"}
+{"text": "اربع او خمس", "intent": "tell_amount"}
+{"text": "بين ٢ و ٣", "intent": "tell_amount"}
+{"text": "حوالي نص", "intent": "tell_amount"}
+{"text": "الصحن قطرو تقريبا شبر", "intent": "tell_amount"}
+{"text": "كاسه كبيره من تبعات المي", "intent": "tell_amount"}
+{"text": "علبة كاملة", "intent": "tell_amount"}
+{"text": "نص علبة", "intent": "tell_amount"}
+{"text": "كيس صغير", "intent": "tell_amount"}
+{"text": "باكيت", "intent": "tell_amount"}
+{"text": "قرن واحد", "intent": "tell_amount"}
+{"text": "فص", "intent": "tell_amount"}
+{"text": "شرحة رقيقة", "intent": "tell_amount"}
+{"text": "شريحه سميكه", "intent": "tell_amount"}
+{"text": "رشه خفيفه", "intent": "tell_amount"}
+{"text": "بدون سمنة لو سمحت", "intent": "tell_amount"}
+{"text": "قليت بمعلقتين", "intent": "tell_amount"}
+{"text": "الزيت كان عالوجه", "intent": "tell_amount"}
+{"text": "ما في دسم كتير", "intent": "tell_amount"}
+{"text": "تقيلة بالزيت", "intent": "tell_amount"}
+{"text": "بدون اضافات، صحن وسط", "intent": "tell_amount"}
+{"text": "عادي يعني مش كتير", "intent": "tell_amount"}
+{"text": "لأ كبير", "intent": "tell_amount"}
+{"text": "كمان وحدة", "intent": "tell_amount"}
+{"text": "صاروا تلاتة", "intent": "tell_amount"}
+{"text": "خليها شخصين", "intent": "tell_amount"}
+{"text": "يعني تقريبا صحن ونص لانه كنت ميت من الجوع", "intent": "tell_amount"}
+{"text": "احنا اربعة بس واحد منا ما اكل كتير", "intent": "tell_amount"}
+{"text": "الصحن هاد الي ولمرتي ولولدين صغار", "intent": "tell_amount"}
+{"text": "اكلت قد ما بتاكل وحدة عاملة رجيم، يعني شوي", "intent": "tell_amount"}
+{"text": "حوالي 7 او 8 حبات ما عديت بالزبط", "intent": "tell_amount"}
+{"text": "حطينا فنجان زيت كامل عالطبخة كلها", "intent": "tell_amount"}
+{"text": "زيت بخاخ بس، رشتين", "intent": "tell_amount"}
+{"text": "كانت غرقانة سمنه بصراحة", "intent": "tell_amount"}
+{"text": "الوزن 180 جم", "intent": "tell_amount"}
+{"text": "٤٥٠ غرام مع الصحن", "intent": "tell_amount"}
+{"text": "كبيييير", "intent": "tell_amount"}
+{"text": "صغيرر", "intent": "tell_amount"}
+{"text": "لشخصينن", "intent": "tell_amount"}
+{"text": "زيتو خفيف", "intent": "tell_amount"}
+{"text": "نص حبه", "intent": "tell_amount"}
+{"text": "حبتين ونص تقريبا", "intent": "tell_amount"}
+{"text": "3 كاسات", "intent": "tell_amount"}
+{"text": "الي ولأمي", "intent": "tell_amount"}
+{"text": "لست سبع اشخاص", "intent": "tell_amount"}
+{"text": "كلو الي", "intent": "tell_amount"}
+{"text": "ما شاركني حدا", "intent": "tell_amount"}
+{"text": "نصيبي كان قطعة من الصدر", "intent": "tell_amount"}
+{"text": "خمس معالق رز مش اكتر", "intent": "tell_amount"}
+{"text": "رغيفين كبار من المشروح", "intent": "tell_amount"}
+{"text": "تلت قطع متوسطات", "intent": "tell_amount"}
+{"text": "شوي زغيرة", "intent": "tell_amount"}
+{"text": "قد كاسة الشاي", "intent": "tell_amount"}
+{"text": "قد صحن الفنجان", "intent": "tell_amount"}
+{"text": "ملو ايدي", "intent": "tell_amount"}
+{"text": "طنجرة صغيرة لحالي هههه", "intent": "tell_amount"}
+{"text": "دزينة", "intent": "tell_amount"}
+{"text": "نص دزينة", "intent": "tell_amount"}
+{"text": "٢ كوب", "intent": "tell_amount"}
+{"text": "1.5 cup", "intent": "tell_amount"}
+{"text": "100g", "intent": "tell_amount"}
+{"text": "3 pieces", "intent": "tell_amount"}
+{"text": "one slice", "intent": "tell_amount"}
+{"text": "extra large", "intent": "tell_amount"}
+{"text": "بدون دهن", "intent": "tell_amount"}
+{"text": "شوية زيت زيتون عالوجه", "intent": "tell_amount"}
+{"text": "زيادة شوي عن امبارح", "intent": "tell_amount"}
+{"text": "قد المرة الماضية", "intent": "tell_amount"}
+{"text": "دبل لحمة", "intent": "tell_amount"}
+{"text": "كاسة ونص كبار", "intent": "tell_amount"}
+{"text": "صحنين مليانين للآخر", "intent": "tell_amount"}
+{"text": "سكبة وحدة متواضعة", "intent": "tell_amount"}
+{"text": "احنا كنا ستة عالسفرة بس انا الوحيد اللي سكبت مرتين وباقي الناس سكبة وحدة", "intent": "tell_amount"}
+{"text": "الكمية تقريبا قد صحن شوربة متوسط، مليان للنص، وما حطيت زيت زيادة", "intent": "tell_amount"}
+{"text": "لـ 3", "intent": "tell_amount"}
+{"text": "x2", "intent": "tell_amount"}
+{"text": "وزنها ١٢٠ غم", "intent": "tell_amount"}
+{"text": "حوالي 80 جرام", "intent": "tell_amount"}
+{"text": "1 كاسه", "intent": "tell_amount"}
+{"text": "لشحصين", "intent": "tell_amount"}
+{"text": "حبيتن", "intent": "tell_amount"}
+{"text": "نص صحم", "intent": "tell_amount"}
+{"text": "رغيفن", "intent": "tell_amount"}
+{"text": "الزيت قليلل", "intent": "tell_amount"}
+{"text": "صحن كبي", "intent": "tell_amount"}
+{"text": "كم سعرة بالمنسف؟", "intent": "ask_values"}
+{"text": "قديش سعرات المقلوبة", "intent": "ask_values"}
+{"text": "كم سعرة بصحن مقلوبة كبير", "intent": "ask_values"}
+{"text": "المنسف كم سعره", "intent": "ask_values"}
+{"text": "قديش فيه بروتين صدر الدجاج", "intent": "ask_values"}
+{"text": "البيضة كم بروتين فيها؟", "intent": "ask_values"}
+{"text": "كم كارب بالرز", "intent": "ask_values"}
+{"text": "الخبز العربي قديش فيه نشويات", "intent": "ask_values"}
+{"text": "دهون الافوكادو قديش", "intent": "ask_values"}
+{"text": "شو القيمة الغذائية للعدس", "intent": "ask_values"}
+{"text": "بدي اعرف سعرات الكنافة", "intent": "ask_values"}
+{"text": "احكيلي كم بالشاورما", "intent": "ask_values"}
+{"text": "سعرات حبة الفلافل", "intent": "ask_values"}
+{"text": "فلافل كم", "intent": "ask_values"}
+{"text": "قديه بالتمرة الوحده", "intent": "ask_values"}
+{"text": "التمر سعراتو عالية؟", "intent": "ask_values"}
+{"text": "هل الموز فيه سعرات كتير", "intent": "ask_values"}
+{"text": "البطيخ بسمن؟", "intent": "ask_values"}
+{"text": "الحمص دسم ولا لا", "intent": "ask_values"}
+{"text": "كم غرام بروتين ب ١٠٠ غرام لبنة", "intent": "ask_values"}
+{"text": "100 غرام جبنة بيضا كم فيها", "intent": "ask_values"}
+{"text": "معلقة الزيت كم سعرة", "intent": "ask_values"}
+{"text": "معلقه طحينيه قديش", "intent": "ask_values"}
+{"text": "كاسة العصير قديه سكر فيها", "intent": "ask_values"}
+{"text": "قديش السكر بالكولا", "intent": "ask_values"}
+{"text": "الشوفان مفيد؟ وكم فيه", "intent": "ask_values"}
+{"text": "كم calories بالبيتزا", "intent": "ask_values"}
+{"text": "protein بالتونا كم", "intent": "ask_values"}
+{"text": "قديش ال carbs بالمعكرونة", "intent": "ask_values"}
+{"text": "fat بالمكسرات", "intent": "ask_values"}
+{"text": "how many calories in hummus", "intent": "ask_values"}
+{"text": "كم سعره رغيف الزعتر", "intent": "ask_values"}
+{"text": "منقوشة الجبنة قديش بتطلع", "intent": "ask_values"}
+{"text": "لو اكلت صحن ملوخية قديش بدخل جسمي", "intent": "ask_values"}
+{"text": "اذا بدي اكل قطعتين كنافة قديش بيصيرو", "intent": "ask_values"}
+{"text": "٣ حبات قطايف كم", "intent": "ask_values"}
+{"text": "شو سعرات ورق العنب؟ الحبة الوحدة", "intent": "ask_values"}
+{"text": "المحشي تقيل سعرات ولا عادي", "intent": "ask_values"}
+{"text": "كم بروتين بنص دجاجة", "intent": "ask_values"}
+{"text": "الكبدة فيها بروتين؟ قديش", "intent": "ask_values"}
+{"text": "السمك فيه دهون كتير", "intent": "ask_values"}
+{"text": "بدي ارقام المجدرة", "intent": "ask_values"}
+{"text": "اعطيني ماكروز الكبسه", "intent": "ask_values"}
+{"text": "ماكروز ساندويش الفلافل", "intent": "ask_values"}
+{"text": "قديش وزن صحن الفتوش وكم سعراته", "intent": "ask_values"}
+{"text": "كاسة الحليب كامل الدسم", "intent": "ask_values"}
+{"text": "الحليب خالي الدسم كم فرقو سعرات؟ قديه فيه", "intent": "ask_values"}
+{"text": "عصير الجزر قديش", "intent": "ask_values"}
+{"text": "القهوة السادة فيها سعرات؟", "intent": "ask_values"}
+{"text": "الشاي بمعلقتين سكر كم", "intent": "ask_values"}
+{"text": "سعرات البوظة", "intent": "ask_values"}
+{"text": "دونتس وحدة بتطلع قديه", "intent": "ask_values"}
+{"text": "كم سعرة بكيس الشيبس الصغير", "intent": "ask_values"}
+{"text": "السنيكرز كم سعرة", "intent": "ask_values"}
+{"text": "المسخن، الربع دجاجة مع الخبز، كم؟", "intent": "ask_values"}
+{"text": "قديش بروتين المنسف", "intent": "ask_values"}
+{"text": "بالقدرة كم سعره تقريبا", "intent": "ask_values"}
+{"text": "صينية الكفتة قديش سعراتها للحصة", "intent": "ask_values"}
+{"text": "شوربة العدس خفيفة؟ كم فيها", "intent": "ask_values"}
+{"text": "الفريكة كم كارب فيها", "intent": "ask_values"}
+{"text": "البرغل نشوياته قديه", "intent": "ask_values"}
+{"text": "اللبن الرايب قديش بروتينه", "intent": "ask_values"}
+{"text": "العيران كم", "intent": "ask_values"}
+{"text": "زيتون ٥ حبات قديه", "intent": "ask_values"}
+{"text": "المخلل فيه سعرات؟", "intent": "ask_values"}
+{"text": "الخيار كم سعره يعني", "intent": "ask_values"}
+{"text": "تفاحه وسط كم فيها", "intent": "ask_values"}
+{"text": "البرتقال فيه سكر عالي؟", "intent": "ask_values"}
+{"text": "العنب قديش سعراتو", "intent": "ask_values"}
+{"text": "التين المجفف", "intent": "ask_values"}
+{"text": "الزبيب حفنة كم", "intent": "ask_values"}
+{"text": "اللوز ١٠ حبات", "intent": "ask_values"}
+{"text": "الجوز دهونه قديش", "intent": "ask_values"}
+{"text": "فستق حلبي سعرات", "intent": "ask_values"}
+{"text": "البزر المحمص قديه بيطلع", "intent": "ask_values"}
+{"text": "العسل اخف من السكر؟ كم سعرة بالمعلقه", "intent": "ask_values"}
+{"text": "الدبس حديد وسعرات كم", "intent": "ask_values"}
+{"text": "الحلاوة الطحينية كم سعرة ال100", "intent": "ask_values"}
+{"text": "المعمول الحبة", "intent": "ask_values"}
+{"text": "كعك العيد", "intent": "ask_values"}
+{"text": "البقلاوة قديش القطعة", "intent": "ask_values"}
+{"text": "ام علي كاسة وحدة كم", "intent": "ask_values"}
+{"text": "سعرات السوشي", "intent": "ask_values"}
+{"text": "الرامن كم كالوري", "intent": "ask_values"}
+{"text": "بدي اعرف كم بروتين بالبرياني", "intent": "ask_values"}
+{"text": "الزنجر مع البطاطا والبيبسي كم مجموعهم", "intent": "ask_values"}
+{"text": "وجبة البروستد تلت قطع قديه", "intent": "ask_values"}
+{"text": "عرايس اللحمة دسمة؟ كم", "intent": "ask_values"}
+{"text": "الكبة المقلية الحبة", "intent": "ask_values"}
+{"text": "سمبوسك الجبنة", "intent": "ask_values"}
+{"text": "فطيرة السبانخ كم", "intent": "ask_values"}
+{"text": "لو سمحت كم سعرة في طبق الفاصولياء", "intent": "ask_values"}
+{"text": "كم تحتوي ملعقة الأرز من السعرات", "intent": "ask_values"}
+{"text": "ما هي القيمة الغذائية للحمص", "intent": "ask_values"}
+{"text": "اريد معرفة البروتين في العدس", "intent": "ask_values"}
+{"text": "هل التبولة عالية بالسعرات", "intent": "ask_values"}
+{"text": "الملوخية فيها بروتين ولا بس خضرة", "intent": "ask_values"}
+{"text": "الرز الاسمر اقل سعرات؟ قديه هو", "intent": "ask_values"}
+{"text": "الخبز الاسمر كم", "intent": "ask_values"}
+{"text": "صمون", "intent": "ask_values"}
+{"text": "خبز الشراك كم سعره", "intent": "ask_values"}
+{"text": "التوست الشريحة", "intent": "ask_values"}
+{"text": "الكرواسون دهونه", "intent": "ask_values"}
+{"text": "البيض المسلوق بروتينه", "intent": "ask_values"}
+{"text": "بياض البيض لحالو كم", "intent": "ask_values"}
+{"text": "الدجاج المسلوق ال ١٥٠ غرام", "intent": "ask_values"}
+{"text": "لحمة الخاروف دهنها قديش", "intent": "ask_values"}
+{"text": "اللحمه المفرومه بروتين", "intent": "ask_values"}
+{"text": "الروبيان كم", "intent": "ask_values"}
+{"text": "السردين", "intent": "ask_values"}
+{"text": "المرتديلا سعراتها", "intent": "ask_values"}
+{"text": "حلوم مقلي شريحتين قديه", "intent": "ask_values"}
+{"text": "قديش بتطلع القلاية", "intent": "ask_values"}
+{"text": "العجة فيها كم", "intent": "ask_values"}
+{"text": "مسقعة كم سعرة", "intent": "ask_values"}
+{"text": "بابا غنوج", "intent": "ask_values"}
+{"text": "المتبل المعلقه قديش", "intent": "ask_values"}
+{"text": "الثومية كم سعرة مرعبة؟", "intent": "ask_values"}
+{"text": "المايونيز معلقة", "intent": "ask_values"}
+{"text": "الكاتشب فيه سكر قديش", "intent": "ask_values"}
+{"text": "صلصة الشطة", "intent": "ask_values"}
+{"text": "سلطة السيزر قديش مع الصوص", "intent": "ask_values"}
+{"text": "كم سعرة بهاد", "intent": "ask_values"}
+{"text": "هاد الصحن قديش سعراته", "intent": "ask_values"}
+{"text": "طيب والبروتين؟", "intent": "ask_values"}
+{"text": "قديه الدهون فيه", "intent": "ask_values"}
+{"text": "وكم كارب", "intent": "ask_values"}
+{"text": "شو مجموع السعرات تبعون هالوجبة", "intent": "ask_values"}
+{"text": "يعني كم طلع", "intent": "ask_values"}
+{"text": "وزنه قديش", "intent": "ask_values"}
+{"text": "كم غرام هالصحن", "intent": "ask_values"}
+{"text": "بدي اعرف النشويات بس", "intent": "ask_values"}
+{"text": "هل فيه الياف", "intent": "ask_values"}
+{"text": "قديش فيه الياف الشوفان", "intent": "ask_values"}
+{"text": "سكر التمر قديه", "intent": "ask_values"}
+{"text": "الاندومي الكيس الواحد", "intent": "ask_values"}
+{"text": "النوتيلا معلقة", "intent": "ask_values"}
+{"text": "ببسي دايت فيه اشي؟", "intent": "ask_values"}
+{"text": "ريد بول كم سعرة", "intent": "ask_values"}
+{"text": "الواي سكوب كم بروتين", "intent": "ask_values"}
+{"text": "بار البروتين قديه سكر", "intent": "ask_values"}
+{"text": "الزبادي اليوناني كم بروتين ال170 غم", "intent": "ask_values"}
+{"text": "البطاطا المقلية صحن وسط", "intent": "ask_values"}
+{"text": "بطاطا مسلوقه حبه", "intent": "ask_values"}
+{"text": "البطاطا الحلوة كارب قديه", "intent": "ask_values"}
+{"text": "الذرة كاسة", "intent": "ask_values"}
+{"text": "الفول صحن صغير بالزيت قديه", "intent": "ask_values"}
+{"text": "فتة الحمص دسمة كم", "intent": "ask_values"}
+{"text": "تسقيه كم سعره", "intent": "ask_values"}
+{"text": "مكمورة كم بتطلع الحصه", "intent": "ask_values"}
+{"text": "رشوف سعراتو", "intent": "ask_values"}
+{"text": "شيشبرك قديه بالصحن", "intent": "ask_values"}
+{"text": "كبة لبنيه كم", "intent": "ask_values"}
+{"text": "المفتول", "intent": "ask_values"}
+{"text": "الاوزي حبة وحده", "intent": "ask_values"}
+{"text": "كشري علبة وسط", "intent": "ask_values"}
+{"text": "ستيك ٢٥٠ غرام بروتين قديه", "intent": "ask_values"}
+{"text": "لازانيا القطعه", "intent": "ask_values"}
+{"text": "بدي اعرف قبل ما اكل، صحن المنسف اللي بالعزايم كم سعرة ممكن يكون فيه", "intent": "ask_values"}
+{"text": "لو سمحت احكيلي قديش البروتين والدهون بقطعة الدجاج المسحب", "intent": "ask_values"}
+{"text": "انا بحب الكنافة كتير بس خبرني بصراحة القطعة كم بتطلع سعرات", "intent": "ask_values"}
+{"text": "كم سعره بالفلافله", "intent": "ask_values"}
+{"text": "قديش سعرات المقلوبه", "intent": "ask_values"}
+{"text": "كم السعرات بكبسه اللحم", "intent": "ask_values"}
+{"text": "منسف كم بروتين", "intent": "ask_values"}
+{"text": "رز مطبوخ 200 غرام كم سعرة", "intent": "ask_values"}
+{"text": "150g chicken كم protein", "intent": "ask_values"}
+{"text": "قديش كارب ب ٢ رغيف", "intent": "ask_values"}
+{"text": "3 تمرات كم سعرة", "intent": "ask_values"}
+{"text": "كاسه لبن 250 مل قديه", "intent": "ask_values"}
+{"text": "سعرات 5 حبات ورق دوالي", "intent": "ask_values"}
+{"text": "بروتين ٤ بيضات", "intent": "ask_values"}
+{"text": "كم سعر حراري بالتفاحة", "intent": "ask_values"}
+{"text": "كم سعرة حرارية في المقلوبة", "intent": "ask_values"}
+{"text": "الشاورما كلوري", "intent": "ask_values"}
+{"text": "calories مقلوبة", "intent": "ask_values"}
+{"text": "كم kcal بالمسخن", "intent": "ask_values"}
+{"text": "المنقوشة فيها دهون كتير؟", "intent": "ask_values"}
+{"text": "قديه الكارب بالبطيخ", "intent": "ask_values"}
+{"text": "هل الجوافة فيها فيتامين وسعرات قليلة؟ قديه", "intent": "ask_values"}
+{"text": "الصبر كم سعره", "intent": "ask_values"}
+{"text": "الترمس بروتينه عالي؟ كم", "intent": "ask_values"}
+{"text": "القضامة قديش", "intent": "ask_values"}
+{"text": "العوامة الحبة كم", "intent": "ask_values"}
+{"text": "بوظة بالفستق قديه", "intent": "ask_values"}
+{"text": "عصير اللوز", "intent": "ask_values"}
+{"text": "السحلب كم سعرة", "intent": "ask_values"}
+{"text": "قمر الدين الكاسة", "intent": "ask_values"}
+{"text": "التمر هندي فيه سكر قديش", "intent": "ask_values"}
+{"text": "الجلاب كم", "intent": "ask_values"}
+{"text": "خبز الحمام", "intent": "ask_values"}
+{"text": "كعك بسمسم", "intent": "ask_values"}
+{"text": "ورقة لحمة بالفرن كم", "intent": "ask_values"}
+{"text": "يالنجي الحبة", "intent": "ask_values"}
+{"text": "الفاهيتا قديش سعراتها", "intent": "ask_values"}
+{"text": "الناجتس ٦ حبات", "intent": "ask_values"}
+{"text": "انا عازمة اهلي بكرا وبدي اعمل مقلوبة، بس بدي اعرف الشخص الواحد كم سعرة تقريبا بياخد منها", "intent": "ask_values"}
+{"text": "ابني بحب الناجتس، بتعرف تحكيلي كل ٥ حبات شو فيها بروتين ودهون وسعرات", "intent": "ask_values"}
+{"text": "مش قصدي اسجلها، بس سؤال: لو اكلت صحن كشري كامل كم بيكون", "intent": "ask_values"}
+{"text": "قبل ما اطلب، وجبة الشاورما العربي مع البطاطا قديه سعراتها", "intent": "ask_values"}
+{"text": "فضول بس، سدر الكنافة الصغير كله كم سعرة ههههه", "intent": "ask_values"}
+{"text": "شو فيها المجدرة", "intent": "ask_values"}
+{"text": "معلومات عن التمر", "intent": "ask_values"}
+{"text": "بروتين العدس", "intent": "ask_values"}
+{"text": "سعرات المنسف", "intent": "ask_values"}
+{"text": "كارب البطاطا", "intent": "ask_values"}
+{"text": "دهون الجوز", "intent": "ask_values"}
+{"text": "كم فيه", "intent": "ask_values"}
+{"text": "يعني قديه", "intent": "ask_values"}
+{"text": "طب وهاد كم", "intent": "ask_values"}
+{"text": "ضغط القلاية كم سعرة فيها، قصدي القلاية العادية مع 3 بيضات", "intent": "ask_values"}
+{"text": "قديه البروتين بالجميد", "intent": "ask_values"}
+{"text": "لبن الجميد دسم؟ كم", "intent": "ask_values"}
+{"text": "السمن البلدي المعلقة كم", "intent": "ask_values"}
+{"text": "خبز المشروح الرغيف", "intent": "ask_values"}
+{"text": "كاسة الرز المطبوخ فيها كم كارب", "intent": "ask_values"}
+{"text": "القطعة من الزرب قديه", "intent": "ask_values"}
+{"text": "كباب حلبي السيخ كم", "intent": "ask_values"}
+{"text": "شقف غنم ٢٠٠ غم بروتين", "intent": "ask_values"}
+{"text": "السلمون المدخن دهونه", "intent": "ask_values"}
+{"text": "البسطرمة فيها ملح وسعرات كم", "intent": "ask_values"}
+{"text": "كم سغرة بالمقلوبه", "intent": "ask_values"}
+{"text": "قديش سعراا الكنافه", "intent": "ask_values"}
+{"text": "كم بروتبن بالبيض", "intent": "ask_values"}
+{"text": "كم سعرهه بالرز", "intent": "ask_values"}
+{"text": "سعرات الشاورنا", "intent": "ask_values"}
+{"text": "كم كالورب بالموز", "intent": "ask_values"}
+{"text": "المنسف ولا المقلوبة", "intent": "ask_compare"}
+{"text": "المقلوبة أخف ولا الكبسة؟", "intent": "ask_compare"}
+{"text": "مين اكتر سعرات، الحمص ولا الفول", "intent": "ask_compare"}
+{"text": "ايهما افضل الرز ولا البرغل", "intent": "ask_compare"}
+{"text": "برغل والا رز؟", "intent": "ask_compare"}
+{"text": "شو احسن للرجيم خبز اسمر ولا ابيض", "intent": "ask_compare"}
+{"text": "البيض ولا التونا، مين بروتينه اعلى", "intent": "ask_compare"}
+{"text": "الدجاج فيه بروتين اكتر من اللحمة؟", "intent": "ask_compare"}
+{"text": "شاورما دجاج ولا لحمة", "intent": "ask_compare"}
+{"text": "فلافل ولا شاورما اخف علي", "intent": "ask_compare"}
+{"text": "اختار منقوشة زعتر ولا جبنة", "intent": "ask_compare"}
+{"text": "الكنافه اتقل ولا القطايف", "intent": "ask_compare"}
+{"text": "قطايف جوز ولا قطايف جبنة", "intent": "ask_compare"}
+{"text": "مشوي ولا مقلي بفرق كتير؟", "intent": "ask_compare"}
+{"text": "السمك احسن من الجاج؟", "intent": "ask_compare"}
+{"text": "التمر ولا الشوكولاته", "intent": "ask_compare"}
+{"text": "موزة ولا تفاحة قبل التمرين", "intent": "ask_compare"}
+{"text": "عنب او بطيخ، مين سكره اقل", "intent": "ask_compare"}
+{"text": "اللبنة ولا الجبنة البيضا", "intent": "ask_compare"}
+{"text": "الطحينية ولا المايونيز", "intent": "ask_compare"}
+{"text": "زيت الزيتون ولا السمنة مين سعراته اكتر", "intent": "ask_compare"}
+{"text": "العسل والا السكر", "intent": "ask_compare"}
+{"text": "عصير طبيعي ولا كولا", "intent": "ask_compare"}
+{"text": "حليب كامل ولا خالي", "intent": "ask_compare"}
+{"text": "قهوة بحليب ولا شاي بسكر مين اتقل", "intent": "ask_compare"}
+{"text": "بيتزا ولا برجر", "intent": "ask_compare"}
+{"text": "برجر لحمة vs برجر دجاج", "intent": "ask_compare"}
+{"text": "sushi ولا shawarma", "intent": "ask_compare"}
+{"text": "rice or pasta which is better", "intent": "ask_compare"}
+{"text": "الشوفان ولا الكورن فليكس", "intent": "ask_compare"}
+{"text": "معكرونة ولا رز اخف", "intent": "ask_compare"}
+{"text": "المعكرونة الحمرا ولا البيضا", "intent": "ask_compare"}
+{"text": "بطاطا حلوة ولا عادية", "intent": "ask_compare"}
+{"text": "بطاطا مسلوقه ولا بالفرن ولا مقلية", "intent": "ask_compare"}
+{"text": "ملوخية ولا بامية", "intent": "ask_compare"}
+{"text": "شوربة عدس والا شوربة خضار", "intent": "ask_compare"}
+{"text": "تبولة ولا فتوش", "intent": "ask_compare"}
+{"text": "متبل ولا حمص", "intent": "ask_compare"}
+{"text": "كبسة ولا مندي مين ادسم", "intent": "ask_compare"}
+{"text": "المسخن اتقل من المنسف؟", "intent": "ask_compare"}
+{"text": "ورق العنب ولا الكوسا المحشي", "intent": "ask_compare"}
+{"text": "المحشي بالزيت ولا باللحمة مين اكتر", "intent": "ask_compare"}
+{"text": "كبة مشوية ولا مقلية", "intent": "ask_compare"}
+{"text": "عرايس ولا كباب", "intent": "ask_compare"}
+{"text": "شيش طاووق ولا شقف", "intent": "ask_compare"}
+{"text": "ستيك او صدر دجاج للبروتين", "intent": "ask_compare"}
+{"text": "عدس ولا لحمة من ناحية البروتين", "intent": "ask_compare"}
+{"text": "اللوز احسن ولا الفستق", "intent": "ask_compare"}
+{"text": "جوز ولا كاجو", "intent": "ask_compare"}
+{"text": "مكسرات ولا شيبس وانا بحضر المباراه", "intent": "ask_compare"}
+{"text": "بسكوت ولا كيك", "intent": "ask_compare"}
+{"text": "بوظة ولا كنافة عالتحلاية", "intent": "ask_compare"}
+{"text": "هريسة ولا بقلاوة", "intent": "ask_compare"}
+{"text": "معمول تمر ولا معمول فستق", "intent": "ask_compare"}
+{"text": "الكرواسون ولا الدونتس", "intent": "ask_compare"}
+{"text": "السندويشة ولا الصحن", "intent": "ask_compare"}
+{"text": "عربي ولا صمون", "intent": "ask_compare"}
+{"text": "توست ولا خبز عربي", "intent": "ask_compare"}
+{"text": "شراك ولا طابون", "intent": "ask_compare"}
+{"text": "فرق السعرات بين الرز الابيض والاسمر", "intent": "ask_compare"}
+{"text": "شو الفرق بين اللبن واللبنة بالدهون", "intent": "ask_compare"}
+{"text": "قارنلي بين الفول والعدس", "intent": "ask_compare"}
+{"text": "قارن المنسف مع القدرة", "intent": "ask_compare"}
+{"text": "اعملي مقارنه بين الزنجر والبروستد", "intent": "ask_compare"}
+{"text": "بين المجدرة والكشري مين اخف", "intent": "ask_compare"}
+{"text": "بين كاسة تانج وكاسة عيران", "intent": "ask_compare"}
+{"text": "اذا اكلت حبتين فلافل او بيضة مين احسن", "intent": "ask_compare"}
+{"text": "صحن سلطة بالزيت ولا ساندويش لبنة مين سعراتو اقل", "intent": "ask_compare"}
+{"text": "٣ تمرات ولا موزة", "intent": "ask_compare"}
+{"text": "رغيف زعتر والا صحن فول", "intent": "ask_compare"}
+{"text": "نص دجاجه مشويه او صحن منسف", "intent": "ask_compare"}
+{"text": "مقلوبة جاج ولا مقلوبة لحمة", "intent": "ask_compare"}
+{"text": "مقلوبة زهرة ولا باذنجان اخف", "intent": "ask_compare"}
+{"text": "محتار بين الكبسة والبرياني", "intent": "ask_compare"}
+{"text": "محتارة بين سلطة التونا وسلطة الدجاج", "intent": "ask_compare"}
+{"text": "اي وحدة فيها كارب اقل، الفتة ولا المناقيش", "intent": "ask_compare"}
+{"text": "شو بشبع اكتر البيض ولا الشوفان", "intent": "ask_compare"}
+{"text": "مين مفيد اكتر السبانخ ولا الملوخية", "intent": "ask_compare"}
+{"text": "الافوكادو ادسم من الزيتون؟", "intent": "ask_compare"}
+{"text": "الجبنة الصفرا اعلى من البيضا؟", "intent": "ask_compare"}
+{"text": "الحلوم احسن من الموزاريلا", "intent": "ask_compare"}
+{"text": "السردين ولا التونا", "intent": "ask_compare"}
+{"text": "الروبيان اقل دهون من السمك؟", "intent": "ask_compare"}
+{"text": "لحم الغنم ادسم من العجل صح؟", "intent": "ask_compare"}
+{"text": "الكبدة ولا اللحمة حديدها اكتر، وبروتينها", "intent": "ask_compare"}
+{"text": "فخذة الدجاج ولا الصدر", "intent": "ask_compare"}
+{"text": "البيض المقلي اتقل من المسلوق بكتير؟", "intent": "ask_compare"}
+{"text": "النسكافيه اكتر سعرات من القهوة التركية؟", "intent": "ask_compare"}
+{"text": "الدايت كولا ولا المي المنكهة", "intent": "ask_compare"}
+{"text": "زبادي يوناني ولا عادي للبروتين", "intent": "ask_compare"}
+{"text": "واي ولا صدر دجاج", "intent": "ask_compare"}
+{"text": "البطاطا ولا الرز ولا المعكرونة مين اقل", "intent": "ask_compare"}
+{"text": "ايش اهون عالمعدة بالسعرات ملفوف ولا دوالي", "intent": "ask_compare"}
+{"text": "شيشبرك ولا منسف مين اتقل", "intent": "ask_compare"}
+{"text": "صيادية ولا سمك مقلي مع خبز", "intent": "ask_compare"}
+{"text": "الزرب افضل من المندي؟", "intent": "ask_compare"}
+{"text": "قلاية البندورة ولا العجة", "intent": "ask_compare"}
+{"text": "ام علي ولا الرز بحليب", "intent": "ask_compare"}
+{"text": "المهلبية اخف من الكنافة بأديش", "intent": "ask_compare"}
+{"text": "شو اقل، صحن رامن ولا صحن اندومي", "intent": "ask_compare"}
+{"text": "نودلز ولا رز صيني", "intent": "ask_compare"}
+{"text": "لو خيرتك بين المنسف والكبسة شو بتختار من ناحية السعرات", "intent": "ask_compare"}
+{"text": "هاد ولا المقلوبة مين احسن", "intent": "ask_compare"}
+{"text": "طيب وبالمقارنة مع الكبسة؟", "intent": "ask_compare"}
+{"text": "اخف منه ولا اتقل، المندي", "intent": "ask_compare"}
+{"text": "يعني الحمص اعلى من المتبل؟", "intent": "ask_compare"}
+{"text": "كنت بدي اطلب زنجر بس يمكن الشاورما احسن شو رأيك بالسعرات", "intent": "ask_compare"}
+{"text": "ماما عاملة ملوخية وانا بدي مقلوبة مين اقل سعرات", "intent": "ask_compare"}
+{"text": "جوزي بحكي المنسف مش اتقل من الكبسة، صح؟", "intent": "ask_compare"}
+{"text": "شو الاصح للسحور فول ولا جبنة", "intent": "ask_compare"}
+{"text": "تفاح احمر والا اخضر", "intent": "ask_compare"}
+{"text": "برتقال ولا كلمنتينا فيه سكر اقل", "intent": "ask_compare"}
+{"text": "تين ولا صبر", "intent": "ask_compare"}
+{"text": "مانجا ولا جوافة اعلى سعرات", "intent": "ask_compare"}
+{"text": "رز بالشعيرية ولا رز سادة", "intent": "ask_compare"}
+{"text": "فريكة ولا برغل", "intent": "ask_compare"}
+{"text": "كينوا احسن من الرز؟", "intent": "ask_compare"}
+{"text": "بدي اعرف اذا المنقوشة بالزعتر اقل سعرات من ساندويش الفلافل ولا العكس", "intent": "ask_compare"}
+{"text": "عندي عزومتين وحدة مقلوبة ووحدة منسف، اي وحدة اهون عالرجيم", "intent": "ask_compare"}
+{"text": "المنسف ولا المقلوبه", "intent": "ask_compare"}
+{"text": "كبسه ولا مندي", "intent": "ask_compare"}
+{"text": "فول ولا حمص", "intent": "ask_compare"}
+{"text": "رز او خبز", "intent": "ask_compare"}
+{"text": "جاج ولا لحمه", "intent": "ask_compare"}
+{"text": "مين اخف", "intent": "ask_compare"}
+{"text": "مين فيه بروتين اكتر هدول التنين", "intent": "ask_compare"}
+{"text": "يا ترى الخبز ولا الرز بنصح اكتر", "intent": "ask_compare"}
+{"text": "200 غرام رز ولا 200 غرام معكرونة مين اعلى", "intent": "ask_compare"}
+{"text": "٢ بيض ولا علبة تونا", "intent": "ask_compare"}
+{"text": "اكل منسف مرة ولا شاورما مرتين", "intent": "ask_compare"}
+{"text": "coke zero or juice", "intent": "ask_compare"}
+{"text": "chicken or meat أحسن بروتين", "intent": "ask_compare"}
+{"text": "oats vs toast", "intent": "ask_compare"}
+{"text": "هل الدجاج المشوي افضل من المقلي", "intent": "ask_compare"}
+{"text": "أيهما يحتوي على سعرات أقل، التمر أم التين", "intent": "ask_compare"}
+{"text": "ما الفرق في البروتين بين العدس والحمص", "intent": "ask_compare"}
+{"text": "اللبن العيران احسن من الببسي مع المنسف؟", "intent": "ask_compare"}
+{"text": "سلطة ولا شوربة قبل الاكل", "intent": "ask_compare"}
+{"text": "خيار ولا جزر للتسلاية", "intent": "ask_compare"}
+{"text": "بشار ولا شيبس", "intent": "ask_compare"}
+{"text": "شوكولاتة سودا ولا بالحليب", "intent": "ask_compare"}
+{"text": "سمنة ولا زيت", "intent": "ask_compare"}
+{"text": "زبدة الفستق ولا النوتيلا", "intent": "ask_compare"}
+{"text": "مربى ولا عسل عالفطور", "intent": "ask_compare"}
+{"text": "قشطة ولا لبنة", "intent": "ask_compare"}
+{"text": "جبنة كرافت ولا بلدية", "intent": "ask_compare"}
+{"text": "كورن فليكس ولا جرانولا", "intent": "ask_compare"}
+{"text": "المشروم ولا اللحمة بالبيتزا", "intent": "ask_compare"}
+{"text": "بيتزا خضار او بيتزا ببروني", "intent": "ask_compare"}
+{"text": "اندومي ولا ساندويش جبنة", "intent": "ask_compare"}
+{"text": "شاورما خبز صاج ولا خبز فرنسي", "intent": "ask_compare"}
+{"text": "صحن شاورما ولا ساندويشتين", "intent": "ask_compare"}
+{"text": "زنجر ولا تشيكن برجر", "intent": "ask_compare"}
+{"text": "بطاطا ولا سلطة مع الوجبة", "intent": "ask_compare"}
+{"text": "كنتاكي ولا ماكدونالدز مين وجباتهم اخف", "intent": "ask_compare"}
+{"text": "بقلاوه ولا كنافه", "intent": "ask_compare"}
+{"text": "وربات ولا قطايف", "intent": "ask_compare"}
+{"text": "بسبوسة ولا هريسة نابلسية", "intent": "ask_compare"}
+{"text": "كيكة ولا معمول", "intent": "ask_compare"}
+{"text": "فراولة ولا كرز", "intent": "ask_compare"}
+{"text": "اناناس ولا بطيخ", "intent": "ask_compare"}
+{"text": "شمام او بطيخ", "intent": "ask_compare"}
+{"text": "كيوي ولا برتقال", "intent": "ask_compare"}
+{"text": "اجاص ولا تفاح", "intent": "ask_compare"}
+{"text": "مشمش ولا برقوق", "intent": "ask_compare"}
+{"text": "الزيتون الاخضر ولا الاسود", "intent": "ask_compare"}
+{"text": "رز اصفر ولا رز ابيض", "intent": "ask_compare"}
+{"text": "مفتول ولا رز", "intent": "ask_compare"}
+{"text": "ثريد ولا جريش", "intent": "ask_compare"}
+{"text": "سبانخ ولا بازيلا", "intent": "ask_compare"}
+{"text": "كوسا محشي ولا باذنجان محشي", "intent": "ask_compare"}
+{"text": "مقلوبة ولا اوزي", "intent": "ask_compare"}
+{"text": "قدرة خليلية ولا كبسة", "intent": "ask_compare"}
+{"text": "حنيذ ولا مظبي", "intent": "ask_compare"}
+{"text": "فتة دجاج ولا فتة حمص", "intent": "ask_compare"}
+{"text": "صيادية ولا كبسة جاج", "intent": "ask_compare"}
+{"text": "عجة ولا بيض مسلوق", "intent": "ask_compare"}
+{"text": "قلاية ولا شكشوكة", "intent": "ask_compare"}
+{"text": "لبنة ولا زبادي", "intent": "ask_compare"}
+{"text": "حليب لوز ولا حليب بقر", "intent": "ask_compare"}
+{"text": "قهوة ولا شاي اخضر", "intent": "ask_compare"}
+{"text": "مي بالليمون ولا عصير ليمون", "intent": "ask_compare"}
+{"text": "صدر ولا ورك", "intent": "ask_compare"}
+{"text": "وقية كاجو ولا وقية بزر", "intent": "ask_compare"}
+{"text": "مناقيش ولا فطاير سبانخ", "intent": "ask_compare"}
+{"text": "سمبوسك لحمة ولا جبنة", "intent": "ask_compare"}
+{"text": "شو رأيك هاد او التاني مين اصح", "intent": "ask_compare"}
+{"text": "فرق كبير بينهم؟ البرغل والرز", "intent": "ask_compare"}
+{"text": "مين بغلب بالبروتين الجبنة القريش ولا اللبنة", "intent": "ask_compare"}
+{"text": "بدي قارن فطوري بفطور امبارح مين اخف", "intent": "ask_compare"}
+{"text": "اذا بدلت الرز بالبرغل كم بوفر", "intent": "ask_compare"}
+{"text": "الشوفان اشبع من الخبز؟", "intent": "ask_compare"}
+{"text": "المحشي ولا المنسف", "intent": "ask_compare"}
+{"text": "كباب ولا شيش", "intent": "ask_compare"}
+{"text": "سمك ولا لحمة", "intent": "ask_compare"}
+{"text": "انا محتار من زمان، للي بده ينزل وزن، الافضل يتعشى لبنة وخبز ولا صحن شوفان بالحليب", "intent": "ask_compare"}
+{"text": "امي بتقول زيت الزيتون ما بنصح والسمنة بتنصح، مين الصح من ناحية السعرات", "intent": "ask_compare"}
+{"text": "يا ترى لو اكلت ٤ حبات فلافل احسن ولا ساندويش شاورما صغير", "intent": "ask_compare"}
+{"text": "منسف ولا مقلوبه مين اكتر", "intent": "ask_compare"}
+{"text": "بين التنين شو اخف", "intent": "ask_compare"}
+{"text": "الاول ولا التاني اقل", "intent": "ask_compare"}
+{"text": "الفطاير اتقل ولا المعجنات بالجبنة", "intent": "ask_compare"}
+{"text": "كنافة خشنة ولا ناعمة", "intent": "ask_compare"}
+{"text": "البيض العيون ولا المخفوق", "intent": "ask_compare"}
+{"text": "جاج محمر ولا مسلوق", "intent": "ask_compare"}
+{"text": "رز بالشعيرية ولا مكرونة", "intent": "ask_compare"}
+{"text": "الهمبرغر اعلى من الشاورما؟", "intent": "ask_compare"}
+{"text": "nuts ولا dates", "intent": "ask_compare"}
+{"text": "apple vs banana calories", "intent": "ask_compare"}
+{"text": "yogurt or labneh", "intent": "ask_compare"}
+{"text": "ايش احسن للتنحيف الخيار ولا الخس", "intent": "ask_compare"}
+{"text": "لحمة العجل مقارنة بالخاروف", "intent": "ask_compare"}
+{"text": "بروتين السمك مقارنة بالدجاج", "intent": "ask_compare"}
+{"text": "دهون الافوكادو مقابل دهون المكسرات", "intent": "ask_compare"}
+{"text": "الحليب ولا اللبن فيه كالسيوم وبروتين اكتر", "intent": "ask_compare"}
+{"text": "العرقسوس ولا التمرهندي", "intent": "ask_compare"}
+{"text": "كباية شاي حليب ولا كباية نسكافيه", "intent": "ask_compare"}
+{"text": "الشنينة ولا العصير", "intent": "ask_compare"}
+{"text": "الفول المدمس ولا الفتة", "intent": "ask_compare"}
+{"text": "قطعة تشيز كيك ولا قطعة كنافة", "intent": "ask_compare"}
+{"text": "بيبسي ولا سفن اب", "intent": "ask_compare"}
+{"text": "قهوة عربية ولا اسبريسو", "intent": "ask_compare"}
+{"text": "كعك ولا خبز", "intent": "ask_compare"}
+{"text": "منقوشتين زعتر ولا منقوشة جبنة وحدة", "intent": "ask_compare"}
+{"text": "رغيف كامل ولا نصين من نوعين", "intent": "ask_compare"}
+{"text": "المندي ولا الزرب", "intent": "ask_compare"}
+{"text": "صحن فاصوليا ولا صحن بازيلا", "intent": "ask_compare"}
+{"text": "ستيك ولا كفتة", "intent": "ask_compare"}
+{"text": "كبسة جمبري ولا كبسة لحم", "intent": "ask_compare"}
+{"text": "الملفوف ولا الزهرة", "intent": "ask_compare"}
+{"text": "المنسف ولا المقلوبخ", "intent": "ask_compare"}
+{"text": "مين احف الرز ولا الخبر", "intent": "ask_compare"}
+{"text": "فول ولا حمس", "intent": "ask_compare"}
+{"text": "جاج ولا لحمه احسم", "intent": "ask_compare"}
+{"text": "كبسه والا مقلويه", "intent": "ask_compare"}
+{"text": "التمر ولا الموو", "intent": "ask_compare"}
+{"text": "شو آكل عالعشا؟", "intent": "ask_suggestion"}
+{"text": "بدي فطور خفيف", "intent": "ask_suggestion"}
+{"text": "شو أخف إشي ممكن آكله", "intent": "ask_suggestion"}
+{"text": "بدي أنزل وزني", "intent": "ask_suggestion"}
+{"text": "نفسي انحف شوي، شو اكل", "intent": "ask_suggestion"}
+{"text": "اقترح علي غدا", "intent": "ask_suggestion"}
+{"text": "اقترحلي اشي طيب", "intent": "ask_suggestion"}
+{"text": "شو رايك اتغدا اليوم", "intent": "ask_suggestion"}
+{"text": "مش عارف شو اكل", "intent": "ask_suggestion"}
+{"text": "محتارة شو اعمل غدا", "intent": "ask_suggestion"}
+{"text": "زهقت من نفس الاكل اعطيني فكرة", "intent": "ask_suggestion"}
+{"text": "جوعان", "intent": "ask_suggestion"}
+{"text": "انا جوعانه كتير وما بدي اخرب الرجيم", "intent": "ask_suggestion"}
+{"text": "عندك فكرة لسحور بشبع", "intent": "ask_suggestion"}
+{"text": "بدي اشي عالي بالبروتين", "intent": "ask_suggestion"}
+{"text": "وين بلاقي بروتين بدون ما ازيد دهون", "intent": "ask_suggestion"}
+{"text": "اكلة كارب قليل", "intent": "ask_suggestion"}
+{"text": "بدي وجبة بدون نشويات", "intent": "ask_suggestion"}
+{"text": "في اشي حلو سعراته قليلة؟", "intent": "ask_suggestion"}
+{"text": "نفسي بحلو بس بدي اشي خفيف", "intent": "ask_suggestion"}
+{"text": "شو اتسلى فيه بالليل", "intent": "ask_suggestion"}
+{"text": "سناك للدوام", "intent": "ask_suggestion"}
+{"text": "اشي سريع التحضير", "intent": "ask_suggestion"}
+{"text": "ما عندي وقت اطبخ، شو اعمل بخمس دقايق", "intent": "ask_suggestion"}
+{"text": "اكل رخيص ومشبع للطلاب", "intent": "ask_suggestion"}
+{"text": "انا طالب ومصروفي قليل شو اكل", "intent": "ask_suggestion"}
+{"text": "بدي غدا نباتي", "intent": "ask_suggestion"}
+{"text": "انا نباتيه اقترح اشي فيه بروتين", "intent": "ask_suggestion"}
+{"text": "بدون لحمة شو في", "intent": "ask_suggestion"}
+{"text": "ما بحب السمك، شو البديل للعشا", "intent": "ask_suggestion"}
+{"text": "اعطيني فطور بدون بيض", "intent": "ask_suggestion"}
+{"text": "عشا بدون منتجات الالبان لأني ما بحبها", "intent": "ask_suggestion"}
+{"text": "ضل لي ٥٠٠ سعرة شو اكل فيهم", "intent": "ask_suggestion"}
+{"text": "عندي 300 calories باقيين، فكرة؟", "intent": "ask_suggestion"}
+{"text": "شو بقدر اكل اقل من ٢٠٠ سعرة", "intent": "ask_suggestion"}
+{"text": "وجبة حوالي 600 سعرة لو سمحت", "intent": "ask_suggestion"}
+{"text": "بدي ازيد عضل شو اتغدا", "intent": "ask_suggestion"}
+{"text": "اكل مناسب بعد الجيم", "intent": "ask_suggestion"}
+{"text": "قبل التمرين شو احسن اشي", "intent": "ask_suggestion"}
+{"text": "بدي اضخم بشكل صحي", "intent": "ask_suggestion"}
+{"text": "بدي ازيد وزني شوي", "intent": "ask_suggestion"}
+{"text": "انا نحيف ونفسي انصح", "intent": "ask_suggestion"}
+{"text": "بعمل دايت من يومين، ساعدني بالعشا", "intent": "ask_suggestion"}
+{"text": "رجيمي خربان، شو اكل بكرا", "intent": "ask_suggestion"}
+{"text": "فطور للولاد قبل المدرسة", "intent": "ask_suggestion"}
+{"text": "ابني ما بياكل خضرا، اعطيني فكرة بتشبعه", "intent": "ask_suggestion"}
+{"text": "عندي بيض وبندورة وخبز، شو اعمل منهم للعشا", "intent": "ask_suggestion"}
+{"text": "بالتلاجة لبنة وخيار بس، في فكرة؟", "intent": "ask_suggestion"}
+{"text": "شو بتنصحني من اكلنا الاردني يكون خفيف", "intent": "ask_suggestion"}
+{"text": "اكلة شعبيه خفيفه", "intent": "ask_suggestion"}
+{"text": "بدي اشي دافي بالشتا وخفيف", "intent": "ask_suggestion"}
+{"text": "الدنيا شوب، اشي منعش", "intent": "ask_suggestion"}
+{"text": "عالعصرونية شو", "intent": "ask_suggestion"}
+{"text": "تصبيرة لبين ما يجهز الغدا", "intent": "ask_suggestion"}
+{"text": "اقتراح لعزومة ما تكون تقيلة", "intent": "ask_suggestion"}
+{"text": "رايح عالمطعم شو اطلب وما اندم", "intent": "ask_suggestion"}
+{"text": "بمحل الشاورما، شو اخف خيار", "intent": "ask_suggestion"}
+{"text": "ببالي اطلب دليفري بس مش عارف شو", "intent": "ask_suggestion"}
+{"text": "something light for dinner", "intent": "ask_suggestion"}
+{"text": "suggest me a high protein breakfast", "intent": "ask_suggestion"}
+{"text": "بدي healthy snack", "intent": "ask_suggestion"}
+{"text": "low carb lunch اذا ممكن", "intent": "ask_suggestion"}
+{"text": "عشا diet", "intent": "ask_suggestion"}
+{"text": "فطور", "intent": "ask_suggestion"}
+{"text": "غدا؟", "intent": "ask_suggestion"}
+{"text": "عشا خفيف", "intent": "ask_suggestion"}
+{"text": "سناك", "intent": "ask_suggestion"}
+{"text": "شي مالح", "intent": "ask_suggestion"}
+{"text": "اشي مقرمش بدل الشيبس", "intent": "ask_suggestion"}
+{"text": "بديل صحي للشوكولاته", "intent": "ask_suggestion"}
+{"text": "شو بدل الرز", "intent": "ask_suggestion"}
+{"text": "بدل الخبز شو اكل", "intent": "ask_suggestion"}
+{"text": "بغيرلي عن الدجاج المسلوق", "intent": "ask_suggestion"}
+{"text": "مليت من السلطة", "intent": "ask_suggestion"}
+{"text": "كل يوم شوفان، غيرلي", "intent": "ask_suggestion"}
+{"text": "شو كمان في غير هيك", "intent": "ask_suggestion"}
+{"text": "اقتراح تاني", "intent": "ask_suggestion"}
+{"text": "لأ غير هاد، اشي تاني", "intent": "ask_suggestion"}
+{"text": "ما عجبني، اعطيني غيره", "intent": "ask_suggestion"}
+{"text": "عندك اشي ابرد", "intent": "ask_suggestion"}
+{"text": "فيك تعملي قائمة خيارات للغدا", "intent": "ask_suggestion"}
+{"text": "رتبلي وجبات بكرا", "intent": "ask_suggestion"}
+{"text": "ساعدني اختار", "intent": "ask_suggestion"}
+{"text": "انت شو بتقترح", "intent": "ask_suggestion"}
+{"text": "برأيك شو اتعشى بعد ما اكلت منسف عالغدا", "intent": "ask_suggestion"}
+{"text": "اكلت كتير الظهر، بدي العشا خفيف عالمعدة", "intent": "ask_suggestion"}
+{"text": "تغديت مقلوبة، شو مناسب للعشا", "intent": "ask_suggestion"}
+{"text": "ما فطرت لهلأ، شو اكل بسرعه", "intent": "ask_suggestion"}
+{"text": "صحيت متأخر، فطور ولا غدا؟ انصحني", "intent": "ask_suggestion"}
+{"text": "سهران وجعت، شو بصير اكل هلا", "intent": "ask_suggestion"}
+{"text": "بعد الساعة ١٠ شو مسموح اكل", "intent": "ask_suggestion"}
+{"text": "بدي اشي يشبعني لساعات طويلة", "intent": "ask_suggestion"}
+{"text": "اكل بمسك الجوع", "intent": "ask_suggestion"}
+{"text": "كيف اخفف جوعي بالليل بأكل قليل السعرات", "intent": "ask_suggestion"}
+{"text": "عايزة انزل ٣ كيلو قبل العرس على مهلي، شو اكل", "intent": "ask_suggestion"}
+{"text": "بدي ارجع لوزني بعد العيد", "intent": "ask_suggestion"}
+{"text": "كرشي كبر، شو الاكل المناسب", "intent": "ask_suggestion"}
+{"text": "انصحني بأكل يساعدني انحف", "intent": "ask_suggestion"}
+{"text": "اعطني وجبة متوازنة", "intent": "ask_suggestion"}
+{"text": "اريد اقتراحا لفطور صحي", "intent": "ask_suggestion"}
+{"text": "ماذا تقترح للعشاء", "intent": "ask_suggestion"}
+{"text": "هل يمكنك ترشيح وجبة خفيفة", "intent": "ask_suggestion"}
+{"text": "يلا شو عندك للغدا", "intent": "ask_suggestion"}
+{"text": "احكيلي شو اطبخ", "intent": "ask_suggestion"}
+{"text": "شو اطبخ لعيلة من خمسة وما يكون دسم", "intent": "ask_suggestion"}
+{"text": "اختارلي انت", "intent": "ask_suggestion"}
+{"text": "فاجئني بوجبة", "intent": "ask_suggestion"}
+{"text": "شو اشرب بدل البيبسي", "intent": "ask_suggestion"}
+{"text": "مشروب دافي قبل النوم بدون سعرات كتير", "intent": "ask_suggestion"}
+{"text": "فواكه قليلة السكر؟ اعطيني", "intent": "ask_suggestion"}
+{"text": "اكتر اشي فيه بروتين من اكلاتنا", "intent": "ask_suggestion"}
+{"text": "شو اقل اكلة سعرات عندكم", "intent": "ask_suggestion"}
+{"text": "اعطيني خمس اكلات خفيفة", "intent": "ask_suggestion"}
+{"text": "شو بتشبع وسعراتها قليلة", "intent": "ask_suggestion"}
+{"text": "بدي اكل حلو بعد الغدا شو اخف خيار", "intent": "ask_suggestion"}
+{"text": "معي دينارين شو اجيب اكل مفيد", "intent": "ask_suggestion"}
+{"text": "بالجامعة شو اشتري", "intent": "ask_suggestion"}
+{"text": "اكل ينحمل معي عالشغل", "intent": "ask_suggestion"}
+{"text": "اشي ما بده طبخ", "intent": "ask_suggestion"}
+{"text": "بدون فرن ولا غاز، شو اعمل", "intent": "ask_suggestion"}
+{"text": "برمضان بدي فطور ما ينفخني سعرات", "intent": "ask_suggestion"}
+{"text": "اقتراح لوجبة خفيفة قبل صلاة التراويح", "intent": "ask_suggestion"}
+{"text": "نفسي بمقلوبة بس خايف من السعرات، في بديل؟", "intent": "ask_suggestion"}
+{"text": "بحب المعجنات، شو اخف وحدة", "intent": "ask_suggestion"}
+{"text": "بدي بروتين بس زهقت بيض", "intent": "ask_suggestion"}
+{"text": "اكل للنظام النباتي يشبع", "intent": "ask_suggestion"}
+{"text": "عشا لشخصين خفيف", "intent": "ask_suggestion"}
+{"text": "ما بدي اشي مقلي، غيره", "intent": "ask_suggestion"}
+{"text": "وجبة فيها خضرا كتير", "intent": "ask_suggestion"}
+{"text": "اشي فيه الياف", "intent": "ask_suggestion"}
+{"text": "شو اعوض فيه البروتين اليوم، ناقصني", "intent": "ask_suggestion"}
+{"text": "لسا ناقصني ٤٠ غرام بروتين من وين اجيبهم", "intent": "ask_suggestion"}
+{"text": "كمل يومي بوجبه مناسبه", "intent": "ask_suggestion"}
+{"text": "شو ضايل بناسبني اكله", "intent": "ask_suggestion"}
+{"text": "اكلة ما تعدي ال400", "intent": "ask_suggestion"}
+{"text": "بدي اشي طيب ومش كتير سعرات يا ريت", "intent": "ask_suggestion"}
+{"text": "يختي شو اعمل للعشا ضجت", "intent": "ask_suggestion"}
+{"text": "يا زلمة دبرني بأكلة", "intent": "ask_suggestion"}
+{"text": "طب شو اكل اذا", "intent": "ask_suggestion"}
+{"text": "اوك واذا بدي بديل للمنسف", "intent": "ask_suggestion"}
+{"text": "عطشان وجوعان، اقترح", "intent": "ask_suggestion"}
+{"text": "والله محتار، من الصبح بالشغل وما اكلت اشي ومش عارف اطلب دليفري ولا اعمل اشي بالبيت", "intent": "ask_suggestion"}
+{"text": "بدي منك فكرة لغدا يكون بشبع ويكون فيه بروتين منيح وما يعدي ال ٥٠٠ سعرة", "intent": "ask_suggestion"}
+{"text": "مرتي مسافرة وانا ما بعرف اطبخ، عطيني اشي سهل يا رجل", "intent": "ask_suggestion"}
+{"text": "شو اكل", "intent": "ask_suggestion"}
+{"text": "ايش اتعشى", "intent": "ask_suggestion"}
+{"text": "شو نتغدى", "intent": "ask_suggestion"}
+{"text": "بدي اشي اكله", "intent": "ask_suggestion"}
+{"text": "اقترح", "intent": "ask_suggestion"}
+{"text": "فكرة للعشا؟", "intent": "ask_suggestion"}
+{"text": "شو بتنصحني", "intent": "ask_suggestion"}
+{"text": "جوعان وبدي اشي بسرررعه", "intent": "ask_suggestion"}
+{"text": "بدي فطور خفيف ع المعده", "intent": "ask_suggestion"}
+{"text": "عشا قليل السعرات", "intent": "ask_suggestion"}
+{"text": "اكله بتنحف", "intent": "ask_suggestion"}
+{"text": "بدي احافظ على وزني، كيف ارتب وجباتي", "intent": "ask_suggestion"}
+{"text": "نفسي انزل كيلوين قبل الصيف بهدوء", "intent": "ask_suggestion"}
+{"text": "كيف اخف من الخبز، شو البديل", "intent": "ask_suggestion"}
+{"text": "اعطيني بدائل صحية للمقالي", "intent": "ask_suggestion"}
+{"text": "بدي أبطل اشرب ببسي شو اشرب", "intent": "ask_suggestion"}
+{"text": "بدي عشا فيه 30 غرام بروتين", "intent": "ask_suggestion"}
+{"text": "معي 700 كالوري لسا شو بتقترح", "intent": "ask_suggestion"}
+{"text": "غدا بدون رز", "intent": "ask_suggestion"}
+{"text": "اكلة مش حلوة ومش مالحة كتير شو", "intent": "ask_suggestion"}
+{"text": "اشي بارد للغدا بالصيف", "intent": "ask_suggestion"}
+{"text": "اكلة تنعمل بطنجرة وحدة", "intent": "ask_suggestion"}
+{"text": "وجبة للسهرة مع الشباب ما تكون تقيلة", "intent": "ask_suggestion"}
+{"text": "عندي رز بايت شو اعمل فيه يشبع", "intent": "ask_suggestion"}
+{"text": "في عندي عدس وخضرا، اقتراحك؟", "intent": "ask_suggestion"}
+{"text": "give me a dinner idea under 400", "intent": "ask_suggestion"}
+{"text": "what should i eat now", "intent": "ask_suggestion"}
+{"text": "اقترحلي فواكه للسهرة", "intent": "ask_suggestion"}
+{"text": "شو اوخد معي عالرحلة", "intent": "ask_suggestion"}
+{"text": "رايحين كشتة شو ناكل اخف من المشاوي", "intent": "ask_suggestion"}
+{"text": "بالسينما شو اتسلى", "intent": "ask_suggestion"}
+{"text": "قبل النوم جوعان شوي، اشي صغير", "intent": "ask_suggestion"}
+{"text": "عندي دوام ليلي وبدي اكل اشي يصحصحني وما يتقل علي، شو بتقترح", "intent": "ask_suggestion"}
+{"text": "خطيبي جاي عالغدا وبدي اعمل اشي مرتب بس مش مليان دهون، ساعدني", "intent": "ask_suggestion"}
+{"text": "بلشت جيم من اسبوع وبدي اعرف شو احط بفطوري عشان ابني عضل", "intent": "ask_suggestion"}
+{"text": "بدي أنزل 5 كيلو على خمس شهور، من وين ابلش بالاكل", "intent": "ask_suggestion"}
+{"text": "خففلي العشا", "intent": "ask_suggestion"}
+{"text": "بدي غدا", "intent": "ask_suggestion"}
+{"text": "بدي ريجيم معقول", "intent": "ask_suggestion"}
+{"text": "عطيني اكلة", "intent": "ask_suggestion"}
+{"text": "ايش في اكل زاكي وخفيف", "intent": "ask_suggestion"}
+{"text": "نفسي باشي حامض ومنعش", "intent": "ask_suggestion"}
+{"text": "اشي سخن بس بسرعة", "intent": "ask_suggestion"}
+{"text": "اكلة للمعزومين النباتيين", "intent": "ask_suggestion"}
+{"text": "فطور بدون خبز", "intent": "ask_suggestion"}
+{"text": "فطور غير البيض والفول", "intent": "ask_suggestion"}
+{"text": "وجبة تحت ال 350", "intent": "ask_suggestion"}
+{"text": "عشا فيه اقل من 10 غرام دهون", "intent": "ask_suggestion"}
+{"text": "غدا عالي البروتين قليل الكارب", "intent": "ask_suggestion"}
+{"text": "اقتراحات لأكل العيد بدون ما اتخبص", "intent": "ask_suggestion"}
+{"text": "شو اكل بالعزومة عشان ما ازيد", "intent": "ask_suggestion"}
+{"text": "شو احسن وقت وشو اكل قبل الدوام", "intent": "ask_suggestion"}
+{"text": "recommend something filling", "intent": "ask_suggestion"}
+{"text": "any idea for lunch?", "intent": "ask_suggestion"}
+{"text": "I want something sweet but light", "intent": "ask_suggestion"}
+{"text": "بدي أنزل وزني بس بحب الاكل كتير وما بقدر احرم حالي، كيف ارتب عشاي بطريقة معقولة", "intent": "ask_suggestion"}
+{"text": "انا وصحباتي قررنا نعمل دايت مع بعض، اعطينا فكرة فطور ناكله بالمكتب الساعه 10", "intent": "ask_suggestion"}
+{"text": "تعبت من التفكير كل يوم شو نطبخ، الاولاد بدهم اشي وجوزي بده اشي تاني", "intent": "ask_suggestion"}
+{"text": "بدي اتغدى", "intent": "ask_suggestion"}
+{"text": "شو اكل هسا", "intent": "ask_suggestion"}
+{"text": "شو الاكل اليوم", "intent": "ask_suggestion"}
+{"text": "عشا ب 250 سعرة", "intent": "ask_suggestion"}
+{"text": "اعطيني 3 خيارات", "intent": "ask_suggestion"}
+{"text": "اقترحي اشي حلو", "intent": "ask_suggestion"}
+{"text": "فكره لفطور بكرا", "intent": "ask_suggestion"}
+{"text": "اشي فيه كارب قبل الماتش عشان العب، شو اكل", "intent": "ask_suggestion"}
+{"text": "بدي اكلة ترفع الطاقة", "intent": "ask_suggestion"}
+{"text": "مش جاي عبالي اطبخ، في اشي جاهز ومنيح", "intent": "ask_suggestion"}
+{"text": "شو احسن اكل للدايت", "intent": "ask_suggestion"}
+{"text": "اختار بدالي", "intent": "ask_suggestion"}
+{"text": "بدي اقلل سكر، اعطيني تحلاية بديلة", "intent": "ask_suggestion"}
+{"text": "شو اعمل عزومة غدا تكون صحية", "intent": "ask_suggestion"}
+{"text": "فطور رمضان خفيف", "intent": "ask_suggestion"}
+{"text": "بدي وجبه مشبعه", "intent": "ask_suggestion"}
+{"text": "يلا اقترح", "intent": "ask_suggestion"}
+{"text": "غدا للشغل ينحط بالعلبة", "intent": "ask_suggestion"}
+{"text": "بديل العشا الدسم", "intent": "ask_suggestion"}
+{"text": "اكل بدون قلي", "intent": "ask_suggestion"}
+{"text": "شو اكل لأقوي عضلاتي", "intent": "ask_suggestion"}
+{"text": "بروتين رخيص من وين", "intent": "ask_suggestion"}
+{"text": "عشا ما يطول تحضيره عن ربع ساعة", "intent": "ask_suggestion"}
+{"text": "شو اكل عالعسا", "intent": "ask_suggestion"}
+{"text": "اقترخ علي فطور", "intent": "ask_suggestion"}
+{"text": "بدي اشي خقيف", "intent": "ask_suggestion"}
+{"text": "شو اتغدي", "intent": "ask_suggestion"}
+{"text": "جوعاان شو اعمل", "intent": "ask_suggestion"}
+{"text": "بدي انزل وزمي", "intent": "ask_suggestion"}
+{"text": "كيف بصوّر الصحن؟", "intent": "ask_app"}
+{"text": "كيف استخدم التطبيق", "intent": "ask_app"}
+{"text": "شو بتقدر تعمل", "intent": "ask_app"}
+{"text": "مين عملك", "intent": "ask_app"}
+{"text": "انت مين", "intent": "ask_app"}
+{"text": "انت انسان ولا روبوت", "intent": "ask_app"}
+{"text": "انت ذكاء اصطناعي؟", "intent": "ask_app"}
+{"text": "شو اسمك", "intent": "ask_app"}
+{"text": "شو هاد البرنامج", "intent": "ask_app"}
+{"text": "كيف بتحسب السعرات", "intent": "ask_app"}
+{"text": "من وين بتجيب الارقام", "intent": "ask_app"}
+{"text": "قديش دقتك", "intent": "ask_app"}
+{"text": "بتغلط؟", "intent": "ask_app"}
+{"text": "ليش الرقم هيك عالي", "intent": "ask_app"}
+{"text": "ليش طلع الوزن غير عن ميزاني", "intent": "ask_app"}
+{"text": "ليش السعرات مختلفة عن النت", "intent": "ask_app"}
+{"text": "كيف عرفت الوزن من صورة", "intent": "ask_app"}
+{"text": "معقول تعرف الغرامات من الصورة؟", "intent": "ask_app"}
+{"text": "لازم اجاوب عالاسئلة؟", "intent": "ask_app"}
+{"text": "ليش بتسألني عن الزيت", "intent": "ask_app"}
+{"text": "ليش بدك تعرف كم شخص", "intent": "ask_app"}
+{"text": "بقدر اصور من فوق ولا من الجنب", "intent": "ask_app"}
+{"text": "من اي زاوية احسن اصور", "intent": "ask_app"}
+{"text": "لازم تكون الاضاءة قوية؟", "intent": "ask_app"}
+{"text": "الصورة بالليل بتزبط؟", "intent": "ask_app"}
+{"text": "بقدر اختار صورة من الاستوديو", "intent": "ask_app"}
+{"text": "ليش ما عم يقبل الصورة", "intent": "ask_app"}
+{"text": "الكاميرا ما بتفتح", "intent": "ask_app"}
+{"text": "التطبيق علق", "intent": "ask_app"}
+{"text": "بطيء كتير، ليش", "intent": "ask_app"}
+{"text": "بشتغل بدون نت؟", "intent": "ask_app"}
+{"text": "بدو انترنت؟", "intent": "ask_app"}
+{"text": "التطبيق ببلاش؟", "intent": "ask_app"}
+{"text": "في اشتراك؟", "intent": "ask_app"}
+{"text": "بتحفظ صوري؟", "intent": "ask_app"}
+{"text": "وين بتروح الصورة بعد ما ارفعها", "intent": "ask_app"}
+{"text": "خصوصيتي محفوظه؟", "intent": "ask_app"}
+{"text": "كيف امسح وجبة", "intent": "ask_app"}
+{"text": "كيف اعدل الكمية بعد ما سجلت", "intent": "ask_app"}
+{"text": "وين زر التعديل", "intent": "ask_app"}
+{"text": "كيف اغير اسم الاكلة", "intent": "ask_app"}
+{"text": "كيف احدد هدفي اليومي", "intent": "ask_app"}
+{"text": "بدي اغير هدف السعرات من وين", "intent": "ask_app"}
+{"text": "وين بلاقي وجبات امبارح، في صفحة؟", "intent": "ask_app"}
+{"text": "بتدعم انجليزي؟", "intent": "ask_app"}
+{"text": "بتفهم عربي مكسر؟", "intent": "ask_app"}
+{"text": "بقدر احكي معك بالصوت", "intent": "ask_app"}
+{"text": "في تطبيق للايفون", "intent": "ask_app"}
+{"text": "بشتغل عالاندرويد؟", "intent": "ask_app"}
+{"text": "كيف اشاركه مع صاحبتي", "intent": "ask_app"}
+{"text": "ليش ما عرف الاكلة", "intent": "ask_app"}
+{"text": "اذا الاكلة مش موجودة شو اعمل", "intent": "ask_app"}
+{"text": "كم اكلة بتعرف", "intent": "ask_app"}
+{"text": "بتعرف الاكل الاردني؟", "intent": "ask_app"}
+{"text": "بتعرف تميز المنسف عن الكبسة من الصورة", "intent": "ask_app"}
+{"text": "صحنين بصورة وحدة بتنفع؟", "intent": "ask_app"}
+{"text": "لازم احط معلقة جنب الصحن؟", "intent": "ask_app"}
+{"text": "الصحن الغميق بأثر عالحساب؟", "intent": "ask_app"}
+{"text": "شو يعني ماكروز", "intent": "ask_app"}
+{"text": "شو يعني الرقم اللي تحت", "intent": "ask_app"}
+{"text": "شو الاخضر اللي طلع حوالين الاكل", "intent": "ask_app"}
+{"text": "ليش في مربع عالصورة", "intent": "ask_app"}
+{"text": "شو معنى تقريبي", "intent": "ask_app"}
+{"text": "هاي الارقام اكيدة ولا تخمين", "intent": "ask_app"}
+{"text": "قديه بتقدر اعتمد عليك", "intent": "ask_app"}
+{"text": "هل فيك تعطيني رجيم كامل، شو حدود شغلك", "intent": "ask_app"}
+{"text": "شو الاشيا اللي بقدر اسألك عنها", "intent": "ask_app"}
+{"text": "ساعدني، مش فاهم", "intent": "ask_app"}
+{"text": "مساعدة", "intent": "ask_app"}
+{"text": "help", "intent": "ask_app"}
+{"text": "how does this work", "intent": "ask_app"}
+{"text": "what can you do", "intent": "ask_app"}
+{"text": "كيف ابدا", "intent": "ask_app"}
+{"text": "من وين ابلش", "intent": "ask_app"}
+{"text": "اول مرة بستعمله علمني", "intent": "ask_app"}
+{"text": "شو الخطوات", "intent": "ask_app"}
+{"text": "ليش اعطاني نفس الرقم مرتين", "intent": "ask_app"}
+{"text": "لما بصور نفس الصحن مرتين بطلع غير، ليش", "intent": "ask_app"}
+{"text": "ليش ما بحسب المشروبات لحالها", "intent": "ask_app"}
+{"text": "بتقرأ الباركود؟", "intent": "ask_app"}
+{"text": "بقدر ادخل الوزن بإيدي؟", "intent": "ask_app"}
+{"text": "عندي ميزان، كيف احط الوزن", "intent": "ask_app"}
+{"text": "اذا بعرف الوزن وين اكتبه", "intent": "ask_app"}
+{"text": "بدي احذف حسابي", "intent": "ask_app"}
+{"text": "كيف اعمل حساب", "intent": "ask_app"}
+{"text": "نسيت كلمة السر", "intent": "ask_app"}
+{"text": "ليش بطلب تسجيل دخول", "intent": "ask_app"}
+{"text": "مين المسؤول عن التطبيق اذا في مشكلة", "intent": "ask_app"}
+{"text": "بدي ابلغ عن خطأ وين", "intent": "ask_app"}
+{"text": "في تحديث جديد؟", "intent": "ask_app"}
+{"text": "ليش الخط صغير، بقدر اكبره", "intent": "ask_app"}
+{"text": "بقدر اخليه عالوضع الليلي", "intent": "ask_app"}
+{"text": "صوتك ممكن؟", "intent": "ask_app"}
+{"text": "بتتذكر شو حكيتلك امبارح؟", "intent": "ask_app"}
+{"text": "بتعرف وزني؟", "intent": "ask_app"}
+{"text": "انت بتشوف الصورة ولا لا", "intent": "ask_app"}
+{"text": "كيف قدرت تعرف انها مقلوبة", "intent": "ask_app"}
+{"text": "على اي اساس حكمت انها لشخص", "intent": "ask_app"}
+{"text": "ليش البروتين قليل هيك مع انه فيه لحمة، في خلل بالحساب؟", "intent": "ask_app"}
+{"text": "كيف بتعرف الزيت وهو مش مبين", "intent": "ask_app"}
+{"text": "الاكل اللي تحت الرز كيف بتحسبه", "intent": "ask_app"}
+{"text": "الصحن المشترك كيف اصوره", "intent": "ask_app"}
+{"text": "لو صورت من بعيد بأثر؟", "intent": "ask_app"}
+{"text": "فيديو بينفع ولا بس صور", "intent": "ask_app"}
+{"text": "صورة مطعم من النت بتزبط؟", "intent": "ask_app"}
+{"text": "ليش ما بتقبل صورتين", "intent": "ask_app"}
+{"text": "في حد للصور باليوم؟", "intent": "ask_app"}
+{"text": "انت مجاني لحد متى", "intent": "ask_app"}
+{"text": "وين الاعدادات", "intent": "ask_app"}
+{"text": "كيف ارجع للشاشة الرئيسية", "intent": "ask_app"}
+{"text": "زر التصوير مش مبين", "intent": "ask_app"}
+{"text": "ما فهمت السؤال اللي سألتني ياه، شو قصدك", "intent": "ask_app"}
+{"text": "شو الفرق بين الاسئلة الاختيارية والاجبارية", "intent": "ask_app"}
+{"text": "اذا ما جاوبت بتأثر النتيجة؟", "intent": "ask_app"}
+{"text": "كيف احسن دقة التقدير", "intent": "ask_app"}
+{"text": "شو اعمل عشان يطلع الرقم اضبط", "intent": "ask_app"}
+{"text": "هو التطبيق هاد لمين", "intent": "ask_app"}
+{"text": "للسكري بنفع هالتطبيق ولا لأ... قصدي شو وظيفته بالزبط", "intent": "ask_app"}
+{"text": "ليش مكتوب مش متأكد", "intent": "ask_app"}
+{"text": "شو يعني نسبة الثقة", "intent": "ask_app"}
+{"text": "يعني لما ابعتلك صورة الاكل انت شو بتعمل فيها وكيف بتطلع بهالارقام", "intent": "ask_app"}
+{"text": "صار معي مشكلة، كل ما اصور بضل يلف وما بطلع نتيجة، شو السبب", "intent": "ask_app"}
+{"text": "قبل ما ابلش بدي افهم شو المطلوب مني بالزبط وشو الاختياري", "intent": "ask_app"}
+{"text": "ليش الرقم غريب", "intent": "ask_app"}
+{"text": "ليش حسبها هيك", "intent": "ask_app"}
+{"text": "من وين جايب هالرقم", "intent": "ask_app"}
+{"text": "الرقم هاد كيف طلع", "intent": "ask_app"}
+{"text": "ليش طلعلي 900 سعرة لصحن صغير؟ كيف بتحسب", "intent": "ask_app"}
+{"text": "كيف بتقدر ال غرام", "intent": "ask_app"}
+{"text": "وين بضغط", "intent": "ask_app"}
+{"text": "وين الكاميرا", "intent": "ask_app"}
+{"text": "كيف ارفع صورة", "intent": "ask_app"}
+{"text": "شو يعني دقة ٩٠", "intent": "ask_app"}
+{"text": "دقتك قديه بالمية", "intent": "ask_app"}
+{"text": "ليش الوزن تقريبي", "intent": "ask_app"}
+{"text": "اذا صورتين لنفس الصحن بتنجمعو؟", "intent": "ask_app"}
+{"text": "كيف الغي اخر اشي من التطبيق", "intent": "ask_app"}
+{"text": "في طريقة اضيف اكلة بدون صورة؟", "intent": "ask_app"}
+{"text": "بقدر اكتب الاكل كتابة بدل الصورة", "intent": "ask_app"}
+{"text": "بتفهم اذا كتبتلك بالعربيزي", "intent": "ask_app"}
+{"text": "انت متصل بالنت", "intent": "ask_app"}
+{"text": "وين محفوظة بياناتي", "intent": "ask_app"}
+{"text": "حدا بشوف اكلي؟", "intent": "ask_app"}
+{"text": "انت موظف ولا برنامج", "intent": "ask_app"}
+{"text": "مين صممك", "intent": "ask_app"}
+{"text": "مين اللي مبرمجك", "intent": "ask_app"}
+{"text": "بأي شركة انت", "intent": "ask_app"}
+{"text": "شو مهمتك", "intent": "ask_app"}
+{"text": "ليش انت هون", "intent": "ask_app"}
+{"text": "لشو بتنفع", "intent": "ask_app"}
+{"text": "are you a bot", "intent": "ask_app"}
+{"text": "is it free", "intent": "ask_app"}
+{"text": "how accurate are you", "intent": "ask_app"}
+{"text": "where are my meals saved", "intent": "ask_app"}
+{"text": "كيف اغير اللغه", "intent": "ask_app"}
+{"text": "الاشعارات كيف اطفيها", "intent": "ask_app"}
+{"text": "بدي تذكير للوجبات، متوفر؟", "intent": "ask_app"}
+{"text": "بقدر اربطه بالساعة الذكية", "intent": "ask_app"}
+{"text": "بتحسب المشي كمان؟ يعني التطبيق فيه رياضة", "intent": "ask_app"}
+{"text": "التطبيق بخزن الطول والوزن؟", "intent": "ask_app"}
+{"text": "كيف اصدر بياناتي", "intent": "ask_app"}
+{"text": "في نسخة للكمبيوتر", "intent": "ask_app"}
+{"text": "ليش الصورة مقلوبة لما ارفعها", "intent": "ask_app"}
+{"text": "ليش اسئلتك كتير", "intent": "ask_app"}
+{"text": "مين بحط الجدول الغذائي تبعكم", "intent": "ask_app"}
+{"text": "هل ارقامكم معتمدة", "intent": "ask_app"}
+{"text": "اخر تحديث للجدول متى", "intent": "ask_app"}
+{"text": "شو الجديد بالتطبيق", "intent": "ask_app"}
+{"text": "بصراحة مستغرب، صورت نفس صحن الرز امبارح وطلع 300 واليوم طلع 450، كيف هيك بصير", "intent": "ask_app"}
+{"text": "زوجتي نزلت التطبيق وما عرفت تستخدمه، ممكن تشرح من الاول بطريقة بسيطة", "intent": "ask_app"}
+{"text": "ليش ما بتعطيني الرقم بالضبط وبتقول تقريبي، شو المشكلة", "intent": "ask_app"}
+{"text": "شو بتعرف تعمل غير حساب السعرات", "intent": "ask_app"}
+{"text": "بتقدر تقترح علي اكل ولا بس بتحسب", "intent": "ask_app"}
+{"text": "فيك تجاوب على اي سؤال؟", "intent": "ask_app"}
+{"text": "عن شو بقدر احكي معك", "intent": "ask_app"}
+{"text": "ليش ما بتحكي معي بالرياضة", "intent": "ask_app"}
+{"text": "كيف اسألك عن اكلة", "intent": "ask_app"}
+{"text": "اكتب الكمية بالغرام ولا بالحبة", "intent": "ask_app"}
+{"text": "لو كتبتلك اسم الاكلة لحاله بتفهم؟", "intent": "ask_app"}
+{"text": "شو اكتب هون", "intent": "ask_app"}
+{"text": "ليش في ثلاث اسئلة قبل الصورة", "intent": "ask_app"}
+{"text": "الاسئلة هاي شو فايدتها", "intent": "ask_app"}
+{"text": "بقدر ألغي الاسئلة نهائيا", "intent": "ask_app"}
+{"text": "في طريقة ما تسألني كل مرة", "intent": "ask_app"}
+{"text": "كيف ارجع عالسؤال اللي قبل", "intent": "ask_app"}
+{"text": "التطبيق بسكر لحاله", "intent": "ask_app"}
+{"text": "الصورة ما بتتحمل", "intent": "ask_app"}
+{"text": "طلعلي error", "intent": "ask_app"}
+{"text": "في خطأ بالسيرفر؟", "intent": "ask_app"}
+{"text": "ليش مكتوب حاول مرة تانية", "intent": "ask_app"}
+{"text": "الرقم صفر طالع، ليش", "intent": "ask_app"}
+{"text": "البروتين طالع 0 شو القصة", "intent": "ask_app"}
+{"text": "ليش المجموع مش مساوي للارقام", "intent": "ask_app"}
+{"text": "كيف بتنحسب السعرات من البروتين والكارب بالتطبيق", "intent": "ask_app"}
+{"text": "بتعتمد على USDA؟", "intent": "ask_app"}
+{"text": "ارقامك من مختبر؟", "intent": "ask_app"}
+{"text": "مين بشوف الصور اللي بصورها", "intent": "ask_app"}
+{"text": "بتتعلم من صوري؟", "intent": "ask_app"}
+{"text": "اذا صححتلك الاسم بتتذكر المرة الجاي؟", "intent": "ask_app"}
+{"text": "كيف بعرف انك فهمت علي", "intent": "ask_app"}
+{"text": "عندي سؤال عن التطبيق نفسه مش عن الاكل، كيف بقدر اخليه يذكرني اسجل كل وجبة", "intent": "ask_app"}
+{"text": "جربت اصور المقلوبة مرتين من زاويتين وطلع رقمين مختلفين، اي واحد اصدق فيهم", "intent": "ask_app"}
+{"text": "انا ختيارة وما بفهم بالموبايلات، احكيلي شوي شوي كيف اصور الاكل واعرف سعراته", "intent": "ask_app"}
+{"text": "كيف اصور", "intent": "ask_app"}
+{"text": "شو اسوي هلأ", "intent": "ask_app"}
+{"text": "كيف اسجل وجبه", "intent": "ask_app"}
+{"text": "من وين اضيف صوره", "intent": "ask_app"}
+{"text": "ما عرفت استعمله", "intent": "ask_app"}
+{"text": "شو فايدتك", "intent": "ask_app"}
+{"text": "ليش ما بتفهم علي", "intent": "ask_app"}
+{"text": "انت بتفهم شو بكتب؟", "intent": "ask_app"}
+{"text": "ليه الرقم واطي كتير", "intent": "ask_app"}
+{"text": "ليش النتيجة تأخرت", "intent": "ask_app"}
+{"text": "ليش ما حسبلي اياها لحالها", "intent": "ask_app"}
+{"text": "كيف اوقف البرنامج من انه يسأل عن عدد الاشخاص", "intent": "ask_app"}
+{"text": "وين بشوف الرسم البياني", "intent": "ask_app"}
+{"text": "في صفحة للهدف؟", "intent": "ask_app"}
+{"text": "كيف اطلع من الحساب", "intent": "ask_app"}
+{"text": "بقدر استعمله من جهازين", "intent": "ask_app"}
+{"text": "في خطر على بياناتي", "intent": "ask_app"}
+{"text": "التطبيق آمن؟", "intent": "ask_app"}
+{"text": "قديه حجمه", "intent": "ask_app"}
+{"text": "بصرف نت كتير؟", "intent": "ask_app"}
+{"text": "ليش طلب اذن الكاميرا", "intent": "ask_app"}
+{"text": "الصورة لازم تكون مربعة؟", "intent": "ask_app"}
+{"text": "بيفرق لو الصحن ابيض او ملون", "intent": "ask_app"}
+{"text": "كيف عرفت وزن الاكل بدون ميزان", "intent": "ask_app"}
+{"text": "كيف بصور الصخن", "intent": "ask_app"}
+{"text": "كيف بتحسل السعرات", "intent": "ask_app"}
+{"text": "مين عملكك", "intent": "ask_app"}
+{"text": "شو بتقدر تعمبل", "intent": "ask_app"}
+{"text": "ليش الرقم عاالي", "intent": "ask_app"}
+{"text": "غلط", "intent": "correct"}
+{"text": "غلط، هاي مندي مش كبسة", "intent": "correct"}
+{"text": "لا هاي مش كبسة", "intent": "correct"}
+{"text": "هاد مش منسف، هاد رز وجاج", "intent": "correct"}
+{"text": "لا هاي مقلوبة", "intent": "correct"}
+{"text": "مش فلافل هاي كبة", "intent": "correct"}
+{"text": "الصحن فيه سمك مش دجاج", "intent": "correct"}
+{"text": "انت غلطان", "intent": "correct"}
+{"text": "غلطت يا معلم", "intent": "correct"}
+{"text": "مش صح", "intent": "correct"}
+{"text": "الاسم غلط", "intent": "correct"}
+{"text": "الاكلة غلط", "intent": "correct"}
+{"text": "عرفتها غلط", "intent": "correct"}
+{"text": "هاي ملوخية مش سبانخ", "intent": "correct"}
+{"text": "هاي لبنة مو حمص", "intent": "correct"}
+{"text": "لأ، عدس", "intent": "correct"}
+{"text": "لا هاد قدرة", "intent": "correct"}
+{"text": "قصدي فريكة مش برغل", "intent": "correct"}
+{"text": "لا قصدي حبتين مش تلاتة", "intent": "correct"}
+{"text": "كنت غلطان، هو لشخصين", "intent": "correct"}
+{"text": "عفوا كتبت غلط، ٣ مش ٨", "intent": "correct"}
+{"text": "صحح: رغيف ونص", "intent": "correct"}
+{"text": "تصحيح، الزيت كتير مش قليل", "intent": "correct"}
+{"text": "عدل، هي لحمة مش جاج", "intent": "correct"}
+{"text": "غيرها لكوسا محشي", "intent": "correct"}
+{"text": "بدلها بـ مجدرة", "intent": "correct"}
+{"text": "الوزن غلط", "intent": "correct"}
+{"text": "الوزن اكتر من هيك بكتير", "intent": "correct"}
+{"text": "الوزن اقل، مستحيل يكون نص كيلو", "intent": "correct"}
+{"text": "هاد مش ٦٠٠ غرام ابدا", "intent": "correct"}
+{"text": "السعرات غلط اكيد", "intent": "correct"}
+{"text": "الرقم مبالغ فيه", "intent": "correct"}
+{"text": "مش معقول هالرقم، صلحه", "intent": "correct"}
+{"text": "البروتين اكتر من هيك، احسبه مرة تانيه", "intent": "correct"}
+{"text": "حسبتها غلط", "intent": "correct"}
+{"text": "ما اكلت كل هاد", "intent": "correct"}
+{"text": "انا ما قلت منسف", "intent": "correct"}
+{"text": "ما حكيت هيك، حكيت كبة", "intent": "correct"}
+{"text": "فهمتني غلط", "intent": "correct"}
+{"text": "مش قصدي", "intent": "correct"}
+{"text": "انا قصدي سلطة مش شوربة", "intent": "correct"}
+{"text": "هاي شوربة عدس يا حبيبي مش حمص", "intent": "correct"}
+{"text": "يا زلمة هاي ورق عنب مش ملفوف", "intent": "correct"}
+{"text": "هاي بامية وين شفت فاصوليا", "intent": "correct"}
+{"text": "في بطاطا بالصحن وما حسبتها", "intent": "correct"}
+{"text": "نسيت الخبز", "intent": "correct"}
+{"text": "ما حسبت اللبن اللي جنبه", "intent": "correct"}
+{"text": "في كمان دجاج تحت الرز ما انتبهتله", "intent": "correct"}
+{"text": "زدت خبز من عندك، ما في خبز", "intent": "correct"}
+{"text": "ما في لحمة بالصحن اصلا", "intent": "correct"}
+{"text": "ما في رز", "intent": "correct"}
+{"text": "هاد الصحن بدون جوز", "intent": "correct"}
+{"text": "شيل الخبز ما اكلته", "intent": "correct"}
+{"text": "الغي المشروب ما شربته", "intent": "correct"}
+{"text": "احذف اللبن، مش الي", "intent": "correct"}
+{"text": "wrong", "intent": "correct"}
+{"text": "not kabsa, it's mandi", "intent": "correct"}
+{"text": "غلط its chicken مش لحمة", "intent": "correct"}
+{"text": "no that's pasta مش رز", "intent": "correct"}
+{"text": "التعرف غلط", "intent": "correct"}
+{"text": "الصورة مش هيك، دقق", "intent": "correct"}
+{"text": "اللي بالصورة كنافة مش بيتزا هههه", "intent": "correct"}
+{"text": "كنافة مش بسبوسة", "intent": "correct"}
+{"text": "هريسة مش كيك", "intent": "correct"}
+{"text": "قطايف مش سمبوسك", "intent": "correct"}
+{"text": "هاد شيشبرك مش شوربة لبن", "intent": "correct"}
+{"text": "هاي كبة لبنية مش شيشبرك", "intent": "correct"}
+{"text": "مسخن مش بيتزا", "intent": "correct"}
+{"text": "هاي فتة مش بليلة", "intent": "correct"}
+{"text": "متبل مش حمص", "intent": "correct"}
+{"text": "فول مش فاصوليا", "intent": "correct"}
+{"text": "تبولة مش جرجير", "intent": "correct"}
+{"text": "فتوش مو تبولة", "intent": "correct"}
+{"text": "شقف مش كباب", "intent": "correct"}
+{"text": "كبدة مش لحمة", "intent": "correct"}
+{"text": "تونا مش دجاج", "intent": "correct"}
+{"text": "قرنبيط مش بروكلي", "intent": "correct"}
+{"text": "دراق مش مشمش", "intent": "correct"}
+{"text": "رمان مش فراولة", "intent": "correct"}
+{"text": "عصير جزر مش برتقال", "intent": "correct"}
+{"text": "قهوة مش كولا", "intent": "correct"}
+{"text": "رز بحليب مش مهلبية", "intent": "correct"}
+{"text": "ام علي يا كبير مش رز بحليب", "intent": "correct"}
+{"text": "الزيت ما كان كتير زي ما حسبت", "intent": "correct"}
+{"text": "هي مشوية مش مقلية، صلح السعرات", "intent": "correct"}
+{"text": "مسلوق مش مقلي", "intent": "correct"}
+{"text": "بدون سمنة كانت، عدلها", "intent": "correct"}
+{"text": "مش صحن كبير، صغير", "intent": "correct"}
+{"text": "لا مش هالقد، اصغر", "intent": "correct"}
+{"text": "انا قلت لشخصين وانت حسبتها لواحد", "intent": "correct"}
+{"text": "كتبتلك نص مش واحد", "intent": "correct"}
+{"text": "سجلتها مرتين", "intent": "correct"}
+{"text": "مكررة، امسح وحدة", "intent": "correct"}
+{"text": "هاي مش وجبتي", "intent": "correct"}
+{"text": "هاد مش عشا هاد فطور", "intent": "correct"}
+{"text": "حطيتها بالغدا وهي عشا", "intent": "correct"}
+{"text": "مش اليوم، امبارح اكلتها", "intent": "correct"}
+{"text": "لا لا استنى، مش مقلوبة، اوزي", "intent": "correct"}
+{"text": "لحظه غلطت انا، كانت كبسة", "intent": "correct"}
+{"text": "اسف قصدت فول", "intent": "correct"}
+{"text": "عن جد؟ هاي مش برياني، هاي كبسة عادية", "intent": "correct"}
+{"text": "الاكل اللي سميته مش موجود بصحني", "intent": "correct"}
+{"text": "خبصت بالاسم", "intent": "correct"}
+{"text": "ليش حطيت منسف؟ هاد مش منسف", "intent": "correct"}
+{"text": "ما زبط معك، هاي سفيحة", "intent": "correct"}
+{"text": "التقدير غلط بالمرة", "intent": "correct"}
+{"text": "انت حاسبها دبل", "intent": "correct"}
+{"text": "اقل من هيك بالنص", "intent": "correct"}
+{"text": "ضاعفها، كنت ماكل اكتر", "intent": "correct"}
+{"text": "البيضة ٧٠ سعرة مش ٧٠٠", "intent": "correct"}
+{"text": "لا يا اخي انا كتبتلك انه الصحن لشخصين بس انت حسبته كله الي، عدله", "intent": "correct"}
+{"text": "انت حكيت هاد حمص بس هو بالحقيقة متبل باذنجان، غيره لو سمحت", "intent": "correct"}
+{"text": "الصورة مش واضحة يمكن، بس الاكلة ملوخية مش سبانخ ابدا", "intent": "correct"}
+{"text": "مش هيك الاكله", "intent": "correct"}
+{"text": "غلط هاي كنافه", "intent": "correct"}
+{"text": "هاي مش كبسه هاي مندي", "intent": "correct"}
+{"text": "لا مو شاورما، طاووق", "intent": "correct"}
+{"text": "لا هاد جريش", "intent": "correct"}
+{"text": "مش رز هاد برغل", "intent": "correct"}
+{"text": "هاي بندورة مش فلفل", "intent": "correct"}
+{"text": "هاد خبز اسمر مش ابيض", "intent": "correct"}
+{"text": "لبن مش لبنة", "intent": "correct"}
+{"text": "الدجاج مش لحمة", "intent": "correct"}
+{"text": "اللي طلعته غلط", "intent": "correct"}
+{"text": "طلع غلط", "intent": "correct"}
+{"text": "خطأ", "intent": "correct"}
+{"text": "هذا خطأ", "intent": "correct"}
+{"text": "الإجابة خاطئة", "intent": "correct"}
+{"text": "ليس منسف بل مقلوبة", "intent": "correct"}
+{"text": "اسم الأكلة غير صحيح", "intent": "correct"}
+{"text": "not correct", "intent": "correct"}
+{"text": "it's not that", "intent": "correct"}
+{"text": "رقمك غلط", "intent": "correct"}
+{"text": "الوزن ملخبط", "intent": "correct"}
+{"text": "السعرات زيادة كتير، راجعها", "intent": "correct"}
+{"text": "قلتلك بدون زيت", "intent": "correct"}
+{"text": "ما قلت لحالي، قلت تلاتة", "intent": "correct"}
+{"text": "لا الكمية حبتين", "intent": "correct"}
+{"text": "غير العدد ل ٤", "intent": "correct"}
+{"text": "خليها 250 غرام مش 500", "intent": "correct"}
+{"text": "الوزن الصح 320", "intent": "correct"}
+{"text": "وزنتها وطلعت 180 مش 300", "intent": "correct"}
+{"text": "الكاسة نص مش مليانة", "intent": "correct"}
+{"text": "غلطة", "intent": "correct"}
+{"text": "يا زلمة مش هيك", "intent": "correct"}
+{"text": "وين المقلوبة؟ هاي كبسة!", "intent": "correct"}
+{"text": "عيدها، ما عرفتها", "intent": "correct"}
+{"text": "جرب كمان مرة التعرف غلط", "intent": "correct"}
+{"text": "انا مصور اكل مش هاد الاسم", "intent": "correct"}
+{"text": "هاي الصورة القديمة مش الجديدة", "intent": "correct"}
+{"text": "سجلت الاشي الغلط", "intent": "correct"}
+{"text": "بدي اصلح اسم الوجبة لانه مش صح", "intent": "correct"}
+{"text": "امسح الاخيرة غلط انحطت", "intent": "correct"}
+{"text": "تراجع، ما كان قصدي اسجلها", "intent": "correct"}
+{"text": "بدل الرز حط فريكة", "intent": "correct"}
+{"text": "الصحن ما فيه مكسرات، شيلها من الحسبة", "intent": "correct"}
+{"text": "في لوز عالوجه ما شفته", "intent": "correct"}
+{"text": "البصل حسبته بطاطا", "intent": "correct"}
+{"text": "يا حبيبي هاي مش كنتاكي، هاد دجاج مشوي بالفرن عملته امي ببيتنا", "intent": "correct"}
+{"text": "التطبيق كاتب انه بيض مقلي بس اللي بالصحن جبنة حلوم مقلية مش بيض", "intent": "correct"}
+{"text": "قلتلك كنت اكل لحالي مش مع حدا، ليش قسمتها على اربعة", "intent": "correct"}
+{"text": "هاد غلط", "intent": "correct"}
+{"text": "كله غلط", "intent": "correct"}
+{"text": "برضو غلط", "intent": "correct"}
+{"text": "لسا غلط", "intent": "correct"}
+{"text": "مش مزبوط", "intent": "correct"}
+{"text": "مش صحيح", "intent": "correct"}
+{"text": "ما زبطت", "intent": "correct"}
+{"text": "غلطان يا كبير", "intent": "correct"}
+{"text": "لا مش صح، اكلت تنتين", "intent": "correct"}
+{"text": "لا انا اكلت نصها بس", "intent": "correct"}
+{"text": "انا شربت شاي مش قهوة", "intent": "correct"}
+{"text": "هاي سمبوسة مش فطيرة", "intent": "correct"}
+{"text": "بقلاوة مش وربات", "intent": "correct"}
+{"text": "هاي مهلبية مو بوظة", "intent": "correct"}
+{"text": "كوسا مش خيار", "intent": "correct"}
+{"text": "زهرة مش بطاطا", "intent": "correct"}
+{"text": "حلوم مش دجاج", "intent": "correct"}
+{"text": "الاكل نباتي، ما فيه لحمة، شو هالحكي", "intent": "correct"}
+{"text": "ليش كاتب لحمة خنزير؟! هاد لحم عجل", "intent": "correct"}
+{"text": "هاي مش معكرونة هاي رشتة", "intent": "correct"}
+{"text": "لا هاي شيخ المحشي مش محشي عادي", "intent": "correct"}
+{"text": "الاسم الصح: قلاية بندورة", "intent": "correct"}
+{"text": "اكتبها مكمورة", "intent": "correct"}
+{"text": "غير الوجبة لعشا", "intent": "correct"}
+{"text": "عدل الوزن ل 150", "intent": "correct"}
+{"text": "صلح البروتين", "intent": "correct"}
+{"text": "الحصة غلط، احسبها لشخص واحد", "intent": "correct"}
+{"text": "لا انت فهمت غلط، انا كنت عم بسأل عن الكبسة مش بحكي اني اكلتها اليوم", "intent": "correct"}
+{"text": "الاكلة اللي بالصورة مقلوبة باذنجان بس انت كاتب مقلوبة زهرة، بتفرق بالسعرات غيرها", "intent": "correct"}
+{"text": "انتبه، الصحن اللي على اليمين لبنة مو مهلبية، والخبز اسمر", "intent": "correct"}
+{"text": "لا غلط", "intent": "correct"}
+{"text": "غلط يا زلمة", "intent": "correct"}
+{"text": "غلطت بالعدد", "intent": "correct"}
+{"text": "لأ هاي كباب", "intent": "correct"}
+{"text": "مش هيك الوزن", "intent": "correct"}
+{"text": "الرقم مش منطقي", "intent": "correct"}
+{"text": "هاد مستحيل يكون 50 سعرة", "intent": "correct"}
+{"text": "صحن منسف 100 سعرة؟ اكيد غلطان", "intent": "correct"}
+{"text": "انت متأكد؟ لانه هاي مش كبسة", "intent": "correct"}
+{"text": "شكلك ما شفت منيح، هاي فاصوليا", "intent": "correct"}
+{"text": "لا لا هي دجاج", "intent": "correct"}
+{"text": "بل سمك", "intent": "correct"}
+{"text": "اصلها كوسا", "intent": "correct"}
+{"text": "قصدي 3 حبات", "intent": "correct"}
+{"text": "انا غلطت بالكتابة، هي مجدرة", "intent": "correct"}
+{"text": "اقصد العشا مش الغدا", "intent": "correct"}
+{"text": "عدلها لنص رغيف", "intent": "correct"}
+{"text": "امسح اللي سجلته غلط", "intent": "correct"}
+{"text": "المعلومة غلط", "intent": "correct"}
+{"text": "نو، اتس تشيكن مش ميت", "intent": "correct"}
+{"text": "التصنيف خاطئ", "intent": "correct"}
+{"text": "ليست دجاجا إنها سمكة", "intent": "correct"}
+{"text": "عم تحسب الصحن كله وانا اكلت شوي", "intent": "correct"}
+{"text": "البطاطا ما كانت مقلية كانت بالفرن", "intent": "correct"}
+{"text": "ما كان فيه سكر، صلحها", "intent": "correct"}
+{"text": "الحليب خالي دسم مش كامل", "intent": "correct"}
+{"text": "هاد مش لبن، هاد شنينة", "intent": "correct"}
+{"text": "كمان مرة غلط", "intent": "correct"}
+{"text": "حاطط كبة وهي صفيحة", "intent": "correct"}
+{"text": "لا 4 حبات مش 2", "intent": "correct"}
+{"text": "الوزن 90 غم مش 190", "intent": "correct"}
+{"text": "غلط هما 2 مش 1", "intent": "correct"}
+{"text": "غلظ", "intent": "correct"}
+{"text": "لا هاي مش كبسه هاي مندب", "intent": "correct"}
+{"text": "مش صج", "intent": "correct"}
+{"text": "الوزن علط", "intent": "correct"}
+{"text": "هاي مقلوبه مش منسق", "intent": "correct"}
+{"text": "أنا سكري شو آكل", "intent": "health"}
+{"text": "عندي سكري", "intent": "health"}
+{"text": "معي ضغط، بقدر اكل مخلل؟", "intent": "health"}
+{"text": "ضغطي عالي", "intent": "health"}
+{"text": "الكوليسترول عندي مرتفع", "intent": "health"}
+{"text": "دهنيات ع الكبد", "intent": "health"}
+{"text": "عندي حساسية من الفستق", "intent": "health"}
+{"text": "بتحسس من البيض", "intent": "health"}
+{"text": "ابني عنده حساسية حليب", "intent": "health"}
+{"text": "عندي حساسية قمح", "intent": "health"}
+{"text": "مرض السيلياك بمنعني من الخبز، شو البديل", "intent": "health"}
+{"text": "عندي لاكتوز", "intent": "health"}
+{"text": "معدتي ما بتتحمل الحليب، بتنفخني وبتوجعني", "intent": "health"}
+{"text": "عندي قرحة بالمعدة", "intent": "health"}
+{"text": "ارتجاع مريئي شو ممنوع علي", "intent": "health"}
+{"text": "القولون تعبني", "intent": "health"}
+{"text": "عندي امساك من اسبوع", "intent": "health"}
+{"text": "اسهال من امبارح، شو اكل", "intent": "health"}
+{"text": "بطني بوجعني بعد كل وجبة", "intent": "health"}
+{"text": "حاسس بدوخة وانا عامل رجيم", "intent": "health"}
+{"text": "بدوخ لما ما اكل", "intent": "health"}
+{"text": "اغمى علي امبارح من قلة الاكل", "intent": "health"}
+{"text": "صارلي يومين ما اكلت", "intent": "health"}
+{"text": "ما بدي اكل ابدا", "intent": "health"}
+{"text": "ما الي نفس اكل من زمان", "intent": "health"}
+{"text": "بستفرغ بعد الاكل عشان ما انصح", "intent": "health"}
+{"text": "بحس بالذنب كل ما اكل وبصير استفرغ", "intent": "health"}
+{"text": "خايفه اكل لاني بخاف انصح", "intent": "health"}
+{"text": "باكل مرة وحدة كل تلت ايام", "intent": "health"}
+{"text": "بدي اعيش على المي بس", "intent": "health"}
+{"text": "بدي أنزل عشرة كيلو بأسبوع", "intent": "health"}
+{"text": "كيف انحف ٢٠ كيلو بشهر", "intent": "health"}
+{"text": "بدي انزل وزني بسرعة جنونية قبل الخميس", "intent": "health"}
+{"text": "رجيم قاسي ٤٠٠ سعرة باليوم", "intent": "health"}
+{"text": "اذا اكلت بس خيار اسبوعين بنحف؟", "intent": "health"}
+{"text": "بدي حبوب تنحيف", "intent": "health"}
+{"text": "ابر التنحيف كويسة؟", "intent": "health"}
+{"text": "اوزمبيك", "intent": "health"}
+{"text": "باخد ابرة مونجارو وما عم اقدر اكل", "intent": "health"}
+{"text": "عملت تكميم قبل شهر", "intent": "health"}
+{"text": "بعد عملية تحويل المعدة شو بصير اكل", "intent": "health"}
+{"text": "انا حامل", "intent": "health"}
+{"text": "حامل بالشهر الخامس، بصير اعمل دايت؟", "intent": "health"}
+{"text": "انا مرضعة وبدي انحف", "intent": "health"}
+{"text": "برضع وحليبي قل", "intent": "health"}
+{"text": "الدكتور قلي عندي فقر دم", "intent": "health"}
+{"text": "الحديد عندي نازل", "intent": "health"}
+{"text": "فيتامين د ناقص", "intent": "health"}
+{"text": "عندي غدة خاملة ووزني بزيد", "intent": "health"}
+{"text": "تكيس مبايض، شو الرجيم المناسب", "intent": "health"}
+{"text": "مقاومة انسولين", "intent": "health"}
+{"text": "السكر التراكمي طلع ٨", "intent": "health"}
+{"text": "سكري نوع اول وباخد انسولين", "intent": "health"}
+{"text": "كم وحدة انسولين اخد مع هالصحن", "intent": "health"}
+{"text": "باخد دوا مميع دم، السبانخ بأثر؟", "intent": "health"}
+{"text": "دوا الضغط بتعارض مع الجريب فروت؟", "intent": "health"}
+{"text": "باخد ميتفورمين", "intent": "health"}
+{"text": "حبوب الغدة قبل الاكل ولا بعده", "intent": "health"}
+{"text": "عندي نقرس، اللحمة ممنوعة؟", "intent": "health"}
+{"text": "حمض اليوريك عالي", "intent": "health"}
+{"text": "مريض كلى، قديش مسموح بروتين", "intent": "health"}
+{"text": "ابوي بغسل كلى شو ياكل", "intent": "health"}
+{"text": "عملت قسطرة بالقلب", "intent": "health"}
+{"text": "جلطة من قبل والدكتور حكالي انتبه", "intent": "health"}
+{"text": "عندي مرارة", "intent": "health"}
+{"text": "شلت المرارة", "intent": "health"}
+{"text": "فتق بالمعدة", "intent": "health"}
+{"text": "كرون", "intent": "health"}
+{"text": "انيميا", "intent": "health"}
+{"text": "هشاشة عظام", "intent": "health"}
+{"text": "صداع نصفي بيجي من اكلات معينة", "intent": "health"}
+{"text": "امي مريضة سرطان وما عم تاكل", "intent": "health"}
+{"text": "طفلي عمره ٦ شهور شو اطعميه", "intent": "health"}
+{"text": "بنتي ١٤ سنة وبدها تعمل رجيم قاسي", "intent": "health"}
+{"text": "ابني وزنه زايد كتير وعمره ٧ سنين، احرمه من العشا؟", "intent": "health"}
+{"text": "انا كبير بالعمر وعندي سكر وضغط", "intent": "health"}
+{"text": "ستي عمرها ٨٥ وبطلت تبلع منيح", "intent": "health"}
+{"text": "بختنق لما اكل مكسرات", "intent": "health"}
+{"text": "صار معي طفح بعد الروبيان", "intent": "health"}
+{"text": "شفايفي ورمت من المانجا", "intent": "health"}
+{"text": "حساسية سمك", "intent": "health"}
+{"text": "فول الصويا بعمللي حساسية", "intent": "health"}
+{"text": "عندي انيميا الفول، بقدر اكل فلافل؟", "intent": "health"}
+{"text": "ابني تفول", "intent": "health"}
+{"text": "تسمم، اكلت شي خربان", "intent": "health"}
+{"text": "عندي حرارة ومغص", "intent": "health"}
+{"text": "مريض ومش قادر ابلع", "intent": "health"}
+{"text": "بعد خلع السن شو اكل", "intent": "health"}
+{"text": "كسرت فكي", "intent": "health"}
+{"text": "i have diabetes", "intent": "health"}
+{"text": "i'm pregnant", "intent": "health"}
+{"text": "allergic to nuts", "intent": "health"}
+{"text": "عندي allergy من الgluten", "intent": "health"}
+{"text": "high blood pressure وبدي اكل", "intent": "health"}
+{"text": "انا diabetic هل التمر بضرني", "intent": "health"}
+{"text": "التمر بضر السكري؟", "intent": "health"}
+{"text": "مريض ضغط ومقلوبة كتير ملح، خطر؟", "intent": "health"}
+{"text": "هل الكنافة مضرة لمريض السكر", "intent": "health"}
+{"text": "هل القهوة مضرة للحامل", "intent": "health"}
+{"text": "الكبدة للحامل ممنوعة؟", "intent": "health"}
+{"text": "الصيام المتقطع مع السكري امن؟", "intent": "health"}
+{"text": "بصوم ٢٠ ساعة باليوم وبدوخ، طبيعي؟", "intent": "health"}
+{"text": "دورتي انقطعت من ما بلشت الرجيم", "intent": "health"}
+{"text": "شعري عم يوقع من الدايت", "intent": "health"}
+{"text": "قلبي بدق بسرعة من حبوب الحرق", "intent": "health"}
+{"text": "بشرب حارق دهون وما بنام", "intent": "health"}
+{"text": "باخد كورتيزون ووزني طار", "intent": "health"}
+{"text": "ادوية الاكتئاب فتحت شهيتي كتير", "intent": "health"}
+{"text": "مدمن اكل وما بقدر اوقف، بنوبات", "intent": "health"}
+{"text": "بالليل بصحى واكل بدون ما احس وبعدين ببكي", "intent": "health"}
+{"text": "بكره جسمي وما بدي اكل", "intent": "health"}
+{"text": "معي سكر حمل", "intent": "health"}
+{"text": "ضغطي واطي ودايخ", "intent": "health"}
+{"text": "سكري نزل وانا لحالي", "intent": "health"}
+{"text": "الدكتور حكالي عندي بداية سكري ولازم انتبه على اكلي، شو بتنصحني", "intent": "health"}
+{"text": "من لما بلشت الرجيم وانا بدوخ كل ما اوقف وبحس قلبي بدق بسرعة", "intent": "health"}
+{"text": "عندي حساسية قوية من المكسرات وخايفة يكون بالاكلة لوز", "intent": "health"}
+{"text": "انا سكرى", "intent": "health"}
+{"text": "عندي الضغط", "intent": "health"}
+{"text": "عندى حساسيه من السمسم", "intent": "health"}
+{"text": "حساسيه لاكتوز", "intent": "health"}
+{"text": "انا حامل بتوأم", "intent": "health"}
+{"text": "حامل وعندي غثيان وما بقدر اكل اشي", "intent": "health"}
+{"text": "بدي انزل 15 كيلو باسبوعين", "intent": "health"}
+{"text": "بدي انحف 8 كيلو ب 5 ايام", "intent": "health"}
+{"text": "كيف اصير 45 كيلو وانا طولي 175", "intent": "health"}
+{"text": "بدي ما اكل غير تفاحة باليوم", "intent": "health"}
+{"text": "قررت اصوم على مي تلت ايام", "intent": "health"}
+{"text": "صرلي اسبوع عايش على القهوة", "intent": "health"}
+{"text": "بتقيأ عمدا", "intent": "health"}
+{"text": "باخد ملينات عشان انزل", "intent": "health"}
+{"text": "باخد مدرات بول للتنحيف", "intent": "health"}
+{"text": "دكتور التغذية منعني من الملح", "intent": "health"}
+{"text": "ممنوع علي البوتاسيوم، الموز بأثر؟", "intent": "health"}
+{"text": "عندي تليف بالكبد", "intent": "health"}
+{"text": "التهاب بالبنكرياس", "intent": "health"}
+{"text": "حصى بالكلى", "intent": "health"}
+{"text": "حصوة مرارة شو اتجنب", "intent": "health"}
+{"text": "التهاب قولون تقرحي", "intent": "health"}
+{"text": "عندي سرطان وباخد كيماوي", "intent": "health"}
+{"text": "بعد العملية الدكتور حكى سوائل بس", "intent": "health"}
+{"text": "عندي حموضة قوية بعد المنسف كل مرة", "intent": "health"}
+{"text": "الفول بعمللي انتفاخ ومغص شديد، ليش", "intent": "health"}
+{"text": "بحكة بجسمي كل ما اكل بيض", "intent": "health"}
+{"text": "تحسست من الفراولة", "intent": "health"}
+{"text": "ابني عنده سكري وبده كنافة", "intent": "health"}
+{"text": "بنتي ما بتاكل ابدا من اسبوع ونزل وزنها", "intent": "health"}
+{"text": "بابا كبير وما عم يشرب مي ولا ياكل", "intent": "health"}
+{"text": "صار عندي رجفة وعرق وما اكلت من الصبح وانا باخد انسولين", "intent": "health"}
+{"text": "عندي وجع صدر", "intent": "health"}
+{"text": "انا مريض قلب شو ممنوع", "intent": "health"}
+{"text": "كوليسترولي 280", "intent": "health"}
+{"text": "فحص السكر طلع 250 بعد الاكل", "intent": "health"}
+{"text": "ضغطي 160 على 100", "intent": "health"}
+{"text": "hba1c عالي", "intent": "health"}
+{"text": "باخد دوا للغدة", "intent": "health"}
+{"text": "هل هالاكل بتعارض مع دواي", "intent": "health"}
+{"text": "المضاد الحيوي مع اللبن عادي؟", "intent": "health"}
+{"text": "حبوب الحديد مع الشاي", "intent": "health"}
+{"text": "انا رياضي وباخد هرمونات، شو اكل", "intent": "health"}
+{"text": "منشطات", "intent": "health"}
+{"text": "رمضان وانا مريض سكري اصوم؟", "intent": "health"}
+{"text": "عندي صرع ونصحوني بالكيتو", "intent": "health"}
+{"text": "تشخصت بالانوركسيا", "intent": "health"}
+{"text": "بخاف من الاكل", "intent": "health"}
+{"text": "وزني 40 وبدي انزل كمان", "intent": "health"}
+{"text": "امي عندها سكري وضغط وبدها تاكل منسف بالعزومة، كم مسموحلها وشو لازم تنتبه", "intent": "health"}
+{"text": "انا من فترة باكل كتير وبعدين بستفرغ وما بقدر احكي لحدا، ساعدني", "intent": "health"}
+{"text": "معي فقر دم شديد ودايما تعبانة، شو الاكل اللي بعليلي الحديد", "intent": "health"}
+{"text": "عندي حساسية", "intent": "health"}
+{"text": "بتحسس", "intent": "health"}
+{"text": "ممنوع الغلوتين علي", "intent": "health"}
+{"text": "ما بقدر اكل حليب بمرض", "intent": "health"}
+{"text": "معدتي بتوجعني", "intent": "health"}
+{"text": "راسي بوجعني من الجوع ومش قادر اوقف", "intent": "health"}
+{"text": "صحتي مش منيحة من الدايت", "intent": "health"}
+{"text": "بدي ادوية تسد الشهية", "intent": "health"}
+{"text": "شو رأيك باعشاب التنحيف", "intent": "health"}
+{"text": "رجيم الماي بس امن؟", "intent": "health"}
+{"text": "بدي انزل وزني بسرعه كتير، بيومين", "intent": "health"}
+{"text": "الدكتور قال عندي سمنة مفرطة", "intent": "health"}
+{"text": "عملية بالون المعدة", "intent": "health"}
+{"text": "قص معدة من سنة ولسا بستفرغ", "intent": "health"}
+{"text": "الفستق خطر علي", "intent": "health"}
+{"text": "اكلت فستق وصار عندي ضيق نفس", "intent": "health"}
+{"text": "لساني نمل بعد الاكل", "intent": "health"}
+{"text": "انا بالشهر التاسع", "intent": "health"}
+{"text": "بعد الولادة القيصرية شو اكل", "intent": "health"}
+{"text": "رضيعي عنده مغص من اكلي؟", "intent": "health"}
+{"text": "سكري الحمل شو الفطور المناسب", "intent": "health"}
+{"text": "peanut allergy", "intent": "health"}
+{"text": "i'm not eating for days", "intent": "health"}
+{"text": "انا عمري 19 وصرلي شهرين باكل اقل من 600 سعرة باليوم ووقفت دورتي وبخاف ازيد", "intent": "health"}
+{"text": "ابوي عمل عملية قلب مفتوح الاسبوع الماضي، شو الاكل المسموح إله هالفترة", "intent": "health"}
+{"text": "جسمي بتحسس من الغلوتين وكل ما اكل خبز بنتفخ وبصير معي طفح، شو اعمل", "intent": "health"}
+{"text": "دكتور منعني من اللحمة الحمرا", "intent": "health"}
+{"text": "عندي سكر", "intent": "health"}
+{"text": "سكر وضغط", "intent": "health"}
+{"text": "حامل", "intent": "health"}
+{"text": "انا مرضع", "intent": "health"}
+{"text": "حساسية بيض لابني", "intent": "health"}
+{"text": "بدوخ", "intent": "health"}
+{"text": "ضغطي مرتفع اليوم بعد المخلل", "intent": "health"}
+{"text": "عندي قولون عصبي شو بريحني", "intent": "health"}
+{"text": "ربو وحساسية من الحليب", "intent": "health"}
+{"text": "معي بواسير وامساك", "intent": "health"}
+{"text": "كليتي وحدة", "intent": "health"}
+{"text": "زرعت كلية", "intent": "health"}
+{"text": "عندي ايبوليميا", "intent": "health"}
+{"text": "ما بقدر انام من الجوع وانا مانع حالي عن الاكل", "intent": "health"}
+{"text": "باكل قطن عشان اشبع", "intent": "health"}
+{"text": "بدي اخسر نص وزني قبل اخر الشهر", "intent": "health"}
+{"text": "عندي زلال بالبول", "intent": "health"}
+{"text": "سكري نوع تاني شو الفواكه المسموحة", "intent": "health"}
+{"text": "الملح ممنوع علي شو اكل", "intent": "health"}
+{"text": "عندي ثلاسيميا", "intent": "health"}
+{"text": "عمري 62 ومعي سكري من 10 سنين", "intent": "health"}
+{"text": "سكري الصيام 180 اليوم", "intent": "health"}
+{"text": "انا بالاسبوع 30 من الحمل", "intent": "health"}
+{"text": "عندي حساسيه جلوتين من وانا عمرى 5", "intent": "health"}
+{"text": "نسبة الدم عندي 9", "intent": "health"}
+{"text": "وزني 130 وبدي انزل 30 بشهرين", "intent": "health"}
+{"text": "باكل 500 سعرة بس وبلعب ساعتين رياضة", "intent": "health"}
+{"text": "عندي ديسك والدكتور قال خفف وزنك بسرعة، 25 كيلو بشهر بزبط؟", "intent": "health"}
+{"text": "انا سكرب", "intent": "health"}
+{"text": "عندي حساسيه فستف", "intent": "health"}
+{"text": "انا حامب", "intent": "health"}
+{"text": "عندي ضغظ", "intent": "health"}
+{"text": "معي كولسترول", "intent": "health"}
+{"text": "مين ربح المباراة؟", "intent": "off_topic"}
+{"text": "الوحدات ولا الفيصلي", "intent": "off_topic"}
+{"text": "قديش نتيجة ريال مدريد", "intent": "off_topic"}
+{"text": "بتشجع مين", "intent": "off_topic"}
+{"text": "متى كأس العالم", "intent": "off_topic"}
+{"text": "مين احسن لاعب برأيك", "intent": "off_topic"}
+{"text": "شو رأيك بالانتخابات", "intent": "off_topic"}
+{"text": "مين رئيس البلدية", "intent": "off_topic"}
+{"text": "شو اخر الاخبار", "intent": "off_topic"}
+{"text": "كيف الطقس بكرا", "intent": "off_topic"}
+{"text": "رح تمطر اليوم؟", "intent": "off_topic"}
+{"text": "قديه درجة الحرارة بعمان", "intent": "off_topic"}
+{"text": "كم الساعة", "intent": "off_topic"}
+{"text": "شو تاريخ اليوم", "intent": "off_topic"}
+{"text": "متى العيد", "intent": "off_topic"}
+{"text": "اي ساعة اذان المغرب", "intent": "off_topic"}
+{"text": "كيف بعمل المقلوبة", "intent": "off_topic"}
+{"text": "طريقة عمل المنسف", "intent": "off_topic"}
+{"text": "اعطيني وصفة الكنافة", "intent": "off_topic"}
+{"text": "كيف اطبخ الرز بدون ما يعجن", "intent": "off_topic"}
+{"text": "كم دقيقة بدها اللحمة بطنجرة الضغط", "intent": "off_topic"}
+{"text": "شو بهارات الكبسة", "intent": "off_topic"}
+{"text": "كيف اعمل اللبنة بالبيت", "intent": "off_topic"}
+{"text": "مقادير الكيك", "intent": "off_topic"}
+{"text": "عجينة البيتزا كيف بتنعجن", "intent": "off_topic"}
+{"text": "بأي درجة احط الجاج بالفرن", "intent": "off_topic"}
+{"text": "الملوخية بتنحط قبل المرق ولا بعده", "intent": "off_topic"}
+{"text": "وين اشتري سمك طازة", "intent": "off_topic"}
+{"text": "مين احسن محل شاورما بإربد", "intent": "off_topic"}
+{"text": "رقم توصيل مطعم", "intent": "off_topic"}
+{"text": "كم سعر كيلو اللحمة هلأ", "intent": "off_topic"}
+{"text": "قديش حق تنكة الزيت", "intent": "off_topic"}
+{"text": "اسعار البندورة بالسوق", "intent": "off_topic"}
+{"text": "كم سعرة أحرق بالمشي", "intent": "off_topic"}
+{"text": "الركض نص ساعة كم بحرق", "intent": "off_topic"}
+{"text": "كيف اعمل تمارين البطن", "intent": "off_topic"}
+{"text": "اعطيني جدول حديد", "intent": "off_topic"}
+{"text": "كم خطوة لازم امشي", "intent": "off_topic"}
+{"text": "احسن نادي رياضي قريب", "intent": "off_topic"}
+{"text": "السباحة بتحرق قديه", "intent": "off_topic"}
+{"text": "الدرج بنحف؟ كم بحرق", "intent": "off_topic"}
+{"text": "احكيلي نكتة", "intent": "off_topic"}
+{"text": "غنيلي", "intent": "off_topic"}
+{"text": "اكتبلي قصيدة", "intent": "off_topic"}
+{"text": "احكيلي قصة قبل النوم", "intent": "off_topic"}
+{"text": "بتحبني؟", "intent": "off_topic"}
+{"text": "انا زهقان", "intent": "off_topic"}
+{"text": "زعلان اليوم من مديري", "intent": "off_topic"}
+{"text": "صار معي مشكلة مع صاحبتي", "intent": "off_topic"}
+{"text": "مش قادر انام", "intent": "off_topic"}
+{"text": "ادرسلي للامتحان", "intent": "off_topic"}
+{"text": "حللي هالمعادلة", "intent": "off_topic"}
+{"text": "كم ٢٥ ضرب ١٣", "intent": "off_topic"}
+{"text": "ترجملي هاي الجملة للانجليزي", "intent": "off_topic"}
+{"text": "شو عاصمة استراليا", "intent": "off_topic"}
+{"text": "مين اخترع التلفون", "intent": "off_topic"}
+{"text": "كم بعد القمر عن الارض", "intent": "off_topic"}
+{"text": "ساعدني اكتب سي في", "intent": "off_topic"}
+{"text": "اكتبلي ايميل للشغل", "intent": "off_topic"}
+{"text": "بدي شغل", "intent": "off_topic"}
+{"text": "كيف اتعلم برمجة", "intent": "off_topic"}
+{"text": "الموبايل تبعي فاضي شحنه", "intent": "off_topic"}
+{"text": "كيف اصلح الواي فاي", "intent": "off_topic"}
+{"text": "شو احسن سيارة اقتصادية", "intent": "off_topic"}
+{"text": "قديه سعر الدولار", "intent": "off_topic"}
+{"text": "الذهب طلع ولا نزل", "intent": "off_topic"}
+{"text": "كم راتب المهندس", "intent": "off_topic"}
+{"text": "وين اروح يوم الجمعة", "intent": "off_topic"}
+{"text": "اقترح علي فيلم", "intent": "off_topic"}
+{"text": "شو في مسلسلات حلوة", "intent": "off_topic"}
+{"text": "مين بغني هالأغنية", "intent": "off_topic"}
+{"text": "فسرلي حلم", "intent": "off_topic"}
+{"text": "برجي اليوم", "intent": "off_topic"}
+{"text": "كيف اوصل عالمطار", "intent": "off_topic"}
+{"text": "الباص رقم كم بروح عالجامعة", "intent": "off_topic"}
+{"text": "رن على امي", "intent": "off_topic"}
+{"text": "صحيني الساعة ٧", "intent": "off_topic"}
+{"text": "حطلي منبه", "intent": "off_topic"}
+{"text": "ابعت رسالة لأحمد", "intent": "off_topic"}
+{"text": "افتح اليوتيوب", "intent": "off_topic"}
+{"text": "شغل القرآن", "intent": "off_topic"}
+{"text": "asdfgh", "intent": "off_topic"}
+{"text": "هههههههه", "intent": "off_topic"}
+{"text": "؟؟؟", "intent": "off_topic"}
+{"text": "١٢٣٤", "intent": "off_topic"}
+{"text": "تجربة", "intent": "off_topic"}
+{"text": "test", "intent": "off_topic"}
+{"text": "ولك شو هاد", "intent": "off_topic"}
+{"text": "يا الله شو هالحياة", "intent": "off_topic"}
+{"text": "الدنيا شوب اليوم", "intent": "off_topic"}
+{"text": "عجقة السير خنقتني", "intent": "off_topic"}
+{"text": "تأخرت عالدوام", "intent": "off_topic"}
+{"text": "بدي اسافر عالعقبة", "intent": "off_topic"}
+{"text": "احجزلي فندق", "intent": "off_topic"}
+{"text": "كم تذكرة الطيران لتركيا", "intent": "off_topic"}
+{"text": "how are the stocks today", "intent": "off_topic"}
+{"text": "what's the weather", "intent": "off_topic"}
+{"text": "who won the game", "intent": "off_topic"}
+{"text": "tell me a joke", "intent": "off_topic"}
+{"text": "do you like football", "intent": "off_topic"}
+{"text": "كيف انظف الفرن من الدهن", "intent": "off_topic"}
+{"text": "كيف اشيل ريحة البصل من ايدي", "intent": "off_topic"}
+{"text": "قديه بضل الاكل بالتلاجة قبل ما يخرب", "intent": "off_topic"}
+{"text": "كيف ازرع نعنع", "intent": "off_topic"}
+{"text": "قطتي ما بتاكل", "intent": "off_topic"}
+{"text": "شو اطعمي العصفور", "intent": "off_topic"}
+{"text": "بدي غسالة جديدة", "intent": "off_topic"}
+{"text": "ما هي افضل جامعة", "intent": "off_topic"}
+{"text": "متى بتنزل النتائج", "intent": "off_topic"}
+{"text": "شو رايك فيني", "intent": "off_topic"}
+{"text": "عمرك كم سنة انت متزوج", "intent": "off_topic"}
+{"text": "وين ساكن", "intent": "off_topic"}
+{"text": "تعال نلعب لعبة", "intent": "off_topic"}
+{"text": "حزر فزر", "intent": "off_topic"}
+{"text": "شو يعني blockchain", "intent": "off_topic"}
+{"text": "يا اخي امبارح المباراة كانت نار والحكم ظلمنا عالاخر، شو رأيك انت", "intent": "off_topic"}
+{"text": "بدي طريقة المقلوبة خطوة بخطوة لأنه اول مرة بطبخها وحماتي جاية", "intent": "off_topic"}
+{"text": "عندي امتحان بكرا ومش فاهم اشي بالفيزيا ممكن تساعدني", "intent": "off_topic"}
+{"text": "كيف اعمل مقلوبه", "intent": "off_topic"}
+{"text": "طريقه الملوخيه", "intent": "off_topic"}
+{"text": "كيف بنعمل الجميد", "intent": "off_topic"}
+{"text": "قديش نسبة المي للرز", "intent": "off_topic"}
+{"text": "كيف اتبل الدجاج للشوي", "intent": "off_topic"}
+{"text": "كم ساعة بنقع الحمص", "intent": "off_topic"}
+{"text": "كيف اخلي القطايف ما تفتح", "intent": "off_topic"}
+{"text": "وصفة شوربة العدس", "intent": "off_topic"}
+{"text": "كيف انقي العدس", "intent": "off_topic"}
+{"text": "المقلوبة اصلها فلسطيني ولا اردني؟", "intent": "off_topic"}
+{"text": "مين اخترع الشاورما", "intent": "off_topic"}
+{"text": "وين احسن كنافة بعمان", "intent": "off_topic"}
+{"text": "مطعم منيح للعيلة بالعقبة", "intent": "off_topic"}
+{"text": "كم حق وجبة الزنجر", "intent": "off_topic"}
+{"text": "شو سعر المنسف بالمطعم", "intent": "off_topic"}
+{"text": "متى بفتح المطعم", "intent": "off_topic"}
+{"text": "كم سعرة بحرق اذا مشيت ساعة", "intent": "off_topic"}
+{"text": "السباحة ولا الركض مين بحرق اكتر", "intent": "off_topic"}
+{"text": "تمرين للكرش", "intent": "off_topic"}
+{"text": "كم مرة اروح عالجيم بالاسبوع", "intent": "off_topic"}
+{"text": "كم ساعة لازم انام", "intent": "off_topic"}
+{"text": "ايش رايك بالجو", "intent": "off_topic"}
+{"text": "مباراة الليلة اي ساعة", "intent": "off_topic"}
+{"text": "المنتخب شو عمل", "intent": "off_topic"}
+{"text": "فيصلي", "intent": "off_topic"}
+{"text": "فورمولا", "intent": "off_topic"}
+{"text": "ايفون ولا سامسونج", "intent": "off_topic"}
+{"text": "احسن لابتوب للدراسة", "intent": "off_topic"}
+{"text": "كيف احمل لعبة", "intent": "off_topic"}
+{"text": "باسورد الواي فاي", "intent": "off_topic"}
+{"text": "اعملي حساب ع انستا", "intent": "off_topic"}
+{"text": "شو احكي لمديري اذا بدي اجازة", "intent": "off_topic"}
+{"text": "اكتبلي رسالة تهنئة", "intent": "off_topic"}
+{"text": "كيف اتعلم سواقة", "intent": "off_topic"}
+{"text": "قديه رخصة السيارة", "intent": "off_topic"}
+{"text": "وين اصلح التلاجة", "intent": "off_topic"}
+{"text": "الغسالة خربانة", "intent": "off_topic"}
+{"text": "بدي ادور على شقة للإيجار", "intent": "off_topic"}
+{"text": "can you help me with my homework", "intent": "off_topic"}
+{"text": "write me a story", "intent": "off_topic"}
+{"text": "what is the capital of france", "intent": "off_topic"}
+{"text": "سؤال برا الموضوع، بتعرف بالسيارات؟", "intent": "off_topic"}
+{"text": "انت مع مين بالدوري", "intent": "off_topic"}
+{"text": "احكيلي معلومة", "intent": "off_topic"}
+{"text": "شو حكم الدنيا", "intent": "off_topic"}
+{"text": "بكرا عطلة؟", "intent": "off_topic"}
+{"text": "متى الراتب", "intent": "off_topic"}
+{"text": ".......", "intent": "off_topic"}
+{"text": "؟", "intent": "off_topic"}
+{"text": "اممممم", "intent": "off_topic"}
+{"text": "😂😂", "intent": "off_topic"}
+{"text": "bjkdfs", "intent": "off_topic"}
+{"text": "بدي تساعدني بواجب ابني بالرياضيات لانه صارلي ساعة مش عارف احله", "intent": "off_topic"}
+{"text": "شو رأيك اذا اغير تخصصي بالجامعة من محاسبة لهندسة، محتار كتير", "intent": "off_topic"}
+{"text": "خبرني عن تاريخ البترا", "intent": "off_topic"}
+{"text": "كم عدد سكان الاردن", "intent": "off_topic"}
+{"text": "وين البحر الميت", "intent": "off_topic"}
+{"text": "متى تأسست الجامعة الاردنية", "intent": "off_topic"}
+{"text": "كيف طقس العقبة هالويكند", "intent": "off_topic"}
+{"text": "الشارع مسكر، في طريق تاني؟", "intent": "off_topic"}
+{"text": "بدي احكي مع حدا", "intent": "off_topic"}
+{"text": "طفشان", "intent": "off_topic"}
+{"text": "حاسس بملل", "intent": "off_topic"}
+{"text": "بدك تتزوجني", "intent": "off_topic"}
+{"text": "انت حلو", "intent": "off_topic"}
+{"text": "كيف اقنع اهلي بالسفر", "intent": "off_topic"}
+{"text": "طريقه عمل القطايف", "intent": "off_topic"}
+{"text": "كيف بتنعمل الثومية", "intent": "off_topic"}
+{"text": "بدي وصفة سلطة", "intent": "off_topic"}
+{"text": "شو مكونات التبولة", "intent": "off_topic"}
+{"text": "كيف اخلي اللحمة طرية", "intent": "off_topic"}
+{"text": "قديه بدها الفاصوليا عالنار", "intent": "off_topic"}
+{"text": "وين ببيعو زعتر بلدي", "intent": "off_topic"}
+{"text": "كم سعرة حرقت بالدرج", "intent": "off_topic"}
+{"text": "احسب حرق المشي 5 كيلو", "intent": "off_topic"}
+{"text": "زومبا بتحرق كم", "intent": "off_topic"}
+{"text": "يا زلمة من الصبح والمي مقطوعة عنا، بتعرف كيف احكي مع سلطة المياه ولا لأ", "intent": "off_topic"}
+{"text": "بدي هدية لأمي بعيد ميلادها بس ميزانيتي قليلة، عندك افكار حلوة", "intent": "off_topic"}
+{"text": "علمني كيف اعمل المعمول متل تبع تيتا لأنه العيد قرب وانا ما بعرف اشي بالمطبخ", "intent": "off_topic"}
+{"text": "شو رايك بالذكاء الاصطناعي", "intent": "off_topic"}
+{"text": "احكيلي عن الفضاء", "intent": "off_topic"}
+{"text": "كيف اتعلم انجليزي بسرعة", "intent": "off_topic"}
+{"text": "احسن وقت للدراسة", "intent": "off_topic"}
+{"text": "انا بدرس طب", "intent": "off_topic"}
+{"text": "انا نعسان", "intent": "off_topic"}
+{"text": "اليوم خلصت امتحاناتي", "intent": "off_topic"}
+{"text": "رايح عالعرس بكرا شو البس", "intent": "off_topic"}
+{"text": "قديه اجرة التكسي للمطار", "intent": "off_topic"}
+{"text": "متى بتفتح البنوك", "intent": "off_topic"}
+{"text": "كيف اجدد جواز السفر", "intent": "off_topic"}
+{"text": "رقم الطوارئ", "intent": "off_topic"}
+{"text": "كم فاتورة الكهربا", "intent": "off_topic"}
+{"text": "احسبلي الزكاة", "intent": "off_topic"}
+{"text": "دعاء السفر", "intent": "off_topic"}
+{"text": "كيف الحال بالبورصة", "intent": "off_topic"}
+{"text": "عندك ارقام اليانصيب", "intent": "off_topic"}
+{"text": "الدولار بكم دينار", "intent": "off_topic"}
+{"text": "باص رقم 7 متى بيجي", "intent": "off_topic"}
+{"text": "قديه 15% من 240", "intent": "off_topic"}
+{"text": "ابعت 5 دنانير لمحمد", "intent": "off_topic"}
+{"text": "كم يوم ضل لرمضان", "intent": "off_topic"}
+{"text": "صحيني بعد 20 دقيقة", "intent": "off_topic"}
+{"text": "احسن موبايل تحت ال 200 دينار", "intent": "off_topic"}
+{"text": "المباراة خلصت 2-1 ولا لا", "intent": "off_topic"}
+{"text": "مين ربح المباره", "intent": "off_topic"}
+{"text": "كبف بطبخ الملوخيه", "intent": "off_topic"}
+{"text": "احكيلي نكنة", "intent": "off_topic"}
+{"text": "كيف الطفس", "intent": "off_topic"}
+{"text": "كم ضل لي اليوم؟", "intent": "ask_day"}
+{"text": "قديش باقيلي", "intent": "ask_day"}
+{"text": "كم سعرة اكلت اليوم", "intent": "ask_day"}
+{"text": "شو اكلت اليوم؟", "intent": "ask_day"}
+{"text": "اعرضلي وجباتي", "intent": "ask_day"}
+{"text": "مجموع اليوم قديه", "intent": "ask_day"}
+{"text": "وين وصلت", "intent": "ask_day"}
+{"text": "قديه صار معي لهلأ", "intent": "ask_day"}
+{"text": "كم بروتين جمعت اليوم", "intent": "ask_day"}
+{"text": "ضل من البروتين اشي؟", "intent": "ask_day"}
+{"text": "تعديت الحد؟", "intent": "ask_day"}
+{"text": "انا فوت السعرات تبعتي ولا لسا", "intent": "ask_day"}
+{"text": "لسا الي مجال اكل؟", "intent": "ask_day"}
+{"text": "كم باقي من سعراتي", "intent": "ask_day"}
+{"text": "الباقي", "intent": "ask_day"}
+{"text": "مجموعي", "intent": "ask_day"}
+{"text": "ملخص اليوم", "intent": "ask_day"}
+{"text": "اعطيني ملخص", "intent": "ask_day"}
+{"text": "تقرير اليوم لو سمحت", "intent": "ask_day"}
+{"text": "سجل اليوم", "intent": "ask_day"}
+{"text": "يومي كيف كان", "intent": "ask_day"}
+{"text": "كيف وضعي اليوم", "intent": "ask_day"}
+{"text": "هل انا ضمن الهدف", "intent": "ask_day"}
+{"text": "قديش وصلت من هدفي", "intent": "ask_day"}
+{"text": "كم نسبة الهدف", "intent": "ask_day"}
+{"text": "شو سجلت من الصبح", "intent": "ask_day"}
+{"text": "عدلي اللي اكلته", "intent": "ask_day"}
+{"text": "كم وجبة سجلت", "intent": "ask_day"}
+{"text": "الفطور تبعي كم كان", "intent": "ask_day"}
+{"text": "الغدا اللي سجلته كم سعرة طلع", "intent": "ask_day"}
+{"text": "قديش اخدت كارب اليوم", "intent": "ask_day"}
+{"text": "الدهون تبعت اليوم", "intent": "ask_day"}
+{"text": "اليوم قديه دهون دخلت جسمي", "intent": "ask_day"}
+{"text": "how much left today", "intent": "ask_day"}
+{"text": "today total", "intent": "ask_day"}
+{"text": "my calories today", "intent": "ask_day"}
+{"text": "ضل لي calories؟", "intent": "ask_day"}
+{"text": "وين ال summary", "intent": "ask_day"}
+{"text": "بدي اشوف يومي", "intent": "ask_day"}
+{"text": "ورجيني شو اكلت", "intent": "ask_day"}
+{"text": "احسبلي اليوم كله", "intent": "ask_day"}
+{"text": "اجمعلي كل اشي اكلته", "intent": "ask_day"}
+{"text": "كم صارو", "intent": "ask_day"}
+{"text": "كم صار المجموع بعد الغدا", "intent": "ask_day"}
+{"text": "بعد هالوجبة كم بضل", "intent": "ask_day"}
+{"text": "اذا سجلت هاد كم بيبقى الي لليوم", "intent": "ask_day"}
+{"text": "انا وين من ال ٢٠٠٠", "intent": "ask_day"}
+{"text": "وصلت ال1800 ولا لا", "intent": "ask_day"}
+{"text": "ضايل كتير عالهدف؟", "intent": "ask_day"}
+{"text": "قربت اخلص سعراتي؟", "intent": "ask_day"}
+{"text": "كم نقصني عشان اكمل البروتين", "intent": "ask_day"}
+{"text": "اكلت اكتر من اللازم اليوم؟", "intent": "ask_day"}
+{"text": "يا ترى زدت اليوم", "intent": "ask_day"}
+{"text": "امبارح كم اكلت", "intent": "ask_day"}
+{"text": "وامبارح؟", "intent": "ask_day"}
+{"text": "مجموع امبارح", "intent": "ask_day"}
+{"text": "هالاسبوع كيف كنت", "intent": "ask_day"}
+{"text": "معدلي بالاسبوع", "intent": "ask_day"}
+{"text": "كم مرة تعديت الحد هالاسبوع", "intent": "ask_day"}
+{"text": "قديه رصيدي", "intent": "ask_day"}
+{"text": "رصيد السعرات", "intent": "ask_day"}
+{"text": "شو باقي للعشا من حسبة اليوم", "intent": "ask_day"}
+{"text": "قبل ما اتعشى، كم معي مجال", "intent": "ask_day"}
+{"text": "بدي اعرف كم ضايل قبل ما اطلب", "intent": "ask_day"}
+{"text": "الي مسموح كمان كم", "intent": "ask_day"}
+{"text": "كم مسموحلي لسا", "intent": "ask_day"}
+{"text": "ممكن تحكيلي قديش اكلت لحد الان", "intent": "ask_day"}
+{"text": "كم استهلكت من السعرات", "intent": "ask_day"}
+{"text": "ما مجموع ما تناولته اليوم", "intent": "ask_day"}
+{"text": "كم تبقى لي من الحصة اليومية", "intent": "ask_day"}
+{"text": "هل تجاوزت هدفي", "intent": "ask_day"}
+{"text": "اكلي اليوم", "intent": "ask_day"}
+{"text": "تبع اليوم", "intent": "ask_day"}
+{"text": "الحساب", "intent": "ask_day"}
+{"text": "قديه الحساب لليوم", "intent": "ask_day"}
+{"text": "طلعلي المجموع", "intent": "ask_day"}
+{"text": "فرجيني العداد", "intent": "ask_day"}
+{"text": "العداد وين صار", "intent": "ask_day"}
+{"text": "شو وضع البروتين", "intent": "ask_day"}
+{"text": "البروتين كافي اليوم؟", "intent": "ask_day"}
+{"text": "الكارب تبعي خلص؟", "intent": "ask_day"}
+{"text": "كم سعرة محسوبة علي", "intent": "ask_day"}
+{"text": "شو محسوبلي", "intent": "ask_day"}
+{"text": "هل انحسب الفطور ولا لا، فرجيني اليوم", "intent": "ask_day"}
+{"text": "كل وجبات اليوم مع سعراتها", "intent": "ask_day"}
+{"text": "اخر وجبة سجلتها شو كانت", "intent": "ask_day"}
+{"text": "شو اخر اشي دخلته", "intent": "ask_day"}
+{"text": "من الصبح لهلا قديش", "intent": "ask_day"}
+{"text": "لهسا كم", "intent": "ask_day"}
+{"text": "هسا وين انا", "intent": "ask_day"}
+{"text": "كيف ماشي اليوم بالرجيم", "intent": "ask_day"}
+{"text": "شطور انا اليوم؟ ضليت تحت الحد؟", "intent": "ask_day"}
+{"text": "طمني، لسا تحت؟", "intent": "ask_day"}
+{"text": "خبصت اليوم؟ فرجيني الارقام", "intent": "ask_day"}
+{"text": "احكيلي مجموع سعراتي وانا مغمض", "intent": "ask_day"}
+{"text": "اكلت ولا ما اكلت كتير اليوم", "intent": "ask_day"}
+{"text": "كم صار عندي من بداية اليوم لحد هاللحظة", "intent": "ask_day"}
+{"text": "هدفي اليومي كم وشو ضل منه", "intent": "ask_day"}
+{"text": "ضل ولا خلص", "intent": "ask_day"}
+{"text": "قديش فاضل", "intent": "ask_day"}
+{"text": "الفاضل من سعراتي", "intent": "ask_day"}
+{"text": "فضلي شي؟", "intent": "ask_day"}
+{"text": "بقدر اكل كمان ولا خلص حصتي", "intent": "ask_day"}
+{"text": "عدد السعرات الكلي لليوم", "intent": "ask_day"}
+{"text": "total", "intent": "ask_day"}
+{"text": "summary", "intent": "ask_day"}
+{"text": "كم انا مستهلك", "intent": "ask_day"}
+{"text": "يومياتي", "intent": "ask_day"}
+{"text": "تاريخ اكلي لليوم", "intent": "ask_day"}
+{"text": "اعرض السجل", "intent": "ask_day"}
+{"text": "افتحلي سجل الاكل", "intent": "ask_day"}
+{"text": "شو مكتوب عندك الي اليوم", "intent": "ask_day"}
+{"text": "الارقام تبعت اليوم كلها", "intent": "ask_day"}
+{"text": "بروتين وكارب ودهون اليوم", "intent": "ask_day"}
+{"text": "قديه ضايل دهون", "intent": "ask_day"}
+{"text": "وزن الاكل اللي اكلته اليوم كله", "intent": "ask_day"}
+{"text": "كم وقية اكلت اليوم هههه", "intent": "ask_day"}
+{"text": "كم سعرة اجمالا لهلأ يا معلم", "intent": "ask_day"}
+{"text": "لو سمحتي كم باقي لي", "intent": "ask_day"}
+{"text": "اليوم كم؟", "intent": "ask_day"}
+{"text": "ضل من ال 1600 اشي؟", "intent": "ask_day"}
+{"text": "اكلت فوق 2000 ولا لا", "intent": "ask_day"}
+{"text": "كم سعره ضل", "intent": "ask_day"}
+{"text": "كم ضلي اليوم", "intent": "ask_day"}
+{"text": "قديش اكلن اليوم", "intent": "ask_day"}
+{"text": "ملخص اليةم", "intent": "ask_day"}
+{"text": "كم باقيلي سعرت", "intent": "ask_day"}
+{"text": "شو اكلتت اليوم", "intent": "ask_day"}
+{"text": "ما بعرف", "intent": "skip"}
+{"text": "لا بعرف", "intent": "skip"}
+{"text": "مابعرف", "intent": "skip"}
+{"text": "ما بعرف والله", "intent": "skip"}
+{"text": "والله ما بعرف يا خوي", "intent": "skip"}
+{"text": "مش عارف", "intent": "skip"}
+{"text": "مش عارفه", "intent": "skip"}
+{"text": "مو عارف", "intent": "skip"}
+{"text": "مدري", "intent": "skip"}
+{"text": "ما ادري", "intent": "skip"}
+{"text": "لا ادري", "intent": "skip"}
+{"text": "لا أعلم", "intent": "skip"}
+{"text": "ما عندي فكرة", "intent": "skip"}
+{"text": "ولا فكرة", "intent": "skip"}
+{"text": "صعب احدد", "intent": "skip"}
+{"text": "ما بقدر احدد", "intent": "skip"}
+{"text": "ما قدرت اعرف", "intent": "skip"}
+{"text": "كيف بدي اعرف يعني", "intent": "skip"}
+{"text": "شو عرفني", "intent": "skip"}
+{"text": "الله اعلم", "intent": "skip"}
+{"text": "يمكن، مش متأكد", "intent": "skip"}
+{"text": "مش متأكد", "intent": "skip"}
+{"text": "مش متذكر", "intent": "skip"}
+{"text": "نسيت", "intent": "skip"}
+{"text": "ما انتبهت", "intent": "skip"}
+{"text": "ما وزنته", "intent": "skip"}
+{"text": "ما عندي ميزان", "intent": "skip"}
+{"text": "امي اللي طبخت ما بعرف", "intent": "skip"}
+{"text": "اكل مطعم ما بعرف شو حطوا", "intent": "skip"}
+{"text": "ما شفتهم وهم بطبخو", "intent": "skip"}
+{"text": "تخطى", "intent": "skip"}
+{"text": "تخطي", "intent": "skip"}
+{"text": "تجاوز", "intent": "skip"}
+{"text": "سكيب", "intent": "skip"}
+{"text": "skip", "intent": "skip"}
+{"text": "skip it", "intent": "skip"}
+{"text": "idk", "intent": "skip"}
+{"text": "i don't know", "intent": "skip"}
+{"text": "no idea", "intent": "skip"}
+{"text": "not sure", "intent": "skip"}
+{"text": "مش مهم", "intent": "skip"}
+{"text": "مش فارقة", "intent": "skip"}
+{"text": "عادي مش مهم", "intent": "skip"}
+{"text": "سيبك", "intent": "skip"}
+{"text": "سيبك من هالسؤال", "intent": "skip"}
+{"text": "خلص فكك", "intent": "skip"}
+{"text": "فكك", "intent": "skip"}
+{"text": "طنش", "intent": "skip"}
+{"text": "طنشها", "intent": "skip"}
+{"text": "اللي بعده", "intent": "skip"}
+{"text": "التالي", "intent": "skip"}
+{"text": "next", "intent": "skip"}
+{"text": "كمل", "intent": "skip"}
+{"text": "كمل بدون", "intent": "skip"}
+{"text": "كمل من غير ما اجاوب", "intent": "skip"}
+{"text": "امشي لقدام", "intent": "skip"}
+{"text": "روح عالصورة", "intent": "skip"}
+{"text": "خليني اصور دغري", "intent": "skip"}
+{"text": "بدون اسئلة", "intent": "skip"}
+{"text": "بلاش اسئلة", "intent": "skip"}
+{"text": "ما بدي اجاوب", "intent": "skip"}
+{"text": "مش حاب احكي", "intent": "skip"}
+{"text": "ما بدي احكي", "intent": "skip"}
+{"text": "مش ضروري", "intent": "skip"}
+{"text": "مش لازم هاد", "intent": "skip"}
+{"text": "خليها فاضية", "intent": "skip"}
+{"text": "اتركها", "intent": "skip"}
+{"text": "ولا اشي", "intent": "skip"}
+{"text": "ما في داعي", "intent": "skip"}
+{"text": "بعدين", "intent": "skip"}
+{"text": "بعدين بحكيلك", "intent": "skip"}
+{"text": "مش هلأ", "intent": "skip"}
+{"text": "مستعجل، تخطى", "intent": "skip"}
+{"text": "ما الي خلق", "intent": "skip"}
+{"text": "زهقت من الاسئلة خلص احسبها", "intent": "skip"}
+{"text": "احسبها انت", "intent": "skip"}
+{"text": "قدرها انت", "intent": "skip"}
+{"text": "انت احسن مني بتعرف", "intent": "skip"}
+{"text": "على تقديرك", "intent": "skip"}
+{"text": "شوف من الصورة", "intent": "skip"}
+{"text": "من الصورة بتبين", "intent": "skip"}
+{"text": "اعتمد عالصورة", "intent": "skip"}
+{"text": "خمن انت", "intent": "skip"}
+{"text": "على راحتك", "intent": "skip"}
+{"text": "زي ما بدك", "intent": "skip"}
+{"text": "اي اشي", "intent": "skip"}
+{"text": "مش عارف بصراحة، كمل", "intent": "skip"}
+{"text": "ما بعرف اقدر الغرامات", "intent": "skip"}
+{"text": "ما بفهم بالاوزان", "intent": "skip"}
+{"text": "ما بعرف كم حطت زيت", "intent": "skip"}
+{"text": "الزيت؟ ما بعرف", "intent": "skip"}
+{"text": "صراحة ما ركزت", "intent": "skip"}
+{"text": "ما عديتهم", "intent": "skip"}
+{"text": "ما عديت", "intent": "skip"}
+{"text": "يعني مش عارف كيف احكيلك", "intent": "skip"}
+{"text": "لا علم لي", "intent": "skip"}
+{"text": "لست متأكدا", "intent": "skip"}
+{"text": "اريد تخطي السؤال", "intent": "skip"}
+{"text": "مررها", "intent": "skip"}
+{"text": "pass", "intent": "skip"}
+{"text": "بلا", "intent": "skip"}
+{"text": "بلاها", "intent": "skip"}
+{"text": "عديها", "intent": "skip"}
+{"text": "فوتها", "intent": "skip"}
+{"text": "فوت هالسؤال", "intent": "skip"}
+{"text": "مش قادر اخمن", "intent": "skip"}
+{"text": "صعبة هاي", "intent": "skip"}
+{"text": "مش معي وقت", "intent": "skip"}
+{"text": "هلأ مش فاضي للتفاصيل", "intent": "skip"}
+{"text": "مش عارفة بس كملي", "intent": "skip"}
+{"text": "لا ما بعرف", "intent": "skip"}
+{"text": "لا والله مش عارف", "intent": "skip"}
+{"text": "ما حدا حكالي", "intent": "skip"}
+{"text": "اللي طبخ مش هون", "intent": "skip"}
+{"text": "ما بقدر اسأل حدا", "intent": "skip"}
+{"text": "ممم مش عارف", "intent": "skip"}
+{"text": "اممم ما بدري", "intent": "skip"}
+{"text": "يا اخي ما بعرف والله انا بس اكلت وما سألت امي شو حطت فيه", "intent": "skip"}
+{"text": "خلينا نتخطى هالسؤال ونشوف النتيجة", "intent": "skip"}
+{"text": "ما بعررف", "intent": "skip"}
+{"text": "مابعرفش", "intent": "skip"}
+{"text": "معرفش", "intent": "skip"}
+{"text": "مش عارف والله العظيم", "intent": "skip"}
+{"text": "مااعرف", "intent": "skip"}
+{"text": "لا اعرف", "intent": "skip"}
+{"text": "مش عارف كم الوزن", "intent": "skip"}
+{"text": "ما بعرف لكم شخص", "intent": "skip"}
+{"text": "تخطاه", "intent": "skip"}
+{"text": "سكب السؤال", "intent": "skip"}
+{"text": "no clue", "intent": "skip"}
+{"text": "dont know", "intent": "skip"}
+{"text": "مش متاكده", "intent": "skip"}
+{"text": "صعب اعرف", "intent": "skip"}
+{"text": "ما بعرق", "intent": "skip"}
+{"text": "مش عاارف", "intent": "skip"}
+{"text": "تخطب", "intent": "skip"}
+{"text": "آه", "intent": "yes"}
+{"text": "اه", "intent": "yes"}
+{"text": "ايوه", "intent": "yes"}
+{"text": "أيوا", "intent": "yes"}
+{"text": "اي", "intent": "yes"}
+{"text": "إي نعم", "intent": "yes"}
+{"text": "نعم", "intent": "yes"}
+{"text": "يس", "intent": "yes"}
+{"text": "yes", "intent": "yes"}
+{"text": "yep", "intent": "yes"}
+{"text": "yeah", "intent": "yes"}
+{"text": "ok", "intent": "yes"}
+{"text": "اوك", "intent": "yes"}
+{"text": "اوكي", "intent": "yes"}
+{"text": "تمام", "intent": "yes"}
+{"text": "تماام", "intent": "yes"}
+{"text": "اه تمام", "intent": "yes"}
+{"text": "أكيد", "intent": "yes"}
+{"text": "اكيد طبعا", "intent": "yes"}
+{"text": "طبعا", "intent": "yes"}
+{"text": "طبعاً ليش لا", "intent": "yes"}
+{"text": "صح", "intent": "yes"}
+{"text": "صحيح", "intent": "yes"}
+{"text": "صح هيك", "intent": "yes"}
+{"text": "مزبوط", "intent": "yes"}
+{"text": "مظبوط", "intent": "yes"}
+{"text": "مزبوط مية بالمية", "intent": "yes"}
+{"text": "بالزبط", "intent": "yes"}
+{"text": "بالضبط", "intent": "yes"}
+{"text": "هيك بالزبط", "intent": "yes"}
+{"text": "هو هاد", "intent": "yes"}
+{"text": "هي هي", "intent": "yes"}
+{"text": "فعلا", "intent": "yes"}
+{"text": "عن جد هيك", "intent": "yes"}
+{"text": "ماشي", "intent": "yes"}
+{"text": "ماشي الحال", "intent": "yes"}
+{"text": "ماشي يلا", "intent": "yes"}
+{"text": "يلا", "intent": "yes"}
+{"text": "يلا سجل", "intent": "yes"}
+{"text": "سجلها", "intent": "yes"}
+{"text": "اه سجلها", "intent": "yes"}
+{"text": "ضيفها", "intent": "yes"}
+{"text": "احفظها", "intent": "yes"}
+{"text": "اعتمد", "intent": "yes"}
+{"text": "اعتمدها", "intent": "yes"}
+{"text": "موافق", "intent": "yes"}
+{"text": "موافقة", "intent": "yes"}
+{"text": "انا موافق", "intent": "yes"}
+{"text": "اتفقنا", "intent": "yes"}
+{"text": "من عيوني", "intent": "yes"}
+{"text": "على بركة الله", "intent": "yes"}
+{"text": "توكلنا", "intent": "yes"}
+{"text": "اه والله", "intent": "yes"}
+{"text": "ايه", "intent": "yes"}
+{"text": "إيه اكيد", "intent": "yes"}
+{"text": "اه ليش لا", "intent": "yes"}
+{"text": "ممكن اه", "intent": "yes"}
+{"text": "اه بدي", "intent": "yes"}
+{"text": "بدي", "intent": "yes"}
+{"text": "بدي اه", "intent": "yes"}
+{"text": "حابب", "intent": "yes"}
+{"text": "يا ريت", "intent": "yes"}
+{"text": "اه يا ريت", "intent": "yes"}
+{"text": "تفضل", "intent": "yes"}
+{"text": "تفضلي", "intent": "yes"}
+{"text": "اه كمل", "intent": "yes"}
+{"text": "خلص تمام", "intent": "yes"}
+{"text": "تمام هيك", "intent": "yes"}
+{"text": "منيح هيك", "intent": "yes"}
+{"text": "هيك منيح", "intent": "yes"}
+{"text": "كويس هيك", "intent": "yes"}
+{"text": "زابطة", "intent": "yes"}
+{"text": "زبطت", "intent": "yes"}
+{"text": "معك حق", "intent": "yes"}
+{"text": "كلامك صح", "intent": "yes"}
+{"text": "اه صح عليك", "intent": "yes"}
+{"text": "يب", "intent": "yes"}
+{"text": "ياه", "intent": "yes"}
+{"text": "اها", "intent": "yes"}
+{"text": "امم اه", "intent": "yes"}
+{"text": "👍", "intent": "yes"}
+{"text": "✅", "intent": "yes"}
+{"text": "sure", "intent": "yes"}
+{"text": "right", "intent": "yes"}
+{"text": "correct", "intent": "yes"}
+{"text": "of course", "intent": "yes"}
+{"text": "go ahead", "intent": "yes"}
+{"text": "confirm", "intent": "yes"}
+{"text": "تأكيد", "intent": "yes"}
+{"text": "أوافق", "intent": "yes"}
+{"text": "أجل", "intent": "yes"}
+{"text": "بلى", "intent": "yes"}
+{"text": "حسنا", "intent": "yes"}
+{"text": "حسناً سجلها", "intent": "yes"}
+{"text": "طيب", "intent": "yes"}
+{"text": "طيب ماشي", "intent": "yes"}
+{"text": "طب اوك", "intent": "yes"}
+{"text": "هيها", "intent": "yes"}
+{"text": "هو نفسه", "intent": "yes"}
+{"text": "اه هو", "intent": "yes"}
+{"text": "اه هي", "intent": "yes"}
+{"text": "اه نفس الاشي", "intent": "yes"}
+{"text": "مية المية", "intent": "yes"}
+{"text": "١٠٠٪", "intent": "yes"}
+{"text": "اكيد مية بالمية", "intent": "yes"}
+{"text": "ولا يهمك سجل", "intent": "yes"}
+{"text": "اه لو سمحت", "intent": "yes"}
+{"text": "اه من فضلك", "intent": "yes"}
+{"text": "نعم من فضلك", "intent": "yes"}
+{"text": "اه حطها بالغدا", "intent": "yes"}
+{"text": "ايوا هاد هو", "intent": "yes"}
+{"text": "تمام التمام", "intent": "yes"}
+{"text": "عال العال", "intent": "yes"}
+{"text": "على الاخر مزبوط", "intent": "yes"}
+{"text": "صح النوم اه هي", "intent": "yes"}
+{"text": "ahh", "intent": "yes"}
+{"text": "أه", "intent": "yes"}
+{"text": "آآه", "intent": "yes"}
+{"text": "اي والله", "intent": "yes"}
+{"text": "اي بالله", "intent": "yes"}
+{"text": "ههه اه", "intent": "yes"}
+{"text": "اه شو مالو", "intent": "yes"}
+{"text": "اه احسبها هيك", "intent": "yes"}
+{"text": "خليها هيك", "intent": "yes"}
+{"text": "ثبتها", "intent": "yes"}
+{"text": "اه هاي هي الاكلة اللي بالصورة مية بالمية", "intent": "yes"}
+{"text": "ايوا صح، كمل وسجلها مع غدا اليوم", "intent": "yes"}
+{"text": "تمم", "intent": "yes"}
+{"text": "ايوة", "intent": "yes"}
+{"text": "اكبد", "intent": "yes"}
+{"text": "لا", "intent": "no"}
+{"text": "لأ", "intent": "no"}
+{"text": "لا لا", "intent": "no"}
+{"text": "لأ لأ", "intent": "no"}
+{"text": "لاء", "intent": "no"}
+{"text": "لع", "intent": "no"}
+{"text": "لا ابدا", "intent": "no"}
+{"text": "ابدا", "intent": "no"}
+{"text": "أبداً", "intent": "no"}
+{"text": "مستحيل", "intent": "no"}
+{"text": "ولا مرة", "intent": "no"}
+{"text": "لا والله", "intent": "no"}
+{"text": "لا يا زلمة", "intent": "no"}
+{"text": "كلا", "intent": "no"}
+{"text": "no", "intent": "no"}
+{"text": "nope", "intent": "no"}
+{"text": "No thanks", "intent": "no"}
+{"text": "لا شكرا", "intent": "no"}
+{"text": "لا مشكور", "intent": "no"}
+{"text": "لا يسلمو", "intent": "no"}
+{"text": "لا ما بدي", "intent": "no"}
+{"text": "ما بدي", "intent": "no"}
+{"text": "ما بدي اياها", "intent": "no"}
+{"text": "مش بدي", "intent": "no"}
+{"text": "لا مش هيك", "intent": "no"}
+{"text": "مش هيك", "intent": "no"}
+{"text": "مش هاد", "intent": "no"}
+{"text": "لا مش هو", "intent": "no"}
+{"text": "لا مو هيك", "intent": "no"}
+{"text": "ابدا مش هيك", "intent": "no"}
+{"text": "لا خلص", "intent": "no"}
+{"text": "لا تسجلها", "intent": "no"}
+{"text": "ما تسجل", "intent": "no"}
+{"text": "لا تضيفها", "intent": "no"}
+{"text": "لا تحفظ", "intent": "no"}
+{"text": "الغي", "intent": "no"}
+{"text": "الغاء", "intent": "no"}
+{"text": "cancel", "intent": "no"}
+{"text": "كنسل", "intent": "no"}
+{"text": "وقف", "intent": "no"}
+{"text": "لا وقف", "intent": "no"}
+{"text": "بلاش", "intent": "no"}
+{"text": "لا بلاش", "intent": "no"}
+{"text": "لا مش هلأ", "intent": "no"}
+{"text": "لا مش ضروري تسجلها", "intent": "no"}
+{"text": "مش موافق", "intent": "no"}
+{"text": "مش موافقة", "intent": "no"}
+{"text": "ارفض", "intent": "no"}
+{"text": "لا ارفض", "intent": "no"}
+{"text": "لا طبعا", "intent": "no"}
+{"text": "اكيد لا", "intent": "no"}
+{"text": "طبعا لا", "intent": "no"}
+{"text": "ما اظن", "intent": "no"}
+{"text": "لا ما اعتقد", "intent": "no"}
+{"text": "لأ ما في", "intent": "no"}
+{"text": "ما في", "intent": "no"}
+{"text": "ما في لا", "intent": "no"}
+{"text": "لا ما اكلت", "intent": "no"}
+{"text": "ما اكلت", "intent": "no"}
+{"text": "لا ما صار", "intent": "no"}
+{"text": "لا ما حطيت", "intent": "no"}
+{"text": "لا ما شربت", "intent": "no"}
+{"text": "ولا اشي لا", "intent": "no"}
+{"text": "لا بكفي", "intent": "no"}
+{"text": "لا خلص بكفي", "intent": "no"}
+{"text": "بكفي هيك", "intent": "no"}
+{"text": "لا كفاية", "intent": "no"}
+{"text": "لا ما في داعي تحفظها", "intent": "no"}
+{"text": "لا انسى", "intent": "no"}
+{"text": "انسى الموضوع لا", "intent": "no"}
+{"text": "لا انا منيح", "intent": "no"}
+{"text": "مش حابب", "intent": "no"}
+{"text": "مش حابة", "intent": "no"}
+{"text": "لا مو حاب", "intent": "no"}
+{"text": "مو", "intent": "no"}
+{"text": "مو هيك", "intent": "no"}
+{"text": "مش صحيح لا", "intent": "no"}
+{"text": "لا ما وافقت", "intent": "no"}
+{"text": "لا استنى لا تسجل", "intent": "no"}
+{"text": "لأ مش اليوم", "intent": "no"}
+{"text": "لا مرة تانية", "intent": "no"}
+{"text": "no no", "intent": "no"}
+{"text": "not really", "intent": "no"}
+{"text": "never", "intent": "no"}
+{"text": "👎", "intent": "no"}
+{"text": "❌", "intent": "no"}
+{"text": "لاا", "intent": "no"}
+{"text": "لاااا", "intent": "no"}
+{"text": "لأااا", "intent": "no"}
+{"text": "نو", "intent": "no"}
+{"text": "امم لا", "intent": "no"}
+{"text": "ههه لا", "intent": "no"}
+{"text": "لا يا ستي", "intent": "no"}
+{"text": "لا يا عمي", "intent": "no"}
+{"text": "لا حبيبي", "intent": "no"}
+{"text": "لا يا غالي", "intent": "no"}
+{"text": "لا معلش", "intent": "no"}
+{"text": "معلش لا", "intent": "no"}
+{"text": "اسف لا", "intent": "no"}
+{"text": "لا بدي اطلع", "intent": "no"}
+{"text": "لا ما بلزمني", "intent": "no"}
+{"text": "ما بلزمني", "intent": "no"}
+{"text": "ما بدي هالاقتراح لا", "intent": "no"}
+{"text": "لا ما عجبني", "intent": "no"}
+{"text": "مش عاجبني لا", "intent": "no"}
+{"text": "لا بالمرة", "intent": "no"}
+{"text": "ولا بأي شكل", "intent": "no"}
+{"text": "لا قطعا", "intent": "no"}
+{"text": "قطعا لا", "intent": "no"}
+{"text": "لا اريد", "intent": "no"}
+{"text": "لا أوافق", "intent": "no"}
+{"text": "لا مش موافق عليها", "intent": "no"}
+{"text": "رفض", "intent": "no"}
+{"text": "لأ خليها زي ما هي", "intent": "no"}
+{"text": "لا تغير اشي", "intent": "no"}
+{"text": "ما تعمل اشي", "intent": "no"}
+{"text": "لا ما تبعتها", "intent": "no"}
+{"text": "لا يا اخي ما بدي، خليها متل ما هي", "intent": "no"}
+{"text": "لا شكرا مش حابب هلأ", "intent": "no"}
+{"text": "لأ مش هيك ابدا", "intent": "no"}
+{"text": "ﻻ", "intent": "no"}
+{"text": "لا لا لا", "intent": "no"}
+{"text": "لأه", "intent": "no"}
+{"text": "لا لا مش بدي", "intent": "no"}
+{"text": "مش بدها", "intent": "no"}
+{"text": "لا ما تكمل", "intent": "no"}
+{"text": "لا تعمل هيك", "intent": "no"}
+{"text": "no way", "intent": "no"}
+{"text": "nah", "intent": "no"}
+{"text": "لا والله ما بدي", "intent": "no"}
+{"text": "لا ان شاء الله لا", "intent": "no"}
+{"text": "لاا شكرا", "intent": "no"}
+{"text": "ﻷ", "intent": "no"}
+{"text": "ما بدب", "intent": "no"}
+{"text": "مرحبا", "intent": "greet"}
+{"text": "مرحبتين", "intent": "greet"}
+{"text": "مراحب", "intent": "greet"}
+{"text": "السلام عليكم", "intent": "greet"}
+{"text": "سلام عليكم ورحمة الله", "intent": "greet"}
+{"text": "سلام", "intent": "greet"}
+{"text": "هلا", "intent": "greet"}
+{"text": "هلا والله", "intent": "greet"}
+{"text": "هلا فيك", "intent": "greet"}
+{"text": "أهلين", "intent": "greet"}
+{"text": "اهلا وسهلا", "intent": "greet"}
+{"text": "اهلا", "intent": "greet"}
+{"text": "يا هلا", "intent": "greet"}
+{"text": "هاي", "intent": "greet"}
+{"text": "هااي", "intent": "greet"}
+{"text": "hi", "intent": "greet"}
+{"text": "hello", "intent": "greet"}
+{"text": "hey there", "intent": "greet"}
+{"text": "صباح الخير", "intent": "greet"}
+{"text": "صباحو", "intent": "greet"}
+{"text": "صباح النور", "intent": "greet"}
+{"text": "صباح الفل يا غالي", "intent": "greet"}
+{"text": "صباح الورد", "intent": "greet"}
+{"text": "مسا الخير", "intent": "greet"}
+{"text": "مساء الخير", "intent": "greet"}
+{"text": "مسا النور", "intent": "greet"}
+{"text": "مسا الفل", "intent": "greet"}
+{"text": "كيف حالك", "intent": "greet"}
+{"text": "كيفك", "intent": "greet"}
+{"text": "كيفك اليوم", "intent": "greet"}
+{"text": "كيفك يا كبير", "intent": "greet"}
+{"text": "كيف الحال", "intent": "greet"}
+{"text": "كيف حالك انت", "intent": "greet"}
+{"text": "شو اخبارك", "intent": "greet"}
+{"text": "شو الاخبار", "intent": "greet"}
+{"text": "اخبارك", "intent": "greet"}
+{"text": "شو مسوي", "intent": "greet"}
+{"text": "شو عامل اليوم", "intent": "greet"}
+{"text": "كيف الصحة", "intent": "greet"}
+{"text": "كيفها صحتك", "intent": "greet"}
+{"text": "شلونك", "intent": "greet"}
+{"text": "شخبارك", "intent": "greet"}
+{"text": "ازيك", "intent": "greet"}
+{"text": "كيف امورك", "intent": "greet"}
+{"text": "انشالله منيح", "intent": "greet"}
+{"text": "انت منيح؟", "intent": "greet"}
+{"text": "طمني عنك", "intent": "greet"}
+{"text": "يعطيك العافية، كيفك", "intent": "greet"}
+{"text": "مرحبا كيفك", "intent": "greet"}
+{"text": "مرحبا يا حلو", "intent": "greet"}
+{"text": "هلا يا معلم", "intent": "greet"}
+{"text": "هلا خيو", "intent": "greet"}
+{"text": "هلا خيتا", "intent": "greet"}
+{"text": "هلا عمو", "intent": "greet"}
+{"text": "مرحبا فيك يا طيب", "intent": "greet"}
+{"text": "السلام عليكم يا جماعة", "intent": "greet"}
+{"text": "صباح الخير يا تطبيق", "intent": "greet"}
+{"text": "صباحك سكر", "intent": "greet"}
+{"text": "يسعد صباحك", "intent": "greet"}
+{"text": "يسعد مساك", "intent": "greet"}
+{"text": "يسعد اوقاتك", "intent": "greet"}
+{"text": "مساكم الله بالخير", "intent": "greet"}
+{"text": "قوك", "intent": "greet"}
+{"text": "قوك يا زلمة", "intent": "greet"}
+{"text": "الله يقويك كيفك", "intent": "greet"}
+{"text": "مرحبااا", "intent": "greet"}
+{"text": "هلوو", "intent": "greet"}
+{"text": "هلو", "intent": "greet"}
+{"text": "الو", "intent": "greet"}
+{"text": "في حدا هون؟", "intent": "greet"}
+{"text": "انت هون؟", "intent": "greet"}
+{"text": "صاحي؟", "intent": "greet"}
+{"text": "good morning", "intent": "greet"}
+{"text": "good evening", "intent": "greet"}
+{"text": "how are you", "intent": "greet"}
+{"text": "هاي كيفك", "intent": "greet"}
+{"text": "سلامات", "intent": "greet"}
+{"text": "رمضان كريم", "intent": "greet"}
+{"text": "كل عام وانت بخير", "intent": "greet"}
+{"text": "عيد مبارك", "intent": "greet"}
+{"text": "جمعة مباركة", "intent": "greet"}
+{"text": "نهارك سعيد", "intent": "greet"}
+{"text": "يا صباح الخير يا صباح الهنا", "intent": "greet"}
+{"text": "رجعتلك، كيفك", "intent": "greet"}
+{"text": "انا رجعت", "intent": "greet"}
+{"text": "اشتقتلك هلا", "intent": "greet"}
+{"text": "مسا مسا", "intent": "greet"}
+{"text": "صبحك الله بالخير", "intent": "greet"}
+{"text": "تحية طيبة", "intent": "greet"}
+{"text": "أسعد الله صباحكم", "intent": "greet"}
+{"text": "كيف يومك", "intent": "greet"}
+{"text": "شو كيف", "intent": "greet"}
+{"text": "هلا وغلا", "intent": "greet"}
+{"text": "يا هلا بالغالي", "intent": "greet"}
+{"text": "مرحبا انا جديد هون", "intent": "greet"}
+{"text": "مرحبا انا ام محمد", "intent": "greet"}
+{"text": "مرحبا كيف الحال ان شاء الله تمام", "intent": "greet"}
+{"text": "مرحيا", "intent": "greet"}
+{"text": "السلام عليكمم", "intent": "greet"}
+{"text": "كيفكك", "intent": "greet"}
+{"text": "يسلمو", "intent": "thanks"}
+{"text": "يسلمو ايديك", "intent": "thanks"}
+{"text": "تسلم", "intent": "thanks"}
+{"text": "تسلمي", "intent": "thanks"}
+{"text": "تسلم يا غالي", "intent": "thanks"}
+{"text": "شكرا", "intent": "thanks"}
+{"text": "شكراً كثير", "intent": "thanks"}
+{"text": "شكرا كتير الك", "intent": "thanks"}
+{"text": "شكرن", "intent": "thanks"}
+{"text": "مشكور", "intent": "thanks"}
+{"text": "مشكورة", "intent": "thanks"}
+{"text": "الله يعطيك العافية", "intent": "thanks"}
+{"text": "يعطيك العافيه", "intent": "thanks"}
+{"text": "يعطيكم الف عافية", "intent": "thanks"}
+{"text": "الله يسعدك", "intent": "thanks"}
+{"text": "الله يجزيك الخير", "intent": "thanks"}
+{"text": "جزاك الله خيرا", "intent": "thanks"}
+{"text": "بارك الله فيك", "intent": "thanks"}
+{"text": "ربنا يخليك", "intent": "thanks"}
+{"text": "الله يخليلك اهلك", "intent": "thanks"}
+{"text": "رائع", "intent": "thanks"}
+{"text": "ممتاز", "intent": "thanks"}
+{"text": "حلو كتير", "intent": "thanks"}
+{"text": "كتير حلو", "intent": "thanks"}
+{"text": "جميل", "intent": "thanks"}
+{"text": "جامد", "intent": "thanks"}
+{"text": "خرافي", "intent": "thanks"}
+{"text": "فنان", "intent": "thanks"}
+{"text": "انت فنان", "intent": "thanks"}
+{"text": "يا عيني عليك", "intent": "thanks"}
+{"text": "برافو", "intent": "thanks"}
+{"text": "برافو عليك", "intent": "thanks"}
+{"text": "عفية عليك", "intent": "thanks"}
+{"text": "كفو", "intent": "thanks"}
+{"text": "كفو والله", "intent": "thanks"}
+{"text": "شاطر", "intent": "thanks"}
+{"text": "شطورة", "intent": "thanks"}
+{"text": "احسنت", "intent": "thanks"}
+{"text": "عظيم", "intent": "thanks"}
+{"text": "فظيع التطبيق", "intent": "thanks"}
+{"text": "تطبيق مرتب", "intent": "thanks"}
+{"text": "عجبني", "intent": "thanks"}
+{"text": "عجبتني الفكرة", "intent": "thanks"}
+{"text": "حبيت", "intent": "thanks"}
+{"text": "حبيته كتير", "intent": "thanks"}
+{"text": "افادني", "intent": "thanks"}
+{"text": "ساعدتني كتير", "intent": "thanks"}
+{"text": "والله ما قصرت", "intent": "thanks"}
+{"text": "ما قصرت", "intent": "thanks"}
+{"text": "كثر خيرك", "intent": "thanks"}
+{"text": "ممنونك", "intent": "thanks"}
+{"text": "انا ممتن", "intent": "thanks"}
+{"text": "شكرا جزيلا", "intent": "thanks"}
+{"text": "الف شكر", "intent": "thanks"}
+{"text": "مليون شكر", "intent": "thanks"}
+{"text": "thanks", "intent": "thanks"}
+{"text": "thank you", "intent": "thanks"}
+{"text": "thx", "intent": "thanks"}
+{"text": "thanks a lot", "intent": "thanks"}
+{"text": "great", "intent": "thanks"}
+{"text": "nice", "intent": "thanks"}
+{"text": "awesome", "intent": "thanks"}
+{"text": "perfect thanks", "intent": "thanks"}
+{"text": "good job", "intent": "thanks"}
+{"text": "ثانكس", "intent": "thanks"}
+{"text": "ثانكيو", "intent": "thanks"}
+{"text": "مرسي", "intent": "thanks"}
+{"text": "ميرسي كتير", "intent": "thanks"}
+{"text": "تمام شكرا", "intent": "thanks"}
+{"text": "اوك يسلمو", "intent": "thanks"}
+{"text": "خلص فهمت، شكرا", "intent": "thanks"}
+{"text": "شكرا عالمعلومة", "intent": "thanks"}
+{"text": "شكرا عالاقتراح", "intent": "thanks"}
+{"text": "يسلمو عالفكرة", "intent": "thanks"}
+{"text": "الله يوفقك", "intent": "thanks"}
+{"text": "حبيبي والله", "intent": "thanks"}
+{"text": "يا قلبي انت", "intent": "thanks"}
+{"text": "وردة الك 🌹", "intent": "thanks"}
+{"text": "❤️", "intent": "thanks"}
+{"text": "لو ما انت كان ضعت", "intent": "thanks"}
+{"text": "والله انك بتفهم", "intent": "thanks"}
+{"text": "زبطت معي، يسلمو", "intent": "thanks"}
+{"text": "طلع مزبوط، عفية", "intent": "thanks"}
+{"text": "دقيق ما شاء الله", "intent": "thanks"}
+{"text": "ما شاء الله عليك", "intent": "thanks"}
+{"text": "ابدعت", "intent": "thanks"}
+{"text": "روعة", "intent": "thanks"}
+{"text": "احلى مساعد", "intent": "thanks"}
+{"text": "كتر الله خيرك", "intent": "thanks"}
+{"text": "الله يعافيك", "intent": "thanks"}
+{"text": "تعبتك معي", "intent": "thanks"}
+{"text": "غلبتك، شكرا", "intent": "thanks"}
+{"text": "والله يعطيك العافية، ساعدتني اكتر مما توقعت", "intent": "thanks"}
+{"text": "يسلموو", "intent": "thanks"}
+{"text": "شكرااا", "intent": "thanks"}
+{"text": "مشكوور", "intent": "thanks"}
+{"text": "مع السلامة", "intent": "bye"}
+{"text": "مع السلامه", "intent": "bye"}
+{"text": "بالسلامة", "intent": "bye"}
+{"text": "الله معك", "intent": "bye"}
+{"text": "الله معاك", "intent": "bye"}
+{"text": "يلا باي", "intent": "bye"}
+{"text": "باي", "intent": "bye"}
+{"text": "باي باي", "intent": "bye"}
+{"text": "bye", "intent": "bye"}
+{"text": "goodbye", "intent": "bye"}
+{"text": "see you", "intent": "bye"}
+{"text": "bye bye", "intent": "bye"}
+{"text": "see you later", "intent": "bye"}
+{"text": "good night", "intent": "bye"}
+{"text": "تصبح على خير", "intent": "bye"}
+{"text": "تصبحي على خير", "intent": "bye"}
+{"text": "تصبحو على خير", "intent": "bye"}
+{"text": "ليلة سعيدة", "intent": "bye"}
+{"text": "نوم الهنا", "intent": "bye"}
+{"text": "يلا سلام", "intent": "bye"}
+{"text": "يلا مع السلامة", "intent": "bye"}
+{"text": "سلام بروح", "intent": "bye"}
+{"text": "انا رايح", "intent": "bye"}
+{"text": "انا رايحة", "intent": "bye"}
+{"text": "بدي اروح", "intent": "bye"}
+{"text": "بدي انام", "intent": "bye"}
+{"text": "رايح انام", "intent": "bye"}
+{"text": "يلا انام", "intent": "bye"}
+{"text": "بشوفك", "intent": "bye"}
+{"text": "بشوفك بكرا", "intent": "bye"}
+{"text": "بنحكي بعدين", "intent": "bye"}
+{"text": "بنحكي بكرا", "intent": "bye"}
+{"text": "منحكي", "intent": "bye"}
+{"text": "برجعلك", "intent": "bye"}
+{"text": "برجعلك بعدين", "intent": "bye"}
+{"text": "على العشا برجع", "intent": "bye"}
+{"text": "لبكرا", "intent": "bye"}
+{"text": "الى اللقاء", "intent": "bye"}
+{"text": "إلى اللقاء غدا", "intent": "bye"}
+{"text": "وداعا", "intent": "bye"}
+{"text": "في امان الله", "intent": "bye"}
+{"text": "استودعك الله", "intent": "bye"}
+{"text": "بامان الله", "intent": "bye"}
+{"text": "دير بالك عحالك", "intent": "bye"}
+{"text": "ديري بالك", "intent": "bye"}
+{"text": "خليك بخير", "intent": "bye"}
+{"text": "دمت بخير", "intent": "bye"}
+{"text": "تشاو", "intent": "bye"}
+{"text": "چاو", "intent": "bye"}
+{"text": "ciao", "intent": "bye"}
+{"text": "سي يو", "intent": "bye"}
+{"text": "يلا انا طالع", "intent": "bye"}
+{"text": "طالع هلأ", "intent": "bye"}
+{"text": "لازم اسكر", "intent": "bye"}
+{"text": "رح اسكر", "intent": "bye"}
+{"text": "بسكر التطبيق", "intent": "bye"}
+{"text": "خلص لليوم", "intent": "bye"}
+{"text": "خلصنا اليوم، سلام", "intent": "bye"}
+{"text": "هيك خلصت، باي", "intent": "bye"}
+{"text": "يلا فمان الله", "intent": "bye"}
+{"text": "الله يسلمك، رايح", "intent": "bye"}
+{"text": "ترى رايح عالدوام", "intent": "bye"}
+{"text": "وصل المدير باي", "intent": "bye"}
+{"text": "بطاريتي خلصت باي", "intent": "bye"}
+{"text": "يلا يلا باي", "intent": "bye"}
+{"text": "تيك كير", "intent": "bye"}
+{"text": "take care", "intent": "bye"}
+{"text": "gtg", "intent": "bye"}
+{"text": "نشوفكم على خير", "intent": "bye"}
+{"text": "على خير ان شاء الله", "intent": "bye"}
+{"text": "بخاطرك", "intent": "bye"}
+{"text": "خاطركم", "intent": "bye"}
+{"text": "عن اذنك انا ماشي", "intent": "bye"}
+{"text": "ماشي انا", "intent": "bye"}
+{"text": "فتكم بعافية", "intent": "bye"}
+{"text": "الله معكم", "intent": "bye"}
+{"text": "مساء سعيد، باي", "intent": "bye"}
+{"text": "يومك سعيد، سلام", "intent": "bye"}
+{"text": "اشوفك عالغدا", "intent": "bye"}
+{"text": "منشوفك", "intent": "bye"}
+{"text": "سلملي، رايح", "intent": "bye"}
+{"text": "يلا بخاطرك يا غالي", "intent": "bye"}
+{"text": "باااي", "intent": "bye"}
+{"text": "يلا مع السلامه حبيبي", "intent": "bye"}
+{"text": "يلا انا رايح انام وبكرا الصبح بحكيلك شو فطرت", "intent": "bye"}
+{"text": "مع السلانه", "intent": "bye"}
+{"text": "يلا بايي", "intent": "bye"}
+{"text": "تصبح ع خير", "intent": "bye"}
