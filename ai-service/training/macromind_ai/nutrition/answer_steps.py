@@ -3,7 +3,8 @@ from macromind_ai.nutrition.answer_math import (clip, piece_grams, pull,
 
 
 def apply_portion(state, dish, answers, spec):
-    people = 1 if dish is None else answers.get("people", 1)
+    people = 1 if dish is None or dish["drink"] \
+        else answers.get("people", 1)
     if "size" not in answers and people == 1:
         return
     portion = state["grams"]

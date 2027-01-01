@@ -1,5 +1,7 @@
 import re
 
+from macromind_ai.nutrition.answer_math import MACROS
+
 PIECES = re.compile(r"\d{1,2}(\.5)?")
 
 
@@ -30,3 +32,9 @@ def count_pieces(grams, dish):
         return None
     count = grams / dish["unit"]["grams"]
     return max(0.5, round(2 * count) / 2) if count < 2.75 else round(count)
+
+
+def one_cup(dish, per100):
+    grams = dish["portion_g"]
+    return dict({key: per100[key] * grams / 100 for key in MACROS},
+                grams=grams)

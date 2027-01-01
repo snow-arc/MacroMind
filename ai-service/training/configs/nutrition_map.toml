@@ -2133,6 +2133,10 @@ parts = [[2705418, 0.5], [2710707, 0.5]]
 kind = "exact"
 parts = [[2705385, 1]]
 
+[foods.water]
+kind = "exact"
+parts = [[2710707, 1]]
+
 [foods.sahlab]
 kind = "recipe"
 parts = [[2705385, 0.89], [169655, 0.07], [169698, 0.03], [170184, 0.01]]

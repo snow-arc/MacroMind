@@ -82,7 +82,7 @@ churros = { meals = ["snack"], groups = ["gluten", "sugar", "fried"], home = fal
 clam_chowder = { meals = ["lunch", "dinner"], groups = ["fish", "dairy", "gluten", "vegetable"], home = false, quick = false, filling = 2, cheap = false, goes_with = [], aliases = ["شوربة الصدف"] }
 club_sandwich = { meals = ["breakfast", "lunch", "dinner"], groups = ["chicken", "gluten", "dairy", "eggs", "vegetable"], home = false, quick = true, filling = 3, cheap = false, goes_with = ["french_fries"], aliases = ["كلوب سندويش", "كلوب", "club sandwich"] }
 coffee_milk = { meals = ["snack"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["لاتيه", "نسكافيه", "كابتشينو", "كابوتشينو", "نسكافيه بحليب"] }
-cola = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["بيبسي", "كوكا كولا", "سفن اب", "ميرندا", "فانتا", "مشروب غازي", "cola", "pepsi"] }
+cola = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["كولا", "بيبسي", "كوكا كولا", "سفن اب", "سفن", "ميرندا", "فانتا", "مشروب غازي", "cola", "pepsi"] }
 coleslaw = { meals = ["lunch", "dinner"], groups = ["vegetable", "eggs"], home = true, quick = false, filling = 3, cheap = true, goes_with = [], aliases = ["كولسلو", "سلطة ملفوف بالمايونيز", "coleslaw"] }
 cooked_zucchini = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = true, quick = false, filling = 1, cheap = true, goes_with = [], aliases = ["كوسا مسلوقة", "كوسا مقلية"] }
 cookies = { meals = ["snack"], groups = ["gluten", "dairy", "eggs", "sugar", "nuts"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["كوكي", "cookie"] }
@@ -262,7 +262,7 @@ melon = { meals = ["snack"], groups = ["fruit"], home = true, quick = true, fill
 mesfouf = { meals = ["dinner", "snack"], groups = ["gluten", "sugar", "dairy", "fruit"], home = false, quick = false, filling = 2, cheap = true, goes_with = [], aliases = ["مسفوف بالزبيب"] }
 meygoo_polo = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = false, filling = 3, cheap = false, goes_with = [], aliases = ["رز بالقريدس"] }
 mhanncha = { meals = ["snack"], groups = ["gluten", "sugar", "nuts", "dairy", "eggs"], home = false, quick = false, filling = 1, cheap = false, goes_with = [], aliases = [] }
-milk = { meals = ["snack"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["كاسة حليب", "حليب كامل الدسم"] }
+milk = { meals = ["snack"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["حليب", "كاسة حليب", "حليب كامل الدسم"] }
 minced_meat_cooked = { meals = ["lunch", "dinner"], groups = ["meat"], home = true, quick = true, filling = 2, cheap = true, goes_with = ["pita_bread", "أرز"], aliases = ["لحمة ناعمة", "لحم مفروم", "لحمه مفرومه مطبوخة"] }
 mirza_ghassemi = { meals = ["lunch", "dinner"], groups = ["vegetable", "eggs"], home = false, quick = false, filling = 1, cheap = true, goes_with = [], aliases = ["ميرزا غاسمي"] }
 miso_soup = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["ميسو"] }
@@ -392,7 +392,7 @@ tajine_zitoune = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"
 takoyaki = { meals = ["snack"], groups = ["fish", "gluten", "eggs", "fried"], home = false, quick = false, filling = 1, cheap = false, goes_with = [], aliases = ["كرات الأخطبوط"] }
 tamina = { meals = ["breakfast", "snack"], groups = ["gluten", "sugar", "dairy"], home = false, quick = false, filling = 1, cheap = true, goes_with = [], aliases = ["طمينة"] }
 tashreeb = { meals = ["lunch"], groups = ["meat", "gluten"], home = false, quick = false, filling = 3, cheap = false, goes_with = [], aliases = ["تشريب لحم"] }
-tea = { meals = ["snack"], groups = [], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["شاي بلا سكر", "شاي اخضر", "بابونج", "ميرمية"] }
+tea = { meals = ["snack"], groups = [], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["شاي بدون سكر", "شاي بلا سكر", "شاي اخضر", "بابونج", "ميرمية"] }
 tea_sugar = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["شاي حلو", "شاي مع سكر", "شاي محلى", "شاي"] }
 tepsi_baytinijan = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable", "fried"], home = false, quick = false, filling = 2, cheap = false, goes_with = ["أرز"], aliases = ["تبسي", "تبسي بيتنجان", "صينية باذنجان"] }
 tiramisu = { meals = ["snack"], groups = ["gluten", "dairy", "eggs", "sugar"], home = false, quick = true, filling = 2, cheap = false, goes_with = [], aliases = ["تيراميسيو", "tiramisu"] }
@@ -411,6 +411,7 @@ waffles = { meals = ["snack"], groups = ["gluten", "dairy", "eggs", "sugar"], ho
 walnuts = { meals = ["snack"], groups = ["nuts"], home = true, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["عين الجمل", "walnut"] }
 warak_enab = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable", "dairy"], home = true, quick = false, filling = 2, cheap = true, goes_with = ["plain_yogurt"], aliases = ["ورق دوالي", "دوالي", "يبرق", "ورق العنب", "يالنجي"] }
 warbat = { meals = ["snack"], groups = ["gluten", "dairy", "sugar", "nuts"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["وربات بالقشطة", "وربه"] }
+water = { meals = ["snack"], groups = [], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["مي", "مياه", "كاسة مي"] }
 watermelon = { meals = ["snack"], groups = ["fruit"], home = true, quick = true, filling = 1, cheap = true, goes_with = ["white_cheese"], aliases = ["بطيخة", "حبحب", "watermelon"] }
 white_bread = { meals = ["breakfast", "lunch", "dinner"], groups = ["gluten"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["خبز فرنسي", "خبز حمام", "صامولي"] }
 white_cheese = { meals = ["breakfast", "dinner", "snack"], groups = ["dairy"], home = true, quick = true, filling = 1, cheap = true, goes_with = ["pita_bread", "cucumber", "tomato"], aliases = ["جبنة", "جبنه بيضاء", "جبنة نابلسية", "جبنة عكاوي", "فيتا"] }

@@ -19,7 +19,7 @@ def dish(protein=None, starch=None, unit=None):
     if unit is not None:
         unit = {"ar": "حبة فلافل", "en": "falafel ball", "grams": unit}
     return {"portion_g": 350, "unit": unit, "protein": protein,
-            "starch": starch}
+            "starch": starch, "drink": False}
 
 
 DISHES = {"mixed": dish("chicken", "rice"), "meat": dish("meat"),

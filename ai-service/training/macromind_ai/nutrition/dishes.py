@@ -3,7 +3,7 @@ import tomllib
 
 from macromind_ai.config import CONFIG_DIR
 
-EMPTY = {"unit": None, "protein": None, "starch": None}
+EMPTY = {"unit": None, "protein": None, "starch": None, "drink": False}
 
 
 def load_dishes(cfg):

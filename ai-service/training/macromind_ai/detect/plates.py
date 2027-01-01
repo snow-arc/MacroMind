@@ -48,7 +48,7 @@ def _moved(box, window):
 class Plates(Dataset):
     def __init__(self, spec, rows, train):
         self.spec, self.rows, self.train = spec, rows, train
-        self.drinks = tuple(spec["drinks"])
+        self.drinks = frozenset(spec["drinks"])
 
     def __len__(self):
         return len(self.rows)
@@ -70,7 +70,7 @@ class Plates(Dataset):
         with Image.open(os.path.join(self.spec["plates"], "photos",
                                      row["file"])) as fh:
             image = fh.convert("RGB")
-        boxes = [(DRINK if name.startswith(self.drinks) else FOOD, box)
+        boxes = [(DRINK if name in self.drinks else FOOD, box)
                  for name, *box in row["foods"]]
         if self.train:
             image, boxes = self.changed(image, boxes, random.Random(

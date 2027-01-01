@@ -489,6 +489,7 @@ couscous = { cup_g = 157, protein = 3.8, carbs = 23.2, fat = 0.2 }
 size = "ما حجم حصة الشخص الواحد؟ (العادية نحو {grams} غ)"
 size_unknown = "ما حجم الحصة مقارنة بالمعتاد؟"
 unit = "كم {unit} في الصحن؟ (نحو {grams} غ لكل {unit})"
+cup = "كم {unit}؟ (نحو {grams} مل لكل {unit})"
 people = "لكم شخص هذا الصحن؟"
 oil = "كيف كان الزيت أو السمن في الأكل؟"
 
@@ -527,6 +528,8 @@ min_side = 480
 max_side = 800
 margin = 0.15
 joined = 0.5
+own_threshold = 0.4
+same = 0.6
 smallest = 0.03
 most = 6
 
@@ -536,9 +539,17 @@ model = "/home/sand/macromind-ai/models/detector.pt"
 plates = "/home/sand/macromind-ai/datasets/plates"
 lists = ["tr0", "tr1", "own"]
 drinks = [
-    "water", "coffee", "espresso", "ristretto", "cappuccino", "latte",
-    "tea", "juice", "wine", "beer", "coca", "soft-drink", "milk",
-    "white-coffee", "syrup", "cocktail", "champagne", "ice-tea",
+    "water", "water-mineral", "water-with-lemon-juice", "tea", "tea-black",
+    "tea-green", "tea-peppermint", "tea-verveine", "tea-ginger", "tea-fruit",
+    "tea-spice", "tea-rooibos", "herbal-tea", "ice-tea", "milk", "oat-milk",
+    "soya-drink-soy-milk", "kefir-drink", "chocolate-milk-chocolate-drink",
+    "coffee-with-caffeine", "coffee-decaffeinated", "cappuccino",
+    "espresso-with-caffeine", "ristretto-with-caffeine", "smoothie",
+    "white-coffee-with-caffeine", "latte-macchiato-with-caffeine",
+    "juice-orange", "juice-apple", "juice-multifruit", "coca-cola",
+    "coca-cola-zero", "glucose-drink-50g", "syrup-diluted-ready-to-drink",
+    "wine-red", "wine-white", "wine-rose", "beer", "light-beer", "champagne",
+    "prosecco", "cocktail", "aperitif-with-alcohol-aperol-spritz",
 ]
 side = 640
 passes = 6

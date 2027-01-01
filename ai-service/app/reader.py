@@ -7,6 +7,7 @@ from macromind_ai.infer.known import nearness
 from macromind_ai.infer.predictor import (embed_foods, load_head, open_image,
                                           top_k)
 from macromind_ai.meal.parts import area_share
+from macromind_ai.nutrition.named import one_cup
 from macromind_ai.runtime import setup_device
 from meals import Meals
 from naming import Naming
@@ -51,9 +52,12 @@ class Reader:
         chosen = label != best["label"]
         near = 1.0 if chosen else nearness(self.model, food["feature"],
                                            label)
-        food["photo"], food["known"] = self.meals.look(
-            food, near, self.naming.usual(label))
-        food["dish"] = self.naming.dishes.get(label) if food["known"] \
-            else None
+        dish, usual = self.naming.dishes.get(label), self.naming.usual(label)
+        if dish and dish["drink"] and usual:
+            food["photo"], food["known"] = one_cup(dish, usual), True
+        else:
+            food["photo"], food["known"] = self.meals.look(
+                food, near, usual)
+        food["dish"] = dish if food["known"] else None
         food["sure"] = food["known"] and (
             chosen or best["confidence"] >= self.cfg["app"]["confident"])

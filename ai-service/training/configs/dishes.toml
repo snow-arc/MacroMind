@@ -412,16 +412,17 @@ chocolate_spread = { portion_g = 18, unit = { ar = "ملعقة", en = "spoon", g
 mayonnaise = { portion_g = 14, unit = { ar = "ملعقة", en = "spoon", grams = 14 } }
 ketchup = { portion_g = 17, unit = { ar = "ملعقة", en = "spoon", grams = 17 } }
 molasses = { portion_g = 20, unit = { ar = "ملعقة", en = "spoon", grams = 20 } }
-tea_sugar = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 } }
-tea = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 } }
-turkish_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 } }
-black_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 } }
-coffee_milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 } }
-cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 } }
-diet_cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 } }
-orange_juice = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
-lemonade = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
-energy_drink = { portion_g = 250, unit = { ar = "علبة", en = "can", grams = 250 } }
-ayran = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
-milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 } }
-sahlab = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
+tea_sugar = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 }, drink = true }
+tea = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 }, drink = true }
+turkish_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 }, drink = true }
+black_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 }, drink = true }
+coffee_milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 }, drink = true }
+cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 }, drink = true }
+diet_cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 }, drink = true }
+orange_juice = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 }, drink = true }
+lemonade = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 }, drink = true }
+energy_drink = { portion_g = 250, unit = { ar = "علبة", en = "can", grams = 250 }, drink = true }
+ayran = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 }, drink = true }
+milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 }, drink = true }
+water = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 }, drink = true }
+sahlab = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 }, drink = true }

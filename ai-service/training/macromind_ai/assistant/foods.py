@@ -3,7 +3,7 @@ from macromind_ai.assistant.fuzzy import near
 from macromind_ai.assistant.meals import WORDS
 
 BLOCKED = frozenset((
-    "قيمه دال بري كلوب روب فو بيض بيضه بيضات بيضتين egg eggs لحمه لحم "
+    "ما قيمه دال بري كلوب روب فو بيض بيضه بيضات بيضتين egg eggs لحمه لحم "
     "جاج دجاج فراخ برياني chicken meat").split())
 
 
