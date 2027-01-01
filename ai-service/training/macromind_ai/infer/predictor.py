@@ -26,7 +26,8 @@ def load_head(path, device):
     head.load_state_dict(saved["state_dict"])
     return {"head": head.eval(), "classes": saved["classes"],
             "stats": (saved["mean"].to(device), saved["std"].to(device)),
-            "backbone": saved["backbone"], "centres": saved["centres"],
+            "backbone": saved["backbone"],
+            "centres": saved["centres"].cpu().numpy(),
             "feedback_count": saved.get("feedback_count", 0)}
 
 
