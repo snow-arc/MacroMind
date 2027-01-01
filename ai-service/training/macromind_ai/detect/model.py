@@ -5,6 +5,8 @@ NAMES = {0: "food", 1: "drink"}
 
 
 def new_detector(base):
+    if base.endswith(".pt"):
+        return load_detector(base, torch.device("cpu"))["model"]
     return DFineForObjectDetection.from_pretrained(
         base, num_labels=len(NAMES), id2label=NAMES,
         label2id={name: k for k, name in NAMES.items()},
@@ -26,7 +28,7 @@ def load_detector(path, device):
             "device": device}
 
 
-def find_boxes(detector, image):
+def find_boxes(detector, image, drinks=False):
     side, device = detector["side"], detector["device"]
     small = image.resize((side, side))
     x = torch.frombuffer(bytearray(small.tobytes()), dtype=torch.uint8)
@@ -37,5 +39,6 @@ def find_boxes(detector, image):
     score = out.logits[0].float().sigmoid()
     centre, size = out.pred_boxes[0].float().split(2, -1)
     box = torch.cat([centre - size / 2, centre + size / 2], -1).clamp(0, 1)
-    food = (score[:, 0] > score[:, 1]).nonzero()[:, 0]
-    return [[float(v) for v in [*box[k], score[k, 0]]] for k in food]
+    best, kind = score.max(dim=1)
+    kept = range(len(box)) if drinks else (kind == 0).nonzero()[:, 0]
+    return [[float(v) for v in [*box[k], best[k]]] for k in kept]

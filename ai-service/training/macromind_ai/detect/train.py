@@ -5,8 +5,9 @@ import torch
 from torch.optim.swa_utils import AveragedModel, get_ema_multi_avg_fn
 from torch.utils.data import DataLoader
 
+from macromind_ai.detect.lists import read_plates
 from macromind_ai.detect.model import new_detector, save_detector
-from macromind_ai.detect.plates import Plates, read_plates, together
+from macromind_ai.detect.plates import Plates, together
 
 
 def _groups(model, spec):

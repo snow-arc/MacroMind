@@ -19,13 +19,12 @@ def load_detector(spec, device):
 
 def own_boxes(detector, image):
     spec = detector["spec"]
-    found = [box for box in find_boxes(detector, image)
+    found = [box for box in find_boxes(detector, image, drinks=True)
              if box[4] >= spec["own_threshold"]]
     if not found:
         return []
     found = torch.tensor(found)
-    kept = nms(found[:, :4], found[:, 4], spec["same"])
-    boxes = found[kept, :4].tolist()
+    boxes = found[nms(found[:, :4], found[:, 4], spec["same"])].tolist()
     size = [(b[2] - b[0]) * (b[3] - b[1]) for b in boxes]
     least = spec["smallest"] * max(size)
     order = sorted(range(len(boxes)), key=lambda k: -size[k])

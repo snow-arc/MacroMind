@@ -1,4 +1,3 @@
-import json
 import os
 import random
 
@@ -8,15 +7,6 @@ from torch.utils.data import Dataset
 from torchvision.transforms.functional import pil_to_tensor
 
 FOOD, DRINK = 0, 1
-
-
-def read_plates(spec, names):
-    rows = []
-    for name in names:
-        with open(os.path.join(spec["plates"], name + ".json"),
-                  encoding="utf-8") as fh:
-            rows += json.load(fh)
-    return rows
 
 
 def _colour(image, rng, most):
