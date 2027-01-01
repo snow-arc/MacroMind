@@ -1,7 +1,8 @@
 from talker import helper, report, said
 
 TIPS = ("كم بروتين بحتاج باليوم؟", "الموز بيسمن؟", "شو آكل بعد التمرين؟",
-        "الصيام المتقطع منيح؟", "كم مي لازم أشرب؟")
+        "الصيام المتقطع منيح؟", "كم مي لازم أشرب؟", "كيف أطبخ مجدرة؟",
+        "بدي وصفة الكبسة")
 NOT_TIPS = ("أكلت خبز أسمر بدل الأبيض", "كم بروتين بالموز؟",
             "المقلوبة أخف ولا الكبسة؟", "شو أتعشى؟")
 
@@ -29,4 +30,4 @@ def tips(assistant):
 
 if __name__ == "__main__":
     talker = helper()
-    report("needs", 12, [*needs(talker), *tips(talker)])
+    report("needs", 14, [*needs(talker), *tips(talker)])
