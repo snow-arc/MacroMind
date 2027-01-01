@@ -4,6 +4,8 @@ import numpy as np
 import torch
 from torch import nn
 
+from macromind_ai.train.classes import class_centres
+
 
 def _class_weights(labels, count, device):
     freq = np.bincount(labels, minlength=count).astype(np.float32)
@@ -19,16 +21,7 @@ def prepare_features(features, stats, device):
     return x.sub_(stats[0]).div_(stats[1]), stats
 
 
-def class_centres(features, labels, count):
-    out = np.zeros((count, features.shape[1]), dtype=np.float32)
-    x = features / np.linalg.norm(features, axis=1, keepdims=True)
-    for k in np.unique(labels):
-        out[k] = x[labels == k].mean(axis=0)
-    size = np.linalg.norm(out, axis=1, keepdims=True)
-    return out / np.maximum(size, 1e-6)
-
-
-def fit_head(features, labels, count, cfg):
+def fit_eye(features, labels, count, cfg):
     spec = cfg["head"]
     device = torch.device(cfg["device"]["name"])
     x, stats = prepare_features(features, None, device)
@@ -52,8 +45,12 @@ def fit_head(features, labels, count, cfg):
             "centres": class_centres(features, labels, count)}
 
 
-def predict_head(model, features, cfg):
+def head_scores(model, features, cfg):
     device = torch.device(cfg["device"]["name"])
     x, _ = prepare_features(features, model["stats"], device)
     with torch.no_grad():
-        return torch.softmax(model["head"](x), dim=1).cpu().numpy()
+        return model["head"](x).cpu()
+
+
+def predict_head(model, features, cfg):
+    return torch.softmax(head_scores(model, features, cfg), dim=1).numpy()

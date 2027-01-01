@@ -9,7 +9,7 @@ from macromind_ai.evaluate.report import (per_class_table, subset_table,
 from macromind_ai.evaluate.world_eval import cross_world, subset_rows
 from macromind_ai.runtime import new_run_dir, setup_device
 from macromind_ai.train.export import save_model
-from macromind_ai.train.head import fit_head
+from macromind_ai.train.eyes import fit_head
 
 
 def evaluate(cfg, world, run_dir):

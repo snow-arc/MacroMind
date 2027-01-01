@@ -3,7 +3,8 @@ import os
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 
-from macromind_ai.train.head import fit_head, predict_head
+from macromind_ai.train.eyes import fit_head
+from macromind_ai.train.head import predict_head
 
 
 def read_doubtful(cfg):

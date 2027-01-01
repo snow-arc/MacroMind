@@ -10,7 +10,7 @@ from macromind_ai.config import DEFAULT_CONFIG, load_config
 from macromind_ai.data.batches import photo_batches
 from macromind_ai.data.world import load_world
 from macromind_ai.runtime import setup_device
-from macromind_ai.train.head import fit_head
+from macromind_ai.train.eyes import fit_head
 from macromind_ai.train.tune import DishScorer, make_optimizer, tune_epoch
 
 
@@ -28,7 +28,7 @@ def save_tail(spec, tail, start):
     state = {name: torch.lerp(start[name], value.cpu(), spec["blend"]).half()
              for name, value in tail.state_dict().items()}
     torch.save({"base": spec["base"], "depth": spec["depth"],
-                "state_dict": state}, spec["model"])
+                "tails": [state]}, spec["model"])
 
 
 def main():

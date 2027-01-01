@@ -10,6 +10,7 @@ def save_model(path, model, classes, cfg):
                 "std": model["stats"][1].cpu(),
                 "classes": list(classes),
                 "centres": torch.tensor(model["centres"]),
+                "usual": torch.tensor(model["usual"]),
                 "backbone": cfg["world"]["backbone"],
                 "feedback_count": model.get("feedback_count", 0)}, path)
     return path

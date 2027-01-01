@@ -2,7 +2,8 @@ import numpy as np
 
 from macromind_ai.data.folds import make_folds, phash_groups
 from macromind_ai.data.manifest import load_phashes
-from macromind_ai.train.head import fit_head, predict_head
+from macromind_ai.train.eyes import fit_head
+from macromind_ai.train.head import predict_head
 
 HELD_OUT = ["test", "feedback"]
 

@@ -1,5 +1,6 @@
 import copy
 
+import torch
 from torch import nn
 
 
@@ -23,13 +24,20 @@ class TunedTower(nn.Module):
         super().__init__()
         self.depth = saved["depth"]
         self.trunk = vision.trunk
-        self.tail = copy.deepcopy(last_layers(self.trunk, self.depth))
-        self.tail.load_state_dict(saved["state_dict"])
+        plain = last_layers(self.trunk, self.depth)
+        self.tails = nn.ModuleList()
+        for state in saved["tails"]:
+            self.tails.append(copy.deepcopy(plain))
+            self.tails[-1].load_state_dict(state)
+
+    def look(self, tokens):
+        return torch.cat([nn.functional.normalize(tail(tokens), dim=1)
+                          for tail in self.tails], dim=1)
 
     def forward(self, x):
-        return self.tail(first_layers(self.trunk, self.depth, x))
+        return self.look(first_layers(self.trunk, self.depth, x))
 
     def pair(self, x):
         tokens = first_layers(self.trunk, self.depth, x)
         plain = last_layers(self.trunk, self.depth)
-        return self.tail(tokens[:-1]), plain(tokens)
+        return self.look(tokens[:-1]), plain(tokens)
