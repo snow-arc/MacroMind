@@ -1,7 +1,7 @@
 import numpy as np
 
 from macromind_ai.data.doubt import read_doubtful
-from macromind_ai.data.taxonomy import class_index, target_class
+from macromind_ai.data.taxonomy import class_index, target_classes
 from macromind_ai.features.store import has_features, load_features
 
 
@@ -16,11 +16,13 @@ def load_everything(cfg, backbone):
                 cfg, backbone, source):
             continue
         data = load_features(cfg, backbone, source)
-        feats.append(data["features"])
-        names += [target_class(cfg, source, raw) for raw in data["raw"]]
-        splits += list(data["split"])
-        sources += [source] * len(data["raw"])
-        files += list(data["files"])
+        found = target_classes(cfg, source, data)
+        keep = np.array([name is not None for name in found])
+        feats.append(data["features"][keep])
+        names += [name for name in found if name is not None]
+        splits += list(data["split"][keep])
+        sources += [source] * int(keep.sum())
+        files += list(data["files"][keep])
     classes, index = class_index(names)
     return {"features": np.concatenate(feats).astype(np.float32),
             "labels": np.array([index[name] for name in names]),

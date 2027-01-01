@@ -13,9 +13,12 @@ def _folders(spec):
         folder = os.path.join(root, cls)
         if not os.path.isdir(folder):
             continue
-        for name in sorted(os.listdir(folder)):
-            if name.lower().endswith((".jpg", ".jpeg", ".png")):
-                entries.append((cls + "/" + name, cls, spec["split"]))
+        names = [name for name in sorted(os.listdir(folder))
+                 if name.lower().endswith((".jpg", ".jpeg", ".png"))]
+        for place, name in enumerate(names):
+            hidden = "holdout" in spec and place % spec["holdout"] == 0
+            entries.append((cls + "/" + name, cls,
+                            "test" if hidden else spec["split"]))
     return entries
 
 
