@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 Label = Annotated[str, Field(max_length=40)]
 Asked = Literal["food", "kind", "people", "size", "pieces", "cups", "oil"]
+Meal = Literal["breakfast", "lunch", "dinner", "snack"]
 Count = Annotated[float, Field(ge=0, le=20)]
 
 
@@ -16,7 +17,7 @@ class Given(BaseModel):
 
 
 class Wants(BaseModel):
-    meal: Literal["breakfast", "lunch", "dinner", "snack"] | None = None
+    meal: Meal | None = None
     wish: list[Label] = Field([], max_length=8)
     most_kcal: int | None = Field(None, ge=50, le=10000)
     avoid: list[Label] = Field([], max_length=30)
@@ -29,11 +30,20 @@ class Offer(BaseModel):
     share: float = Field(1.0, gt=0, le=2)
 
 
+class Pictured(BaseModel):
+    foods: list[Label] = Field([], max_length=8)
+    kcal: float = Field(0, ge=0, le=50000)
+    protein: float = Field(0, ge=0, le=5000)
+    carbs: float = Field(0, ge=0, le=5000)
+    fat: float = Field(0, ge=0, le=5000)
+
+
 class Memory(BaseModel):
     turn: int = Field(0, ge=0, le=100000)
     asked: Asked | None = None
     foods: list[Label] = Field([], max_length=8)
     kind: Label | None = None
+    meal: Meal | None = None
     counts: dict[Label, Count] = Field({}, max_length=8)
     given: Given = Given()
     skipped: list[Asked] = Field([], max_length=6)
@@ -44,7 +54,9 @@ class Memory(BaseModel):
     before: list[Label] = Field([], max_length=8)
     topic: Literal["compare", "day", "values"] | None = None
     careful: bool = False
+    unsafe: bool = False
     done: bool = False
+    pictured: Pictured | None = None
 
 
 def restore(raw, known):
@@ -59,6 +71,20 @@ def restore(raw, known):
     memory.offered = [offer for offer in memory.offered
                       if all(x in known for x in offer.foods)]
     return memory
+
+
+def new_meal(memory):
+    memory.foods, memory.counts, memory.given = [], {}, Given()
+    memory.skipped, memory.meal, memory.pictured = [], None, None
+
+
+def look_at(memory, photo, known):
+    foods = [x for x in photo["foods"] if x in known]
+    memory.pictured = Pictured(**dict(photo, foods=foods))
+    if foods != memory.foods:
+        memory.foods, memory.about = list(foods), list(foods)
+        memory.counts, memory.given = {}, Given()
+    memory.asked, memory.done = None, True
 
 
 def photo_fields(memory):

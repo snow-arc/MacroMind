@@ -530,6 +530,28 @@ joined = 0.5
 smallest = 0.03
 most = 6
 
+[detector]
+base = "ustc-community/dfine-small-coco"
+model = "/home/sand/macromind-ai/models/detector.pt"
+plates = "/home/sand/macromind-ai/datasets/plates"
+lists = ["tr0", "tr1", "own"]
+drinks = [
+    "water", "coffee", "espresso", "ristretto", "cappuccino", "latte",
+    "tea", "juice", "wine", "beer", "coca", "soft-drink", "milk",
+    "white-coffee", "syrup", "cocktail", "champagne", "ice-tea",
+]
+side = 640
+passes = 6
+batch = 10
+workers = 6
+lr = 0.0002
+backbone_lr = 0.00004
+decay = 0.0001
+warm = 300
+average = 0.999
+zoom = [0.6, 1.4]
+colour = 0.3
+
 [report]
 top_confusions = 8
 

@@ -26,10 +26,10 @@ def _unit(items, place, claimed):
     word = items[place]
     for k in (place - 1, place + 1):
         if 0 <= k < len(items) and k not in claimed:
-            value = number(items[k]) or (
-                part(items[k]) if k < place or word.startswith("ال")
-                else None)
-            if value:
+            value = number(items[k])
+            if value is None and (k < place or word.startswith("ال")):
+                value = part(items[k])
+            if value is not None:
                 claimed.add(k)
                 return value
     asked = place and items[place - 1] in EACH
@@ -64,7 +64,7 @@ def read_amounts(items, foods, claimed):
                 and not any(
                 number(w) for w in items[max(place - 1, 0):place + 2]):
             kind, value = "pieces", 1.0
-        if value:
+        if value is not None:
             value = add_half(value, _tail(items, place))
             found.append({"kind": kind, "value": value, "place": place})
     taken = claimed | {f["place"] for f in found}

@@ -47,7 +47,7 @@ def test_zero_is_an_answer():
     unit, mixed = DISHES["unit"], DISHES["mixed"]
     state, used = solve(PHOTO, unit, {"pieces": 0.0}, SPEC)
     assert used == ["pieces"]
-    assert abs(state["grams"] - 400 / SPEC["unit_band"] ** 0.75) < 1e-9
+    assert state["grams"] == SPEC["minimum"] and state["protein"] < 1e-3
     state, used = solve(PHOTO, mixed, {"cups": 0.0}, SPEC)
     assert used == ["cups"] and state["carbs"] < PHOTO["carbs"]
     bare = dict(PHOTO, carbs=1.0)

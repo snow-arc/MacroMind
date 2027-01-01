@@ -1,14 +1,15 @@
 from macromind_ai.assistant.arabic import STOP, tokens
+from macromind_ai.assistant.compare_talk import compare
 from macromind_ai.assistant.context import settle
 from macromind_ai.assistant.desk import Desk
-from macromind_ai.assistant.fact_talk import (asked_nutrient, compare,
-                                              values)
+from macromind_ai.assistant.fact_talk import asked_nutrient, values
 from macromind_ai.assistant.fit import in_context
-from macromind_ai.assistant.idea_talk import choose, chosen, ideas
+from macromind_ai.assistant.idea_talk import choose, ideas
 from macromind_ai.assistant.meal_talk import (agree, correct, go_on, skip,
                                               tell)
-from macromind_ai.assistant.memory import restore
+from macromind_ai.assistant.memory import look_at, restore
 from macromind_ai.assistant.negate import group_of
+from macromind_ai.assistant.order import chosen
 from macromind_ai.assistant.slots import read_slots
 from macromind_ai.assistant.small_talk import day, health, simple
 from macromind_ai.assistant.vague import named_kind
@@ -47,18 +48,25 @@ class Assistant:
                 g for g in map(group_of, items[1:2]) if g]
         slots["foods"] = slots.get("foods") or named_kind(
             self.desk, memory, items)
+        limit = next((int(w) for w in items if w.isdigit()
+                      and 100 <= int(w) <= 3000), None)
+        if memory.offered and limit:
+            slots.setdefault("most_kcal", limit)
         slots["place"] = chosen(items, len(memory.offered))
         slots["nutrient"] = asked_nutrient(items)
         goal = (today or {}).get("goal_kcal")
         slots["left"] = goal - (today.get("kcal") or 0) if goal else None
         return dict(slots, items=items, today=today)
 
-    def reply(self, text, state=None, today=None):
-        text = text[:self.spec["longest"]]
+    def reply(self, text, state=None, today=None, photo=None):
+        text = text[:self.spec["longest"]].encode(
+            "utf-8", "ignore").decode()
         memory = restore(state, self.desk.pantry.tags)
+        if photo:
+            look_at(memory, photo, self.desk.pantry.tags)
         slots = self.read(text, memory, today)
         intent = self.intent(text, slots, memory)
-        memory.turn += 1
+        memory.turn = (memory.turn + 1) % 1000
         if intent not in ("ask_day", "ask_compare", "ask_values"):
             memory.topic = None
         out = HANDLERS[intent](self.desk, memory, slots)

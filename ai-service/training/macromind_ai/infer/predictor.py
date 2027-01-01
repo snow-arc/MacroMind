@@ -10,12 +10,16 @@ from macromind_ai.infer.foods import cut_foods
 from macromind_ai.runtime import mixed
 from macromind_ai.train.head import predict_head
 
+FORMATS = ("JPEG", "MPO", "PNG", "WEBP", "BMP", "GIF")
+
 
 def open_image(image_bytes):
     try:
-        image = Image.open(io.BytesIO(image_bytes))
+        image = Image.open(io.BytesIO(image_bytes), formats=FORMATS)
         return ImageOps.exif_transpose(image).convert("RGB")
-    except (OSError, SyntaxError) as err:
+    except Image.DecompressionBombError as err:
+        raise ValueError("أبعاد الصورة كبيرة جداً") from err
+    except (OSError, SyntaxError, ValueError) as err:
         raise ValueError("هذا الملف ليس صورة") from err
 
 

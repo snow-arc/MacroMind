@@ -8,14 +8,14 @@ import { showStats } from "./view.js";
 
 let lastShot = 0;
 
-function formFor(source) {
+function formFor(source, told) {
   const form = new FormData();
   if (typeof source === "string") {
     form.append("url", source);
   } else {
     form.append("file", source, source.name || "image.jpg");
   }
-  Object.entries(meal.told).forEach(([name, value]) => {
+  Object.entries(told).forEach(([name, value]) => {
     form.append(name, value);
   });
   return form;
@@ -32,12 +32,13 @@ export async function predictFrom(raw) {
   hideMeal();
   showPreview(source);
   setMessage("لحظة...");
-  const body = formFor(source);
+  const told = meal.told;
+  const body = formFor(source, told);
   const data = await api("predict", { method: "POST", body });
   if (mine === lastShot) {
     byId("drop").classList.remove("ready");
     startMeal(data);
-    keepTold(meal.told);
+    keepTold(told);
     meal.told = {};
     setMessage("");
     draw();

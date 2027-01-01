@@ -141,6 +141,12 @@ every new text, and `null` to start a new talk.
 `today` is optional. It is what the user has eaten today according to the backend, and the
 assistant needs it to answer "how much is left?".
 
+`photo` is optional too. When a photo is on the screen, send what the last reply of
+`/predict` or `/estimate` said about it, so that "how much protein is in it?" and "this is
+mandi, not kabsa" are about that photo:
+`{"foods": ["kabsa"], "kcal": 640, "protein": 27, "carbs": 70, "fat": 28}`, with the values
+of `total.per_person`.
+
 ```json
 {
   "text": "سجّلت: مقلوبة، لـ3 أشخاص. قديش حصة الشخص؟ (العادية نحو 450 غ)",
@@ -162,7 +168,8 @@ assistant needs it to answer "how much is left?".
 - `ready: true` means the questions are over. Ask for the photo and send the fields of
   `photo` along with it to `/predict`, for example `{"foods": "maqluba", "people": "3"}`.
 - `change` is set when the user corrects the name of a food, for example
-  `{"label": "mandi"}`. With a photo on the screen, send it to `/estimate`.
+  `{"old": "kabsa", "label": "mandi"}`. With a photo on the screen, send the new label to
+  `/estimate` for the food that is called `old`.
 - `state` is shortened here. Treat it as opaque and send it back unchanged.
 - The assistant gives no medical advice. It sends questions about illness, pregnancy and very
   strict diets to a doctor. It leaves out foods with an ingredient the user avoids, but it

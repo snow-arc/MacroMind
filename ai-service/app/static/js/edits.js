@@ -63,3 +63,11 @@ export async function rename(label, shown) {
     await teach(food.id, memory.label, shown);
   }
 }
+
+export async function renameFrom({ old, label }) {
+  const food = meal.data?.foods.find((one) => one.label === old);
+  if (food) {
+    meal.chosen = food.id;
+    await rename(label, "");
+  }
+}

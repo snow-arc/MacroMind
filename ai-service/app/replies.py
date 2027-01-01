@@ -16,6 +16,11 @@ class Estimate(Values):
     high: int = Field(description="upper end of the likely weight, grams")
 
 
+class Portion(Estimate):
+    pieces: float | None = Field(None, description="about how many pieces "
+                                 "that is, for foods that are counted")
+
+
 class Total(Estimate):
     per_person: Values
 
@@ -64,7 +69,7 @@ class Food(BaseModel):
     known: bool = Field(description="false: not one of the known dishes, "
                         "values come from the photo alone")
     predictions: list[Guess]
-    estimate: Estimate
+    estimate: Portion
     used_answers: list[str]
     questions: list[Question]
 
@@ -89,7 +94,8 @@ class Card(Values):
 
 
 class Change(BaseModel):
-    label: str = Field(description="send it to /estimate as label")
+    old: str = Field(description="label of the food to rename")
+    label: str = Field(description="its right label, for /estimate")
 
 
 class Talk(BaseModel):

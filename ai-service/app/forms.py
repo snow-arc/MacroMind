@@ -1,6 +1,7 @@
 from fastapi import HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
+NAME = r"^[\w\s-]*\w[\w\s-]*$"
 ANSWERS = ("size", "pieces", "cups", "oil", "people")
 
 
@@ -40,14 +41,15 @@ class PhotoOrLink(Photo):
 class Again(Answers):
     token: str = Field(max_length=64, description="token of the photo")
     food: int = Field(0, ge=0, description="id of the food in the photo")
-    label: str | None = Field(None, max_length=40, description="the name "
-                              "the user picked, if not the first one")
+    label: str | None = Field(None, max_length=40, pattern=NAME,
+                              description="the name the user picked, if "
+                              "not the first one")
 
 
 class Name(BaseModel):
     token: str = Field(max_length=64)
     food: int = Field(0, ge=0)
-    label: str = Field(min_length=1, max_length=40, pattern=r"^[\w\s-]+$")
+    label: str = Field(max_length=40, pattern=NAME)
 
 
 class Weight(BaseModel):

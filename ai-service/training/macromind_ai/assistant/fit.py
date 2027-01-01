@@ -20,6 +20,7 @@ def in_context(slots, asked, items, sizes):
             and not out.get("foods"):
         out.setdefault(asked, out.pop("count"))
     if "plates" in out:
-        plates = out.pop("plates")
-        out.setdefault("size", closest_size(plates, sizes))
-    return {key: value for key, value in out.items() if value}
+        out["share"] = out.pop("plates")
+        out.setdefault("size", closest_size(out["share"], sizes))
+    return {key: value for key, value in out.items()
+            if value or value == 0 and key == "count"}

@@ -17,9 +17,11 @@ from weight_routes import router as weight_router
 
 app = FastAPI(title="MacroMind AI")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-for router in (info_router, learn_router, review_router, weight_router,
-               chat_router()):
+for router in (info_router, chat_router()):
     app.include_router(router)
+if not os.environ.get("MACROMIND_API_ONLY"):
+    for router in (learn_router, review_router, weight_router):
+        app.include_router(router)
 
 
 @app.get("/")

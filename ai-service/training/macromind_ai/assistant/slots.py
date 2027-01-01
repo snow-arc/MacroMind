@@ -8,7 +8,7 @@ from macromind_ai.assistant.negate import group_of, negations
 from macromind_ai.assistant.people import read_people
 from macromind_ai.assistant.redo import latest
 from macromind_ai.assistant.unknown import amount_only, drinks, settle
-from macromind_ai.assistant.wishes import (asking, pleading, read_limit,
+from macromind_ai.assistant.wishes import (asking, manner_of, read_limit,
                                            read_wishes, vegetarian)
 
 
@@ -36,7 +36,7 @@ def _manner(items, meals):
     return {"size": size, "oil": oil, "meal": meal,
             "wish": read_wishes(text) if wanted else [],
             "most_kcal": read_limit(items, wanted),
-            "vegetarian": vegetarian(text), "plea": pleading(text)}
+            "vegetarian": vegetarian(text), **manner_of(text)}
 
 
 def read_slots(text, index):
@@ -57,4 +57,5 @@ def read_slots(text, index):
     out["denied"] = [f["label"] for f in foods
                      if f["place"] in denied - avoid]
     out["unknown_foods"] = [w for k, w in unknown.items() if k not in denied]
-    return {key: value for key, value in out.items() if value}
+    return {key: value for key, value in out.items()
+            if value or value == 0 and key == "count"}

@@ -5,10 +5,9 @@ from talker import helper, report
 
 
 def found(state, key):
-    for part in (state, state["given"], state["wants"]):
-        if key in part:
-            return part[key]
-    raise KeyError(key)
+    values = [part[key] for part in (state, state["given"], state["wants"])
+              if key in part]
+    return next((v for v in values if v is not None), values[0])
 
 
 def wrong(assistant):

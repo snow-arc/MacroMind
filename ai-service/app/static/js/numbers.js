@@ -12,8 +12,11 @@ function calories(value) {
 
 function weight(value) {
   const range = `بين ${value.low} و${value.high} غ على الأرجح`;
+  const count = value.pieces ? [el("span", "count",
+    `العدد نحو ${value.pieces}`)] : [];
   return el("p", "weight", icon("scale"),
-    el("b", "", `${Math.round(value.grams)} غ`), el("small", "", range));
+    el("b", "", `${Math.round(value.grams)} غ`), ...count,
+    el("small", "", range));
 }
 
 function macro([key, text], value) {

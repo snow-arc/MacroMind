@@ -1,4 +1,4 @@
-from macromind_ai.assistant.memory import Given, photo_fields
+from macromind_ai.assistant.memory import new_meal, photo_fields
 from macromind_ai.assistant.say import ask
 from macromind_ai.assistant.take import same_food, take_amounts
 from macromind_ai.assistant.vague import which_kind
@@ -8,13 +8,15 @@ EVERY = ["food", "people", "size", "pieces", "cups", "oil"]
 
 
 def go_on(desk, memory, slots, said=""):
-    item = desk.plan.next(memory)
+    item = None if memory.pictured else desk.plan.next(memory)
     memory.asked, memory.done = item["field"] if item else None, not item
     if item:
         asked = desk.say.pick("ask_food") if memory.asked == "food" \
             else ask(desk.say, item, desk.plan.dish(memory))
         return desk.reply(memory, said, asked,
                           choices=desk.buttons(memory.asked))
+    if memory.pictured:
+        return desk.reply(memory, said or desk.say.pick("fine"))
     guess = desk.say.pick("guess", **{
         k: round(v) for k, v in desk.plan.guess(memory).items()}) \
         if memory.foods else ""
@@ -26,8 +28,8 @@ def tell(desk, memory, slots):
     lost = slots.get("unknown_foods", [])
     if slots.get("foods") and (memory.asked == "food" or memory.done) \
             and not MORE.intersection(slots["items"]):
-        memory.foods, memory.counts, memory.given = [], {}, Given()
-        memory.skipped = []
+        new_meal(memory)
+    memory.meal = slots.get("meal") or memory.meal
     same = {x: same_food(desk, memory, x) for x in slots.get("foods", [])}
     slots["count_of"] = same.get(slots.get("count_of"))
     memory.foods = [x for x in dict.fromkeys([
@@ -44,12 +46,13 @@ def tell(desk, memory, slots):
     for key, names in (("unknown", lost), ("drinks", slots.get("drinks"))):
         said += [desk.say.pick(key, what="، ".join(names))] if names else []
     said.append(desk.care(memory, same.values()))
-    memory.skipped += ["food"] if lost and not memory.foods else []
+    if lost and not memory.foods and "food" not in memory.skipped:
+        memory.skipped.append("food")
     return go_on(desk, memory, slots, " ".join(t for t in said if t))
 
 
 def skip(desk, memory, slots):
-    if memory.asked:
+    if memory.asked and memory.asked not in memory.skipped:
         memory.skipped.append(memory.asked)
     if len(memory.skipped) >= desk.spec["chat"]["most_skips"]:
         memory.skipped = list(EVERY)
@@ -63,11 +66,16 @@ def agree(desk, memory, slots):
 
 
 def correct(desk, memory, slots):
-    labels, amounts = slots.get("foods", []), []
+    labels = slots.get("foods", [])
+    old = [x for x in slots.get("denied", []) if x in memory.foods] \
+        or memory.foods[:1]
+    if not old:
+        return tell(desk, memory, slots)
     if labels:
-        kept = [x for x in memory.foods[1:] if x not in labels]
-        old, memory.foods = memory.foods[:1], (labels + kept)[:8]
-        memory.counts = {labels[0] if [k] == old else k: v
+        place = memory.foods.index(old[0])
+        kept = [x for x in memory.foods if x != old[0] and x not in labels]
+        memory.foods = (kept[:place] + labels + kept[place:])[:8]
+        memory.counts = {labels[0] if k == old[0] else k: v
                          for k, v in memory.counts.items()}
     amounts = take_amounts(desk, memory, slots)
     if not labels and not amounts:
@@ -77,4 +85,6 @@ def correct(desk, memory, slots):
     what = ([desk.say.foods(labels)] if labels else []) + amounts
     out = go_on(desk, memory, slots, desk.say.pick(
         "changed", what="، ".join(what)))
-    return dict(out, change={"label": labels[0]} if labels else None)
+    moved = labels and labels[0] != old[0]
+    return dict(out, change={"old": old[0], "label": labels[0]}
+                if moved else None)

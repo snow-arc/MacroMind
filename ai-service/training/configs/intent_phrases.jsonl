@@ -2903,3 +2903,94 @@
 {"text": "مع السلانه", "intent": "bye"}
 {"text": "يلا بايي", "intent": "bye"}
 {"text": "تصبح ع خير", "intent": "bye"}
+{"text": "أشكرك", "intent": "thanks"}
+{"text": "أشكرك على النصيحة", "intent": "thanks"}
+{"text": "أشكرك جزيل الشكر", "intent": "thanks"}
+{"text": "الله يسلمك", "intent": "thanks"}
+{"text": "الله يخليك", "intent": "thanks"}
+{"text": "يعطيك العافية", "intent": "thanks"}
+{"text": "مشكور كتير", "intent": "thanks"}
+{"text": "جزاك الله خيراً", "intent": "thanks"}
+{"text": "يسلم ايدك", "intent": "thanks"}
+{"text": "ممتاز، شكراً", "intent": "thanks"}
+{"text": "لطف منك", "intent": "thanks"}
+{"text": "كلك ذوق", "intent": "thanks"}
+{"text": "افدتني، شكرا", "intent": "thanks"}
+{"text": "thank you so much", "intent": "thanks"}
+{"text": "شكرا على المعلومة", "intent": "thanks"}
+{"text": "حلو كتير يسلمو", "intent": "thanks"}
+{"text": "إلى اللقاء", "intent": "bye"}
+{"text": "خلص لازم اروح", "intent": "bye"}
+{"text": "نحكي بعدين", "intent": "bye"}
+{"text": "عدّيها", "intent": "skip"}
+{"text": "ما بدي أجاوب", "intent": "skip"}
+{"text": "خليها عليك", "intent": "skip"}
+{"text": "ما بهم", "intent": "skip"}
+{"text": "مالي خلق", "intent": "skip"}
+{"text": "لا أدري", "intent": "skip"}
+{"text": "غير مهم", "intent": "skip"}
+{"text": "قدّر انت", "intent": "skip"}
+{"text": "شوف انت", "intent": "skip"}
+{"text": "اعتمد على الصورة", "intent": "skip"}
+{"text": "لا أريد", "intent": "no"}
+{"text": "لأ شكراً", "intent": "no"}
+{"text": "الغيها", "intent": "no"}
+{"text": "نعم صحيح", "intent": "yes"}
+{"text": "هيك تمام", "intent": "yes"}
+{"text": "اي صح", "intent": "yes"}
+{"text": "ok تمام", "intent": "yes"}
+{"text": "مرحبا كيف الحال", "intent": "greet"}
+{"text": "السلام عليكم كيفك", "intent": "greet"}
+{"text": "يعطيك العافية كيفك", "intent": "greet"}
+{"text": "بدي أغنية", "intent": "off_topic"}
+{"text": "شو رأيك بالفيلم", "intent": "off_topic"}
+{"text": "مين بتشجع", "intent": "off_topic"}
+{"text": "كيف الجو بكرا", "intent": "off_topic"}
+{"text": "بدي احجز تكسي", "intent": "off_topic"}
+{"text": "ترجملي هالكلمة", "intent": "off_topic"}
+{"text": "اكتبلي رسالة لمديري", "intent": "off_topic"}
+{"text": "كم سعر الدولار", "intent": "off_topic"}
+{"text": "وين اقرب صيدلية", "intent": "off_topic"}
+{"text": "شو معنى الحياة", "intent": "off_topic"}
+{"text": "حل هالمسألة", "intent": "off_topic"}
+{"text": "بتحبني", "intent": "off_topic"}
+{"text": "كم عمرك", "intent": "off_topic"}
+{"text": "شو آخر الأخبار", "intent": "off_topic"}
+{"text": "متى العطلة", "intent": "off_topic"}
+{"text": "بدي نصيحة بشغلي", "intent": "off_topic"}
+{"text": "كيف ادرس للتوجيهي", "intent": "off_topic"}
+{"text": "اشتريلي خبز", "intent": "off_topic"}
+{"text": "نزلي لعبة", "intent": "off_topic"}
+{"text": "شو بتعرف تعمل", "intent": "ask_app"}
+{"text": "كيف أستخدمك", "intent": "ask_app"}
+{"text": "ممكن تساعدني كيف أبدأ", "intent": "ask_app"}
+{"text": "هل أنت إنسان", "intent": "ask_app"}
+{"text": "بتفهم عربي", "intent": "ask_app"}
+{"text": "كيف بصوّر", "intent": "ask_app"}
+{"text": "ليش الوزن غلط", "intent": "ask_app"}
+{"text": "من وين أرقامك", "intent": "ask_app"}
+{"text": "هل تحفظ صوري", "intent": "ask_app"}
+{"text": "بدي أعرف كيف بتحسب", "intent": "ask_app"}
+{"text": "help me", "intent": "ask_app"}
+{"text": "لا مش هيك الأكل", "intent": "correct"}
+{"text": "غلط بالاسم", "intent": "correct"}
+{"text": "هاي مش مقلوبة", "intent": "correct"}
+{"text": "الوزن مش صح", "intent": "correct"}
+{"text": "كتبت غلط", "intent": "correct"}
+{"text": "قصدي إشي تاني", "intent": "correct"}
+{"text": "بدّل الاسم", "intent": "correct"}
+{"text": "عدّل الكمية", "intent": "correct"}
+{"text": "مش خمسة، أربعة", "intent": "correct"}
+{"text": "لا قصدي كبير", "intent": "correct"}
+{"text": "شيل الرز", "intent": "correct"}
+{"text": "امسح الأخيرة", "intent": "correct"}
+{"text": "لتلاتة", "intent": "tell_amount"}
+{"text": "احنا ستة", "intent": "tell_amount"}
+{"text": "بس أنا", "intent": "tell_amount"}
+{"text": "ربع صحن", "intent": "tell_amount"}
+{"text": "قد الكف", "intent": "tell_amount"}
+{"text": "معلقتين", "intent": "tell_amount"}
+{"text": "كاسة ونص", "intent": "tell_amount"}
+{"text": "تلت قطع", "intent": "tell_amount"}
+{"text": "السمنة قليلة", "intent": "tell_amount"}
+{"text": "فيه زيت كتير", "intent": "tell_amount"}

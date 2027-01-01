@@ -15,9 +15,18 @@ def read_named(text, known, most):
 
 def share_answers(foods, named, answers):
     labels = [food["label"] for food in foods]
-    main = next((labels.index(x) for x in named if x in labels), 0)
+    first = next(iter(named), None)
+    main = labels.index(first) if first in labels else (
+        0 if first is None else None)
     for place, food in enumerate(foods):
         food["answers"] = dict(answers) if place == main else {}
         if named.get(food["label"]) is not None \
                 and food["label"] not in labels[:place]:
             food["answers"]["pieces"] = named[food["label"]]
+
+
+def count_pieces(grams, dish):
+    if dish is None or not dish["unit"]:
+        return None
+    count = grams / dish["unit"]["grams"]
+    return max(0.5, round(2 * count) / 2) if count < 2.75 else round(count)

@@ -23,20 +23,27 @@ REQUEST = re.compile(
     r"|شو اعمل|شو اطبخ|اطبخ|اشي"
     r"|شي|فكره|اكله|جوعان|جعان|اخف|ارخص|اشبع|اسرع|احسن|افضل|snack)(?!\w)")
 TOLD = re.compile(
-    r"(?<!\w)(?:اكلت|اكلنا|فطرت|تغديت|تعشيت|شربت|عملت|طبخت)(?!\w)")
+    r"(?<!\w)(?:اكلت|اكلنا|فطرت|فطرنا|تغديت|تغدينا|تعشيت|تعشينا|شربت"
+    r"|شربنا|عملت|طبخت|طبخنا|غداي|فطوري|عشاي)(?!\w)")
 VALUES = re.compile(r"(?<!\w)(?:كم|قديش|قيمه|القيمه)(?!\w)")
 PLEA = re.compile(r"(?<!\w)و?(?:بدي|بدنا|اعطيني|هات|اقترح|شو اكل|اشي)(?!\w)")
 IDEA = re.compile(
     r"(?<!\w)(?:شو (?:اكل|باكل|ناكل|رايك|اطبخ|نطبخ|افطر|اتغدي|اتعشي)"
     r"|(?:اقترح|انصحني|بتنصحني)\w*|بشو بتنصح|اعطيني فكره)(?!\w)")
+MAY = re.compile(
+    r"(?<!\w)(?:بقدر|فيني|ممكن|يمكنني|مسموح|بنفع|بينفع|بتنفع|ينفع|يجوز"
+    r"|بضر|بيضر|بتضر|يضر|خطر|مضر)")
 LIMIT = re.compile(
     r"(?:اقل من|تحت|حدود|ما يتعدي|ما تتعدي|لحد|ماكس|max|under) (?:ال )?$")
 GREEN = re.compile(r"(?<!مش )(?<!مو )(?:نباتي|صيامي|ما باكل لحوم|فيجن"
                    r"|vegan|vegetarian)")
 
 
-def pleading(text):
-    return bool(IDEA.search(text))
+def manner_of(text):
+    asks = bool(VALUES.search(text))
+    return {"plea": bool(IDEA.search(text)), "asks": asks,
+            "told": bool(TOLD.search(text)) and not asks,
+            "may": bool(MAY.search(text))}
 
 
 def asking(text, meal):

@@ -1,10 +1,16 @@
 KINDS = {"chicken": "chicken", "meat": "meat", "fish": "fish", "egg": "eggs",
          "shrimp": "fish"}
 LOOSE = {"chicken_pieces": "chicken", "beef_pieces": "meat"}
+STARCH = {"أرز": "rice", "brown_rice": "rice", "yellow_rice": "rice",
+          "vermicelli_rice": "rice", "plain_spaghetti": "pasta",
+          "plain_short_pasta": "pasta", "bulgur": "bulgur"}
 
 
 def same_food(desk, memory, label):
-    kind = LOOSE.get(label)
+    kind, starch = LOOSE.get(label), STARCH.get(label)
+    for food in memory.foods if starch and label not in memory.foods else ():
+        if desk.pantry.dishes[food]["starch"] == starch:
+            return food
     for food in memory.foods if kind else ():
         if desk.pantry.dishes[food]["protein"] == kind \
                 or kind in desk.pantry.tags[food]["groups"]:
@@ -47,7 +53,7 @@ def take_amounts(desk, memory, slots):
     _cups(desk, slots)
     most, noted = desk.cfg["answers"]["limits"]["pieces"], []
     counts = dict(slots.get("counts", {}))
-    if slots.get("count"):
+    if slots.get("count") is not None:
         owner = slots.get("count_of") or next(iter(memory.foods), None)
         counts[owner] = slots["count"]
     for label, count in counts.items():

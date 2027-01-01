@@ -140,14 +140,15 @@ dishes are checked only by eye.
 
 ### Assistant
 
-| part                                            | sentences | right |
-|-------------------------------------------------|-----------|-------|
-| what the user wants, 16 kinds                   | 480       | 87%   |
-| foods named in the sentence                     | 60        | 88%   |
-| suggestions without an ingredient to be avoided | 750       | 100%  |
+| part                                                    | size          | right |
+|---------------------------------------------------------|---------------|-------|
+| what the user wants, 17 kinds                           | 84 messages   | 90%   |
+| facts kept over a talk: foods, amounts, refusals, meal  | 101 facts     | 87%   |
+| suggestions without an ingredient to be avoided         | 750 requests  | 100%  |
 
-The sentences are in Jordanian Arabic with the usual typing mistakes. They were written
-separately from the 2905 training sentences.
+The first two rows come from 20 talks in Jordanian Arabic with the usual typing mistakes.
+They were written separately from the 2996 training sentences and were not used to improve
+anything.
 
 ## Training
 
@@ -171,12 +172,12 @@ cd training
 | command         | what it does                                                         |
 |-----------------|----------------------------------------------------------------------|
 | build_nutrition | writes calories, protein, carbohydrates and fat per 100 g            |
-| extract         | computes image features, only for photos that do not have them yet   |
+| extract         | computes the image features of every photo                           |
 | doubtful        | lists training photos whose label looks wrong, training skips them   |
 | tune            | trains the last blocks of the vision model on our photos             |
 | world           | trains the layer that names the food, tests it and saves `model.pt`  |
 | build_weighed   | reads the weighed datasets into one list                             |
-| extract_weighed | finds the foods in every weighed photo and computes their features   |
+| extract_weighed | finds the foods in new weighed photos and computes their features    |
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
 

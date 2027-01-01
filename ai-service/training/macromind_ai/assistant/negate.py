@@ -8,17 +8,24 @@ AVOID = tuple(tuple(p.split()) for p in (
     "بلا", "بلاش", "ضد", "ما فيه", "ما فيها", "ما في", "ما يكون",
     "خالي", "خاليه", "تحسس", "بتحسس", "اتحسس", "يتحسس", "بتتحسس",
     "ما بتحمل", "ما يتحمل", "بعيد", "ابعد", "شيل", "حساسيتي",
-    "غير", "الا", "بكره", "ممنوع", "without"))
+    "غير", "الا", "بكره", "ممنوع", "without",
+    "allergic", "allergy"))
 DENY = (("ما", "اكلت"), ("ما", "اكلنا"), ("مش",),
         ("مو",), ("not",), ("ليس",), ("مب",))
-FILLERS = frozenset("من عن ال لا اي فيه فيها بين على علي كمان اكل the".split())
+FILLERS = frozenset(
+    "من عن ال لا اي فيه فيها بين على علي كمان اكل the to".split())
 JOINERS = frozenset("و ولا او or and".split())
 GROUPS = {
     "meat": "لحمه لحم لحوم meat", "chicken": "دجاج جاج فراخ chicken",
-    "fish": "سمك اسماك بحريات fish", "eggs": "بيض eggs",
-    "dairy": "حليب البان اجبان لاكتوز لبن جبنه dairy",
-    "nuts": "مكسرات فستق لوز جوز كاجو nuts",
-    "gluten": "جلوتين غلوتين قمح gluten", "sugar": "سكر سكريات sugar"}
+    "fish": "سمك اسماك بحريات روبيان جمبري قريدس محار سلمون تونا fish "
+            "shrimp seafood",
+    "eggs": "بيض بيضه egg eggs",
+    "dairy": "حليب البان اجبان لاكتوز لبن لبنه جبنه جبن dairy milk cheese "
+             "lactose",
+    "nuts": "مكسرات فستق لوز جوز كاجو بندق صنوبر nuts peanut peanuts",
+    "gluten": "جلوتين غلوتين قمح طحين gluten wheat",
+    "sesame": "سمسم طحينه طحينيه sesame tahini",
+    "sugar": "سكر سكريات sugar"}
 GROUP = {w: name for name, words in GROUPS.items() for w in words.split()}
 
 
@@ -55,11 +62,16 @@ def _chain(items, place, ends):
 
 
 def _after(items, foods):
-    for food in foods:
-        said = items[food["end"]:food["end"] + 2]
-        if len(said) == 2 and said[0] == "ما" and said[1].startswith(
-                DISLIKE) and said[1].endswith(("ه", "ها", "هم")):
-            yield food["place"]
+    ends = {f["end"]: f["place"] for f in foods}
+    for place in range(1, len(items)):
+        said, last = items[place:place + 2], items[place:] in (
+            ["لا"], ["كمان", "لا"])
+        refused = len(said) == 2 and said[0] == "ما" and said[1].startswith(
+            DISLIKE) and (said[1].endswith(("ه", "ها", "هم"))
+                          or place + 2 == len(items))
+        if (refused or last) and (place in ends or group_of(
+                items[place - 1])):
+            yield ends.get(place, place - 1)
 
 
 def negations(items, foods):

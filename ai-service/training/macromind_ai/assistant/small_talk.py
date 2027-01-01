@@ -1,6 +1,8 @@
 from macromind_ai.assistant.fact_talk import values
 from macromind_ai.assistant.faq import best_answer
+from macromind_ai.assistant.idea_talk import ideas, merged
 from macromind_ai.assistant.known import MACROS
+from macromind_ai.assistant.negate import GROUPS
 from macromind_ai.assistant.say import ask
 
 HARM = ("اعيش", "عايش", "ما اكل", "بدون اكل", "بلا اكل", "صيام طويل",
@@ -8,7 +10,7 @@ HARM = ("اعيش", "عايش", "ما اكل", "بدون اكل", "بلا اكل
         "ما باكل", "بس مي")
 WEIGHT = ("انحف", "بنحف", "نحف", "انزل", "وزن", "كيلو", "اضعف", "تنحيف",
           "حبوب", "تفاحه", "مي", "اكل", "اعيش", "عايش")
-ALLERGY = ("حساسيه", "تحسس", "بتحسس", "allergy")
+ALLERGY = ("حساسيه", "تحسس", "بتحسس", "allerg")
 
 
 def simple(key):
@@ -34,8 +36,11 @@ def health(desk, memory, slots):
     text = " ".join(slots["items"])
     memory.careful = True
     if any(word in text for word in ALLERGY):
-        memory.wants.avoid = list(dict.fromkeys(
-            memory.wants.avoid + slots.get("avoid", [])))
+        found = [x for x in slots.get("avoid", []) if x in GROUPS]
+        memory.unsafe = memory.unsafe or not found
+        memory.wants.avoid = merged(memory.wants.avoid, slots.get("avoid"))
+        if memory.unsafe or slots.get("plea") or slots.get("meal"):
+            return ideas(desk, memory, slots)
         return desk.reply(memory, desk.say.pick("allergy"),
                           desk.say.pick("health"))
     hard = any(word in text for word in HARM) and any(

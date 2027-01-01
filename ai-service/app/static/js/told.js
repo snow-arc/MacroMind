@@ -10,7 +10,8 @@ function named(text) {
 export function keepTold(told) {
   const names = named(told.foods);
   const foods = meal.data.foods;
-  const main = foods.find((food) => names.has(food.label)) || foods[0];
+  const [first] = names.keys();
+  const main = first ? foods.find((food) => food.label === first) : foods[0];
   meal.people = told.people || "";
   const seen = new Set();
   foods.forEach((food) => {

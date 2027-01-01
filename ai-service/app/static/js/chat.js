@@ -1,7 +1,7 @@
 import { byId, postJson } from "./api.js";
 import { ideaCard } from "./ideas.js";
 import { button, el } from "./dom.js";
-import { rename } from "./edits.js";
+import { renameFrom } from "./edits.js";
 import { guard } from "./guard.js";
 import { meal } from "./state.js";
 
@@ -28,6 +28,16 @@ function show(reply) {
   byId("drop").classList.toggle("ready", Boolean(reply.ready));
 }
 
+function seenPhoto() {
+  const data = meal.data;
+  if (!data?.total) {
+    return null;
+  }
+  const { kcal, protein, carbs, fat } = data.total.per_person;
+  const foods = data.foods.map((food) => food.label).slice(0, 8);
+  return { foods, kcal, protein, carbs, fat };
+}
+
 async function send(text) {
   const clean = text.trim();
   if (!clean || waiting) {
@@ -36,12 +46,13 @@ async function send(text) {
   waiting = true;
   bubble("me", clean);
   try {
-    const reply = await postJson("chat", { text: clean, state });
+    const reply = await postJson("chat",
+      { text: clean, state, photo: seenPhoto() });
     state = reply.state;
     meal.told = reply.photo || {};
     show(reply);
-    if (reply.change && meal.data?.foods.length) {
-      await rename(reply.change.label, "");
+    if (reply.change) {
+      await renameFrom(reply.change);
     }
   } finally {
     waiting = false;
@@ -53,7 +64,9 @@ export function openChat() {
   byId("say").addEventListener("submit", (e) => {
     e.preventDefault();
     const text = byId("said").value;
-    byId("said").value = "";
-    guard(() => send(text));
+    if (!waiting) {
+      byId("said").value = "";
+      guard(() => send(text));
+    }
   });
 }
