@@ -89,7 +89,8 @@ restart to change it.
    on the same model: each has its own linear layer, and the average of their scores names
    the food. Foods that are rare in Jordan need more evidence, and foods the user named
    before the photo need less. Two boxes around the same food become one, the chicken on top
-   of a kabsa is a part of the kabsa, and small things without a clear name are left out.
+   of a kabsa is a part of the kabsa, small things without a clear name are left out, and
+   pieces of one food that lie apart are added up.
 3. The meal model reads the original SigLIP features of the food and of the whole photo, and
    the share of the photo the food covers. It gives the weight and the protein,
    carbohydrates and fat per gram. It first decides between the plate of one person and a
@@ -135,7 +136,9 @@ tables with several dishes it finds 93% of the dishes, and 88% of its boxes are 
 The fourth row is the closest to daily use and the hardest: small pieces of food cut out of
 real plates. In 90% of them the name was right or the calories per gram were within 20%.
 Food and drink are told apart in 99.5% of them. In the last three rows the whole service
-reads the photo, and the largest food it finds is compared with the true name.
+reads the photo, and the largest food it finds is compared with the true name. No model has
+learned from these photos, but they helped to choose between versions, so the three rows are
+a little optimistic.
 
 The model prefers foods that are common in Jordan when two look alike. This helps our own
 dishes and costs a little on the public sets, where MENA-150 reaches 93% without it.

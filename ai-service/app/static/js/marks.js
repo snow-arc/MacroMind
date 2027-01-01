@@ -8,10 +8,10 @@ function area(food) {
   return (right - left) * (bottom - top);
 }
 
-function frame(food, on, onChoose) {
+function frame(food, box, on, onChoose) {
   const node = button(on ? "mark on" : "mark", `mark-${food.id}`,
     () => onChoose(food.id));
-  const [left, top, right, bottom] = food.box.map((side) => side * 100);
+  const [left, top, right, bottom] = box.map((side) => side * 100);
   Object.assign(node.style, {
     left: `${left}%`, top: `${top}%`,
     width: `${right - left}%`, height: `${bottom - top}%`,
@@ -35,7 +35,8 @@ export function drawMarks(foods, chosen, onChoose) {
     .sort((a, b) => area(b) - area(a));
   layer.classList.toggle("fresh", !layer.childElementCount);
   layer.replaceChildren(
-    ...boxed.map((food) => frame(food, food.id === chosen, onChoose)),
+    ...boxed.flatMap((food) => (food.boxes || [food.box]).map(
+      (box) => frame(food, box, food.id === chosen, onChoose))),
     ...boxed.map((food) => tag(food, food.id === chosen, onChoose)));
   placeTags();
 }

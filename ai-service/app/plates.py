@@ -14,6 +14,10 @@ KEPT = 1024
 WHOLE = ("people", "eaten")
 
 
+def edges(box):
+    return [round(edge, 4) for edge in box]
+
+
 class Plates:
     def __init__(self, cfg):
         self.spec = cfg["answers"]
@@ -27,8 +31,8 @@ class Plates:
                            self.spec["limits"]["pieces"])
         with self.turn:
             foods = self.reader.look(image_bytes, named)
-        for food in foods:
-            food["crop"].thumbnail((KEPT, KEPT))
+        for part in (part for food in foods for part in food["parts"]):
+            part["crop"].thumbnail((KEPT, KEPT))
         item = dict({key: answers.pop(key, None) for key in WHOLE},
                     foods=foods)
         share_answers(foods, named, answers)
@@ -42,7 +46,7 @@ class Plates:
             if change["label"]:
                 food["label"] = self.reader.naming.resolve(
                     change["label"])["label"]
-                self.reader.weigh(food)
+                self.reader.scale.weigh(food)
                 food["gone"] = food["label"] == NOT_FOOD
             item.update({key: answers.pop(key, None) for key in WHOLE})
             food["answers"] = answers
@@ -68,7 +72,8 @@ class Plates:
         estimate, used = adjust(food["photo"], dish, answers, self.spec)
         pieces = count_pieces(estimate["grams"], dish, answers.get("pieces"))
         return {"id": place, "label": food["label"],
-                "box": [round(edge, 4) for edge in food["box"]],
+                "box": edges(food["box"]),
+                "boxes": [edges(box) for box in food["boxes"]],
                 "name": self.reader.naming.show(food["label"]),
                 "confident": food["sure"], "known": food["known"],
                 "predictions": [dict(guess, confidence=round(

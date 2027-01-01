@@ -51,6 +51,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
       "label": "falafel",
       "name": "فلافل",
       "box": [0.0011, 0.2213, 0.9945, 0.955],
+      "boxes": [[0.0011, 0.2213, 0.9945, 0.955]],
       "confident": true,
       "known": true,
       "predictions": [
@@ -120,7 +121,8 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
 
 - `foods` is sorted by weight, the largest first. It is empty and `total` is `null` when
   there is no food in the photo.
-- `box` is left, top, right, bottom as shares of the photo (0 to 1).
+- `box` is left, top, right, bottom as shares of the photo (0 to 1). `boxes` holds every
+  place of that food: three balls of falafel that lie apart are one food with three boxes.
 - `confidence` is a number from 0 to 1. Each food has three `predictions`, best first. The
   sample above is shortened to one, and to one choice in the question about oil.
 - `confident: false` means the name is a guess: show the suggestions and let the user pick

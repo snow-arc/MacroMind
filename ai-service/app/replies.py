@@ -66,6 +66,8 @@ class Food(BaseModel):
     id: int = Field(description="send it back as food in /estimate")
     box: list[float] = Field(description="left, top, right, bottom as "
                              "shares of the photo, 0 to 1")
+    boxes: list[list[float]] = Field(description="every place of this food, "
+                                     "more than one when pieces lie apart")
     label: str
     name: str
     confident: bool = Field(description="false: ask the user for the name")

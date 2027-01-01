@@ -1,14 +1,13 @@
 import numpy as np
 
-from macromind_ai.infer.known import nearness
 from macromind_ai.infer.look import load_eyes, load_model, see
 from macromind_ai.infer.predictor import open_image
 from macromind_ai.meal.parts import area_share
-from macromind_ai.nutrition.alike import agreement
-from macromind_ai.nutrition.named import one_cup
+from macromind_ai.meal.pieces import gather
 from macromind_ai.runtime import setup_device
 from meals import Meals
 from naming import Naming
+from scale import Scale
 
 
 class Reader:
@@ -18,6 +17,7 @@ class Reader:
         self.device = setup_device(cfg)
         self.eyes = load_eyes(cfg, self.device)
         self.meals = Meals(cfg, self.device)
+        self.scale = Scale(cfg, self.naming, (self.eyes, self.meals))
 
     def reload(self):
         self.eyes["model"] = load_model(self.cfg, self.device)
@@ -33,24 +33,7 @@ class Reader:
             -1, 4), np.zeros(len(foods), int))
         for food, share in zip(foods, shares):
             food.update(full=seen["full"], share=float(share))
-            self.weigh(food)
+        foods = gather(foods, self.naming.dishes)
+        for food in foods:
+            self.scale.weigh(food)
         return sorted(foods, key=lambda f: -f["photo"]["grams"])
-
-    def weigh(self, food):
-        label, best = food["label"], food["top"][0]
-        chosen = label != best["label"]
-        near = 1.0 if chosen else nearness(self.eyes["model"],
-                                           food["feature"], label)
-        dish, usual = self.naming.dishes.get(label), self.naming.usual(label)
-        if dish and dish["drink"] and usual:
-            food["photo"], food["known"] = one_cup(dish, usual), True
-        else:
-            food["photo"], food["known"] = self.meals.look(
-                food, near, (dish, usual))
-        food["dish"] = dish if food["known"] else None
-        food["sure"] = food["known"] and (chosen or self.agreed(food["top"]))
-
-    def agreed(self, top):
-        spec = self.cfg["app"]
-        share, score = agreement(top, self.naming.dishes, spec["alike"])
-        return share >= spec["confident"] and score >= spec["usual"]
