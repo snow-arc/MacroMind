@@ -108,7 +108,7 @@ minutes = { less = "{value} دقيقة", "1" = "ساعة", "2" = "ساعتين",
 cups = "{value} كوب"
 portion = "حصة عادية، {grams} غ"
 meat = "فيها {value} قطع، {grams} غ"
-count = "{value} {unit}، {grams} غ"
+count = "العدد {value}، {grams} غ"
 plates = "{value} حصة، {grams} غ"
 
 [vague]

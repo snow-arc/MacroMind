@@ -1,6 +1,6 @@
 import random
 
-from macromind_ai.assistant.taste import score
+from macromind_ai.assistant.taste import meal_of, score
 
 MEATS = {"meat", "chicken", "fish"}
 PLAIN = {"gluten"}
@@ -39,7 +39,7 @@ def fitting(pantry, labels, wants, spec):
 
 def suggest(pantry, wants, spec, seed):
     rng, found = random.Random(seed), []
-    for labels, note in candidates(pantry, wants.get("meal")):
+    for labels, note in candidates(pantry, meal_of(wants)):
         if not allowed(pantry, labels, wants):
             continue
         share, value = fitting(pantry, labels, wants, spec)

@@ -19,7 +19,7 @@ GROUPS = {
     "meat": "لحمه لحم لحوم meat", "chicken": "دجاج جاج فراخ chicken",
     "fish": "سمك اسماك بحريات روبيان جمبري قريدس محار سلمون تونا fish "
             "shrimp seafood",
-    "eggs": "بيض بيضه egg eggs",
+    "eggs": "بيض بيضه بيضات بيضتين egg eggs",
     "dairy": "حليب البان اجبان لاكتوز لبن لبنه جبنه جبن dairy milk cheese "
              "lactose",
     "nuts": "مكسرات فستق لوز جوز كاجو بندق صنوبر nuts peanut peanuts",

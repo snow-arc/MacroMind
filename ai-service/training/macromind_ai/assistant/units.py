@@ -29,7 +29,7 @@ SINGLE = frozenset((
 NUTRIENTS = frozenset((
     "بروتين البروتين كارب الكارب كاربوهيدرات كربوهيدرات نشويات دهون "
     "الدهون دهن سكر protein carbs fat").split())
-ONE_FOOD = frozenset("موزه تفاحه خياره برتقاله".split())
+ONE_FOOD = frozenset("موزه تفاحه خياره برتقاله بيضه".split())
 TWO_FOOD = frozenset("موزتين تفاحتين خيارتين برتقالتين تمرتين".split())
 EACH = frozenset("كم قديش how".split())
 NOT_BEFORE = frozenset((

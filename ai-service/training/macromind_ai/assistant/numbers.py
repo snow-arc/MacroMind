@@ -1,6 +1,6 @@
 import re
 
-from macromind_ai.assistant.units import NUTRIENTS
+from macromind_ai.assistant.units import NOT_AFTER, NUTRIENTS, ONE_FOOD
 
 DIGITS = re.compile(r"\d{1,6}(\.\d{1,3})?")
 PARTS = {"نص": 0.5, "نصف": 0.5, "ربع": 0.25, "تلت": 0.33, "ثلث": 0.33,
@@ -50,3 +50,11 @@ def in_grams(amounts, items):
         if one["kind"] != "grams" or not NUTRIENTS.intersection(after):
             out.append(one)
     return out
+
+
+def one_piece(items, place):
+    word, last = items[place].removeprefix("و"), items[max(place - 1, 0)]
+    near = items[max(place - 1, 0):place + 2]
+    single = word in ONE_FOOD or word[:3] == "بال" and word[3:] in ONE_FOOD
+    each = word == "بحبه" and last in NOT_AFTER
+    return (single or each) and not any(number(w) for w in near)

@@ -1,7 +1,8 @@
 from macromind_ai.assistant.arabic import forms
-from macromind_ai.assistant.numbers import add_half, in_grams, number, part
+from macromind_ai.assistant.numbers import (add_half, in_grams, number,
+                                            one_piece, part)
 from macromind_ai.assistant.units import (EACH, KIND, NOT_AFTER, NOT_BEFORE,
-                                          ONE_FOOD, SINGLE, TWO, TWO_FOOD)
+                                          SINGLE, TWO, TWO_FOOD)
 
 
 LOVE = frozenset("بحبه بحبها بحب بحبهم بحبو".split())
@@ -60,9 +61,7 @@ def read_amounts(items, foods, claimed):
             kind, value = two or "pieces", 2.0
         elif kind:
             value = _unit(items, place, claimed)
-        elif ONE_FOOD.intersection((word, word.removeprefix("و"))) \
-                and not any(
-                number(w) for w in items[max(place - 1, 0):place + 2]):
+        if value is None and one_piece(items, place):
             kind, value = "pieces", 1.0
         if value is not None:
             value = add_half(value, _tail(items, place))
