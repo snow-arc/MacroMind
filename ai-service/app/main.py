@@ -1,25 +1,25 @@
 import os
+from typing import Annotated
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, Form, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
 
-from macromind_ai.feedback.review import read_queue
+from chat_routes import chat_router
+from forms import Again, PhotoOrLink
+from info_routes import router as info_router
+from learn_routes import router as learn_router
 from macromind_ai.infer.fetch import download_image
-from review_routes import router
+from replies import BAD, BIG, GONE, Meal
+from review_routes import router as review_router
 from state import STATIC, service
 from weight_routes import router as weight_router
 
 app = FastAPI(title="MacroMind AI")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
-app.include_router(router)
-app.include_router(weight_router)
-
-
-class Feedback(BaseModel):
-    token: str
-    label: str
+for router in (info_router, learn_router, review_router, weight_router,
+               chat_router()):
+    app.include_router(router)
 
 
 @app.get("/")
@@ -27,35 +27,27 @@ def index():
     return FileResponse(os.path.join(STATIC, "index.html"))
 
 
-@app.post("/predict")
-def predict(file: UploadFile | None = File(None),
-            url: str | None = Form(None)):
-    if file is None and not url:
+@app.post("/predict", response_model=Meal, response_model_exclude_unset=True,
+          responses=BAD | BIG)
+def predict(form: Annotated[PhotoOrLink,
+                            Form(media_type="multipart/form-data")]):
+    if form.file is None and not form.url:
         raise HTTPException(400, "أرسل صورة أو رابط صورة")
     try:
-        data = file.file.read() if file else download_image(url, service.cfg)
-        return service.predict(data)
+        data = form.read(service.cfg["app"]["max_mb"]) if form.file \
+            else download_image(form.url, service.cfg)
+        return service.plates.predict(data, form.raw(), form.foods)
     except ValueError as err:
         raise HTTPException(400, str(err))
 
 
-@app.post("/feedback")
-def feedback(body: Feedback):
-    if not body.label.strip():
-        raise HTTPException(400, "اسم الطبق فارغ")
+@app.post("/estimate", response_model=Meal,
+          response_model_exclude_unset=True, responses=BAD | GONE)
+def estimate(body: Again):
     try:
-        return service.feedback(body.token, body.label)
+        return service.plates.estimate(
+            body.token, {"food": body.food, "label": body.label}, body.raw())
     except KeyError:
         raise HTTPException(404, "انتهت صلاحية هذه الصورة، أرسلها مرة أخرى")
-
-
-@app.post("/retrain")
-def retrain():
-    service.retrain()
-    return stats()
-
-
-@app.get("/stats")
-def stats():
-    return dict(service.stats(), role="admin",
-                queued=len(read_queue(service.cfg["share"])))
+    except ValueError as err:
+        raise HTTPException(400, str(err))

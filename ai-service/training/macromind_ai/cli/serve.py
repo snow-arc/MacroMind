@@ -21,14 +21,17 @@ async def serve_all(servers):
 
 def main():
     parser = argparse.ArgumentParser(description="run the web app")
-    parser.add_argument("--config", default=DEFAULT_CONFIG)
+    parser.add_argument("--config", default=os.environ.get(
+        "MACROMIND_CONFIG", DEFAULT_CONFIG))
     args = parser.parse_args()
     cfg = load_config(args.config)
     os.environ["MACROMIND_CONFIG"] = os.path.abspath(args.config)
     sys.path.insert(0, os.path.abspath(APP_DIR))
-    host = cfg["app"]["host"]
-    asyncio.run(serve_all([server("main", host, cfg["app"]["port"]),
-                           server("share", host, cfg["share"]["port"])]))
+    host = os.environ.get("MACROMIND_HOST", cfg["app"]["host"])
+    servers = [server("main", host, cfg["app"]["port"])]
+    if not os.environ.get("MACROMIND_API_ONLY"):
+        servers.append(server("share", host, cfg["share"]["port"]))
+    asyncio.run(serve_all(servers))
 
 
 if __name__ == "__main__":
