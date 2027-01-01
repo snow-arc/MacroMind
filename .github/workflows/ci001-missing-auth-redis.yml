@@ -150,27 +150,59 @@ jobs:
               b"General Redis: PONG.\n"
               b"::error::Standalone dependency readiness failed within the shared 60-second budget.\n"
           )
-          matched = False
+          child_code = None
           elapsed = None
+          output = b""
+          failed_phases = []
           try:
-              with (fixture / "negative-readiness.log").open("x+b") as capture:
+              capture = (fixture / "negative-readiness.log").open("x+b")
+          except OSError:
+              failed_phases.append("capture-open")
+          else:
+              with capture:
                   started = time.monotonic()
                   try:
                       result = subprocess.run(
                           ["bash", "--noprofile", "--norc", "-e", "-o", "pipefail", "-s"],
                           input=readiness, stdout=capture, stderr=subprocess.STDOUT, timeout=65, check=False,
                       )
+                      child_code = result.returncode
+                  except subprocess.TimeoutExpired:
+                      failed_phases.append("timeout")
+                  except OSError:
+                      failed_phases.append("launch")
                   finally:
                       elapsed = time.monotonic() - started
-                  capture.seek(0)
-                  matched = (result.returncode == 1 and 58.5 <= elapsed <= 60.0
-                             and capture.read(len(expected) + 1) == expected)
-          except (OSError, subprocess.TimeoutExpired):
-              pass
+
+                  try:
+                      capture.seek(0)
+                      output = capture.read(max(4096, len(expected) + 1))
+                  except OSError:
+                      failed_phases.append("read")
+
+          expected_lines = expected.split(b"\n")[:-1]
+          complete_lines = set(output.split(b"\n")[:-1])
+          markers = (
+              ("correct_select", expected_lines[0]),
+              ("wrong_password_rejected", expected_lines[1]),
+              ("wrong_password_proof_error",
+               b"::error::Published PostgreSQL endpoint did not prove wrong-password rejection."),
+              ("general_redis_pong", expected_lines[2]),
+              ("auth_redis_pong", b"Auth Redis: PONG."),
+              ("readiness_failure", expected_lines[3]),
+              ("outer_ready_success", b"Standalone dependencies ready: PostgreSQL, general Redis, auth Redis."),
+          )
+          matched = (not failed_phases and child_code == 1 and elapsed is not None
+                     and 58.5 <= elapsed <= 60.0 and output == expected)
 
           post_matches = inventory_matches()
+          print(f"Readiness child status: {child_code if child_code is not None else 'not-available'}.")
           if elapsed is not None:
               print(f"Readiness elapsed: {elapsed:.3f}s.")
+          print("Readiness wrapper failure phases: " + (",".join(failed_phases) or "none"))
+          print("Readiness markers: " + " ".join(
+              f"{name}={'true' if marker in complete_lines else 'false'}" for name, marker in markers
+          ))
           if not post_matches:
               print("::error::Post-readiness inventory did not verify exactly PostgreSQL and general Redis.")
           else:
