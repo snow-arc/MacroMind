@@ -1,0 +1,37 @@
+.first .message {
+  margin-bottom: 0;
+}
+
+.first .message:empty {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  main:has(#meal:not([hidden])) {
+    max-width: 1120px;
+  }
+
+  main:has(#meal:not([hidden])) .sides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+
+  main:has(#meal:not([hidden])) .first {
+    position: sticky;
+    top: 20px;
+  }
+
+  main:has(#meal:not([hidden])) .talk {
+    max-height: 250px;
+  }
+
+  .frame {
+    width: min(100%, calc(560px * var(--ratio, 0)));
+  }
+
+  .sides .card:first-child {
+    margin-top: 0;
+  }
+}

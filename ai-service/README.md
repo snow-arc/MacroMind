@@ -192,7 +192,7 @@ for test in tests/test_*.py; do .venv/bin/python "$test"; done
 | names                      | photos  | licence                       |
 |----------------------------|---------|-------------------------------|
 | Food-101                   | 101,000 | research use                  |
-| MENA-150                   | 53,087  | see the dataset page          |
+| MENA-150                   | 53,087  | CC BY 4.0                     |
 | Food-101N, checked labels  | 46,686  | research use                  |
 | MyFoodRepo (AIcrowd 2022)  | 16,848  | CC BY 4.0                     |
 | web photos collected by us | 12,896  | used here, not redistributed  |

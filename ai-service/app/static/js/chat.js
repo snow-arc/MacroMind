@@ -59,6 +59,22 @@ async function send(text) {
   }
 }
 
+export function greetPhoto(data) {
+  if (!data.total) {
+    return;
+  }
+  const sure = data.foods.filter((food) => food.confident)
+    .map((food) => food.name).join(" و");
+  const whom = Number(data.people) > 1 ? " للشخص" : "";
+  const kcal = Math.round(data.total.per_person.kcal);
+  show({
+    text: `وصلت الصورة${sure ? `: ${sure}` : ""}. تقريباً ${kcal} سعرة${whom}.`
+      + " إذا في إشي غلط احكيلي وبعدّله.",
+    choices: ["كم بروتين فيها؟", "شو أتعشى؟"],
+    cards: [],
+  });
+}
+
 export function openChat() {
   show(HELLO);
   byId("say").addEventListener("submit", (e) => {

@@ -1,4 +1,5 @@
 import { api, byId, postJson, setMessage } from "./api.js";
+import { greetPhoto } from "./chat.js";
 import { resolve } from "./input.js";
 import { showPreview } from "./photo.js";
 import { draw, hideMeal } from "./render.js";
@@ -42,6 +43,7 @@ export async function predictFrom(raw) {
     meal.told = {};
     setMessage("");
     draw();
+    greetPhoto(data);
   }
 }
 
