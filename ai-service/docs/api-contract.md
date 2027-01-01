@@ -1,0 +1,206 @@
+# AI service API
+
+One photo in, every food in it out: name, weight, calories, protein, carbohydrates and
+fat. The .NET backend calls this service inside the private network. It has no
+authentication, so never expose it to the internet.
+
+Base URL in development: `http://127.0.0.1:8800`. Swagger UI: `/docs`. OpenAPI file:
+`/openapi.json`.
+
+| Method and path | Use |
+|---|---|
+| `POST /predict` | read a photo |
+| `POST /estimate` | correct a name or answer questions for the same photo, no upload |
+| `POST /chat` | the assistant: questions before the photo, values, ideas for a meal |
+| `GET /foods` | all supported foods with values per 100 g |
+| `GET /health` | ready check |
+
+## POST /predict
+
+`multipart/form-data`. Only `file` is required (JPEG, PNG or WebP).
+
+| Field | Allowed | Meaning |
+|---|---|---|
+| `file` | image | the photo |
+| `people` | whole number 1 to 20 | how many people share the plate |
+| `size` | `very_small` `small` `normal` `large` `very_large` | one person's portion |
+| `pieces` | 0 to 20, steps of 0.5 | pieces of meat, or of the food itself |
+| `cups` | 0 to 10, steps of 0.5 | cups of cooked rice, pasta or bulgur |
+| `oil` | `low` `normal` `high` | how much oil was used |
+| `foods` | labels, comma separated | what the user says is on the plate, for example `maqluba=2,green_salad`: two pieces of meat in the maqluba |
+
+Leave a field out, or send an empty string, when the user did not answer. `size`,
+`pieces`, `cups` and `oil` apply to the first food named in `foods`, or to the largest one.
+`foods` makes the names more likely, it does not force them: the photo still decides.
+
+```bash
+curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
+```
+
+### Reply 200
+
+```json
+{
+  "token": "3b07b02e75694eec8dd4de294220e4f6",
+  "foods": [
+    {
+      "id": 0,
+      "box": [0.42, 0.13, 0.97, 0.74],
+      "label": "saleeg",
+      "name": "سليق",
+      "confident": true,
+      "known": true,
+      "predictions": [
+        {
+          "label": "saleeg",
+          "name": "سليق",
+          "confidence": 0.90,
+          "nutrition": {
+            "kind": "recipe",
+            "per100": {"kcal": 144.7, "protein": 6.2, "fat": 5.8, "carbs": 16.4},
+            "serving_g": 450
+          }
+        }
+      ],
+      "estimate": {
+        "grams": 799, "low": 495, "high": 1103, "kcal": 1429,
+        "protein": 68.7, "carbs": 163.4, "fat": 55.7
+      },
+      "used_answers": ["people"],
+      "questions": [
+        {
+          "field": "pieces",
+          "text": "كم قطعة دجاج في الصحن؟ (القطعة نحو 160 غ)",
+          "min": 0, "max": 20, "step": 0.5
+        },
+        {
+          "field": "oil",
+          "text": "كيف كان الزيت أو السمن في الأكل؟",
+          "choices": [{"value": "low", "label": "قليل"}]
+        }
+      ]
+    }
+  ],
+  "people": 2,
+  "total": {
+    "grams": 1368, "low": 996, "high": 1740, "kcal": 1851,
+    "protein": 86.4, "carbs": 201.5, "fat": 77.8,
+    "per_person": {
+      "grams": 684, "kcal": 926, "protein": 43.2, "carbs": 100.8, "fat": 38.9
+    }
+  },
+  "questions": [
+    {"field": "people", "text": "لكم شخص هذا الصحن؟", "min": 1, "max": 20, "step": 1}
+  ]
+}
+```
+
+- `foods` is sorted by weight, the largest first. It is empty and `total` is `null` when
+  there is no food in the photo.
+- `box` is left, top, right, bottom as shares of the photo (0 to 1).
+- `confidence` is a number from 0 to 1. Each food has three `predictions`, best first.
+- `confident: false` means the name is a guess: show the suggestions and let the user pick
+  or type one. The weight and the values are still usable.
+- `known: false` means the food is not one of the supported ones, so its values come from
+  the photo alone.
+- `kcal` is always 4 x protein + 4 x carbs + 9 x fat.
+- `low` and `high` are the likely range of the weight.
+- `questions` are ready to show, in Arabic. All of them are optional, and they stay in the
+  reply after they are answered.
+- `people` counts for every food in the photo, the other answers for one food.
+
+## POST /estimate
+
+JSON. Uses the photo behind `token` again, so it answers in a few milliseconds. The reply
+has the same shape as `/predict`.
+
+```json
+{"token": "3b07...", "food": 0, "label": "mansaf", "pieces": "2", "people": "4"}
+```
+
+- `food` is the `id` of the food, 0 when left out.
+- `label` renames that food. It can be a label from `predictions` or `/foods`, or an Arabic
+  name. `not_food` removes the food from the reply.
+- The answers sent replace all earlier answers of that food, and `people` replaces the
+  earlier `people`. Send the full set every time, as strings.
+- The service keeps the last 200 photos in memory. After that, or after a restart, the
+  token is gone and the photo must be sent again.
+
+## POST /chat
+
+The assistant speaks Arabic and stays on the subject of food. It asks a few optional
+questions before the photo, gives the values of a food, compares two foods and suggests
+meals from our own table. It keeps no memory: send back the `state` of its last reply with
+every new text, and `null` to start a new talk.
+
+```json
+{"text": "غداي مقلوبة لثلاثة", "state": null,
+ "today": {"kcal": 900, "protein": 40, "carbs": 110, "fat": 30, "goal_kcal": 2000}}
+```
+
+`today` is optional. It is what the user has eaten today according to the backend, and the
+assistant needs it to answer "how much is left?".
+
+```json
+{
+  "text": "سجّلت: مقلوبة، لـ3 أشخاص. قديش حصة الشخص؟ (العادية نحو 450 غ)",
+  "choices": ["صغيرة", "عادية", "كبيرة", "تخطي"],
+  "cards": [],
+  "intent": "tell_food",
+  "ready": false,
+  "photo": {},
+  "change": null,
+  "state": {"turn": 1, "asked": "size", "foods": ["maqluba"]}
+}
+```
+
+- `text` is ready to show. `choices` are buttons: send the text of the tapped one as the next
+  `text`.
+- `cards` are foods with their values, for suggestions and for questions about a food:
+  `foods` (label and name), `grams`, `kcal`, `protein`, `carbs`, `fat`, `share` (part of the
+  usual portion) and `note`.
+- `ready: true` means the questions are over. Ask for the photo and send the fields of
+  `photo` along with it to `/predict`, for example `{"foods": "maqluba", "people": "3"}`.
+- `change` is set when the user corrects the name of a food, for example
+  `{"label": "mandi"}`. With a photo on the screen, send it to `/estimate`.
+- `state` is shortened here. Treat it as opaque and send it back unchanged.
+- The assistant gives no medical advice. It sends questions about illness, pregnancy and very
+  strict diets to a doctor. It leaves out foods with an ingredient the user avoids, but it
+  cannot promise that a dish is free of it.
+
+## Errors
+
+| Status | When | Body |
+|---|---|---|
+| 400 | not an image, no image, or an answer outside the allowed values | `{"detail": "Arabic text"}` |
+| 413 | photo larger than 20 MB | `{"detail": "Arabic text"}` |
+| 404 | unknown or expired `token`, or no food with this `id` | `{"detail": "Arabic text"}` |
+| 422 | wrong JSON types, empty `text` or a `text` over 300 characters | FastAPI validation list |
+
+The Arabic `detail` of 400 and 404 can be shown to the user as it is.
+
+## Time and limits
+
+- `/predict` takes about 4 s on a desktop CPU (i7-10700F, 8 threads). Set the client
+  timeout to at least 30 s on a CPU.
+- `/chat` answers in a few milliseconds.
+- The first request after a start is slower. Call `GET /health` until it answers 200 before
+  sending traffic: the models load first.
+- Requests may arrive in parallel, but photos are read one after another: the third of
+  three photos sent together waits for the first two.
+
+## Fitting the current Scanner page
+
+The page posts `image` to `/scan` and expects `{top, alternatives}`. The backend can build
+that from the largest food until the page shows several foods:
+
+| Scanner | From `/predict` |
+|---|---|
+| form field `image` | send it on as `file` |
+| `top.label` | `foods[0].predictions[0].name` |
+| `top.confidence` | `foods[0].predictions[0].confidence` |
+| `top.per100` | `foods[0].predictions[0].nutrition.per100` |
+| `alternatives` | the other entries of `foods[0].predictions` |
+| default of 180 g | `foods[0].estimate.grams` |
+
+`nutrition` is `null` for the few labels without a table entry.
