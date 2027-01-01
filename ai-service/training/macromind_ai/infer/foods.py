@@ -1,6 +1,6 @@
 from macromind_ai.infer.crop import cut, find_food, own_boxes
 
-WHOLE = [0.0, 0.0, 1.0, 1.0]
+WHOLE = [0.0, 0.0, 1.0, 1.0, 1.0]
 
 
 def area(box):
@@ -34,6 +34,7 @@ def cut_foods(detector, image):
         return [WHOLE], [image]
     spec = detector["spec"]
     boxes = own_boxes(detector, image) if "side" in detector \
-        else split_foods(find_food(detector, image), spec)
+        else [[*box, 1.0] for box in split_foods(
+            find_food(detector, image), spec)]
     boxes = boxes or [WHOLE]
-    return boxes, [cut(image, box, spec["margin"]) for box in boxes]
+    return boxes, [cut(image, box[:4], spec["margin"]) for box in boxes]

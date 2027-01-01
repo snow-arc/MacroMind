@@ -8,7 +8,7 @@ from torch import nn
 from macromind_ai.features.extract import SquarePad
 from macromind_ai.infer.foods import cut_foods
 from macromind_ai.runtime import mixed
-from macromind_ai.train.head import predict_head
+from macromind_ai.train.head import head_scores
 
 FORMATS = ("JPEG", "PNG", "WEBP", "BMP", "GIF")
 
@@ -32,6 +32,7 @@ def load_head(path, device):
             "stats": (saved["mean"].to(device), saved["std"].to(device)),
             "backbone": saved["backbone"],
             "centres": saved["centres"].cpu().numpy(),
+            "usual": saved["usual"].cpu().numpy(),
             "feedback_count": saved.get("feedback_count", 0)}
 
 
@@ -50,15 +51,18 @@ def embed_foods(bundle, image, cfg, detector):
         dishes, views = bundle["pair"](x.to(bundle["device"]))
     views = views.float().cpu().numpy()
     return {"full": views[-1:], "foods": [
-        {"box": box, "crop": crop, "feature": feature[None],
-         "view": view[None]} for box, crop, feature, view in zip(
+        {"box": box[:4], "score": box[4], "crop": crop,
+         "feature": feature[None], "view": view[None]}
+        for box, crop, feature, view in zip(
             boxes, crops, dishes.float().cpu().numpy(), views)]}
 
 
 def top_k(model, feature, cfg, named=()):
-    prob = predict_head(model, feature, cfg)[0] * model["odds"]
+    scores = head_scores(model, feature, cfg)
+    prob = torch.softmax(scores, dim=1).numpy()[0] * model["odds"]
     prob[np.isin(model["classes"], list(named))] *= cfg["familiar"]["told"]
     prob /= prob.sum()
     best = np.argsort(prob)[::-1][:cfg["app"]["top_k"]]
-    return [{"label": model["classes"][i], "confidence": float(prob[i])}
+    return [{"label": model["classes"][i], "confidence": float(prob[i]),
+             "score": float(scores[0, i]), "usual": float(model["usual"][i])}
             for i in best]

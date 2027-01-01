@@ -6,7 +6,7 @@ from torch.utils.data import DataLoader, Dataset
 
 from macromind_ai.features.store import (feature_path, has_features,
                                          load_features)
-from macromind_ai.infer.predictor import embed_foods
+from macromind_ai.infer.look import see
 
 
 class Photos(Dataset):
@@ -33,13 +33,13 @@ def read_album(cfg):
 
 def add_photos(cfg, tools, names):
     files, full, owner, food, box = [], [], [], [], []
-    bundle, detector = tools
+    eyes, dishes = tools
     photos = Photos(cfg["weighed"]["root"], names, cfg["meal"]["decode"])
     loader = DataLoader(photos, batch_size=None,
                         num_workers=cfg["device"]["workers"])
     for name, image in zip(names, loader):
-        seen = embed_foods(bundle, image, cfg, detector)
-        for part in seen["foods"]:
+        seen = see(eyes, image, (cfg, dishes))
+        for part in seen["foods"] or seen["found"][:1]:
             owner.append(len(files))
             food.append(part["view"][0])
             box.append(part["box"])

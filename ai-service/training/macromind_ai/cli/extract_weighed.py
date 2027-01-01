@@ -1,10 +1,10 @@
 import argparse
 
-from macromind_ai.backbones.registry import load_backbone
 from macromind_ai.config import DEFAULT_CONFIG, load_config
-from macromind_ai.infer.crop import load_detector
+from macromind_ai.infer.look import load_eyes
 from macromind_ai.meal.album import (add_photos, join, read_album,
                                      save_album)
+from macromind_ai.nutrition.dishes import load_dishes
 from macromind_ai.runtime import setup_device
 from macromind_ai.weighed.manifest import load
 
@@ -20,9 +20,7 @@ def main():
     done = set() if album is None else set(album["files"].tolist())
     left = [row["file"] for row in load(cfg, cfg["weighed"]["manifest"])
             if row["file"] not in done]
-    device = setup_device(cfg)
-    tools = (load_backbone(cfg["meal"]["backbone"], device),
-             load_detector(cfg["crop"], device))
+    tools = load_eyes(cfg, setup_device(cfg)), load_dishes(cfg)
     names, step = left[:args.most or None], cfg["meal"]["chunk"]
     for start in range(0, len(names), step):
         album = join(album, add_photos(cfg, tools, names[start:start + step]))
