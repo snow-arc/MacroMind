@@ -474,6 +474,10 @@ parts = [[2706730, 1.0]]
 kind = "proxy"
 parts = [[2706541, 1.0]]
 
+[foods.daheen]
+kind = "proxy"
+parts = [[2707895, 1.0]]
+
 [foods.kalb_el_louz]
 kind = "proxy"
 parts = [[2707895, 1.0]]

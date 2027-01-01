@@ -13,8 +13,10 @@ def _starts(slots):
 
 
 def settle(rank, slots, memory, least):
-    best, sure = rank[0]
     found = {key for key, value in slots.items() if value}
+    if "foods" in found and found.intersection(AMOUNTS):
+        rank = [one for one in rank if one[0] != "health"]
+    best, sure = rank[0]
     topic = by_topic(slots, found, memory, best)
     if topic:
         return topic

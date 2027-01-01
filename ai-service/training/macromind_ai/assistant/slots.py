@@ -1,7 +1,7 @@
 from macromind_ai.assistant.amounts import read_amounts
 from macromind_ai.assistant.arabic import tokens
 from macromind_ai.assistant.foods import find_foods
-from macromind_ai.assistant.link import counted
+from macromind_ai.assistant.link import counted, weighed
 from macromind_ai.assistant.manner import size_and_oil
 from macromind_ai.assistant.meals import read_meals
 from macromind_ai.assistant.negate import group_of, negations
@@ -23,7 +23,7 @@ def _amounts(items, foods, denied):
     found = read_amounts(items, foods, claimed) + people
     found = [a for a in found if a["place"] not in denied]
     out = []
-    for kind in ("pieces", "cups", "people", "plates"):
+    for kind in ("pieces", "cups", "people", "plates", "grams"):
         out += latest([a for a in found if a["kind"] == kind], items)
     return sorted(out, key=lambda a: a["place"])
 
@@ -46,7 +46,9 @@ def read_slots(text, index):
     kept = latest([f for f in foods if f["place"] not in denied], items)
     meals = [m for m in read_meals(items) if m["place"] not in denied]
     out = _manner(items, latest(meals, items))
-    out.update(counted(_amounts(items, foods, denied), items, kept))
+    amounts = _amounts(items, foods, denied)
+    out.update(counted(amounts, items, kept), **weighed(
+        amounts, items, kept))
     out["avoid"] = _avoided(items, foods, avoid)
     said = [] if amount_only(items) else [f["label"] for f in kept]
     out["foods"] = [name for name in dict.fromkeys(said)

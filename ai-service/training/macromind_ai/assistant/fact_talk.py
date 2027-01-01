@@ -1,5 +1,7 @@
 from macromind_ai.assistant.arabic import forms
 from macromind_ai.assistant.known import MACROS
+from macromind_ai.assistant.link import told_amounts
+from macromind_ai.assistant.vague import usual_kind
 from macromind_ai.nutrition.answers import adjust
 
 NUTRIENTS = {
@@ -16,8 +18,12 @@ def asked_nutrient(items):
     return next(found, None)
 
 
-def _amount(desk, label, count, share):
+def _amount(desk, label, said, share):
     dish, pantry = desk.pantry.dishes[label], desk.pantry
+    grams, count = said
+    if grams:
+        return "grams", grams, pantry.values(label, grams
+                                             / dish["portion_g"])
     if count is not None and dish["unit"]:
         share = count * dish["unit"]["grams"] / dish["portion_g"]
         return "count", count, pantry.values(label, share)
@@ -48,8 +54,9 @@ def _one(desk, label, amount, nutrient):
 
 def _meal(desk, memory, nutrient):
     seen = memory.pictured
-    found = {k: round(v) for k, v in (seen.model_dump(exclude={
-        "foods"}) if seen else desk.plan.guess(memory)).items()}
+    found = {k: round(v) for k, v in (
+        seen.model_dump(exclude={"foods", "guess"}) if seen
+        else desk.plan.guess(memory)).items()}
     if nutrient not in MACROS:
         return desk.reply(memory, desk.say.pick(
             "seen" if seen else "guess", **found))
@@ -62,22 +69,21 @@ def values(desk, memory, slots):
     if not slots.get("foods") and not memory.careful and memory.foods \
             and set(memory.about) <= set(memory.foods):
         return _meal(desk, memory, slots["nutrient"])
-    labels = slots.get("foods") or memory.about or memory.foods
+    lost = slots.get("unknown_foods", [])
+    labels = slots.get("foods") or usual_kind(desk, lost) \
+        or memory.about or memory.foods
     if not labels:
-        lost = slots.get("unknown_foods")
         said = desk.say.pick("unknown", what="، ".join(lost)) if lost \
             else desk.say.pick("which_food")
         return desk.reply(memory, said)
-    counts = dict(slots.get("counts", {}))
-    if "count" in slots:
-        counts[slots.get("count_of") or labels[0]] = slots["count"]
+    weights, counts = told_amounts(slots, labels[0])
     memory.before = [x for x in memory.about if x not in labels]
     memory.about, memory.topic = labels[:4], "values"
     share = slots.get("share")
-    lines = [_one(desk, x, _amount(desk, x, counts.get(x), None if k
-                                   else share), slots["nutrient"])
-             for k, x in enumerate(memory.about)]
-    if len(lines) > 1 and not counts and not share:
+    lines = [_one(desk, x, _amount(
+        desk, x, (weights.get(x), counts.get(x)), None if k else share),
+        slots["nutrient"]) for k, x in enumerate(memory.about)]
+    if len(lines) > 1 and not (counts or weights or share):
         whole = desk.pantry.total(memory.about)
         lines.append(desk.say.pick("sum", kcal=round(whole["kcal"]),
                                    protein=round(whole["protein"])))

@@ -20,7 +20,7 @@ def same_food(desk, memory, label):
 
 def _given(desk, memory, slots):
     limits, noted = desk.cfg["answers"]["limits"], []
-    for field in ("people", "size", "cups", "oil"):
+    for field in ("people", "eaten", "size", "cups", "oil"):
         value = slots.get(field)
         if not value:
             continue
@@ -60,5 +60,11 @@ def take_amounts(desk, memory, slots):
         if label in memory.foods and count <= most:
             memory.counts[label] = count
             noted.append(desk.say.answer("pieces", count))
+    for label, grams in slots.get("weights", {}).items():
+        label = label or next(iter(memory.foods), None)
+        if label in memory.foods and grams <= desk.cfg["answers"][
+                "limits"]["grams"]:
+            memory.weights[label] = grams
+            noted.append(desk.say.answer("grams", grams))
     return noted + _without(desk, memory, slots) + _given(
         desk, memory, slots)

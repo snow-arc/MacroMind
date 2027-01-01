@@ -15,6 +15,12 @@ def which_kind(desk, memory, lost, said):
     return None
 
 
+def usual_kind(desk, lost):
+    kinds = desk.say.texts["vague"]
+    found = [group_of(tokens(name)[1][0]) for name in lost]
+    return [kinds[kind][0] for kind in found if kind in kinds]
+
+
 def named_kind(desk, memory, items):
     if memory.asked != "kind":
         return []

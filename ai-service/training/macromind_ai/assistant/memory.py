@@ -7,6 +7,7 @@ Asked = Literal["food", "kind", "people", "size", "pieces", "cups", "oil",
                 "sex", "age", "height", "weight", "move"]
 Meal = Literal["breakfast", "lunch", "dinner", "snack"]
 Count = Annotated[float, Field(ge=0, le=20)]
+Grams = Annotated[float, Field(gt=0, le=5000)]
 
 
 class Given(BaseModel):
@@ -15,6 +16,7 @@ class Given(BaseModel):
     cups: float | None = Field(None, ge=0, le=10)
     oil: Literal["low", "normal", "high"] | None = None
     people: int | None = Field(None, ge=1, le=20)
+    eaten: float | None = Field(None, gt=0, le=4)
 
 
 class Wants(BaseModel):
@@ -45,6 +47,7 @@ class Pictured(BaseModel):
     protein: float = Field(0, ge=0, le=5000)
     carbs: float = Field(0, ge=0, le=5000)
     fat: float = Field(0, ge=0, le=5000)
+    guess: int | None = Field(None, ge=1, le=20)
 
 
 class Memory(BaseModel):
@@ -54,6 +57,7 @@ class Memory(BaseModel):
     kind: Label | None = None
     meal: Meal | None = None
     counts: dict[Label, Count] = Field({}, max_length=8)
+    weights: dict[Label, Grams] = Field({}, max_length=8)
     given: Given = Given()
     skipped: list[Asked] = Field([], max_length=6)
     wants: Wants = Wants()
@@ -79,29 +83,35 @@ def restore(raw, known):
         setattr(memory, name, [x for x in getattr(memory, name)
                                if x in known])
     memory.counts = {k: v for k, v in memory.counts.items() if k in known}
+    memory.weights = {k: v for k, v in memory.weights.items() if k in known}
     memory.offered = [offer for offer in memory.offered
                       if all(x in known for x in offer.foods)]
     return memory
 
 
 def new_meal(memory):
-    memory.foods, memory.counts, memory.given = [], {}, Given()
+    memory.foods, memory.given = [], Given()
+    memory.counts, memory.weights = {}, {}
     memory.skipped, memory.meal, memory.pictured = [], None, None
 
 
 def look_at(memory, photo, known):
     foods = [x for x in photo["foods"] if x in known]
+    fixing = memory.asked == "food" and foods == memory.foods
     memory.pictured = Pictured(**dict(photo, foods=foods))
     if foods != memory.foods:
         memory.foods, memory.about = list(foods), list(foods)
-        memory.counts, memory.given = {}, Given()
-    memory.asked, memory.done = None, True
+        memory.given = Given()
+        memory.counts, memory.weights = {}, {}
+    memory.asked, memory.done = "food" if fixing else None, True
 
 
 def photo_fields(memory):
     given = memory.given.model_dump(exclude_none=True)
     out = {key: value if isinstance(value, str) else f"{value:g}"
            for key, value in given.items()}
+    if memory.foods and memory.foods[0] in memory.weights:
+        out["grams"] = f"{memory.weights[memory.foods[0]]:g}"
     named = [f"{x}={memory.counts[x]:g}" if x in memory.counts else x
              for x in memory.foods]
     return dict(out, foods=",".join(named)) if named else out

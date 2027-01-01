@@ -41,3 +41,16 @@ def counted(amounts, items, foods):
     if counts:
         out["counts"] = counts
     return out
+
+
+def weighed(amounts, items, foods):
+    return {"weights": {_owner(a, items, foods): a["value"]
+                        for a in amounts if a["kind"] == "grams"}}
+
+
+def told_amounts(slots, first):
+    counts = dict(slots.get("counts", {}))
+    if "count" in slots:
+        counts[slots.get("count_of") or first] = slots["count"]
+    weights = {k or first: v for k, v in slots.get("weights", {}).items()}
+    return weights, counts

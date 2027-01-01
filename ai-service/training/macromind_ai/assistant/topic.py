@@ -3,7 +3,8 @@ from macromind_ai.assistant.illness import speaks_of_illness
 OTHER = frozenset("غير غيره غيرها غيرهم كمان غيرو".split())
 SUM = frozenset("المجموع مجموع كلها الكل كله مجموعهم".split())
 AGAINST = frozenset("لا مش مو غلط قصدي".split())
-AMOUNTS = ("count", "counts", "cups", "people", "plates", "size", "oil")
+AMOUNTS = ("count", "counts", "cups", "people", "plates", "size", "oil",
+           "weights")
 
 
 def _asked_again(found, memory, words):

@@ -33,6 +33,8 @@ class Plan:
         done = {*given, *memory.skipped} - {"food"}
         if main in memory.counts:
             done.add("pieces")
+        if main in memory.weights:
+            done |= {"size", "pieces", "cups"}
         items = {q["field"]: q for q in [*meal_questions(self.spec),
                  *questions(self.dish(memory), self.spec)]}
         wanted = [f for f in self.chat["order"] if f in items
@@ -50,6 +52,8 @@ class Plan:
             answers = {} if place else dict(given)
             if label in memory.counts:
                 answers["pieces"] = memory.counts[label] / people
+            if label in memory.weights:
+                answers["grams"] = memory.weights[label] / people
             found, _ = adjust(self.pantry.values(label),
                               self.pantry.dishes[label], answers, self.spec)
             total = {key: total[key] + found[key] for key in total}

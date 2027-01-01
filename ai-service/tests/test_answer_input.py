@@ -9,7 +9,10 @@ BAD = {"pieces": ["-1", "21", "20.5", "2.25", "0.3", "abc", "٢", " 2", "2 ",
        "people": ["0", "21", "2.5", "2.0", "-1", "two", "٢", " 3", "02",
                   "1000", "3\n"],
        "size": ["medium", "Normal", "huge", "x" * 5000, "large ", " "],
-       "oil": ["medium", "LOW", "high ", "x" * 5000]}
+       "oil": ["medium", "LOW", "high ", "x" * 5000],
+       "grams": ["0", "0.0", "000", "5001", "-5", "1e3", "12345", "٣٠٠",
+                 "300g", " 300", "300\n", "1.234", "NaN"],
+       "eaten": ["0", "0.00", "4.5", "half", "1/2", "-1", "0,5", "٠.٥"]}
 
 
 def test_not_given():
@@ -32,6 +35,10 @@ def test_every_allowed_value():
     for name in SPEC["oils"]:
         assert read_answers({"oil": name}, SPEC) == {"oil": name}
     assert read_answers({"pieces": "2.0"}, SPEC) == {"pieces": 2.0}
+    for text in ("1", "300", "412.5", "5000"):
+        assert read_answers({"grams": text}, SPEC) == {"grams": float(text)}
+    for text in ("0.25", "0.5", "1", "2", "4"):
+        assert read_answers({"eaten": text}, SPEC) == {"eaten": float(text)}
 
 
 def test_rejected():

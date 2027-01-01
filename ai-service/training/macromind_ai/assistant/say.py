@@ -29,9 +29,10 @@ class Say:
                          what=" و".join(shown)) if shown else ""
 
     def answer(self, field, value):
-        if field == "people":
-            table = self.texts["shown"]["people"]
-            return table.get(str(value), table["more"]).format(value=value)
+        if field in ("people", "eaten"):
+            table, shown = self.texts["shown"][field], f"{value:g}"
+            more = table["many" if value > 10 else "more"]
+            return table.get(shown, more).format(value=shown)
         shown = self.texts["shown"][field]
         return shown[value] if isinstance(shown, dict) else shown.format(
             value=plain(value))

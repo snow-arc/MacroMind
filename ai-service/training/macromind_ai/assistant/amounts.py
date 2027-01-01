@@ -1,5 +1,5 @@
 from macromind_ai.assistant.arabic import forms
-from macromind_ai.assistant.numbers import add_half, number, part
+from macromind_ai.assistant.numbers import add_half, in_grams, number, part
 from macromind_ai.assistant.units import (EACH, KIND, NOT_AFTER, NOT_BEFORE,
                                           ONE_FOOD, SINGLE, TWO, TWO_FOOD)
 
@@ -67,6 +67,7 @@ def read_amounts(items, foods, claimed):
         if value is not None:
             value = add_half(value, _tail(items, place))
             found.append({"kind": kind, "value": value, "place": place})
+    found = in_grams(found, items)
     taken = claimed | {f["place"] for f in found}
     for place in range(len(items)):
         alone = not taken.intersection((place, place - 1, place + 1))

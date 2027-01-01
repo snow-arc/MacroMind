@@ -106,6 +106,7 @@ kaak = { portion_g = 105, unit = { ar = "حبة كعك", en = "kaak ring", grams
 kabab_barg = { portion_g = 130, unit = { ar = "سيخ كباب", en = "kebab skewer", grams = 120 } }
 kabab_torsh = { portion_g = 220, unit = { ar = "سيخ كباب", en = "kebab skewer", grams = 110 } }
 kabsa = { portion_g = 450, protein = "chicken", piece_g = 130, starch = "rice" }
+daheen = { portion_g = 100, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 90 } }
 kalb_el_louz = { portion_g = 100, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 90 } }
 kamounia_tunisia = { portion_g = 300, protein = "meat", piece_g = 30 }
 karabij_halab = { portion_g = 90, unit = { ar = "حبة كرابيج", en = "karabij", grams = 30 } }

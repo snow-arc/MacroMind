@@ -1,5 +1,7 @@
 import re
 
+from macromind_ai.assistant.units import NUTRIENTS
+
 DIGITS = re.compile(r"\d{1,6}(\.\d{1,3})?")
 PARTS = {"نص": 0.5, "نصف": 0.5, "ربع": 0.25, "تلت": 0.33, "ثلث": 0.33,
          "half": 0.5}
@@ -37,3 +39,14 @@ def add_half(value, following):
         if more:
             return value + more
     return value
+
+
+def in_grams(amounts, items):
+    out = []
+    for one in amounts:
+        after = items[one["place"] + 1:one["place"] + 2]
+        if one["kind"] == "kilos":
+            one = dict(one, kind="grams", value=1000 * one["value"])
+        if one["kind"] != "grams" or not NUTRIENTS.intersection(after):
+            out.append(one)
+    return out

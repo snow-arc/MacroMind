@@ -1,4 +1,7 @@
+from macromind_ai.assistant.after_photo import read_after
 from macromind_ai.assistant.arabic import STOP, tokens
+from macromind_ai.assistant.beside import gives_amount, points_at, remove
+from macromind_ai.assistant.changes import answers_now, changes_of, removals
 from macromind_ai.assistant.compare_talk import compare
 from macromind_ai.assistant.context import settle
 from macromind_ai.assistant.desk import Desk
@@ -12,6 +15,7 @@ from macromind_ai.assistant.memory import look_at, restore
 from macromind_ai.assistant.negate import group_of
 from macromind_ai.assistant.need_talk import need, wants_need
 from macromind_ai.assistant.order import chosen
+from macromind_ai.assistant.photo_talk import about_photo, photo_topic
 from macromind_ai.assistant.slots import read_slots
 from macromind_ai.assistant.small_talk import day, health, simple
 from macromind_ai.assistant.tips import find_tip, tip
@@ -21,11 +25,24 @@ HANDLERS = {
     "tell_food": tell, "tell_amount": tell, "skip": skip, "no": skip,
     "start": go_on, "yes": agree, "choose": choose, "correct": correct,
     "ask_values": values, "ask_compare": compare, "ask_suggestion": ideas,
-    "ask_need": need, "tip": tip,
+    "ask_need": need, "tip": tip, "about_photo": about_photo,
+    "remove": remove,
     "ask_day": day, "health": health, "ask_app": simple("app"),
     "greet": simple("greet"), "thanks": simple("thanks"),
     "bye": simple("bye"), "off_topic": simple("off_topic"),
     "unsure": simple("unsure")}
+
+
+def after_photo(memory, slots):
+    if slots.get("gone"):
+        return "remove"
+    if slots["photo_topic"]:
+        return "about_photo"
+    fixing = memory.pictured and memory.asked == "food"
+    if points_at(memory, slots) or fixing and slots.get("foods"):
+        return "correct"
+    told = slots.get("eaten") or slots.get("without")
+    return "tell_amount" if memory.pictured and told else None
 
 
 class Assistant:
@@ -38,10 +55,15 @@ class Assistant:
         if not speaks_of_illness(slots["items"]):
             if wants_need(memory, slots):
                 return "ask_need"
+            special = after_photo(memory, slots)
+            if special:
+                return special
             if slots["tip"]:
                 return "tip"
         rank = self.desk.intents.rank(text)
         found = settle(rank, slots, memory, self.spec["least"])
+        if found == "ask_values" and gives_amount(memory, slots):
+            return "tell_food"
         if not memory.offered:
             return found
         if slots["place"] is not None or found == "yes":
@@ -55,6 +77,9 @@ class Assistant:
         if memory.offered and items[0] == "لا" and items[1:2] != [STOP]:
             slots["denied"] = slots.get("foods", []) + [
                 g for g in map(group_of, items[1:2]) if g]
+        if memory.pictured:
+            slots = read_after(" ".join(items), slots, memory.pictured.foods)
+        slots["photo_topic"] = photo_topic(items, memory)
         slots["foods"] = slots.get("foods") or named_kind(
             self.desk, memory, items)
         limit = next((int(w) for w in items if w.isdigit()
@@ -80,5 +105,12 @@ class Assistant:
         memory.turn = (memory.turn + 1) % 1000
         if intent not in ("ask_day", "ask_compare", "ask_values"):
             memory.topic = None
+        before = answers_now(memory)
+        if memory.pictured and intent != "correct":
+            memory.asked = None
         out = HANDLERS[intent](self.desk, memory, slots)
-        return dict(out, intent=intent, state=memory.model_dump())
+        renamed, gone = out.pop("renamed", None), out.pop("gone", [])
+        changes = changes_of(memory, before, renamed) + removals(gone) \
+            if memory.pictured else []
+        return dict(out, intent=intent, changes=changes,
+                    state=memory.model_dump())

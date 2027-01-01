@@ -225,6 +225,7 @@ list = "/home/sand/macromind-ai/datasets/doubtful.txt"
 [tune]
 base = "siglip2_so400m"
 model = "/home/sand/macromind-ai/models/tuned.pt"
+packed = "/home/sand/macromind-ai/models/vision.pt"
 depth = 4
 epochs = 4
 per_class = 100
@@ -247,6 +248,7 @@ blend = 0.7
 seed = 7
 
 [head]
+eye = 1152
 epochs = 5
 batch_size = 1024
 lr = 0.001
@@ -318,6 +320,9 @@ grams = "grams"
 protein = "protein"
 carbs = "carbs"
 fat = "fat"
+label = "label"
+pieces = "pieces"
+people = "people"
 
 [weighed.lab]
 source = "fpb"
@@ -444,8 +449,10 @@ clip = 5.0
 energy = 12.0
 soft = { grams = 5.0, macros = 1.25 }
 album = { grams = 0.6, macros = 0.45 }
+family = { people = 4, ridge = 30.0, soft = 1.0 }
+pieces = { ridge = 10.0, most = 45 }
 user = { rows = 1000, least = 10, most = 60 }
-known = { low = 0.88, high = 0.95, most = 0.7 }
+known = { low = 0.864, high = 0.943, most = 0.7 }
 
 [meal.net]
 count = 3
@@ -460,6 +467,7 @@ noise = 0.05
 beta = 0.2
 
 [answers]
+family = 0.5
 band = 1.75
 people_band = 4.0
 unit_band = 4.0
@@ -470,7 +478,8 @@ spreads = [[0, 0.45], [1, 0.38], [2, 0.32]]
 trust = { size = 0.55, people = 0.75, pieces = 0.75, cups = 0.5, oil = 0.5 }
 sizes = { very_small = 0.32, small = 0.58, normal = 1.0, large = 1.5, very_large = 2.4 }
 oils = { low = 0.45, normal = 1.0, high = 2.2 }
-limits = { pieces = 20, cups = 10, people = 20 }
+limits = { pieces = 20, cups = 10, people = 20, grams = 5000, eaten = 4 }
+known_spread = 0.05
 
 [answers.proteins]
 chicken = { piece_g = 80, protein = 27.0, carbs = 1.0, fat = 9.0 }
@@ -491,6 +500,7 @@ size_unknown = "ما حجم الحصة مقارنة بالمعتاد؟"
 unit = "كم {unit} في الصحن؟ (نحو {grams} غ لكل {unit})"
 cup = "كم {unit}؟ (نحو {grams} مل لكل {unit})"
 people = "لكم شخص هذا الصحن؟"
+family = "يبدو لأكثر من شخص. لكم شخص هو؟"
 oil = "كيف كان الزيت أو السمن في الأكل؟"
 
 [answers.texts.sizes]
@@ -520,16 +530,18 @@ couscous = "كم كوب كسكس مطبوخ في الصحن؟ (الكوب نحو
 
 [crop]
 enabled = true
-model = "IDEA-Research/grounding-dino-tiny"
+model = "/home/sand/macromind-ai/models/detector.pt"
 prompt = "food."
-threshold = 0.25
+threshold = 0.3
 text_threshold = 0.2
 min_side = 480
 max_side = 800
 margin = 0.15
 joined = 0.5
-own_threshold = 0.4
-same = 0.6
+own_threshold = 0.5
+same = 0.5
+nested = 0.8
+side = 0.1
 smallest = 0.03
 most = 6
 
@@ -563,6 +575,21 @@ average = 0.999
 zoom = [0.6, 1.4]
 colour = 0.3
 
+[detector.fetch]
+repo = "zhiyingzou0202/food_recognition_2022_processed"
+seed = 6
+alone = 0.4
+least = 0.02
+
+[detector.fetch.parts]
+tr0 = "data/train-00000-of-00004.parquet"
+tr1 = "data/train-00001-of-00004.parquet"
+
+[detector.own]
+teacher = "IDEA-Research/grounding-dino-tiny"
+seed = 12
+each = { jordanian = 300, everyday = 30, mena150 = 30 }
+
 [report]
 top_confusions = 8
 
@@ -571,8 +598,11 @@ model = "/home/sand/macromind-ai/models/current.pt"
 history = "/home/sand/macromind-ai/models/history"
 names = "names_ar.toml"
 confident = 0.5
+usual = 0.72
+alike = 0.25
 top_k = 3
 pending = 200
+judged = 10
 max_mb = 20
 download_timeout = 15
 download_max_mb = 20
@@ -609,6 +639,7 @@ most_skips = 2
 oily = 6
 least = 0.3
 longest = 300
+walk = 5.0
 
 [assistant.intent]
 letters = [2, 5]

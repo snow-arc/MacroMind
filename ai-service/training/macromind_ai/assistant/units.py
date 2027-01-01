@@ -9,7 +9,9 @@ UNITS = {
     "people": ("شخص اشخاص نفر انفار نفار ناس انفس فرد افراد ولاد اولاد "
                "ضيوف زلام people persons").split(),
     "plates": ("صحن صحون طبق اطباق زبديه زبادي جاط سدر plate "
-               "plates").split()}
+               "plates").split(),
+    "grams": "غرام غرامات جرام جرامات غم غ g gr gram grams".split(),
+    "kilos": "كيلو كيلوغرام كيلوجرام كغ كغم كجم kg kilo".split()}
 DUALS = {
     "pieces": ("حبتين قطعتين شقفتين رغيفين شريحتين سندويشتين ساندويشتين "
                "سيخين بيضتين اصبعين لفتين قرصين فخدتين وركين "
@@ -17,13 +19,16 @@ DUALS = {
                "ملعقتين معلقتين علبتين").split(),
     "cups": "كاستين كوبين كبايتين".split(),
     "people": "شخصين نفرين".split(),
-    "plates": "صحنين طبقين زبديتين".split()}
+    "plates": "صحنين طبقين زبديتين حصتين".split()}
 KIND = {word: kind for kind, names in UNITS.items() for word in names}
 TWO = {word: kind for kind, names in DUALS.items() for word in names}
 SINGLE = frozenset((
     "حبه قطعه شقفه رغيف شريحه سندويشه سندويش ساندويش ساندويشه "
     "ساندويتش سندوتش سيخ بيضه اصبع لفه قرص فخده ورك جناح كاسه كوب كبايه "
-    "فنجان صحن طبق piece slice cup").split())
+    "فنجان صحن طبق كيلو piece slice cup").split())
+NUTRIENTS = frozenset((
+    "بروتين البروتين كارب الكارب كاربوهيدرات كربوهيدرات نشويات دهون "
+    "الدهون دهن سكر protein carbs fat").split())
 ONE_FOOD = frozenset("موزه تفاحه خياره برتقاله".split())
 TWO_FOOD = frozenset("موزتين تفاحتين خيارتين برتقالتين تمرتين".split())
 EACH = frozenset("كم قديش how".split())

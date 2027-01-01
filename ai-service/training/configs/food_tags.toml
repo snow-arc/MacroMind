@@ -99,6 +99,7 @@ croissant = { meals = ["breakfast", "snack"], groups = ["gluten", "dairy", "eggs
 croque_madame = { meals = ["breakfast", "lunch"], groups = ["gluten", "dairy", "eggs", "meat"], home = false, quick = false, filling = 2, cheap = false, goes_with = [], aliases = ["كروك مادام"] }
 cucumber = { meals = ["breakfast", "lunch", "dinner", "snack"], groups = ["vegetable"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["خيارة", "خيارتين", "cucumber"] }
 cup_cakes = { meals = ["snack"], groups = ["gluten", "dairy", "eggs", "sugar"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["كب كيكس", "كاب كيك", "cupcake"] }
+daheen = { meals = ["snack"], groups = ["dairy", "gluten", "nuts", "sugar"], home = false, quick = false, filling = 1, cheap = true, goes_with = [], aliases = ["دهين عراقي", "دهينة", "dahin"] }
 dajaj_mashwi = { meals = ["lunch", "dinner"], groups = ["chicken"], home = true, quick = true, filling = 2, cheap = true, goes_with = ["toum", "pickles", "pita_bread"], aliases = ["جاج مشوي", "فروج مشوي", "دجاج عالفحم", "فروج", "نص فروج", "grilled chicken"] }
 dal_adas = { meals = ["lunch", "dinner"], groups = ["legumes"], home = true, quick = false, filling = 2, cheap = true, goes_with = ["أرز", "pickles"], aliases = ["دال", "دال عدس", "يخنة عدس"] }
 dande_kabab = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = false, filling = 2, cheap = false, goes_with = [], aliases = ["كباب ريش"] }

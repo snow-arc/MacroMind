@@ -25,11 +25,11 @@ def allergies(assistant):
 
 def talks(assistant):
     got = said(assistant, "مقلوبة لـ4")
-    if got.get("change") or got["state"]["given"]["people"] != 4:
-        yield "a new food is not a correction: %s" % got.get("change")
+    if got["changes"] or got["state"]["given"]["people"] != 4:
+        yield "a new food is not a correction: %s" % got["changes"]
     got = said(assistant, "أكلت كبسة", "لا، هاي مندي")
-    if got.get("change") != {"old": "kabsa", "label": "mandi"}:
-        yield "change %s" % got.get("change")
+    if got["state"]["foods"] != ["mandi"]:
+        yield "not corrected: %s" % got["state"]["foods"]
     state = said(assistant, "مقلوبة لشخصين", "كاستين رز")["state"]
     if state["foods"] != ["maqluba"] or state["given"]["cups"] != 2:
         yield "rice of the dish became a second food: %s" % state
