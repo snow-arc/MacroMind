@@ -5,19 +5,23 @@ from macromind_ai.assistant.desk import Desk
 from macromind_ai.assistant.fact_talk import asked_nutrient, values
 from macromind_ai.assistant.fit import in_context
 from macromind_ai.assistant.idea_talk import choose, ideas
+from macromind_ai.assistant.illness import speaks_of_illness
 from macromind_ai.assistant.meal_talk import (agree, correct, go_on, skip,
                                               tell)
 from macromind_ai.assistant.memory import look_at, restore
 from macromind_ai.assistant.negate import group_of
+from macromind_ai.assistant.need_talk import need, wants_need
 from macromind_ai.assistant.order import chosen
 from macromind_ai.assistant.slots import read_slots
 from macromind_ai.assistant.small_talk import day, health, simple
+from macromind_ai.assistant.tips import find_tip, tip
 from macromind_ai.assistant.vague import named_kind
 
 HANDLERS = {
     "tell_food": tell, "tell_amount": tell, "skip": skip, "no": skip,
     "start": go_on, "yes": agree, "choose": choose, "correct": correct,
     "ask_values": values, "ask_compare": compare, "ask_suggestion": ideas,
+    "ask_need": need, "tip": tip,
     "ask_day": day, "health": health, "ask_app": simple("app"),
     "greet": simple("greet"), "thanks": simple("thanks"),
     "bye": simple("bye"), "off_topic": simple("off_topic"),
@@ -31,6 +35,11 @@ class Assistant:
         self.sizes = cfg["answers"]["sizes"]
 
     def intent(self, text, slots, memory):
+        if not speaks_of_illness(slots["items"]):
+            if wants_need(memory, slots):
+                return "ask_need"
+            if slots["tip"]:
+                return "tip"
         rank = self.desk.intents.rank(text)
         found = settle(rank, slots, memory, self.spec["least"])
         if not memory.offered:
@@ -54,6 +63,8 @@ class Assistant:
             slots.setdefault("most_kcal", limit)
         slots["place"] = chosen(items, len(memory.offered))
         slots["nutrient"] = asked_nutrient(items)
+        slots["tip"] = None if slots.get("told") else find_tip(
+            items, self.desk.say.texts["tips"])
         goal = (today or {}).get("goal_kcal")
         slots["left"] = goal - (today.get("kcal") or 0) if goal else None
         return dict(slots, items=items, today=today)

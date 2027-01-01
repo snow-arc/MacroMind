@@ -3,7 +3,8 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, Field, ValidationError
 
 Label = Annotated[str, Field(max_length=40)]
-Asked = Literal["food", "kind", "people", "size", "pieces", "cups", "oil"]
+Asked = Literal["food", "kind", "people", "size", "pieces", "cups", "oil",
+                "sex", "age", "height", "weight", "move"]
 Meal = Literal["breakfast", "lunch", "dinner", "snack"]
 Count = Annotated[float, Field(ge=0, le=20)]
 
@@ -28,6 +29,14 @@ class Wants(BaseModel):
 class Offer(BaseModel):
     foods: list[Label] = Field(min_length=1, max_length=8)
     share: float = Field(1.0, gt=0, le=2)
+
+
+class Need(BaseModel):
+    sex: Literal["m", "f"] | None = None
+    age: float | None = Field(None, ge=10, le=100)
+    height: float | None = Field(None, ge=120, le=220)
+    weight: float | None = Field(None, ge=30, le=250)
+    move: Literal["low", "light", "medium", "high"] | None = None
 
 
 class Pictured(BaseModel):
@@ -57,6 +66,8 @@ class Memory(BaseModel):
     unsafe: bool = False
     done: bool = False
     pictured: Pictured | None = None
+    need: Need = Need()
+    need_open: bool = False
 
 
 def restore(raw, known):

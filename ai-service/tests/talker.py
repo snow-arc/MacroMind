@@ -29,3 +29,11 @@ def report(name, count, wrong):
     for line in wrong:
         print("   ", line)
     sys.exit(bool(wrong))
+
+
+def said(assistant, *texts, today=None):
+    state = None
+    for text in texts:
+        got = assistant.reply(text, state, today)
+        state = got["state"]
+    return got

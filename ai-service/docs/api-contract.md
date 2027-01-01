@@ -170,6 +170,8 @@ of `total.per_person`.
 - `change` is set when the user corrects the name of a food, for example
   `{"old": "kabsa", "label": "mandi"}`. With a photo on the screen, send the new label to
   `/estimate` for the food that is called `old`.
+- `goal_kcal` is set when the user asked how many calories a day to eat and answered the
+  questions about sex, age, height, weight and activity. The backend may store it.
 - `state` is shortened here. Treat it as opaque and send it back unchanged.
 - The assistant gives no medical advice. It sends questions about illness, pregnancy and very
   strict diets to a doctor. It leaves out foods with an ingredient the user avoids, but it

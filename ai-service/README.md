@@ -235,10 +235,14 @@ its recipe could not be confirmed.
 
 It runs without a GPU and without the internet, and answers in a few milliseconds. A linear
 model decides what the user wants, rules read foods, amounts and ingredients to avoid, and
-templates answer. Every number comes from the nutrition table, so it cannot make one up.
+templates answer. Every number about a food comes from the nutrition table or from the photo
+on the screen, so it cannot make one up. It can also work out how many calories a day a
+person needs with the Mifflin-St Jeor equation, and it has short answers to common questions
+about food, such as how much salt is too much, based on WHO and EFSA advice.
 
 It gives no medical advice. Questions about illness, pregnancy or very strict diets are
-answered with the values of the food and a pointer to a doctor or dietitian.
+answered with the values of the food and a pointer to a doctor or dietitian. For an allergy
+it only suggests meals when it knows which of its foods contain that ingredient.
 
 Its sentences are in `training/configs/assistant_ar.toml`, the meals it can suggest in
 `meal_ideas.toml`, and the ingredients of every food in `food_tags.toml`.

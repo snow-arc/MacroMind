@@ -1,4 +1,4 @@
-from talker import helper, report
+from talker import helper, report, said
 
 from macromind_ai.nutrition.named import read_named, share_answers
 
@@ -6,14 +6,6 @@ AVOIDED = (("عندي حساسية من السمسم اقترحلي فطور", "
            ("انا allergic للمكسرات اقترحلي اكلة", "nuts"),
            ("ما بقدر اكل السمسم، شو أفطر؟", "sesame"),
            ("عندي حساسية روبيان شو آكل", "fish"))
-
-
-def said(assistant, *texts, today=None):
-    state = None
-    for text in texts:
-        got = assistant.reply(text, state, today)
-        state = got["state"]
-    return got
 
 
 def allergies(assistant):

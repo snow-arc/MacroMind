@@ -107,6 +107,8 @@ class Talk(BaseModel):
     ready: bool = Field(description="true: ask for the photo now")
     photo: dict[str, str] = Field({}, description="fields to send with the "
                                   "photo to /predict")
+    goal_kcal: int | None = Field(None, description="calories a day, when "
+                                  "the user asked how much to eat")
     change: Change | None = Field(None, description="the user corrected the "
                                   "name of the food")
     state: Memory = Field(description="send it back with the next text")
