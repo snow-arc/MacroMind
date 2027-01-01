@@ -98,7 +98,10 @@ jobs:
       - name: Require all three dependencies within 60 seconds
         timeout-minutes: 2
         run: |
-          if ! timeout --kill-after=1s 59s bash -eu -o pipefail 2>/dev/null <<'BASH'
+          umask 077
+          fixture="$RUNNER_TEMP/$CI_COMPOSE_PROJECT"
+          # Keep script input separate from the stdin of Bash and its probes.
+          cat > "$fixture/readiness.sh" <<'BASH'
           fixture_env="$RUNNER_TEMP/$CI_COMPOSE_PROJECT/fixture.env"
           source "$fixture_env"
           compose=(docker compose --file compose.yaml --project-name "$CI_COMPOSE_PROJECT"
@@ -108,7 +111,7 @@ jobs:
             LC_ALL=C PGCONNECT_TIMEOUT=2 PGSSLMODE=disable PGPASSWORD="$1" \
               timeout --foreground --kill-after=1s 4s psql -XAtw -v ON_ERROR_STOP=1 \
                 -h 127.0.0.1 -p "$MACROMIND_POSTGRES_PORT" \
-                -U macromind_backend -d macromind_backend -c "SELECT 1"
+                -U macromind_backend -d macromind_backend -c "SELECT 1" </dev/null
           }
           until postgres=$(query "$MACROMIND_POSTGRES_PASSWORD") && [[ "$postgres" == 1 ]]; do
             sleep 1
@@ -127,18 +130,43 @@ jobs:
           redis_ready() {
             local pong
             pong=$(timeout --foreground --kill-after=1s 4s "${compose[@]}" \
-              exec -T "$1" redis-cli ping) && [[ "$pong" == PONG ]]
+              exec -T "$1" redis-cli ping </dev/null) && [[ "$pong" == PONG ]]
           }
           until redis_ready redis; do sleep 1; done
           echo "General Redis: PONG."
           until redis_ready auth-redis; do sleep 1; done
           echo "Auth Redis: PONG."
           BASH
-          then
+          capture="$fixture/readiness.log"
+          readiness_exit=0
+          timeout --kill-after=1s 59s bash -eu -o pipefail "$fixture/readiness.sh" \
+            </dev/null >"$capture" 2>/dev/null || readiness_exit=$?
+
+          select_ok="Published PostgreSQL endpoint: SELECT 1 passed with the fixture password."
+          wrong_rejected="Published PostgreSQL endpoint: wrong password rejected by authentication."
+          general_pong="General Redis: PONG."
+          auth_pong="Auth Redis: PONG."
+          wrong_error="::error::Published PostgreSQL endpoint did not prove wrong-password rejection."
+
+          # Never replay the capture. Emit only fixed markers after exact comparison.
+          if (( readiness_exit == 0 )) &&
+            cmp -s -- "$capture" <(printf '%s\n' "$select_ok" "$wrong_rejected" "$general_pong" "$auth_pong"); then
+            printf '%s\n' "$select_ok" "$wrong_rejected" "$general_pong" "$auth_pong"
+            echo "Standalone dependencies ready: PostgreSQL, general Redis, auth Redis."
+          elif (( readiness_exit == 124 || readiness_exit == 137 )); then
+            if cmp -s -- "$capture" <(printf '%s\n' "$select_ok" "$wrong_rejected" "$general_pong"); then
+              printf '%s\n' "$select_ok" "$wrong_rejected" "$general_pong"
+            fi
             echo "::error::Standalone dependency readiness failed within the shared 60-second budget."
             exit 1
+          elif (( readiness_exit == 1 )) &&
+            cmp -s -- "$capture" <(printf '%s\n' "$select_ok" "$wrong_error"); then
+            printf '%s\n' "$select_ok" "$wrong_error"
+            exit 1
+          else
+            echo "::error::Standalone dependency readiness did not verify all required controls."
+            exit 1
           fi
-          echo "Standalone dependencies ready: PostgreSQL, general Redis, auth Redis."
 
       - name: Restore standalone NuGet project graph
         timeout-minutes: 3
