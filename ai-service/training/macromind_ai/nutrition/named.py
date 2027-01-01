@@ -41,10 +41,11 @@ def guess_people(foods, spec):
              if food["photo"].get("family", 0) >= spec["family"]]
     if not trays:
         return None
-    usual = [food["photo"]["grams"] / food["dish"]["portion_g"]
-             for food in trays if food["dish"]]
-    return min(max(2, round(max(usual, default=4))),
-               spec["limits"]["people"])
+    meals = [(food["photo"]["grams"], food["dish"]["portion_g"])
+             for food in trays if food["dish"] and not food["dish"]["unit"]
+             and food["dish"]["portion_g"] >= spec["meal"]]
+    grams, portion = max(meals, default=(4, 1))
+    return min(max(2, round(grams / portion)), spec["most_guessed"])
 
 
 def one_cup(dish, per100):

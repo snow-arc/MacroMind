@@ -455,6 +455,17 @@
             "title": "Boxes",
             "description": "every place of this food, more than one when pieces lie apart"
           },
+          "spots": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Spots",
+            "description": "middle of every piece the service counted: left, top"
+          },
           "label": {
             "type": "string",
             "title": "Label"
@@ -503,6 +514,7 @@
           "id",
           "box",
           "boxes",
+          "spots",
           "label",
           "name",
           "confident",

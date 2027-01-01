@@ -21,9 +21,8 @@ class Plan:
         if field == "people":
             return not dish["unit"]
         fat = self.pantry.table[label]["per100"]["fat"]
-        sweet = {"sugar", "fruit", "nuts"} & self.pantry.groups([label])
         return field != "oil" or (fat >= self.chat["oily"]
-                                  and not sweet and not dish["unit"])
+                                  and dish["oil"] and not dish["unit"])
 
     def next(self, memory):
         main = memory.foods[0] if memory.foods else None

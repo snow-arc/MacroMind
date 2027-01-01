@@ -2,6 +2,7 @@
 apple = ["apples"]
 banana = ["bananas"]
 boiled_egg = ["boiled eggs"]
+dajaj_mashwi = ["دجاجه", "جاجه", "فروجه"]
 fried_egg = ["fried eggs"]
 fruit_salad = ["فواكه"]
 grilled_chicken_breast = ["chicken breast"]

@@ -1,4 +1,6 @@
-from macromind_ai.infer.crop import cut, find_food, own_boxes
+from macromind_ai.infer.alone import cut_alone
+from macromind_ai.infer.crop import cut, own_boxes
+from macromind_ai.infer.dino import find_food
 
 WHOLE = [0.0, 0.0, 1.0, 1.0, 1.0]
 
@@ -37,4 +39,7 @@ def cut_foods(detector, image):
         else [[*box, 1.0] for box in split_foods(
             find_food(detector, image), spec)]
     boxes = boxes or [WHOLE]
-    return boxes, [cut(image, box[:4], spec["margin"]) for box in boxes]
+    largest = max(range(len(boxes)), key=lambda place: area(boxes[place]))
+    return boxes, [cut(image, box, spec["margin"]) if place == largest
+                   else cut_alone(image, boxes, place, spec["margin"])
+                   for place, box in enumerate(boxes)]

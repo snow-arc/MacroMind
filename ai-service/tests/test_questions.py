@@ -1,5 +1,7 @@
-from support import DISHES, SPEC, run
+from support import DISHES, SETTINGS, SPEC, run
 
+from macromind_ai.config import load_config
+from macromind_ai.nutrition.dishes import load_dishes
 from macromind_ai.nutrition.questions import meal_questions, questions
 
 WANT = {"mixed": ["size", "pieces", "cups", "oil"],
@@ -35,6 +37,16 @@ def test_texts_carry_kind_and_weight():
     assert unit["max"] == 20 and unit["step"] == 0.5
     assert mixed[2]["max"] == 10
     assert "(" not in questions(None, SPEC)[0]["text"]
+
+
+def test_no_oil_question_for_dry_foods():
+    dishes = load_dishes(load_config(str(SETTINGS)))
+    for name in ("apple", "almonds", "honey", "pita_bread", "cucumber"):
+        fields = [q["field"] for q in questions(dishes[name], SPEC)]
+        assert "oil" not in fields, name
+    for name in ("maqluba", "falafel", "fried_egg", "labneh", "mansaf"):
+        fields = [q["field"] for q in questions(dishes[name], SPEC)]
+        assert "oil" in fields, name
 
 
 def test_people_question():

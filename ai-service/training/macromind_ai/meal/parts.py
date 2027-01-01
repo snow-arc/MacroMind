@@ -16,7 +16,7 @@ def main_parts(box, owner):
 
 def tensors(rows, device):
     owner = rows["owner"]
-    share = area_share(rows["box"], owner).astype(np.float32)
+    share = rows["share"].astype(np.float32)
     return (torch.tensor(rows["food"], device=device),
             torch.tensor(rows["full"], device=device)[
                 torch.tensor(owner, device=device)],

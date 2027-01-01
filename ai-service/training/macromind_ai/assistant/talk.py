@@ -33,6 +33,9 @@ HANDLERS = {
     "unsure": simple("unsure")}
 
 
+SWAP = frozenset("بديل بدل بدال بدائل بدايل".split())
+
+
 def after_photo(memory, slots):
     if slots.get("gone"):
         return "remove"
@@ -87,6 +90,8 @@ class Assistant:
         if memory.offered and limit:
             slots.setdefault("most_kcal", limit)
         slots["place"] = chosen(items, len(memory.offered))
+        if SWAP.intersection(items):
+            slots["avoid"] = slots.get("avoid", []) + slots.pop("foods", [])
         slots["nutrient"] = asked_nutrient(items)
         slots["tip"] = None if slots.get("told") else find_tip(
             items, self.desk.say.texts["tips"])

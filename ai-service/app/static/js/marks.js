@@ -29,6 +29,14 @@ function tag(food, on, onChoose) {
   return node;
 }
 
+function spots(food, on) {
+  return (food.spots || []).map(([left, top]) => {
+    const node = el("i", on ? "spot on" : "spot");
+    Object.assign(node.style, { left: `${left * 100}%`, top: `${top * 100}%` });
+    return node;
+  });
+}
+
 export function drawMarks(foods, chosen, onChoose) {
   const layer = byId("marks");
   const boxed = foods.filter((food) => food.box)
@@ -37,6 +45,7 @@ export function drawMarks(foods, chosen, onChoose) {
   layer.replaceChildren(
     ...boxed.flatMap((food) => (food.boxes || [food.box]).map(
       (box) => frame(food, box, food.id === chosen, onChoose))),
+    ...boxed.flatMap((food) => spots(food, food.id === chosen)),
     ...boxed.map((food) => tag(food, food.id === chosen, onChoose)));
   placeTags();
 }

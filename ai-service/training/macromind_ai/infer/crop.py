@@ -31,30 +31,14 @@ def own_boxes(detector, image):
     return [boxes[k] for k in order if size[k] >= least][:spec["most"]]
 
 
-def find_food(detector, image):
-    spec, device = detector["spec"], detector["device"]
-    small = image.copy()
-    small.thumbnail((spec["max_side"], spec["max_side"]))
-    inputs = detector["processor"](
-        images=small, text=spec["prompt"], return_tensors="pt",
-        size={"shortest_edge": spec["min_side"],
-              "longest_edge": spec["max_side"]})
-    with torch.no_grad(), torch.autocast(device.type, dtype=torch.bfloat16,
-                                         enabled=device.type == "cuda"):
-        out = detector["model"](**{k: v.to(device)
-                                   for k, v in inputs.items()})
-    out.logits, out.pred_boxes = out.logits.float(), out.pred_boxes.float()
-    found = detector["processor"].post_process_grounded_object_detection(
-        out, inputs["input_ids"], threshold=spec["threshold"],
-        text_threshold=spec["text_threshold"], target_sizes=[(1, 1)])[0]
-    return [[min(1.0, max(0.0, float(v))) for v in box]
-            for box in found["boxes"]]
+def window(box, margin):
+    left, top, right, bottom = box[:4]
+    pad_x, pad_y = (right - left) * margin, (bottom - top) * margin
+    return [max(0, left - pad_x), max(0, top - pad_y),
+            min(1, right + pad_x), min(1, bottom + pad_y)]
 
 
 def cut(image, box, margin):
-    left, top, right, bottom = box
-    pad_x, pad_y = (right - left) * margin, (bottom - top) * margin
-    return image.crop((max(0, left - pad_x) * image.width,
-                       max(0, top - pad_y) * image.height,
-                       min(1, right + pad_x) * image.width,
-                       min(1, bottom + pad_y) * image.height))
+    left, top, right, bottom = window(box, margin)
+    return image.crop((left * image.width, top * image.height,
+                       right * image.width, bottom * image.height))

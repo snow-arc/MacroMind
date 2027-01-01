@@ -32,7 +32,8 @@ class Reader:
         shares = area_share(np.array([f["box"] for f in foods]).reshape(
             -1, 4), np.zeros(len(foods), int))
         for food, share in zip(foods, shares):
-            food.update(full=seen["full"], share=float(share))
+            food.update(full=seen["full"], share=float(share),
+                        rank=float(share / shares.max()))
         foods = gather(foods, self.naming.dishes)
         for food in foods:
             self.scale.weigh(food)

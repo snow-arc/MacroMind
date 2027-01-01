@@ -149,6 +149,9 @@ log = "/home/sand/macromind-ai/datasets/calibration/log.csv"
 
 [nutrition]
 map = "nutrition_map.toml"
+dry = "dry_foods.toml"
+bits = "bits.toml"
+parts = "part_sizes.toml"
 dishes = "dishes.toml"
 fndds = "FoodData_Central_survey_food_csv_2024-10-31"
 sr = "FoodData_Central_sr_legacy_food_csv_2018-04"
@@ -295,6 +298,7 @@ test = ["fpb", "nutritionverse"]
 split = "portion"
 
 [weighed]
+singles = "/home/sand/macromind-ai/datasets/weighed/singles.json"
 root = "/home/sand/macromind-ai/datasets"
 manifest = "/home/sand/macromind-ai/features/weighed.csv"
 seed = 12
@@ -435,10 +439,12 @@ min_grams = 20
 max_grams = 2500
 
 [meal]
+beside = 0.75
 backbone = "siglip2_so400m"
 model = "/home/sand/macromind-ai/models/meal.pt"
 features = "weighed"
 calibration = "calibration"
+items = "items"
 maximum = 5000
 decode = 1800
 chunk = 250
@@ -468,6 +474,8 @@ beta = 0.2
 
 [answers]
 family = 0.5
+meal = 150
+most_guessed = 12
 band = 1.75
 people_band = 4.0
 unit_band = 4.0
@@ -493,6 +501,14 @@ rice = { cup_g = 158, protein = 2.7, carbs = 28.0, fat = 0.3 }
 pasta = { cup_g = 140, protein = 5.8, carbs = 30.9, fat = 0.9 }
 bulgur = { cup_g = 182, protein = 3.1, carbs = 18.6, fat = 0.2 }
 couscous = { cup_g = 157, protein = 3.8, carbs = 23.2, fat = 0.2 }
+
+[answers.cups]
+other = 200
+240 = ["hasa_adas", "chicken_soup", "vegetable_soup", "miso_soup", "hot_and_sour_soup", "french_onion_soup", "plain_yogurt", "hummus", "labneh", "oatmeal", "muhallebi", "vegetable_stew", "spinach_stew", "potato_stew", "peas_carrot_stew"]
+175 = ["fruit_salad", "pomegranate", "watermelon", "melon", "ful_medames", "chickpeas", "quinoa", "green_peas"]
+140 = ["almonds", "cashews", "peanuts", "hazelnuts", "mixed_nuts", "pistachios", "walnuts", "grapes", "strawberries", "blueberries", "raspberries", "cherries", "corn", "ice_cream", "frozen_yogurt", "green_beans", "tabbouleh"]
+80 = ["green_salad", "fattoush", "caesar_salad", "greek_salad", "coleslaw", "shirazi_salad"]
+25 = ["potato_chips", "popcorn"]
 
 [answers.texts]
 size = "ما حجم حصة الشخص الواحد؟ (العادية نحو {grams} غ)"
@@ -544,6 +560,62 @@ nested = 0.8
 side = 0.1
 smallest = 0.03
 most = 6
+
+[pieces]
+model = "/home/sand/macromind-ai/models/pieces.pt"
+threshold = 0.45
+same = 0.6
+few = 12
+lean = 0.65
+colour = 14
+size = 3.0
+heap = 40
+under = 0.6
+usual = 0.35
+
+[pieces.train]
+base = "ustc-community/dfine-small-coco"
+lists = ["pieces", "taught"]
+passes = 4
+zoom = [0.8, 1.25]
+
+[pieces.lvis]
+lists = [
+    "https://dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip",
+    "https://dl.fbaipublicfiles.com/LVIS/lvis_v1_train.json.zip",
+]
+seed = 3
+each = 170
+margin = 0.12
+smallest = 150
+workers = 16
+foods = [
+    "almond", "apple", "apricot", "asparagus", "avocado", "bagel", "banana",
+    "bean_curd", "bell_pepper", "birthday_cake", "blackberry", "blueberry",
+    "boiled_egg", "bread", "brownie", "brussels_sprouts", "bun", "burrito",
+    "cake", "candy_bar", "cantaloup", "carrot", "cauliflower", "cherry",
+    "chickpea", "chocolate_cake", "chocolate_bar", "cookie", "cornbread",
+    "edible_corn", "cracker", "crescent_roll", "crisp_(potato_chip)",
+    "crouton", "cucumber", "cupcake", "date_(fruit)", "doughnut", "egg",
+    "egg_roll", "eggplant", "fig_(fruit)", "fish_(food)", "French_toast",
+    "grape", "hamburger", "kiwi_fruit", "lamb-chop", "lemon", "lime",
+    "mandarin_orange", "meatball", "melon", "muffin", "mushroom", "nut",
+    "orange_(fruit)", "pancake", "papaya", "pastry", "peach", "pear",
+    "pickle", "pie", "pineapple", "pita_(bread)", "pizza", "potato",
+    "prawn", "pretzel", "quesadilla", "radish", "raspberry", "salami",
+    "sandwich", "sausage", "steak_(food)", "strawberry", "sushi",
+    "sweet_potato", "toast_(food)", "tomato", "tortilla",
+    "truffle_(chocolate)", "turnip", "waffle", "watermelon", "zucchini",
+    "crabmeat", "taco", "wedding_cake", "clementine", "dumpling",
+]
+
+[pieces.taught]
+model = "IDEA-Research/grounding-dino-tiny"
+sizes = { min_side = 640, max_side = 1066, threshold = 0.12, text_threshold = 0.1 }
+limits = [0.5, 0.45, 0.4, 0.35, 0.3, 0.27, 0.24, 0.21, 0.18, 0.15, 0.13]
+margin = 0.12
+apart = 0.1
+uneven = 9
 
 [detector]
 base = "ustc-community/dfine-small-coco"

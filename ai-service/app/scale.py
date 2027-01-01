@@ -13,6 +13,8 @@ class Scale:
         for part in food["parts"]:
             part["label"] = food["label"]
             self._part(part)
+        food["spots"] = [spot for part in food["parts"]
+                         for spot in self.meals.pieces.spots(part)]
         first = food["parts"][0]
         food.update({key: first[key] for key in ("known", "dish", "sure")},
                     photo=add_up_parts(food["parts"]))

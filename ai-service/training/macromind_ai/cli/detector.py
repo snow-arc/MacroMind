@@ -8,8 +8,15 @@ from macromind_ai.runtime import setup_device
 def main():
     parser = argparse.ArgumentParser(description="train the food detector")
     parser.add_argument("--config", default=DEFAULT_CONFIG)
-    cfg = load_config(parser.parse_args().config)
-    print("saved " + train_detector(cfg["detector"], setup_device(cfg)))
+    parser.add_argument("--pieces", action="store_true",
+                        help="train the model that counts pieces")
+    args = parser.parse_args()
+    cfg = load_config(args.config)
+    spec = cfg["detector"]
+    if args.pieces:
+        spec = dict(spec, model=cfg["pieces"]["model"],
+                    **cfg["pieces"]["train"])
+    print("saved " + train_detector(spec, setup_device(cfg)))
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import numpy as np
 
 from macromind_ai.config import DEFAULT_CONFIG, load_config
 from macromind_ai.meal.kitchens import leave_one_out
+from macromind_ai.meal.more import with_more
 from macromind_ai.meal.rows import weighed_rows
 from macromind_ai.meal.train import train_meal
 from macromind_ai.runtime import setup_device
@@ -12,7 +13,8 @@ LINE = "| %s | %s |"
 
 
 def report(cfg):
-    got = leave_one_out(weighed_rows(cfg), cfg["meal"], setup_device(cfg))
+    rows = with_more(cfg, weighed_rows(cfg))
+    got = leave_one_out(rows, cfg["meal"], setup_device(cfg))
     print("| hidden kitchen | grams | kcal | protein | carbs | fat |")
     print("|---" * 6 + "|")
     for name, (close, _) in got.items():

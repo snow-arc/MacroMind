@@ -74,6 +74,7 @@ class Plates:
         return {"id": place, "label": food["label"],
                 "box": edges(food["box"]),
                 "boxes": [edges(box) for box in food["boxes"]],
+                "spots": [edges(spot) for spot in food["spots"]],
                 "name": self.reader.naming.show(food["label"]),
                 "confident": food["sure"], "known": food["known"],
                 "predictions": [dict(guess, confidence=round(

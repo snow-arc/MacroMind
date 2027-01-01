@@ -48,10 +48,12 @@ class MealModel(nn.Module):
         return torch.cat([self.view("food", food), self.view("full", full),
                           share[:, None].log()], dim=1)
 
-    def forward(self, food, full, share):
+    def forward(self, food, full, share, beside=None):
         x = self.inputs(food, full, share)
         logs = [self.line(x)] + [net(x) + self.middle for net in self.nets]
         plate, tray = torch.stack(logs).mean(dim=0), self.family(x)
+        if beside is not None:
+            tray = tray + beside[:, None]
         chance = self.switch(x).sigmoid()
         grams = (plate + chance * (tray - plate).clamp_min(0)).exp()
         soft = self.spec["soft"]

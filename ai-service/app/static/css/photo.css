@@ -79,6 +79,24 @@
   opacity: 1;
 }
 
+.spot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+}
+
+.spot.on {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+}
+
 .fresh .mark {
   animation: mark 0.35s ease-out;
 }

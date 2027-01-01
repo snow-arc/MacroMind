@@ -50,9 +50,9 @@ docker build -t macromind-ai .
 docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
 ```
 
-`/data/models` needs six files: `vision.pt`, `detector.pt`, `current.pt`, `meal.pt`,
-`nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is downloaded at the start. This
-command collects them on the machine that trained the models:
+`/data/models` needs seven files: `vision.pt`, `detector.pt`, `pieces.pt`, `current.pt`,
+`meal.pt`, `nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is downloaded at the
+start. This command collects them on the machine that trained the models:
 
 ```
 .venv/bin/python -m macromind_ai.cli.pack /path/to/macromind-data/models
@@ -90,16 +90,20 @@ restart to change it.
    the food. Foods that are rare in Jordan need more evidence, and foods the user named
    before the photo need less. Two boxes around the same food become one, the chicken on top
    of a kabsa is a part of the kabsa, small things without a clear name are left out, and
-   pieces of one food that lie apart are added up.
+   pieces of one food that lie apart are added up. When a side dish is cut out, the dishes
+   around it are painted grey: without this, bread beside a soup was called soup.
 3. The meal model reads the original SigLIP features of the food and of the whole photo, and
    the share of the photo the food covers. It gives the weight and the protein,
    carbohydrates and fat per gram. It first decides between the plate of one person and a
-   family tray, because trays have their own line. Foods that are eaten by the piece
-   (falafel, kibbeh, eggs) are counted, and the count gives the weight.
-4. The service says it is not sure when the name has less than half of the probability or
+   family tray, because trays have their own line.
+4. Foods that are eaten by the piece (falafel, eggs, bread, fruit, nuts) are counted by a
+   second detector that draws a box around every piece. The weight is the count times the
+   weight of one piece. When a piece can have several sizes (a slice or a whole pizza, a half
+   or a whole sandwich), the size that fits the estimate of the meal model best is taken.
+5. The service says it is not sure when the name has less than half of the probability or
    scores far below the usual score of its class. For a food that looks like its class the
    values per gram lean on the nutrition table.
-5. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
+6. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
    many people share the plate. For a tray the service guesses the number of people, and the
    user accepts or corrects it.
 
@@ -179,6 +183,15 @@ was chosen with these photos, so the numbers are a little optimistic:
 | plates for one or two people         | 25     | 23%           | 1.0           |
 | family trays                         | 13     | 20%           | 0.8           |
 
+Foods eaten by the piece were counted by eye on 157 photos that no model has learned from,
+before any model had seen them. Count times the usual weight of a piece is the true weight
+here. The first half helped to choose the limits of the counter, the second half did not:
+
+| weight of foods eaten by the piece | photos | accuracy before | accuracy with the counter |
+|------------------------------------|--------|-----------------|---------------------------|
+| first half                         | 78     | 36%             | 75%                       |
+| second half                        | 79     | 34%             | 75%                       |
+
 ### Assistant
 
 | part                                                    | size          | right |
@@ -201,6 +214,8 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.build_nutrition
 ../.venv/bin/python -m macromind_ai.cli.fetch_plates
 ../.venv/bin/python -m macromind_ai.cli.detector
+../.venv/bin/python -m macromind_ai.cli.fetch_pieces
+../.venv/bin/python -m macromind_ai.cli.detector --pieces
 ../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_so400m
 ../.venv/bin/python -m macromind_ai.cli.doubtful
 ../.venv/bin/python -m macromind_ai.cli.tune
@@ -209,6 +224,7 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.world
 ../.venv/bin/python -m macromind_ai.cli.build_weighed
 ../.venv/bin/python -m macromind_ai.cli.extract_weighed
+../.venv/bin/python -m macromind_ai.cli.extract_singles
 ../.venv/bin/python -m macromind_ai.cli.meal
 ../.venv/bin/python -m macromind_ai.cli.assistant
 ```
@@ -218,6 +234,8 @@ cd training
 | build_nutrition | writes calories, protein, carbohydrates and fat per 100 g            |
 | fetch_plates    | downloads photos with a box around every food, adds our own          |
 | detector        | trains the model that finds the foods in a photo                     |
+| fetch_pieces    | downloads photos with a box around every piece, adds our own         |
+| detector --pieces | trains the model that counts the pieces                            |
 | extract         | computes the image features of every photo                           |
 | doubtful        | lists training photos whose label looks wrong, training skips them   |
 | tune            | trains the last blocks of the vision model on our photos             |
@@ -225,9 +243,10 @@ cd training
 | world           | trains the layer that names the food, tests it and saves `model.pt`  |
 | build_weighed   | reads the weighed datasets into one list                             |
 | extract_weighed | finds the foods in new weighed photos and computes their features    |
+| extract_singles | the same for single foods on full plates                             |
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
-| pack            | collects the six model files that serving needs in one folder        |
+| pack            | collects the seven model files that serving needs in one folder      |
 | describe        | writes the pages in `docs/` from the running service, see below      |
 
 `describe` keeps the contract for the backend true: it asks the running service for a photo,
@@ -248,6 +267,7 @@ for test in tests/test_*.py; do .venv/bin/python "$test"; done
 | MENA-150                   | 53,087  | CC BY 4.0                     |
 | Food-101N, checked labels  | 46,686  | research use                  |
 | MyFoodRepo (AIcrowd 2022)  | 16,848  | CC BY 4.0                     |
+| LVIS, every piece in a box | 4,632   | CC BY 4.0, photos from COCO   |
 | web photos collected by us | 12,896  | used here, not redistributed  |
 
 | weights                              | photos | licence         |

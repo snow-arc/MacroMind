@@ -52,6 +52,23 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
       "id": 0,
       "box": [0.1628, 0.1317, 0.7293, 0.8203],
       "boxes": [[0.1628, 0.1317, 0.7293, 0.8203]],
+      "spots": [
+        [0.5817, 0.2792],
+        [0.4428, 0.2221],
+        [0.6761, 0.4495],
+        [0.5729, 0.6537],
+        [0.4666, 0.3084],
+        [0.5912, 0.4372],
+        [0.4805, 0.4157],
+        [0.2485, 0.6696],
+        [0.2681, 0.3291],
+        [0.2663, 0.5105],
+        [0.4108, 0.7302],
+        [0.5687, 0.0834],
+        [0.7803, 0.6373],
+        [0.1334, 0.5688],
+        [0.4095, 0.5657]
+      ],
       "label": "falafel",
       "name": "فلافل",
       "confident": true,
@@ -69,14 +86,14 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         }
       ],
       "estimate": {
-        "grams": 174.0,
-        "kcal": 526,
-        "protein": 20.9,
-        "carbs": 47.1,
-        "fat": 28.2,
-        "low": 108,
-        "high": 240,
-        "pieces": 10.0
+        "grams": 217.0,
+        "kcal": 653,
+        "protein": 25.9,
+        "carbs": 58.5,
+        "fat": 35.0,
+        "low": 134,
+        "high": 299,
+        "pieces": 13.0
       },
       "used_answers": ["people"],
       "questions": [
@@ -86,12 +103,55 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
           "min": 0.0,
           "max": 20.0,
           "step": 0.5,
-          "start": 10.0
+          "start": 13.0
         },
         {
           "field": "oil",
           "text": "كيف كان الزيت أو السمن في الأكل؟",
           "choices": [{"value": "low", "label": "قليل"}]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "box": [0.4715, 0.0, 0.6585, 0.1381],
+      "boxes": [[0.4715, 0.0, 0.6585, 0.1381]],
+      "spots": [[0.5647, 0.0691]],
+      "label": "pita_bread",
+      "name": "خبز عربي",
+      "confident": true,
+      "known": true,
+      "predictions": [
+        {
+          "label": "pita_bread",
+          "name": "خبز عربي",
+          "confidence": 0.9149,
+          "nutrition": {
+            "kind": "exact",
+            "per100": {"kcal": 275.0, "protein": 9.1, "fat": 1.2, "carbs": 55.7},
+            "serving_g": 90
+          }
+        }
+      ],
+      "estimate": {
+        "grams": 127.0,
+        "kcal": 343,
+        "protein": 12.9,
+        "carbs": 64.8,
+        "fat": 3.6,
+        "low": 79,
+        "high": 176,
+        "pieces": 1.5
+      },
+      "used_answers": ["people"],
+      "questions": [
+        {
+          "field": "pieces",
+          "text": "كم رغيف في الصحن؟ (نحو 90 غ لكل رغيف)",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "start": 1.5
         }
       ]
     }
@@ -100,14 +160,14 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
   "eaten": null,
   "family": false,
   "total": {
-    "grams": 174.0,
-    "kcal": 526,
-    "protein": 20.9,
-    "carbs": 47.1,
-    "fat": 28.2,
-    "low": 108,
-    "high": 240,
-    "per_person": {"grams": 87.0, "kcal": 263, "protein": 10.4, "carbs": 23.6, "fat": 14.1}
+    "grams": 344.0,
+    "kcal": 996,
+    "protein": 38.8,
+    "carbs": 123.3,
+    "fat": 38.6,
+    "low": 248,
+    "high": 440,
+    "per_person": {"grams": 172.0, "kcal": 498, "protein": 19.4, "carbs": 61.6, "fat": 19.3}
   },
   "questions": [
     {
@@ -231,7 +291,7 @@ The Arabic `detail` of 400 and 404 can be shown to the user as it is.
 
 ## Time and limits
 
-- `/predict` takes about 2 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
+- `/predict` takes about 3 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
   3 GB of memory. Set the client timeout to at least 30 s on a CPU.
 - `/chat` answers in a few milliseconds.
 - The service is ready about 7 s after the start. Call `GET /health` until it answers 200

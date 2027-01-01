@@ -1,6 +1,6 @@
 import re
 
-from macromind_ai.assistant.units import NOT_AFTER, NUTRIENTS, ONE_FOOD
+from macromind_ai.assistant.units import NOT_AFTER, ONE_FOOD
 
 DIGITS = re.compile(r"\d{1,6}(\.\d{1,3})?")
 PARTS = {"نص": 0.5, "نصف": 0.5, "ربع": 0.25, "تلت": 0.33, "ثلث": 0.33,
@@ -30,7 +30,7 @@ def number(word):
 
 
 def part(word):
-    return PARTS.get(word[1:] if word.startswith("و") else word)
+    return PARTS.get(word[1:] if word[:1] in ("و", "ب") else word)
 
 
 def add_half(value, following):
@@ -39,17 +39,6 @@ def add_half(value, following):
         if more:
             return value + more
     return value
-
-
-def in_grams(amounts, items):
-    out = []
-    for one in amounts:
-        after = items[one["place"] + 1:one["place"] + 2]
-        if one["kind"] == "kilos":
-            one = dict(one, kind="grams", value=1000 * one["value"])
-        if one["kind"] != "grams" or not NUTRIENTS.intersection(after):
-            out.append(one)
-    return out
 
 
 def one_piece(items, place):

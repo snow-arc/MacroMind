@@ -68,6 +68,8 @@ class Food(BaseModel):
                              "shares of the photo, 0 to 1")
     boxes: list[list[float]] = Field(description="every place of this food, "
                                      "more than one when pieces lie apart")
+    spots: list[list[float]] = Field(description="middle of every piece the "
+                                     "service counted: left, top")
     label: str
     name: str
     confident: bool = Field(description="false: ask the user for the name")

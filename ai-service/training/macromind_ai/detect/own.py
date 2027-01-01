@@ -6,7 +6,8 @@ from PIL import Image, ImageOps
 
 from macromind_ai.data.sources import list_source
 from macromind_ai.detect.lists import save_list, save_photo
-from macromind_ai.infer.crop import find_food, load_detector
+from macromind_ai.infer.crop import load_detector
+from macromind_ai.infer.dino import find_food
 from macromind_ai.infer.foods import split_foods
 
 

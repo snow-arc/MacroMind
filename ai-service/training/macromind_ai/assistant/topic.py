@@ -14,6 +14,12 @@ def _asked_again(found, memory, words):
                 and not words & AGAINST and not found & {*AMOUNTS})
 
 
+def _how_much(found, memory, words, named):
+    return memory.topic == "values" and not named and len(words) <= 4 \
+        and "told" not in found and not words & AGAINST \
+        and bool(found & {"count", "cups", "share", "size", "weights"})
+
+
 def _unwell(slots, found, memory, best):
     if speaks_of_illness(slots["items"]):
         return True
@@ -30,7 +36,8 @@ def by_topic(slots, found, memory, best):
             or "foods" not in found and (
                 "plea" in found or memory.seen and words & OTHER):
         return "ask_suggestion"
-    if best != "ask_compare" and _asked_again(found, memory, words):
+    if best != "ask_compare" and _asked_again(found, memory, words) \
+            or _how_much(found, memory, words, named):
         return "ask_values"
     if found & {"avoid", "vegetarian"} and not named:
         return "tell_amount" if memory.foods and not memory.offered \

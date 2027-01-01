@@ -1,5 +1,9 @@
+from macromind_ai.assistant.vague import usual_kind
+
+
 def compare(desk, memory, slots):
-    labels = slots.get("foods", [])
+    labels = slots.get("foods", []) + usual_kind(
+        desk, slots.get("unknown_foods", []))
     labels += [x for x in memory.about + memory.before if x not in labels]
     if len(labels) < 2:
         memory.about = labels

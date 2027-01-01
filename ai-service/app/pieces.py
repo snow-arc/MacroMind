@@ -1,0 +1,35 @@
+from macromind_ai.detect.alike import main_kind
+from macromind_ai.detect.pieces import find_pieces, load_counter
+from macromind_ai.infer.crop import window
+from macromind_ai.meal.counted import best_count, by_pieces
+
+
+class Pieces:
+    def __init__(self, cfg, device):
+        self.spec, self.margin = cfg["pieces"], cfg["crop"]["margin"]
+        self.counter = load_counter(self.spec, device)
+
+    def _groups(self, crop):
+        boxes = find_pieces(self.counter, crop)
+        groups = {len(boxes): boxes} if boxes else {}
+        if 2 <= len(boxes) <= self.spec["few"]:
+            main = main_kind(crop, boxes, self.spec)
+            groups[len(main)] = main
+        return groups
+
+    def weigh(self, food, dish, photo):
+        food["counted"] = []
+        if self.counter is None or not (dish["unit"] or dish["bit"]):
+            return None
+        groups = self._groups(food["crop"])
+        if not groups:
+            return None
+        count, size = best_count(photo["grams"], dish, groups, self.spec)
+        food["counted"] = groups[count]
+        return by_pieces(dict(photo, pieces=count), size, self.spec)
+
+    def spots(self, food):
+        left, top, right, low = window(food["box"], self.margin)
+        return [[left + (right - left) * (piece[0] + piece[2]) / 2,
+                 top + (low - top) * (piece[1] + piece[3]) / 2]
+                for piece in food.get("counted", [])]

@@ -2,11 +2,12 @@ import numpy as np
 
 from macromind_ai.features.store import has_features, load_features
 from macromind_ai.meal.album import read_album
+from macromind_ai.meal.parts import area_share
 from macromind_ai.weighed.manifest import load
 
 MACROS = ("protein", "carbs", "fat")
 PHOTO = ("full", "grams", "macros", "kitchen", "label", "pieces", "people")
-PART = ("food", "box")
+PART = ("food", "box", "share")
 USER = "user"
 
 
@@ -38,28 +39,10 @@ def weighed_rows(cfg):
     return take({
         "full": album["full"].astype(np.float32), "owner": album["owner"],
         "food": album["food"].astype(np.float32), "box": album["box"],
+        "share": area_share(album["box"], album["owner"]),
         "grams": _numbers(found, ["grams"])[:, 0],
         "macros": _numbers(found, MACROS),
         "pieces": _numbers(found, ["pieces"])[:, 0],
         "people": _numbers(found, ["people"])[:, 0],
         "label": np.array([row["label"] for row in found]),
         "kitchen": np.array([row["kitchen"] for row in found])}, keep)
-
-
-def with_user(cfg, rows):
-    spec = cfg["meal"]
-    if not has_features(cfg, spec["backbone"], spec["calibration"]):
-        return rows
-    mine = load_features(cfg, spec["backbone"], spec["calibration"])
-    count, first = len(mine["grams"]), len(rows["grams"])
-    more = {"full": mine["full"], "food": mine["food"], "box": mine["box"],
-            "grams": mine["grams"], "owner": first + np.arange(count),
-            "macros": np.full((count, 3), np.nan),
-            "pieces": np.full(count, np.nan),
-            "people": np.full(count, np.nan),
-            "label": np.array([""] * count),
-            "kitchen": np.array([USER] * count)}
-    return {key: np.concatenate([rows[key], more[key]])
-            if rows[key].dtype.kind == "U" else np.concatenate(
-                [rows[key], more[key].astype(rows[key].dtype)])
-            for key in rows}

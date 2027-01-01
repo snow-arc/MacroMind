@@ -1,8 +1,8 @@
 import support
 
-from macromind_ai.meal.estimate import by_pieces
+from macromind_ai.meal.counted import by_pieces
 from macromind_ai.nutrition.answers import solve
-from macromind_ai.nutrition.named import count_pieces, guess_people
+from macromind_ai.nutrition.named import count_pieces
 from macromind_ai.nutrition.questions import meal_questions, questions
 
 SPEC, UNIT = support.SPEC, support.DISHES["unit"]
@@ -38,15 +38,4 @@ def test_guesses_are_shown():
     assert meal_questions(SPEC, 5)[0]["start"] == 5
 
 
-def test_people_of_a_tray():
-    def food(grams, family, dish=UNIT):
-        return {"photo": {"grams": grams, "family": family}, "dish": dish}
-    assert guess_people([food(400, 0.1)], SPEC) is None
-    assert guess_people([food(2100, 0.9)], SPEC) == 6
-    assert guess_people([food(300, 0.9)], SPEC) == 2
-    assert guess_people([food(300, 0.9, None)], SPEC) == 4
-    assert guess_people([food(90000, 1.0)], SPEC) == SPEC["limits"]["people"]
-
-
-if __name__ == "__main__":
-    support.run(globals())
+support.run(globals())

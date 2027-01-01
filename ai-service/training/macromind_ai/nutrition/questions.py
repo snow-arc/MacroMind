@@ -14,8 +14,9 @@ def questions(dish, spec, seen=None):
         pieces = dict(pieces, start=seen)
     if dish is not None and dish["drink"]:
         return [pieces]
+    oil = choices("oil", texts["oil"], spec["oils"], texts["oils"])
     found = [_size(dish, spec), pieces, _cups(dish, spec),
-             choices("oil", texts["oil"], spec["oils"], texts["oils"])]
+             oil if dish is None or dish.get("oil", True) else None]
     return [item for item in found if item is not None]
 
 
