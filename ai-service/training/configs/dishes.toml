@@ -1,0 +1,427 @@
+[dishes]
+apple_pie = { portion_g = 130, unit = { ar = "شريحة فطيرة", en = "pie slice", grams = 125 } }
+arayes = { portion_g = 240, unit = { ar = "قطعة عرايس", en = "arayes piece", grams = 80 } }
+areeka = { portion_g = 300 }
+aseeda = { portion_g = 250 }
+ash_e_doogh = { portion_g = 350 }
+assidat_zgougou = { portion_g = 200 }
+baba_ghanoush = { portion_g = 180 }
+baby_back_ribs = { portion_g = 210, unit = { ar = "قطعة ضلوع", en = "rib", grams = 35 } }
+baghali_ghatogh = { portion_g = 300, protein = "egg", piece_g = 50 }
+baghrir = { portion_g = 140, unit = { ar = "حبة بغرير", en = "baghrir pancake", grams = 45 } }
+baklava = { portion_g = 90, unit = { ar = "حبة بقلاوة", en = "baklava piece", grams = 30 } }
+bambalouni = { portion_g = 150, unit = { ar = "حبة بمبلوني", en = "bambalouni", grams = 90 } }
+bastani_sonnati = { portion_g = 130 }
+batata_harra = { portion_g = 200 }
+beef_carpaccio = { portion_g = 100 }
+beef_tartare = { portion_g = 170 }
+beet_salad = { portion_g = 150 }
+beignets = { portion_g = 135, unit = { ar = "حبة بينييه", en = "beignet", grams = 45 } }
+bessara = { portion_g = 300 }
+bibimbap = { portion_g = 450, starch = "rice" }
+bouzellouf = { portion_g = 300, protein = "meat", piece_g = 60 }
+bread_pudding = { portion_g = 150 }
+breakfast_burrito = { portion_g = 190, unit = { ar = "حبة بوريتو", en = "burrito", grams = 185 } }
+brik = { portion_g = 130, unit = { ar = "حبة بريك", en = "brik", grams = 120 } }
+briouat = { portion_g = 120, unit = { ar = "حبة بريوات", en = "briouat", grams = 35 } }
+bruschetta = { portion_g = 130, unit = { ar = "قطعة بروسكيتا", en = "bruschetta slice", grams = 43 } }
+caesar_salad = { portion_g = 250 }
+cake_yazdi = { portion_g = 80, unit = { ar = "حبة كب كيك", en = "cupcake", grams = 40 } }
+cannoli = { portion_g = 120, unit = { ar = "حبة كانولي", en = "cannoli", grams = 60 } }
+caprese_salad = { portion_g = 220 }
+carrot_cake = { portion_g = 130, unit = { ar = "قطعة كيك", en = "cake slice", grams = 110 } }
+ceviche = { portion_g = 180 }
+chebakia = { portion_g = 75, unit = { ar = "حبة شباكية", en = "chebakia", grams = 30 } }
+cheese_plate = { portion_g = 120 }
+cheesecake = { portion_g = 130, unit = { ar = "قطعة كيك", en = "cake slice", grams = 125 } }
+chelow_kebab = { portion_g = 500, protein = "meat", piece_g = 100, starch = "rice" }
+chicken_curry = { portion_g = 280, protein = "chicken", piece_g = 30 }
+chicken_quesadilla = { portion_g = 170, unit = { ar = "مثلث كاساديا", en = "quesadilla triangle", grams = 40 } }
+chicken_wings = { portion_g = 270, unit = { ar = "جناح دجاج", en = "chicken wing", grams = 45 } }
+chocolate_cake = { portion_g = 130, unit = { ar = "قطعة كيك", en = "cake slice", grams = 120 } }
+chocolate_mousse = { portion_g = 120 }
+chorba_beida = { portion_g = 300 }
+chorba_frik = { portion_g = 300 }
+churros = { portion_g = 135, unit = { ar = "أصبع تشوروس", en = "churro", grams = 40 } }
+clam_chowder = { portion_g = 300 }
+club_sandwich = { portion_g = 290, unit = { ar = "ساندويش", en = "sandwich", grams = 290 } }
+couscous_algeria = { portion_g = 450, protein = "meat", piece_g = 80, starch = "couscous" }
+crab_cakes = { portion_g = 170, unit = { ar = "قرص سلطعون", en = "crab cake", grams = 85 } }
+creme_brulee = { portion_g = 140 }
+croque_madame = { portion_g = 280, unit = { ar = "ساندويش كروك", en = "croque madame", grams = 270 } }
+cup_cakes = { portion_g = 90, unit = { ar = "حبة كب كيك", en = "cupcake", grams = 75 } }
+dajaj_mashwi = { portion_g = 220, unit = { ar = "قطعة دجاج", en = "piece of chicken", grams = 140 } }
+dal_adas = { portion_g = 280 }
+dande_kabab = { portion_g = 220, unit = { ar = "سيخ كباب", en = "kebab skewer", grams = 110 } }
+deviled_eggs = { portion_g = 120, unit = { ar = "نصف بيضة محشية", en = "egg half", grams = 30 } }
+donuts = { portion_g = 100, unit = { ar = "حبة دونات", en = "donut", grams = 70 } }
+dumplings = { portion_g = 180, unit = { ar = "حبة دامبلينغ", en = "dumpling", grams = 28 } }
+edamame = { portion_g = 120 }
+eggah = { portion_g = 150 }
+eggs_benedict = { portion_g = 300, unit = { ar = "قطعة بيض بنديكت", en = "egg Benedict", grams = 155 } }
+escargots = { portion_g = 60, unit = { ar = "حبة حلزون", en = "snail", grams = 5 } }
+falafel = { portion_g = 102, unit = { ar = "حبة فلافل", en = "falafel ball", grams = 17 } }
+faloodeh = { portion_g = 180 }
+fattet_hummus = { portion_g = 350 }
+fattoush = { portion_g = 220 }
+fekkas = { portion_g = 50, unit = { ar = "حبة فقاص", en = "fekkas biscuit", grams = 10 } }
+fesikh = { portion_g = 150, unit = { ar = "سمكة", en = "fish", grams = 150 } }
+fetir_meshaltet = { portion_g = 150, unit = { ar = "قطعة فطير", en = "fetir wedge", grams = 120 } }
+filet_mignon = { portion_g = 170, unit = { ar = "قطعة ستيك", en = "fillet steak", grams = 170 } }
+fish_and_chips = { portion_g = 400, protein = "fish", piece_g = 180 }
+foie_gras = { portion_g = 70 }
+french_fries = { portion_g = 150 }
+french_onion_soup = { portion_g = 300 }
+french_toast = { portion_g = 130, unit = { ar = "شريحة توست فرنسي", en = "French toast slice", grams = 65 } }
+fricassee = { portion_g = 160, unit = { ar = "حبة فريكاسيه", en = "fricassee roll", grams = 130 } }
+fried_calamari = { portion_g = 150 }
+fried_rice = { portion_g = 300, starch = "rice" }
+frozen_yogurt = { portion_g = 160 }
+ful_medames = { portion_g = 250 }
+garantita = { portion_g = 180 }
+garlic_bread = { portion_g = 90, unit = { ar = "قطعة خبز بالثوم", en = "garlic bread slice", grams = 40 } }
+gers_ogaily = { portion_g = 80, unit = { ar = "قطعة كيك", en = "cake slice", grams = 70 } }
+gheymeh_nesar = { portion_g = 450, starch = "rice" }
+gnocchi = { portion_g = 280 }
+greek_salad = { portion_g = 250 }
+grilled_cheese_sandwich = { portion_g = 116, unit = { ar = "ساندويش", en = "sandwich", grams = 116 } }
+grilled_salmon = { portion_g = 150, unit = { ar = "قطعة سلمون", en = "salmon fillet", grams = 140 } }
+guacamole = { portion_g = 100 }
+gyoza = { portion_g = 150, unit = { ar = "حبة غيوزا", en = "gyoza", grams = 25 } }
+halawet_el_jeben = { portion_g = 120, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 30 } }
+halva_ye_havij = { portion_g = 80 }
+hamburger = { portion_g = 220, unit = { ar = "حبة برغر", en = "burger", grams = 200 } }
+harees_oman = { portion_g = 300 }
+hasa_adas = { portion_g = 300 }
+havij_bastani = { portion_g = 350 }
+hawawshi = { portion_g = 250, unit = { ar = "رغيف حواوشي", en = "hawawshi loaf", grams = 220 } }
+hininy = { portion_g = 150 }
+hot_and_sour_soup = { portion_g = 250 }
+hot_dog = { portion_g = 110, unit = { ar = "حبة هوت دوغ", en = "hot dog", grams = 105 } }
+houria = { portion_g = 150 }
+huevos_rancheros = { portion_g = 300, protein = "egg", piece_g = 50 }
+hummus = { portion_g = 200 }
+ice_cream = { portion_g = 130 }
+kaak = { portion_g = 105, unit = { ar = "حبة كعك", en = "kaak ring", grams = 90 } }
+kabab_barg = { portion_g = 130, unit = { ar = "سيخ كباب", en = "kebab skewer", grams = 120 } }
+kabab_torsh = { portion_g = 220, unit = { ar = "سيخ كباب", en = "kebab skewer", grams = 110 } }
+kabsa = { portion_g = 450, protein = "chicken", piece_g = 130, starch = "rice" }
+kalb_el_louz = { portion_g = 100, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 90 } }
+kamounia_tunisia = { portion_g = 300, protein = "meat", piece_g = 30 }
+karabij_halab = { portion_g = 90, unit = { ar = "حبة كرابيج", en = "karabij", grams = 30 } }
+kebda_eskandarani = { portion_g = 180 }
+kesra = { portion_g = 90, unit = { ar = "قطعة خبز", en = "bread piece", grams = 70 } }
+khabeesa = { portion_g = 120 }
+khobz = { portion_g = 90, unit = { ar = "قطعة خبز", en = "bread piece", grams = 60 } }
+khoresh_bademjan = { portion_g = 280, protein = "meat", piece_g = 30 }
+khoresh_bamieh = { portion_g = 280, protein = "meat", piece_g = 30 }
+khoresh_gheimeh = { portion_g = 280, protein = "meat", piece_g = 25 }
+khoresh_kadu = { portion_g = 280, protein = "meat", piece_g = 30 }
+khoresh_karafs = { portion_g = 280, protein = "meat", piece_g = 30 }
+khoresh_lubia_sabz = { portion_g = 280, protein = "meat", piece_g = 25 }
+khoresh_qarch = { portion_g = 280, protein = "meat", piece_g = 30 }
+kibbeh = { portion_g = 200, unit = { ar = "حبة كبة", en = "kibbeh ball", grams = 65 } }
+kibbeh_nayyeh = { portion_g = 180 }
+koloocheh = { portion_g = 80, unit = { ar = "حبة كليجة", en = "cookie", grams = 50 } }
+kousa_mahshi = { portion_g = 350, unit = { ar = "حبة كوسا محشية", en = "stuffed zucchini", grams = 80 } }
+krachel = { portion_g = 80, unit = { ar = "حبة كراشل", en = "krachel", grams = 70 } }
+krichlate = { portion_g = 50, unit = { ar = "حبة كريشلات", en = "krichlate", grams = 8 } }
+kubbah_labaniyah = { portion_g = 400 }
+kufteh_tabrizi = { portion_g = 300, unit = { ar = "حبة كفتة", en = "meatball", grams = 200 } }
+kuku_sabzi = { portion_g = 150 }
+kuku_sib_zamini = { portion_g = 160, unit = { ar = "قرص بطاطا", en = "potato patty", grams = 55 } }
+kunafah = { portion_g = 180, unit = { ar = "قطعة كنافة", en = "kunafa piece", grams = 120 } }
+kushari = { portion_g = 400, starch = "rice" }
+lablabi = { portion_g = 400 }
+lasagna = { portion_g = 300 }
+lham_lahlou = { portion_g = 220, protein = "meat", piece_g = 60 }
+lobster_bisque = { portion_g = 250 }
+lobster_roll_sandwich = { portion_g = 220, unit = { ar = "ساندويش", en = "sandwich", grams = 200 } }
+loubia = { portion_g = 300 }
+luqmat_al_qadi = { portion_g = 120, unit = { ar = "حبة لقمة القاضي", en = "luqma ball", grams = 15 } }
+maakouda = { portion_g = 160, unit = { ar = "قرص بطاطا", en = "potato patty", grams = 60 } }
+maamoul_saudi_arabia = { portion_g = 75, unit = { ar = "حبة معمول", en = "maamoul", grams = 25 } }
+macaroni_and_cheese = { portion_g = 280, starch = "pasta" }
+macarons = { portion_g = 60, unit = { ar = "حبة ماكارون", en = "macaron", grams = 15 } }
+machboos_laham = { portion_g = 450, protein = "meat", piece_g = 100, starch = "rice" }
+mahjouba = { portion_g = 200, unit = { ar = "حبة محجوبة", en = "mahjouba", grams = 180 } }
+makanek = { portion_g = 120, unit = { ar = "حبة نقانق", en = "sausage", grams = 20 } }
+makdous = { portion_g = 100, unit = { ar = "حبة مكدوس", en = "makdous", grams = 35 } }
+makmoura = { portion_g = 350, unit = { ar = "قطعة مكمورة", en = "makmoura piece", grams = 200 } }
+makroud_el_louse = { portion_g = 80, unit = { ar = "حبة مقروض", en = "makroud", grams = 30 } }
+malfuf = { portion_g = 300, unit = { ar = "لفة ملفوف", en = "cabbage roll", grams = 30 } }
+malooga = { portion_g = 100, unit = { ar = "قطعة خبز", en = "bread piece", grams = 80 } }
+manakish = { portion_g = 180, unit = { ar = "رغيف مناقيش", en = "manousheh", grams = 120 } }
+mandi = { portion_g = 450, protein = "chicken", piece_g = 160, starch = "rice" }
+mansaf = { portion_g = 550, protein = "meat", piece_g = 100, starch = "rice" }
+maqluba = { portion_g = 450, protein = "chicken", piece_g = 130, starch = "rice" }
+maraq = { portion_g = 350, protein = "meat", piece_g = 60 }
+masghati = { portion_g = 80, unit = { ar = "قطعة حلوى", en = "sweet square", grams = 25 } }
+masoub = { portion_g = 300 }
+mathrooba = { portion_g = 350 }
+mbatan_batata = { portion_g = 180, unit = { ar = "قرص بطاطا", en = "potato patty", grams = 60 } }
+mbesses = { portion_g = 80, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 40 } }
+mechouia = { portion_g = 150 }
+mesfouf = { portion_g = 250, starch = "couscous" }
+meygoo_polo = { portion_g = 350, protein = "shrimp", piece_g = 12, starch = "rice" }
+mhanncha = { portion_g = 90, unit = { ar = "قطعة محنشة", en = "mhanncha piece", grams = 45 } }
+mirza_ghassemi = { portion_g = 220 }
+miso_soup = { portion_g = 240 }
+moroccan_cigars = { portion_g = 120, unit = { ar = "حبة سيجار", en = "cigar roll", grams = 30 } }
+mrouzia = { portion_g = 250, protein = "meat", piece_g = 90 }
+muhammara = { portion_g = 100 }
+mujadara = { portion_g = 350, starch = "rice" }
+mulukhiyah = { portion_g = 350 }
+mumawwash = { portion_g = 350, starch = "rice" }
+musakhan = { portion_g = 420, protein = "chicken", piece_g = 160 }
+mussels = { portion_g = 150, unit = { ar = "حبة بلح بحر", en = "mussel", grams = 12 } }
+mutabbaq_samak = { portion_g = 450, protein = "fish", piece_g = 120, starch = "rice" }
+naan_berenji = { portion_g = 50, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 10 } }
+nachos = { portion_g = 250 }
+nan_e_barbari = { portion_g = 100, unit = { ar = "قطعة خبز", en = "bread piece", grams = 80 } }
+nan_e_sangak = { portion_g = 100, unit = { ar = "قطعة خبز", en = "bread piece", grams = 80 } }
+nan_e_shirmal = { portion_g = 90, unit = { ar = "قطعة خبز", en = "bread piece", grams = 80 } }
+nan_e_taftoon = { portion_g = 90, unit = { ar = "قطعة خبز", en = "bread piece", grams = 70 } }
+omani_halwa = { portion_g = 60 }
+omelette = { portion_g = 130 }
+onion_rings = { portion_g = 120 }
+oysters = { portion_g = 90, unit = { ar = "حبة محار", en = "oyster", grams = 15 } }
+pad_thai = { portion_g = 350, starch = "pasta" }
+paella = { portion_g = 350, starch = "rice" }
+pancakes = { portion_g = 150, unit = { ar = "حبة بان كيك", en = "pancake", grams = 55 } }
+panna_cotta = { portion_g = 140 }
+pastilla = { portion_g = 250 }
+peking_duck = { portion_g = 150, unit = { ar = "شريحة بط", en = "slice of duck", grams = 20 } }
+pho = { portion_g = 550 }
+pizza = { portion_g = 260, unit = { ar = "شريحة بيتزا", en = "pizza slice", grams = 90 } }
+pork_chop = { portion_g = 130, unit = { ar = "قطعة لحم", en = "chop", grams = 120 } }
+poutine = { portion_g = 350 }
+prime_rib = { portion_g = 250, unit = { ar = "شريحة لحم", en = "slice of roast", grams = 220 } }
+pulled_pork_sandwich = { portion_g = 190, unit = { ar = "ساندويش", en = "sandwich", grams = 180 } }
+quzi = { portion_g = 500, protein = "meat", piece_g = 120, starch = "rice" }
+ramen = { portion_g = 550 }
+ravioli = { portion_g = 280, starch = "pasta" }
+red_velvet_cake = { portion_g = 130, unit = { ar = "قطعة كيك", en = "cake slice", grams = 120 } }
+rfissa = { portion_g = 450, protein = "chicken", piece_g = 120 }
+risotto = { portion_g = 300, starch = "rice" }
+sabzi_khordan = { portion_g = 100 }
+saleeg = { portion_g = 450, protein = "chicken", piece_g = 160, starch = "rice" }
+saloona = { portion_g = 300, protein = "meat", piece_g = 50 }
+saltah = { portion_g = 350 }
+samak_mashwi = { portion_g = 200, unit = { ar = "سمكة", en = "fish", grams = 170 } }
+samoon = { portion_g = 100, unit = { ar = "رغيف خبز", en = "bread round", grams = 100 } }
+samosa = { portion_g = 120, unit = { ar = "حبة سمبوسة", en = "samosa", grams = 40 } }
+sashimi = { portion_g = 120, unit = { ar = "شريحة ساشيمي", en = "sashimi slice", grams = 15 } }
+sayadieh = { portion_g = 420, protein = "fish", piece_g = 140, starch = "rice" }
+scallops = { portion_g = 120, unit = { ar = "حبة أسقلوب", en = "scallop", grams = 20 } }
+seaweed_salad = { portion_g = 100 }
+seffa = { portion_g = 250, starch = "couscous" }
+sellou = { portion_g = 50 }
+sfenj = { portion_g = 140, unit = { ar = "حبة سفنج", en = "sfenj", grams = 70 } }
+shakshouka_egypt = { portion_g = 300, protein = "egg", piece_g = 50 }
+shawarma = { portion_g = 250, unit = { ar = "ساندويش", en = "sandwich", grams = 180 } }
+shir_birinj = { portion_g = 180 }
+shirazi_salad = { portion_g = 150 }
+shishbarak = { portion_g = 350 }
+sholeh_zard = { portion_g = 180 }
+shrimp_and_grits = { portion_g = 380, protein = "shrimp", piece_g = 12 }
+spaghetti_bolognese = { portion_g = 380, starch = "pasta" }
+spaghetti_carbonara = { portion_g = 320, starch = "pasta" }
+spring_rolls = { portion_g = 150, unit = { ar = "حبة سبرينغ رول", en = "spring roll", grams = 50 } }
+steak = { portion_g = 200, unit = { ar = "قطعة ستيك", en = "steak", grams = 180 } }
+strawberry_shortcake = { portion_g = 150, unit = { ar = "قطعة كيك", en = "cake slice", grams = 140 } }
+sushi = { portion_g = 240, unit = { ar = "قطعة سوشي", en = "sushi piece", grams = 30 } }
+swar_as_sitt = { portion_g = 100, unit = { ar = "قطعة حلوى", en = "sweet piece", grams = 35 } }
+tabbouleh = { portion_g = 200 }
+tacos = { portion_g = 200, unit = { ar = "حبة تاكو", en = "taco", grams = 100 } }
+tahini = { portion_g = 40 }
+tajin_mahshi = { portion_g = 300, protein = "chicken", piece_g = 90 }
+tajine_zitoune = { portion_g = 300, protein = "chicken", piece_g = 110 }
+takoyaki = { portion_g = 180, unit = { ar = "حبة تاكوياكي", en = "takoyaki ball", grams = 30 } }
+tamina = { portion_g = 80 }
+tashreeb = { portion_g = 450, protein = "meat", piece_g = 90 }
+tepsi_baytinijan = { portion_g = 350 }
+tiramisu = { portion_g = 150 }
+toum = { portion_g = 40 }
+tuna_tartare = { portion_g = 130 }
+umm_ali = { portion_g = 220 }
+waffles = { portion_g = 140, unit = { ar = "حبة وافل", en = "waffle", grams = 75 } }
+warak_enab = { portion_g = 200, unit = { ar = "حبة ورق عنب", en = "stuffed vine leaf", grams = 20 } }
+warbat = { portion_g = 140, unit = { ar = "حبة وربات", en = "warbat piece", grams = 70 } }
+zarb = { portion_g = 500, protein = "meat", piece_g = 100, starch = "rice" }
+zereshk_polow = { portion_g = 450, protein = "chicken", piece_g = 160, starch = "rice" }
+zeytoon_parvardeh = { portion_g = 60 }
+zhug = { portion_g = 30 }
+znoud_el_sit = { portion_g = 110, unit = { ar = "حبة زنود الست", en = "znoud piece", grams = 37 } }
+zulbia = { portion_g = 90, unit = { ar = "قرص زلابية", en = "zulbia disc", grams = 30 } }
+"أرز" = { portion_g = 200, starch = "rice" }
+minced_meat_cooked = { portion_g = 120 }
+boiled_chicken = { portion_g = 180, protein = "chicken", piece_g = 100 }
+stuffed_chicken_rice = { portion_g = 400, protein = "chicken", piece_g = 100, starch = "rice" }
+fried_chicken = { portion_g = 220, unit = { ar = "قطعة", en = "piece", grams = 90 } }
+shish_tawook = { portion_g = 180, unit = { ar = "سيخ", en = "skewer", grams = 75 } }
+kofta_skewers = { portion_g = 180, unit = { ar = "سيخ", en = "skewer", grams = 60 } }
+kofta_tahini = { portion_g = 300 }
+kofta_tomato_potato = { portion_g = 350 }
+chicken_potato_tray = { portion_g = 380, protein = "chicken", piece_g = 100 }
+fried_fish = { portion_g = 180, protein = "fish", piece_g = 100 }
+fried_egg = { portion_g = 110, unit = { ar = "بيضة", en = "egg", grams = 55 } }
+boiled_egg = { portion_g = 100, unit = { ar = "بيضة", en = "egg", grams = 50 } }
+canned_tuna = { portion_g = 90 }
+vermicelli_rice = { portion_g = 220, starch = "rice" }
+yellow_rice = { portion_g = 220, starch = "rice" }
+freekeh_dish = { portion_g = 300, protein = "chicken", piece_g = 80, starch = "bulgur" }
+pasta_tomato_sauce = { portion_g = 300, starch = "pasta" }
+pasta_white_sauce = { portion_g = 300, starch = "pasta" }
+instant_noodles = { portion_g = 220 }
+chicken_soup = { portion_g = 300 }
+vegetable_soup = { portion_g = 300 }
+peas_carrot_stew = { portion_g = 300 }
+spinach_stew = { portion_g = 250 }
+potato_stew = { portion_g = 300 }
+labneh = { portion_g = 80 }
+white_cheese = { portion_g = 60 }
+fried_halloumi = { portion_g = 90 }
+zaatar_oil = { portion_g = 30 }
+olives = { portion_g = 30, unit = { ar = "حبة", en = "olive", grams = 4 } }
+cornflakes_milk = { portion_g = 280 }
+oatmeal = { portion_g = 250 }
+toast_bread = { portion_g = 50, unit = { ar = "شريحة", en = "slice", grams = 25 } }
+pita_bread = { portion_g = 90, unit = { ar = "رغيف", en = "loaf", grams = 90 } }
+croissant = { portion_g = 70, unit = { ar = "حبة", en = "piece", grams = 65 } }
+cucumber = { portion_g = 120, unit = { ar = "حبة", en = "piece", grams = 100 } }
+tomato = { portion_g = 125, unit = { ar = "حبة", en = "piece", grams = 125 } }
+green_salad = { portion_g = 150 }
+boiled_potato = { portion_g = 170, unit = { ar = "حبة", en = "piece", grams = 130 } }
+potato_wedges = { portion_g = 200 }
+mashed_potato = { portion_g = 200 }
+fried_eggplant = { portion_g = 150 }
+fried_cauliflower = { portion_g = 150 }
+corn = { portion_g = 150, unit = { ar = "عرنوس", en = "ear", grams = 105 } }
+pickles = { portion_g = 50 }
+avocado = { portion_g = 100, unit = { ar = "حبة", en = "piece", grams = 150 } }
+apple = { portion_g = 180, unit = { ar = "حبة", en = "piece", grams = 180 } }
+banana = { portion_g = 120, unit = { ar = "حبة", en = "piece", grams = 120 } }
+orange = { portion_g = 160, unit = { ar = "حبة", en = "piece", grams = 150 } }
+grapes = { portion_g = 150 }
+watermelon = { portion_g = 300, unit = { ar = "شريحة", en = "slice", grams = 220 } }
+strawberries = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 18 } }
+dates = { portion_g = 40, unit = { ar = "حبة", en = "date", grams = 8 } }
+mango = { portion_g = 200, unit = { ar = "حبة", en = "piece", grams = 210 } }
+pomegranate = { portion_g = 150 }
+figs = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 50 } }
+melon = { portion_g = 250, unit = { ar = "شريحة", en = "slice", grams = 100 } }
+peach = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 150 } }
+pear = { portion_g = 180, unit = { ar = "حبة", en = "piece", grams = 175 } }
+kiwi = { portion_g = 140, unit = { ar = "حبة", en = "piece", grams = 75 } }
+apricot = { portion_g = 140, unit = { ar = "حبة", en = "piece", grams = 35 } }
+plums = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 70 } }
+cherries = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 7 } }
+guava = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 100 } }
+potato_chips = { portion_g = 40 }
+mixed_nuts = { portion_g = 40 }
+popcorn = { portion_g = 35 }
+biscuits = { portion_g = 40, unit = { ar = "حبة", en = "biscuit", grams = 8 } }
+chocolate_bar = { portion_g = 45 }
+halawa = { portion_g = 50 }
+plain_yogurt = { portion_g = 200 }
+chicken_sandwich = { portion_g = 180, unit = { ar = "ساندويش", en = "sandwich", grams = 180 } }
+falafel_sandwich = { portion_g = 200, unit = { ar = "ساندويش", en = "sandwich", grams = 200 } }
+labneh_sandwich = { portion_g = 150, unit = { ar = "ساندويش", en = "sandwich", grams = 150 } }
+fatayer = { portion_g = 160, unit = { ar = "حبة", en = "piece", grams = 80 } }
+mortadella = { portion_g = 50 }
+white_bread = { portion_g = 80, unit = { ar = "شريحة", en = "slice", grams = 35 } }
+brown_bread = { portion_g = 80, unit = { ar = "شريحة", en = "slice", grams = 35 } }
+yellow_cheese = { portion_g = 40, unit = { ar = "شريحة", en = "slice", grams = 20 } }
+brie_cheese = { portion_g = 40 }
+cottage_cheese = { portion_g = 120 }
+scrambled_eggs = { portion_g = 120 }
+grilled_chicken_breast = { portion_g = 150, protein = "chicken", piece_g = 120 }
+white_fish_fillet = { portion_g = 150, protein = "fish", piece_g = 130 }
+smoked_salmon = { portion_g = 60 }
+shrimp = { portion_g = 120, unit = { ar = "حبة", en = "piece", grams = 10 } }
+dried_beef = { portion_g = 40 }
+plain_spaghetti = { portion_g = 220, starch = "pasta" }
+plain_short_pasta = { portion_g = 220, starch = "pasta" }
+bulgur = { portion_g = 200, starch = "bulgur" }
+brown_rice = { portion_g = 200, starch = "rice" }
+quinoa = { portion_g = 180 }
+muesli = { portion_g = 50 }
+fruit_salad = { portion_g = 200 }
+blueberries = { portion_g = 80 }
+raspberries = { portion_g = 80 }
+pineapple = { portion_g = 150, unit = { ar = "شريحة", en = "slice", grams = 80 } }
+mandarin = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 80 } }
+raisins = { portion_g = 30 }
+dried_fruit = { portion_g = 40 }
+walnuts = { portion_g = 30 }
+almonds = { portion_g = 30 }
+cashews = { portion_g = 30 }
+peanuts = { portion_g = 30 }
+pistachios = { portion_g = 30 }
+hazelnuts = { portion_g = 30 }
+carrots = { portion_g = 100, unit = { ar = "حبة", en = "piece", grams = 70 } }
+sweet_pepper = { portion_g = 100, unit = { ar = "حبة", en = "piece", grams = 120 } }
+radish = { portion_g = 60, unit = { ar = "حبة", en = "piece", grams = 12 } }
+red_cabbage = { portion_g = 80 }
+broccoli = { portion_g = 150 }
+steamed_cauliflower = { portion_g = 150 }
+green_beans = { portion_g = 180 }
+green_peas = { portion_g = 150 }
+asparagus = { portion_g = 120 }
+artichoke = { portion_g = 150 }
+grilled_eggplant = { portion_g = 150 }
+chickpeas = { portion_g = 150 }
+lentils = { portion_g = 180 }
+sweet_potato = { portion_g = 180 }
+potato_gratin = { portion_g = 250 }
+hash_brown = { portion_g = 150 }
+vegetable_stew = { portion_g = 250 }
+cookies = { portion_g = 50, unit = { ar = "حبة", en = "piece", grams = 25 } }
+praline = { portion_g = 36, unit = { ar = "حبة", en = "piece", grams = 12 } }
+crepe = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 75 } }
+fruit_tart = { portion_g = 120, unit = { ar = "قطعة", en = "slice", grams = 120 } }
+plain_cake = { portion_g = 80, unit = { ar = "قطعة", en = "slice", grams = 70 } }
+pretzel = { portion_g = 90, unit = { ar = "حبة", en = "piece", grams = 90 } }
+tortilla_bread = { portion_g = 65, unit = { ar = "رغيف", en = "piece", grams = 60 } }
+crackers = { portion_g = 30, unit = { ar = "حبة", en = "piece", grams = 6 } }
+quiche = { portion_g = 150, unit = { ar = "قطعة", en = "slice", grams = 130 } }
+chicken_nuggets = { portion_g = 110, unit = { ar = "حبة", en = "piece", grams = 18 } }
+fish_fingers = { portion_g = 110, unit = { ar = "حبة", en = "piece", grams = 28 } }
+chicken_pieces = { portion_g = 150, protein = "chicken", piece_g = 50 }
+beef_pieces = { portion_g = 140, protein = "meat", piece_g = 35 }
+meatballs = { portion_g = 150, unit = { ar = "حبة", en = "piece", grams = 30 } }
+peas_carrots = { portion_g = 150 }
+cooked_zucchini = { portion_g = 150 }
+rocket = { portion_g = 50 }
+qatayef = { portion_g = 150, unit = { ar = "حبة قطايف", en = "qatayef", grams = 75 } }
+basbousa = { portion_g = 110, unit = { ar = "قطعة هريسة", en = "piece", grams = 55 } }
+sfiha = { portion_g = 210, unit = { ar = "قطعة صفيحة", en = "sfiha", grams = 70 } }
+maftoul = { portion_g = 400, protein = "chicken", piece_g = 130, starch = "couscous" }
+biryani = { portion_g = 400, protein = "chicken", piece_g = 130, starch = "rice" }
+muhallebi = { portion_g = 180 }
+creme_caramel = { portion_g = 130 }
+turmus = { portion_g = 80 }
+coleslaw = { portion_g = 100 }
+chicken_rice_plate = { portion_g = 400, protein = "chicken", piece_g = 130, starch = "rice" }
+lamb_chops = { portion_g = 160, unit = { ar = "ريشة", en = "chop", grams = 40 } }
+jam = { portion_g = 20, unit = { ar = "ملعقة", en = "spoon", grams = 20 } }
+honey = { portion_g = 21, unit = { ar = "ملعقة", en = "spoon", grams = 21 } }
+butter = { portion_g = 14, unit = { ar = "ملعقة", en = "spoon", grams = 14 } }
+chocolate_spread = { portion_g = 18, unit = { ar = "ملعقة", en = "spoon", grams = 18 } }
+mayonnaise = { portion_g = 14, unit = { ar = "ملعقة", en = "spoon", grams = 14 } }
+ketchup = { portion_g = 17, unit = { ar = "ملعقة", en = "spoon", grams = 17 } }
+molasses = { portion_g = 20, unit = { ar = "ملعقة", en = "spoon", grams = 20 } }
+tea_sugar = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 } }
+tea = { portion_g = 200, unit = { ar = "كاسة", en = "cup", grams = 200 } }
+turkish_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 } }
+black_coffee = { portion_g = 60, unit = { ar = "فنجان", en = "cup", grams = 60 } }
+coffee_milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 } }
+cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 } }
+diet_cola = { portion_g = 330, unit = { ar = "علبة", en = "can", grams = 330 } }
+orange_juice = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
+lemonade = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
+energy_drink = { portion_g = 250, unit = { ar = "علبة", en = "can", grams = 250 } }
+ayran = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }
+milk = { portion_g = 240, unit = { ar = "كاسة", en = "cup", grams = 240 } }
+sahlab = { portion_g = 250, unit = { ar = "كاسة", en = "cup", grams = 250 } }

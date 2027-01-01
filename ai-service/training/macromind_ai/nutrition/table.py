@@ -3,7 +3,8 @@ import os
 import tomllib
 
 from macromind_ai.config import CONFIG_DIR
-from macromind_ai.nutrition.usda import load_servings, load_values
+from macromind_ai.nutrition.dishes import load_dishes
+from macromind_ai.nutrition.usda import load_values
 
 KEYS = ("kcal", "protein", "fat", "carbs")
 
@@ -22,20 +23,24 @@ def _mix(parts, values):
     return {key: round(value, 1) for key, value in per100.items()}
 
 
-def _entry(food, values, servings):
-    first = str(food["parts"][0][0])
-    serving = food.get("serving") or servings.get(first, 100.0)
-    return {"kind": food["kind"], "per100": _mix(food["parts"], values),
-            "serving_g": round(serving),
-            "parts": [[str(fdc), share] for fdc, share in food["parts"]]}
+def _entry(food, values, portion):
+    given = food.get("per100")
+    per100 = ({key: round(float(given[key]), 1) for key in KEYS} if given
+              else _mix(food["parts"], values))
+    entry = {"kind": food["kind"], "per100": per100,
+             "serving_g": portion,
+             "parts": [[str(fdc), share] for fdc, share in food["parts"]]}
+    if "source" in food:
+        entry["source"] = food["source"]
+    return entry
 
 
 def build_table(cfg):
     foods = load_map(cfg)
     ids = {fdc for food in foods.values() for fdc, _ in food["parts"]}
     values = load_values(cfg, ids)
-    servings = load_servings(cfg, ids)
-    return {name: _entry(food, values, servings)
+    dishes = load_dishes(cfg)
+    return {name: _entry(food, values, dishes[name]["portion_g"])
             for name, food in foods.items()}
 
 
