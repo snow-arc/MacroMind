@@ -5,8 +5,9 @@ Arabic, and its weight, calories, protein, carbohydrates and fat. A small Arabic
 asks a few optional questions before the photo, gives the values of a food and suggests
 meals.
 
-It knows 397 foods: Jordanian and Middle Eastern dishes, dishes from the rest of the world,
-and everyday food such as eggs, bread, chicken, salad and fruit.
+It knows 416 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
+the world, everyday food such as eggs, bread, chicken, salad and fruit, and common drinks,
+which are counted by the cup.
 
 The contract for the backend is in [docs/api-contract.md](docs/api-contract.md). Older
 measurements and the reasons behind the design are in
@@ -96,14 +97,15 @@ Calories are always 4 x protein + 4 x carbohydrates + 9 x fat.
 |-----------------------------------------------|--------|-------|--------------------|
 | Food-101 test                                 | 25250  | 96%   | 99%                |
 | MENA-150 test                                 | 7500   | 91%   | 98%                |
-| Everyday foods, photos kept out of training   | 753    | 94%   | 98%                |
-| Foods cut out of phone photos of whole meals  | 4767   | 67%   | 88%                |
-| New web photos of our ten Jordanian dishes    | 188    | 93%   | 99%                |
-| Web scenes, the food among other things       | 200    | 86%   | 96%                |
-| Web photos, the food fills the frame          | 99     | 88%   | 97%                |
+| Everyday foods, photos kept out of training   | 1262   | 93%   | 99%                |
+| Foods cut out of phone photos of whole meals  | 3650   | 82%   | 95%                |
+| New web photos of our ten Jordanian dishes    | 188    | 95%   | 98%                |
+| Web scenes, the food among other things       | 200    | 83%   | 96%                |
+| Web photos, the food fills the frame          | 99     | 90%   | 96%                |
 
 The fourth row is the closest to daily use and the hardest: small pieces of food cut out of
-real plates. In 76% of them the name was right or the calories per gram were within 20%.
+real plates. In 88% of them the name was right or the calories per gram were within 20%.
+Food and drink are told apart in 99.5% of them.
 
 The model prefers foods that are common in Jordan when two look alike. This helps our own
 dishes and costs a little on the public sets, where MENA-150 reaches 93% without it.
