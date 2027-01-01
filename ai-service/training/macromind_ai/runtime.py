@@ -8,6 +8,8 @@ from macromind_ai.config import save_config
 
 def setup_device(cfg):
     dev = cfg["device"]
+    if dev["name"] == "auto":
+        dev["name"] = "cuda" if torch.cuda.is_available() else "cpu"
     if dev["name"] == "cuda" and not torch.cuda.is_available():
         raise SystemExit("config asks for cuda but no GPU is visible")
     torch.backends.cudnn.benchmark = dev["cudnn_benchmark"]
@@ -22,3 +24,8 @@ def new_run_dir(cfg, name):
     os.makedirs(path, exist_ok=True)
     save_config(cfg, os.path.join(path, "config.json"))
     return path
+
+
+def mixed(device, cfg):
+    return torch.autocast(device.type, enabled=cfg["device"]["amp"]
+                          and device.type == "cuda")

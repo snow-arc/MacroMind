@@ -6,7 +6,8 @@ from PIL import Image, ImageOps
 from torch import nn
 
 from macromind_ai.features.extract import SquarePad
-from macromind_ai.infer.crop import crop_food
+from macromind_ai.infer.foods import cut_foods
+from macromind_ai.runtime import mixed
 from macromind_ai.train.head import predict_head
 
 
@@ -25,32 +26,34 @@ def load_head(path, device):
     head.load_state_dict(saved["state_dict"])
     return {"head": head.eval(), "classes": saved["classes"],
             "stats": (saved["mean"].to(device), saved["std"].to(device)),
-            "backbone": saved["backbone"],
+            "backbone": saved["backbone"], "centres": saved["centres"],
             "feedback_count": saved.get("feedback_count", 0)}
 
 
-def embed_one(bundle, image_bytes, cfg, detector=None):
-    image, _ = crop_food(detector, open_image(image_bytes))
-    x = bundle["transform"](image).unsqueeze(0).to(bundle["device"])
-    with torch.no_grad(), torch.autocast(bundle["device"].type,
-                                         enabled=cfg["device"]["amp"]):
+def embed_crop(bundle, crop, cfg):
+    x = bundle["transform"](crop).unsqueeze(0).to(bundle["device"])
+    with torch.no_grad(), mixed(bundle["device"], cfg):
         return bundle["forward"](x).float().cpu().numpy()
 
 
-def embed_pair(bundle, image_bytes, cfg, detector=None):
-    image = open_image(image_bytes)
-    food, box = crop_food(detector, image)
-    weigh = food if cfg["crop"]["for_weight"] else image
+def embed_foods(bundle, image, cfg, detector):
+    boxes, crops = cut_foods(detector, image)
     square = SquarePad(bundle["transform"])
-    x = torch.stack([bundle["transform"](food), square(weigh)])
-    with torch.no_grad(), torch.autocast(bundle["device"].type,
-                                         enabled=cfg["device"]["amp"]):
-        dish, plate = bundle["pair"](x.to(bundle["device"]))
-    return (dish.float().cpu().numpy(), plate.float().cpu().numpy(), box)
+    x = torch.stack([bundle["transform"](crop) for crop in crops]
+                    + [square(image)])
+    with torch.no_grad(), mixed(bundle["device"], cfg):
+        dishes, views = bundle["pair"](x.to(bundle["device"]))
+    views = views.float().cpu().numpy()
+    return {"full": views[-1:], "foods": [
+        {"box": box, "crop": crop, "feature": feature[None],
+         "view": view[None]} for box, crop, feature, view in zip(
+            boxes, crops, dishes.float().cpu().numpy(), views)]}
 
 
-def top_k(model, feature, cfg, k):
-    prob = predict_head(model, feature, cfg)[0]
-    best = np.argsort(prob)[::-1][:k]
+def top_k(model, feature, cfg, named=()):
+    prob = predict_head(model, feature, cfg)[0] * model["odds"]
+    prob[np.isin(model["classes"], list(named))] *= cfg["familiar"]["told"]
+    prob /= prob.sum()
+    best = np.argsort(prob)[::-1][:cfg["app"]["top_k"]]
     return [{"label": model["classes"][i], "confidence": float(prob[i])}
             for i in best]

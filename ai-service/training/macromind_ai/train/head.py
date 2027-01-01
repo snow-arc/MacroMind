@@ -19,6 +19,15 @@ def prepare_features(features, stats, device):
     return x.sub_(stats[0]).div_(stats[1]), stats
 
 
+def class_centres(features, labels, count):
+    out = np.zeros((count, features.shape[1]), dtype=np.float32)
+    x = features / np.linalg.norm(features, axis=1, keepdims=True)
+    for k in np.unique(labels):
+        out[k] = x[labels == k].mean(axis=0)
+    size = np.linalg.norm(out, axis=1, keepdims=True)
+    return out / np.maximum(size, 1e-6)
+
+
 def fit_head(features, labels, count, cfg):
     spec = cfg["head"]
     device = torch.device(cfg["device"]["name"])
@@ -39,7 +48,8 @@ def fit_head(features, labels, count, cfg):
             loss_fn(head(x[idx]), y[idx]).backward()
             opt.step()
             fade.step()
-    return {"head": head, "stats": stats}
+    return {"head": head, "stats": stats,
+            "centres": class_centres(features, labels, count)}
 
 
 def predict_head(model, features, cfg):

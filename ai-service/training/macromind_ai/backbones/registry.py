@@ -2,7 +2,7 @@ import open_clip
 import timm
 import torch
 
-from macromind_ai.backbones.tuned import TunedTower
+from macromind_ai.backbones.tuned import TunedTower, split_last
 
 SPECS = {
     "effnet_b3": ("timm", "efficientnet_b3.ra2_in1k", {}),
@@ -10,7 +10,7 @@ SPECS = {
                    {"img_size": 224}),
     "siglip_b16": ("clip", "ViT-B-16-SigLIP", "webli"),
     "clip_l14": ("clip", "ViT-L-14", "laion2b_s32b_b82k"),
-    "siglip2_so400m": ("clip_half", "ViT-SO400M-14-SigLIP2", "webli"),
+    "siglip2_so400m": ("vision", "ViT-SO400M-14-SigLIP2", "webli"),
     "siglip2_food": ("tuned", "ViT-SO400M-14-SigLIP2", "webli"),
 }
 
@@ -25,26 +25,22 @@ def _timm(arch, kwargs):
     return model, timm.data.create_transform(**data_cfg), model.forward
 
 
-def _clip(arch, weights, half):
+def _clip(arch, weights):
     model, _, transform = open_clip.create_model_and_transforms(
         arch, pretrained=weights)
-    if not half:
-        return model, transform, model.encode_image
-    vision = model.visual.half()
+    return model, transform, model.encode_image
+
+
+def _vision(arch, weights, half):
+    model, transform, _ = _clip(arch, weights)
+    vision = model.visual.half() if half else model.visual
     return vision, transform, vision
 
 
-def _tuned(arch, weights, tail):
-    vision, transform, _ = _clip(arch, weights, True)
+def _tuned(arch, weights, tail, half):
+    vision, transform, _ = _vision(arch, weights, half)
     tower = TunedTower(vision, torch.load(tail, map_location="cpu"))
     return tower, transform, tower
-
-
-def _pair(forward):
-    def run(x):
-        out = forward(x)
-        return out[:1], out[1:]
-    return run
 
 
 def load_backbone(name, device, tail=None):
@@ -52,13 +48,16 @@ def load_backbone(name, device, tail=None):
         raise SystemExit("unknown backbone %r, known: %s"
                          % (name, ", ".join(SPECS)))
     kind, arch, extra = SPECS[name]
+    half = device.type == "cuda"
     if kind == "timm":
         model, transform, forward = _timm(arch, extra)
     elif kind == "tuned":
-        model, transform, forward = _tuned(arch, extra, tail)
+        model, transform, forward = _tuned(arch, extra, tail, half)
+    elif kind == "vision":
+        model, transform, forward = _vision(arch, extra, half)
     else:
-        model, transform, forward = _clip(arch, extra, kind == "clip_half")
+        model, transform, forward = _clip(arch, extra)
     model.to(device).eval()
     return {"name": name, "device": device, "transform": transform,
             "forward": forward,
-            "pair": getattr(model, "pair", _pair(forward))}
+            "pair": getattr(model, "pair", split_last(forward))}

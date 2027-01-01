@@ -1,4 +1,5 @@
 [paths]
+home = "/home/sand/macromind-ai"
 features = "/home/sand/macromind-ai/features"
 runs = "/home/sand/macromind-ai/runs"
 
@@ -19,6 +20,19 @@ classes = [
     "makmoura",
     "zarb",
 ]
+
+[sources.everyday]
+layout = "folders"
+split = "train"
+holdout = 5
+root = "/home/sand/macromind-ai/datasets/everyday"
+
+[sources.crowd]
+layout = "folders"
+split = "train"
+holdout = 5
+labels = "crowd_labels.toml"
+root = "/home/sand/macromind-ai/datasets/crowd/photos"
 
 [sources.food101]
 layout = "food101"
@@ -135,11 +149,11 @@ log = "/home/sand/macromind-ai/datasets/calibration/log.csv"
 
 [nutrition]
 map = "nutrition_map.toml"
+dishes = "dishes.toml"
 fndds = "FoodData_Central_survey_food_csv_2024-10-31"
 sr = "FoodData_Central_sr_legacy_food_csv_2018-04"
 fndds_codes = { kcal = "208", protein = "203", fat = "204", carbs = "205" }
 sr_codes = { kcal = "1008", protein = "1003", fat = "1004", carbs = "1005" }
-default_portion = "Quantity not specified"
 table = "/home/sand/macromind-ai/models/nutrition.json"
 
 [merge]
@@ -148,7 +162,7 @@ table = "/home/sand/macromind-ai/models/nutrition.json"
 "mena150/maqluba-iraq" = "maqluba"
 
 [device]
-name = "cuda"
+name = "auto"
 amp = true
 tf32 = true
 cudnn_benchmark = true
@@ -171,6 +185,7 @@ max_iter = 5000
 class_weight = "balanced"
 
 [world]
+relabel = "relabel.toml"
 backbone = "siglip2_food"
 sources = [
     "food101",
@@ -178,10 +193,12 @@ sources = [
     "food101n",
     "mena150",
     "jordanian",
+    "everyday",
+    "crowd",
     "moderntest",
     "feedback",
 ]
-optional = ["food101web", "food101n", "feedback"]
+optional = ["food101web", "food101n", "everyday", "crowd", "feedback"]
 
 [collect]
 backbone = "siglip_b16"
@@ -275,18 +292,230 @@ train = ["fpb"]
 test = ["fpb", "nutritionverse"]
 split = "portion"
 
-[weight]
+[weighed]
+root = "/home/sand/macromind-ai/datasets"
+manifest = "/home/sand/macromind-ai/features/weighed.csv"
+seed = 12
+kitchens = [
+    "lab",
+    "cafeteria",
+    "phone",
+    "china",
+    "italy",
+    "ecust",
+    "acetada",
+    "omni",
+    "flavoria",
+    "web",
+]
+macros = ["cafeteria", "phone", "china", "acetada", "web"]
+
+[weighed.columns]
+file = "file"
+kitchen = "kitchen"
+group = "group"
+grams = "grams"
+protein = "protein"
+carbs = "carbs"
+fat = "fat"
+
+[weighed.lab]
+source = "fpb"
+split = "train"
+views = 4
+min_grams = 10
+
+[weighed.cafeteria]
+source = "nutrition5k"
+most = 1600
+min_grams = 10
+columns = { grams = 2, fat = 3, carbs = 4, protein = 5 }
+
+[weighed.phone]
+source = "nutritionverse"
+most = 10000
+min_grams = 10
+dish = "dish_id"
+
+[weighed.phone.columns]
+grams = "total_food_weight"
+protein = "total_protein"
+carbs = "total_carbohydrates"
+fat = "total_fats"
+
+[weighed.china]
+truth = "/home/sand/macromind-ai/datasets/weighed/china/truth_raw.xlsx"
+photos = "/home/sand/macromind-ai/datasets/weighed/china/photos"
+suffix = ".jpg"
+digits = 6
+min_grams = 10
+
+[weighed.china.columns]
+photo = 0
+meal = 1
+sitting = 2
+food = 3
+grams = 5
+carbs = 6
+fat = 7
+protein = 8
+
+[weighed.italy]
+archive = "/home/sand/macromind-ai/datasets/weighed/italy/src.zip"
+photos = "/home/sand/macromind-ai/datasets/weighed/italy/photos"
+truth = "GroundTruth_GTMensa.json"
+pattern = '(.+?):\s*([\d.]+)'
+drinks = [
+    "water", "coke", "cola", "juice", "wine", "beer", "tea", "coffee",
+    "drink", "fanta", "sprite", "milk",
+]
+min_grams = 10
+
+[weighed.ecust]
+archive = "/home/sand/macromind-ai/datasets/weighed/ecust/src.zip"
+photos = "/home/sand/macromind-ai/datasets/weighed/ecust/photos"
+table = "ECUSTFD-resized--master/density.xls"
+pattern = '.*JPEGImages/(\w+?\d{3})[ST]\((\d)\)\.JPG$'
+views = 2
+name_column = 0
+grams_column = 3
+min_grams = 10
+
+[weighed.acetada]
+labels = "/home/sand/macromind-ai/datasets/weighed/acetada/labels/ACETADA-HF-dataset.csv"
+photos = "/home/sand/macromind-ai/datasets/weighed/acetada/photos"
+cell = "food_item_%d_%s"
+fields = [
+    "before_portion_g", "after_portion_g", "consumed_g",
+    "energy_kcal", "protein_g", "carbs_g", "fat_g",
+]
+drinks = [
+    "water", " tea", "tea ", "coffee", "juice", "milk", "coke",
+    "ginger beer", "lemonade", "lemon squash", "hot chocolate",
+    "lactose-free",
+]
+items = 15
+max_density = 9.5
+min_grams = 15
+max_grams = 2500
+
+[weighed.omni]
+labels = "/home/sand/macromind-ai/datasets/weighed/omni/labels/8k-result.xlsx"
+photos = "/home/sand/macromind-ai/datasets/weighed/omni/photos"
+sheet = "Sheet1"
+block = 6
+energy_place = 1
+kilojoules = 4.184
+min_grams = 15
+max_grams = 2500
+
+[weighed.flavoria]
+labels = "/home/sand/macromind-ai/datasets/weighed/flavoria/labels"
+photos = "/home/sand/macromind-ai/datasets/weighed/flavoria/photos"
+session = "session_id"
+tray = "tray_id"
+tray_prefix = "tray"
+time = "user_identification_time"
+grams = "weight_of_a_component"
+food = "component_name"
+zone = "Europe/Helsinki"
+plate_grams = [30, 1500]
+min_grams = 15
+max_grams = 2500
+
+[weighed.web]
+photos = "/home/sand/macromind-ai/datasets/weighed/web/photos.json"
+weights = "/home/sand/macromind-ai/datasets/weighed/web/weights.json"
+min_grams = 20
+max_grams = 2500
+
+[meal]
 backbone = "siglip2_so400m"
-sources = ["nutrition5k", "nutritionverse"]
+model = "/home/sand/macromind-ai/models/meal.pt"
+features = "weighed"
 calibration = "calibration"
-calibration_rows = 1000
-min_copies = 10
-max_copies = 100
-hidden = 512
-model = "/home/sand/macromind-ai/models/weight.pt"
-minimum = 10
 maximum = 5000
-spreads = [[0, 0.6], [3, 0.5], [10, 0.45], [40, 0.4]]
+decode = 1800
+chunk = 250
+balance = 0.5
+ridge = 30.0
+rounds = 3
+clip = 5.0
+energy = 12.0
+soft = { grams = 5.0, macros = 1.25 }
+album = { grams = 0.6, macros = 0.45 }
+user = { rows = 1000, least = 10, most = 60 }
+known = { low = 0.88, high = 0.95, most = 0.7 }
+
+[meal.net]
+count = 3
+wide = 256
+narrow = 64
+drop = [0.3, 0.2]
+steps = 2500
+batch = 256
+lr = 0.001
+decay = 0.05
+noise = 0.05
+beta = 0.2
+
+[answers]
+band = 1.75
+people_band = 4.0
+unit_band = 4.0
+meat_share = 0.9
+starch_share = 0.9
+minimum = 10
+spreads = [[0, 0.45], [1, 0.38], [2, 0.32]]
+trust = { size = 0.55, people = 0.75, pieces = 0.75, cups = 0.5, oil = 0.5 }
+sizes = { very_small = 0.32, small = 0.58, normal = 1.0, large = 1.5, very_large = 2.4 }
+oils = { low = 0.45, normal = 1.0, high = 2.2 }
+limits = { pieces = 20, cups = 10, people = 20 }
+
+[answers.proteins]
+chicken = { piece_g = 80, protein = 27.0, carbs = 1.0, fat = 9.0 }
+meat = { piece_g = 70, protein = 25.0, carbs = 2.0, fat = 14.0 }
+fish = { piece_g = 100, protein = 21.0, carbs = 3.0, fat = 6.0 }
+egg = { piece_g = 50, protein = 12.5, carbs = 1.5, fat = 11.0 }
+shrimp = { piece_g = 12, protein = 22.0, carbs = 1.0, fat = 1.5 }
+
+[answers.starches]
+rice = { cup_g = 158, protein = 2.7, carbs = 28.0, fat = 0.3 }
+pasta = { cup_g = 140, protein = 5.8, carbs = 30.9, fat = 0.9 }
+bulgur = { cup_g = 182, protein = 3.1, carbs = 18.6, fat = 0.2 }
+couscous = { cup_g = 157, protein = 3.8, carbs = 23.2, fat = 0.2 }
+
+[answers.texts]
+size = "ما حجم حصة الشخص الواحد؟ (العادية نحو {grams} غ)"
+size_unknown = "ما حجم الحصة مقارنة بالمعتاد؟"
+unit = "كم {unit} في الصحن؟ (نحو {grams} غ لكل {unit})"
+people = "لكم شخص هذا الصحن؟"
+oil = "كيف كان الزيت أو السمن في الأكل؟"
+
+[answers.texts.sizes]
+very_small = "صغيرة جداً"
+small = "صغيرة"
+normal = "عادية"
+large = "كبيرة"
+very_large = "كبيرة جداً"
+
+[answers.texts.oils]
+low = "قليل"
+normal = "عادي"
+high = "كثير"
+
+[answers.texts.pieces]
+chicken = "كم قطعة دجاج في الصحن؟ (القطعة نحو {grams} غ)"
+meat = "كم قطعة لحم في الصحن؟ (القطعة نحو {grams} غ)"
+fish = "كم قطعة سمك في الصحن؟ (القطعة نحو {grams} غ)"
+egg = "كم بيضة في الصحن؟ (البيضة نحو {grams} غ)"
+shrimp = "كم حبة روبيان في الصحن؟ (الحبة نحو {grams} غ)"
+
+[answers.texts.cups]
+rice = "كم كوب رز مطبوخ في الصحن؟ (الكوب نحو {grams} غ)"
+pasta = "كم كوب معكرونة مطبوخة في الصحن؟ (الكوب نحو {grams} غ)"
+bulgur = "كم كوب برغل مطبوخ في الصحن؟ (الكوب نحو {grams} غ)"
+couscous = "كم كوب كسكس مطبوخ في الصحن؟ (الكوب نحو {grams} غ)"
 
 [crop]
 enabled = true
@@ -294,11 +523,12 @@ model = "IDEA-Research/grounding-dino-tiny"
 prompt = "food."
 threshold = 0.25
 text_threshold = 0.2
-max_side = 1333
+min_side = 480
+max_side = 800
 margin = 0.15
-full_area = 0.8
-join = "union"
-for_weight = false
+joined = 0.5
+smallest = 0.03
+most = 6
 
 [report]
 top_confusions = 8
@@ -310,10 +540,16 @@ names = "names_ar.toml"
 confident = 0.5
 top_k = 3
 pending = 200
+max_mb = 20
 download_timeout = 15
 download_max_mb = 20
 host = "127.0.0.1"
 port = 8800
+
+[familiar]
+list = "familiar.toml"
+odds = { rare = 0.1, some = 0.35 }
+told = 50
 
 [share]
 port = 8801
@@ -324,3 +560,41 @@ batch = 100
 queue_max = 2000
 max_mb = 10
 tunnel = "http://127.0.0.1:20291/quicktunnel"
+
+[assistant]
+tags = "food_tags.toml"
+ideas = "meal_ideas.toml"
+aliases = "food_aliases.toml"
+texts = "assistant_ar.toml"
+phrases = "intent_phrases.jsonl"
+intents = "/home/sand/macromind-ai/models/intents.npz"
+
+[assistant.chat]
+order = ["people", "size", "pieces", "oil"]
+most_questions = 3
+most_skips = 2
+oily = 6
+least = 0.3
+longest = 300
+
+[assistant.intent]
+letters = [2, 5]
+words = [1, 2]
+size = 32768
+marks = 0.3
+ridge = 0.5
+sharp = 10
+longest = 300
+
+[assistant.suggest]
+count = 3
+shares = [1.0, 0.75, 0.5]
+most_kcal = 1100
+least_protein = 9
+forget = 15
+sweet_cost = 1.0
+pair_bonus = 0.4
+variety = 0.5
+aim_cost = 2.0
+aim = { breakfast = 450, lunch = 700, dinner = 500, snack = 180, any = 500 }
+turn = { light = 0.7, filling = 1.25 }

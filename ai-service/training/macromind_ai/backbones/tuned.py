@@ -11,6 +11,13 @@ def first_layers(trunk, depth, x):
     return trunk.blocks[:-depth](trunk._pos_embed(trunk.patch_embed(x)))
 
 
+def split_last(forward):
+    def run(x):
+        out = forward(x)
+        return out[:-1], out
+    return run
+
+
 class TunedTower(nn.Module):
     def __init__(self, vision, saved):
         super().__init__()
@@ -25,4 +32,4 @@ class TunedTower(nn.Module):
     def pair(self, x):
         tokens = first_layers(self.trunk, self.depth, x)
         plain = last_layers(self.trunk, self.depth)
-        return self.tail(tokens[:1]), plain(tokens[1:])
+        return self.tail(tokens[:-1]), plain(tokens)
