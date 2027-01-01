@@ -5,7 +5,7 @@ Arabic, and its weight, calories, protein, carbohydrates and fat. A small Arabic
 asks a few optional questions before the photo, gives the values of a food and suggests
 meals.
 
-It knows 416 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
+It knows 417 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
 the world, everyday food such as eggs, bread, chicken, salad and fruit, and common drinks,
 which are counted by the cup.
 
@@ -50,8 +50,13 @@ docker build -t macromind-ai .
 docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
 ```
 
-`/data/models` needs `current.pt`, `tuned.pt`, `meal.pt`, `nutrition.json` and
-`intents.npz`. Two public models are downloaded to `/data/huggingface` at the first start.
+`/data/models` needs six files: `vision.pt`, `detector.pt`, `current.pt`, `meal.pt`,
+`nutrition.json` and `intents.npz`, together 1 GB. Nothing is downloaded at the start. This
+command collects them on the machine that trained the models:
+
+```
+.venv/bin/python -m macromind_ai.cli.pack /path/to/macromind-data/models
+```
 
 ### Sharing with friends
 
@@ -76,20 +81,44 @@ restart to change it.
 
 ## How a photo is read
 
-1. Grounding DINO looks for "food." and its boxes are merged into separate foods, up to six.
-2. SigLIP 2 So400m looks at every food. Its last four blocks are trained on our photos, and
-   a linear layer on top names the food. Foods that are rare in Jordan need more evidence,
-   and foods the user named before the photo need less.
+1. Our own detector (D-FINE small) draws a box around every food and drink, up to six. It is
+   trained on 12,290 phone photos of MyFoodRepo with a box around every food, and on 9,990
+   photos of our own sources where Grounding DINO drew the boxes.
+2. SigLIP 2 So400m looks at every food. Its last four blocks were trained twice on our
+   photos, the second time with many more everyday foods. Both versions are kept as two eyes
+   on the same model: each has its own linear layer, and the average of their scores names
+   the food. Foods that are rare in Jordan need more evidence, and foods the user named
+   before the photo need less. Two boxes around the same food become one, the chicken on top
+   of a kabsa is a part of the kabsa, and small things without a clear name are left out.
 3. The meal model reads the original SigLIP features of the food and of the whole photo, and
    the share of the photo the food covers. It gives the weight and the protein,
-   carbohydrates and fat per gram.
-4. For a food that looks like its class the values per gram lean on the nutrition table.
+   carbohydrates and fat per gram. It first decides between the plate of one person and a
+   family tray, because trays have their own line. Foods that are eaten by the piece
+   (falafel, kibbeh, eggs) are counted, and the count gives the weight.
+4. The service says it is not sure when the name has less than half of the probability or
+   scores far below the usual score of its class. For a food that looks like its class the
+   values per gram lean on the nutrition table.
 5. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
-   many people share the plate.
+   many people share the plate. For a tray the service guesses the number of people, and the
+   user accepts or corrects it.
 
 Calories are always 4 x protein + 4 x carbohydrates + 9 x fat.
 
 ## Results
+
+### Foods in a photo
+
+Measured on 174 phone photos of MyFoodRepo with 190 foods, none of them used for training. A
+food is found when its box overlaps the true one by half.
+
+| detector                       | foods found | boxes right | F1 | time on a CPU |
+|--------------------------------|-------------|-------------|----|---------------|
+| Grounding DINO tiny, "food."   | 67%         | 61%         | 64 | 1.5 s         |
+| ours                           | 78%         | 86%         | 82 | 0.2 s         |
+
+With the rest of the service on top, 86% of the foods in these photos are found and 73% are
+found with the right name. With Grounding DINO these were 65% and 54%. On 54 photos of Arab
+tables with several dishes it finds 93% of the dishes, and 88% of its boxes are right.
 
 ### Names
 
@@ -97,22 +126,24 @@ Calories are always 4 x protein + 4 x carbohydrates + 9 x fat.
 |-----------------------------------------------|--------|-------|--------------------|
 | Food-101 test                                 | 25250  | 96%   | 99%                |
 | MENA-150 test                                 | 7500   | 91%   | 98%                |
-| Everyday foods, photos kept out of training   | 1262   | 93%   | 99%                |
-| Foods cut out of phone photos of whole meals  | 3650   | 82%   | 95%                |
-| New web photos of our ten Jordanian dishes    | 188    | 95%   | 98%                |
-| Web scenes, the food among other things       | 200    | 83%   | 96%                |
-| Web photos, the food fills the frame          | 99     | 90%   | 96%                |
+| Everyday foods, photos kept out of training   | 1354   | 94%   | 99%                |
+| Foods cut out of phone photos of whole meals  | 3650   | 85%   | 96%                |
+| New web photos of our ten Jordanian dishes    | 188    | 94%   | 99%                |
+| Web scenes, the food among other things       | 200    | 85%   | 94%                |
+| Web photos, the food fills the frame          | 99     | 91%   | 98%                |
 
 The fourth row is the closest to daily use and the hardest: small pieces of food cut out of
-real plates. In 88% of them the name was right or the calories per gram were within 20%.
-Food and drink are told apart in 99.5% of them.
+real plates. In 90% of them the name was right or the calories per gram were within 20%.
+Food and drink are told apart in 99.5% of them. In the last three rows the whole service
+reads the photo, and the largest food it finds is compared with the true name.
 
 The model prefers foods that are common in Jordan when two look alike. This helps our own
 dishes and costs a little on the public sets, where MENA-150 reaches 93% without it.
 
-When the user says what the food is before the photo, the three web tests together go from
-89% to 98%. When the user names the wrong one of two similar dishes they fall to about 57%,
-so the name given by the user is strong evidence but the photo can still overrule it.
+When the user says what the food is before the photo, the three web tests together went from
+89% to 98%, measured with the first eye alone. When the user names the wrong one of two
+similar dishes they fall to about 57%, so the name given by the user is strong evidence but
+the photo can still overrule it.
 
 ### Weight and values
 
@@ -134,11 +165,16 @@ in percent.
 | mean           | 74     | 67       | 61      | 56            | 57  |
 
 Half of the meals are within 25% of their true weight. A single photo does not show the real
-size of a plate, so a part of the error cannot be removed by a better model. Large family
-trays are underestimated unless the user says how many people share them.
+size of a plate, so a part of the error cannot be removed by a better model.
 
 None of these datasets has Jordanian meals weighed on a scale, so the weights of our own
-dishes are checked only by eye.
+dishes are checked only by eye, on 38 web photos that no model has learned from. The design
+was chosen with these photos, so the numbers are a little optimistic:
+
+| weight against an estimate by eye    | photos | typical error | typical ratio |
+|--------------------------------------|--------|---------------|---------------|
+| plates for one or two people         | 25     | 23%           | 1.0           |
+| family trays                         | 13     | 20%           | 0.8           |
 
 ### Assistant
 
@@ -160,9 +196,12 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.collect_web
 ../.venv/bin/python -m macromind_ai.cli.fetch_usda
 ../.venv/bin/python -m macromind_ai.cli.build_nutrition
+../.venv/bin/python -m macromind_ai.cli.fetch_plates
+../.venv/bin/python -m macromind_ai.cli.detector
 ../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_so400m
 ../.venv/bin/python -m macromind_ai.cli.doubtful
 ../.venv/bin/python -m macromind_ai.cli.tune
+../.venv/bin/python -m macromind_ai.cli.join first_tuned.pt second_tuned.pt
 ../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_food
 ../.venv/bin/python -m macromind_ai.cli.world
 ../.venv/bin/python -m macromind_ai.cli.build_weighed
@@ -174,14 +213,18 @@ cd training
 | command         | what it does                                                         |
 |-----------------|----------------------------------------------------------------------|
 | build_nutrition | writes calories, protein, carbohydrates and fat per 100 g            |
+| fetch_plates    | downloads photos with a box around every food, adds our own          |
+| detector        | trains the model that finds the foods in a photo                     |
 | extract         | computes the image features of every photo                           |
 | doubtful        | lists training photos whose label looks wrong, training skips them   |
 | tune            | trains the last blocks of the vision model on our photos             |
+| join            | optional: keeps two tuned versions as two eyes of one model          |
 | world           | trains the layer that names the food, tests it and saves `model.pt`  |
 | build_weighed   | reads the weighed datasets into one list                             |
 | extract_weighed | finds the foods in new weighed photos and computes their features    |
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
+| pack            | collects the six model files that serving needs in one folder        |
 
 The tests need no model files:
 

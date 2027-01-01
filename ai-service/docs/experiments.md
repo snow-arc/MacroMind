@@ -346,3 +346,100 @@ not change. Both share the first 23 blocks, and the second copy of the last
 ones takes 0.15 GB of GPU memory. Setting `world.backbone` back to
 `siglip2_so400m` returns to the original layers, with a head trained on
 their features.
+
+## Two eyes
+
+With 75 everyday foods, 9 drinks and 23,623 foods cut out of phone photos in
+the training set, the last layers were trained a second time. The new version
+is better on phone photos and a little worse on our ten dishes, and the two
+make different mistakes. Keeping both, each with its own linear layer, and
+averaging their scores gives the best of the two:
+
+| test                                      | photos | first | second | both  |
+|-------------------------------------------|--------|-------|--------|-------|
+| foods cut out of phone photos             | 3650   | 82.1% | 85.1%  | 84.4% |
+| everyday foods                            | 1354   | 91.4% | 92.1%  | 92.1% |
+| Food-101 test                             | 25250  | 96.6% | 96.7%  | 96.8% |
+| MENA-150 test                             | 7500   | 93.0% | 93.1%  | 93.1% |
+
+The first 23 blocks are shared, so the second eye adds about 15% to the time
+of this step. One linear layer on the features of both eyes together was not
+better than two separate ones.
+
+## When to say "I am not sure"
+
+Most foods that are not among our classes still get a name with more than
+half of the probability. Their score is low for that class, though. The
+service now compares the score with the median score of the same class on
+training photos and wants at least 72% of it. Foods with the same protein,
+the same starch and about the same calories count together, because mixing up
+two kinds of chicken with rice changes nothing in the values.
+
+| rule                         | right names kept | unknown foods named |
+|------------------------------|------------------|---------------------|
+| probability of 0.5           | 97%              | 60%                 |
+| and 72% of the usual score   | 95%              | 45%                 |
+
+## Trays and foods eaten by the piece
+
+The meal model used to see one plate like the other. Family trays came out at
+less than half of their weight, and eight balls of falafel at four times
+theirs. A larger vision model (Qwen 3.5, 9B) then looked at web photos of our
+dishes once more: it counted the pieces in 1,388 photos and said for how many
+people the food is in 1,252. It had counted pieces with a median error of 10%
+against our own count.
+
+Adding these photos to the others helped the trays but made single plates
+worse, and the reason was the counted foods. Now they have their own part:
+
+- a switch tells a tray from the plate of one person, and trays have their
+  own line,
+- another line counts the pieces, and the weight is the count times the usual
+  weight of one piece,
+- the counted photos no longer teach the line for plates.
+
+| model                                | nine hidden datasets | eye: plates | eye: trays |
+|--------------------------------------|----------------------|-------------|------------|
+| before                               | 74%                  | 28%         | 58%        |
+| all photos in one line               | 71%                  | 26%         | 36%        |
+| switch, tray line and counting line  | 74%                  | 23%         | 20%        |
+
+The first column is the accuracy for weight, higher is better. The others are
+the median error against our own estimate of 38 web photos, lower is better.
+
+## Our own food detector
+
+Grounding DINO finds food without training, but it takes half of the time of
+a photo on a CPU and often draws one box around a whole plate. D-FINE small
+was trained instead, in two rounds.
+
+The first round used 12,290 MyFoodRepo photos and 4,694 photos of our own
+sources, where the box was drawn around everything Grounding DINO had found.
+It looked good on the phone photos and failed on Arab tables with several
+dishes: the big boxes taught it to put one box around the whole table. We saw
+this only by looking at the photos, and then marked the right boxes in 54 of
+them.
+
+For the second round the boxes of Grounding DINO on our photos were kept
+apart, its limit was raised from 0.25 to 0.3, and the number of our photos was
+doubled. Training went on from the first model for 4 passes of 16 minutes.
+
+| detector               | phone photos, F1 | Arab tables, F1 | dishes put in one box |
+|------------------------|------------------|-----------------|-----------------------|
+| Grounding DINO, 0.25   | 64               | 93              | 1                     |
+| Grounding DINO, 0.3    |                  | 97              | 0                     |
+| ours, first round      | 83               | 43              | 15                    |
+| ours, second round     | 82               | 90              | 0                     |
+
+The right boxes of the Arab tables were picked from boxes that the detectors
+had drawn, mostly Grounding DINO, so that column is kind to it.
+
+## What did not help
+
+- Shrinking the vision model to 8 bits on a CPU makes it 1.5 times faster and
+  ruins the names: none of 20 photos kept its first name. Shrinking only the
+  attention inputs keeps the names and saves 10%.
+- Counting pieces with Grounding DINO boxes: median error 35%, against 25% for
+  one linear line on the features.
+- Letting a 4B language model write the answers of the assistant: 36 seconds
+  for an answer on a CPU, and it added ingredients that are not in the dish.

@@ -27,10 +27,13 @@ Base URL in development: `http://127.0.0.1:8800`. Swagger UI: `/docs`. OpenAPI f
 | `pieces` | 0 to 20, steps of 0.5 | pieces of meat, or of the food itself |
 | `cups` | 0 to 10, steps of 0.5 | cups of cooked rice, pasta or bulgur |
 | `oil` | `low` `normal` `high` | how much oil was used |
+| `grams` | above 0, up to 5000 | weight of the food, when the user knows it |
+| `eaten` | above 0, up to 4 | how much of the share was eaten: `0.5` is half, `2` is two plates |
 | `foods` | labels, comma separated | what the user says is on the plate, for example `maqluba=2,green_salad`: two pieces of meat in the maqluba |
 
 Leave a field out, or send an empty string, when the user did not answer. `size`,
-`pieces`, `cups` and `oil` apply to the first food named in `foods`, or to the largest one.
+`pieces`, `cups`, `oil` and `grams` apply to the first food named in `foods`, or to the
+largest one. `people` and `eaten` apply to the whole photo.
 `foods` makes the names more likely, it does not force them: the photo still decides.
 
 ```bash
@@ -82,6 +85,8 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
     }
   ],
   "people": 2,
+  "eaten": null,
+  "family": false,
   "total": {
     "grams": 1368, "low": 996, "high": 1740, "kcal": 1851,
     "protein": 86.4, "carbs": 201.5, "fat": 77.8,
@@ -107,7 +112,15 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
 - `low` and `high` are the likely range of the weight.
 - `questions` are ready to show, in Arabic. All of them are optional, and they stay in the
   reply after they are answered.
-- `people` counts for every food in the photo, the other answers for one food.
+- `people` and `eaten` count for every food in the photo, the other answers for one food.
+- `total.per_person` is what one person ate: the total divided by `people`, times `eaten`.
+  This is the value to store in the diary of the user.
+- `family: true` means the plate looks like a tray for more than one person and nobody said
+  for how many yet. Ask that question first: without it the totals are for the whole tray.
+- `start` in a question is what the service thinks itself: how many people the tray feeds, or
+  how many pieces it counted. Show it as a guess that the user can accept or move.
+- `estimate.pieces` is the number of pieces the service counted, for foods that are eaten by
+  the piece (falafel, kibbeh, eggs). It is `null` for the others.
 
 ## POST /estimate
 
@@ -121,8 +134,8 @@ has the same shape as `/predict`.
 - `food` is the `id` of the food, 0 when left out.
 - `label` renames that food. It can be a label from `predictions` or `/foods`, or an Arabic
   name. `not_food` removes the food from the reply.
-- The answers sent replace all earlier answers of that food, and `people` replaces the
-  earlier `people`. Send the full set every time, as strings.
+- The answers sent replace all earlier answers of that food, and `people` and `eaten`
+  replace the earlier ones. Send the full set every time, as strings.
 - The service keeps the last 200 photos in memory. After that, or after a restart, the
   token is gone and the photo must be sent again.
 
@@ -145,7 +158,8 @@ assistant needs it to answer "how much is left?".
 `/predict` or `/estimate` said about it, so that "how much protein is in it?" and "this is
 mandi, not kabsa" are about that photo:
 `{"foods": ["kabsa"], "kcal": 640, "protein": 27, "carbs": 70, "fat": 28}`, with the values
-of `total.per_person`.
+of `total.per_person`. Put the food the user has tapped first. When `family` is true, add the
+`start` of the people question as `guess`, so that "yes" accepts it.
 
 ```json
 {
@@ -155,7 +169,7 @@ of `total.per_person`.
   "intent": "tell_food",
   "ready": false,
   "photo": {},
-  "change": null,
+  "changes": [],
   "state": {"turn": 1, "asked": "size", "foods": ["maqluba"]}
 }
 ```
@@ -167,9 +181,13 @@ of `total.per_person`.
   usual portion) and `note`.
 - `ready: true` means the questions are over. Ask for the photo and send the fields of
   `photo` along with it to `/predict`, for example `{"foods": "maqluba", "people": "3"}`.
-- `change` is set when the user corrects the name of a food, for example
-  `{"old": "kabsa", "label": "mandi"}`. With a photo on the screen, send the new label to
-  `/estimate` for the food that is called `old`.
+- `changes` is filled when a `photo` was sent and the user corrects it. "This is mandi, for
+  four people" gives `[{"old": "kabsa", "label": "mandi", "answers": {"people": "4"}}]`. For
+  each one, call `/estimate` for the food that is called `old`, with the new `label` and the
+  `answers` added to the earlier ones. `label` is the same as `old` when only the amount
+  changed, and `not_food` when the user wants that food out of the photo. It understands
+  sentences such as "it weighs 300 grams", "I ate half of it", "without the chicken" and
+  "remove the salad".
 - `goal_kcal` is set when the user asked how many calories a day to eat and answered the
   questions about sex, age, height, weight and activity. The backend may store it.
 - `state` is shortened here. Treat it as opaque and send it back unchanged.
