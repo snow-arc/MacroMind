@@ -5,7 +5,7 @@ Arabic, and its weight, calories, protein, carbohydrates and fat. A small Arabic
 asks a few optional questions before the photo, gives the values of a food and suggests
 meals.
 
-It knows 417 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
+It knows 684 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
 the world, everyday food such as eggs, bread, chicken, salad and fruit, and common drinks,
 which are counted by the cup.
 
@@ -43,19 +43,32 @@ and weighed photos also take part in the next retrain.
 
 ### Docker
 
-The image holds the code only. The models are mounted at `/data`:
+Two commands are enough, and a GPU is not needed:
 
 ```
 docker build -t macromind-ai .
-docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
+docker run -p 8800:8800 -v macromind-data:/data macromind-ai
 ```
 
-`/data/models` needs nine files: `vision.pt`, `detector.pt`, `pieces.pt`, `sizes.npz`, `inside.pt`,
-`current.pt`, `meal.pt`, `nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is
-downloaded at the start. This command collects them on the machine that trained the models:
+The image holds the code only. The first start downloads the nine model files, 1.2 GB, from
+the `ai-models` release of this repository into the volume. Every later start compares the
+files with the list of the release, `models.json`, and downloads only what changed. So after
+we improve a model, `docker restart` is all it takes. Without internet the service starts
+with the files it has.
+
+Without Docker the same variable turns the download on:
 
 ```
-.venv/bin/python -m macromind_ai.cli.pack /path/to/macromind-data/models
+export MACROMIND_HOME=/path/to/macromind-data
+export MACROMIND_MODELS_URL=https://github.com/snow-arc/MacroMind/releases/download/ai-models
+.venv/bin/python -m macromind_ai.cli.serve
+```
+
+On the machine that trains the models the variable stays empty, and this command collects
+the nine files and writes the list for the next release:
+
+```
+.venv/bin/python -m macromind_ai.cli.pack /path/to/release
 ```
 
 ### Sharing with friends
@@ -81,11 +94,19 @@ restart to change it.
 
 ## How a photo is read
 
-1. Our own detector (D-FINE small) draws a box around every food and drink, up to six. It is
-   trained on 12,290 phone photos of MyFoodRepo with a box around every food, and on 9,990
-   photos of our own sources where Grounding DINO drew the boxes. When it finds nothing
+1. Our own detector (D-FINE small) draws a box around every food and drink, up to twelve. It is
+   trained on 12,290 phone photos of MyFoodRepo with a box around every food, and on 12,007
+   photos of our own sources and of COCO where Grounding DINO drew the boxes. When it finds nothing
    clear in a scene, such as a man who eats a donut, it looks again and closer at the three
-   places that looked most like food.
+   places that looked most like food. A box around a whole table gives way to the dishes
+   inside it. When one large box has no clear name, the photo is looked at again in four
+   overlapping quarters, in case it is a table seen from far.
+
+   Then comes a second look at what the detector was not sure about. These faint boxes count
+   only when the food in them has a clear name, so a lettuce leaf or a spoon does not become
+   a food. A plate without a clear name gives way to the clear foods that lie on it, and the
+   rest of the plate is named again without them. A very crowded photo is also read in
+   quarters for this.
 2. A linear layer on the vision model decides whether a box holds food at all. People in the
    photo do not matter, but a photo with only a person, a pet or a bar of soap gets an empty
    answer and no suggestions. A box without a clear name has to look even more like food to
@@ -93,8 +114,9 @@ restart to change it.
 3. SigLIP 2 So400m looks at every food. Its last four blocks were trained twice on our
    photos, the second time with many more everyday foods. Both versions are kept as two eyes
    on the same model: each has its own linear layer, and the average of their scores names
-   the food. Foods that are rare in Jordan need more evidence, and foods the user named
-   before the photo need less. Two boxes around the same food become one, the chicken on top
+   the food. SigLIP was trained with text in many languages, so the Arabic and English name
+   of every food is compared with the photo too and adds a small vote. Foods that are rare in
+   Jordan need more evidence, and foods the user named before the photo need less. Two boxes around the same food become one, the chicken on top
    of a kabsa is a part of the kabsa, small things without a clear name are left out, and
    pieces of one food that lie apart are added up. When a side dish is cut out, the dishes
    around it are painted grey: without this, bread beside a soup was called soup.
@@ -106,14 +128,16 @@ restart to change it.
    weight of one piece. When a piece can have several sizes (a slice or a whole pizza, cherry
    or large tomatoes), two things choose: the estimate of the meal model, and words. SigLIP
    was trained with text, so "a slice of pizza" and "a whole pizza" are compared with the
-   photo. The words are turned into vectors once, when the models are built.
+   photo. The same way tells one piece of fried chicken from a heap of it, where counting
+   sees only the top. The words are turned into vectors once, when the models are built.
 6. Protein, carbohydrates and fat are not guessed from the photo. A food that looks like its
    class gets the values of the nutrition table. The recipe of the dish is then compared with
    what is seen: a small head on the same vision model names the ingredient in each of the
    256 patches of the food, so a maqluba without chicken loses the protein of the chicken and
    a plate with much more of it gains. What is usually hidden, such as the meat in stuffed
    zucchini, stays as in the recipe. A food without a known name is added up from the
-   ingredients that are seen. `inside` in the reply lists them with their weight.
+   ingredients that are seen, and meat, fish or egg only count there when they are the best
+   answer in a good part of the patches. `inside` in the reply lists them with their weight.
 7. The service says it is not sure when the name has less than half of the probability or
    scores far below the usual score of its class.
 8. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
@@ -126,20 +150,20 @@ Calories are always 4 x protein + 4 x carbohydrates + 9 x fat.
 
 ### Foods in a photo
 
-Measured on 174 phone photos of MyFoodRepo with 190 foods, none of them used for training. A
-food is found when its box overlaps the true one by half.
+Measured on phone photos of MyFoodRepo that were not used for training. A food is found when
+its box overlaps the true one by half.
 
 | detector                       | foods found | boxes right | F1 | time on a CPU |
 |--------------------------------|-------------|-------------|----|---------------|
 | Grounding DINO tiny, "food."   | 67%         | 61%         | 64 | 1.5 s         |
 | ours                           | 78%         | 86%         | 82 | 0.2 s         |
 
-With the rest of the service on top, 86% of the foods in these photos are found and 74% are
-found with the right name. With Grounding DINO these were 65% and 54%. On 54 photos of Arab
-tables with several dishes the service finds 92% of the dishes, and 92% of its boxes are
-right.
+With the rest of the service on top, 82% of the 191 foods in these photos are found and 69%
+are found with the right name. On 54 photos of Arab tables with several dishes the service
+finds 94% of the dishes. Of its boxes 87% are on a dish of our list, and most of the others
+are on small things that the list leaves out, such as a lemon or a bowl of pine nuts.
 
-On 420 COCO photos with food among people and things, 395 get an answer. What is left are
+On 420 COCO photos with food among people and things, 402 get an answer. What is left are
 mostly photos that nobody would take to count calories: a cat in a fridge, a wedding cake in
 a black and white photo, a bag of vegetables.
 
@@ -149,17 +173,18 @@ a black and white photo, a bag of vegetables.
 |-----------------------------------------------|--------|-------|--------------------|
 | Food-101 test                                 | 25250  | 96%   | 99%                |
 | MENA-150 test                                 | 7500   | 91%   | 98%                |
-| Everyday foods, photos kept out of training   | 1354   | 94%   | 99%                |
-| Foods cut out of phone photos of whole meals  | 3650   | 85%   | 96%                |
-| New web photos of our ten Jordanian dishes    | 188    | 92%   | 97%                |
-| Web scenes, the food among other things       | 200    | 83%   | 91%                |
-| Web photos, the food fills the frame          | 99     | 90%   | 99%                |
+| Everyday foods, photos kept out of training   | 1354   | 93%   | 98%                |
+| The 268 newest foods, web photos kept out     | 2936   | 96%   | 99%                |
+| Foods cut out of phone photos of whole meals  | 3000   | 82%   | 95%                |
+| New web photos of our ten Jordanian dishes    | 188    | 93%   | 97%                |
+| Web scenes, the food among other things       | 200    | 84%   | 92%                |
+| Web photos, the food fills the frame          | 99     | 89%   | 99%                |
 
 The fourth row is the closest to daily use and the hardest: small pieces of food cut out of
 real plates. In 90% of them the name was right or the calories per gram were within 20%.
 Food and drink are told apart in 99.5% of them. In the last three rows the whole service
 reads the photo, and the largest food it finds is compared with the true name. When any food
-of the photo may match, they are 93%, 89% and 90%. No model has learned from these photos,
+of the photo may match, they are 94%, 89% and 90%. No model has learned from these photos,
 but they helped to choose between versions, so the three rows are a little optimistic.
 
 The model prefers foods that are common in Jordan when two look alike. This helps our own
@@ -326,8 +351,9 @@ for test in tests/test_*.py; do .venv/bin/python "$test"; done
 | MyFoodRepo (AIcrowd 2022)  | 16,848  | CC BY 4.0                     |
 | LVIS, every piece in a box | 4,632   | CC BY 4.0, photos from COCO   |
 | LVIS, photos without food  | 4,061   | CC BY 4.0, photos from COCO   |
+| LVIS, food among people    | 4,090   | CC BY 4.0, photos from COCO   |
 | FoodSeg103, ingredients    | 7,118   | Apache-2.0                    |
-| web photos collected by us | 12,896  | used here, not redistributed  |
+| web photos collected by us | 30,151  | used here, not redistributed  |
 
 | weights                              | photos | licence         |
 |--------------------------------------|--------|-----------------|

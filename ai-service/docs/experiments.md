@@ -549,6 +549,82 @@ places that looked most like food, 1.5 times as wide as the faint box. A donut
 in the mouth of a man went from a box around the whole photo to a box around
 the donut.
 
+## Ten strict readers
+
+Our own test photos were kinder than real life. So 280 photos were taken from
+an image search with 42 everyday queries in Arabic and English, such as "what I
+ate today", "family dinner table" and "nuts in a small bowl", without looking at
+them. Ten readers, each a separate language model with eyes, first wrote down
+what they saw in the 203 photos with food: names, grams, calories and protein.
+Only then did they see the answers of the service and judge them. At last we
+looked at every photo ourselves.
+
+| 203 photos, service of 2 January          | all photos | one to three foods |
+|-------------------------------------------|------------|--------------------|
+| trust of the readers, 0 to 10             | 3.5        | 4.4                |
+| foods that got a box                      | 50%        | 85%                |
+| total weight within 30% of the reader     | 29%        | 37%                |
+| total protein within 30% of the reader    | 24%        | 26%                |
+| photos with meat or egg that is not there | 58         | 15                 |
+
+This was much worse than our tests had promised, and looking at the photos
+showed why:
+
+- A table with 27 dishes came back as one box. The detector had found most of
+  the dishes, but our own rule dropped boxes under 3% of the largest box, and
+  the largest box was the table.
+- Unknown food got a little meat and egg. The ingredient head gives every
+  patch a small chance for every ingredient, and 256 small chances added up to
+  "59 g of meat" in a plate of potatoes.
+- A heap of fried chicken was counted as one piece of 90 g.
+
+## A second look at faint boxes
+
+After the first ten readers the biggest loss was foods that share a table or a plate. The
+detector did see them: in a photo with 27 dishes it gave 16 boxes above 0.4, and our limit
+was 0.5. Lowering the limit also let in spoons, napkins and lettuce leaves. So we let the
+name decide. A box between 0.25 and 0.5 counts only when its food has a clear name. The
+names that the readers wrote down for the 203 photos tell how well this works:
+
+| rule                                           | foods found | names right | F1 |
+|------------------------------------------------|-------------|-------------|----|
+| one limit of 0.5                               | 34%         | 54%         | 42 |
+| faint boxes with a clear name                  | 38%         | 55%         | 45 |
+| and quarters when 12 or more boxes are seen    | 40%         | 53%         | 46 |
+| quarters for every photo                       | 42%         | 52%         | 47 |
+
+The names are compared as words, so the numbers are low and only good for comparing. Reading
+every photo in quarters finds a little more, takes four times longer and adds wrong boxes on
+our Arab tables, so only very crowded photos get it. The training photos of the detector got
+2,017 COCO photos with food among people and things as well. On 407 such photos kept for
+testing its F1 went from 64 to 75, and on the Arab tables with the new rules from 92 to 93.
+
+## 268 more foods
+
+MyFoodRepo has 60 common foods that our list of 417 did not know, such as tofu, leek and
+salami. SigLIP was trained with text, so we first asked it to name them without any
+training: 30% of 867 phone photos were right among 681 names, and 47% in the first three.
+That was too little, so the foods were learned from photos like all the others.
+
+About 90 photos for each food came from an image search in English and Arabic. Arabic words
+have many meanings: the search for persimmon also brought air compressors, and the one for
+celery brought papers from universities. A photo stayed only when its own name was among
+the three best of all names, no text like "a line drawing" or "a building" was closer, and
+it was no copy of another photo or of a test photo. 17,255 of 24,469 photos stayed, and we
+looked at samples of them. The values come from USDA data, as an entry or as a recipe.
+
+| test, photos kept out of training       | photos | 417 names | 685 names |
+|------------------------------------------|--------|-----------|-----------|
+| the new foods, web photos                | 2,936  | 0%        | 96%       |
+| the new foods, cut out of phone photos   | 231    | 0%        | 66%       |
+| everyday foods                           | 1,354  | 94%       | 93%       |
+| foods cut out of phone photos            | 2,769  | 84%       | 83%       |
+| MENA-150                                 | 3,000  | 91%       | 91%       |
+| Food-101                                 | 3,000  | 96%       | 96%       |
+
+What the old foods lose is mostly between names that mean nearly the same, such as
+biscuits and shortbread.
+
 ## What did not help
 
 - Teaching the ingredient head with the names of 12,000 of our own photos,

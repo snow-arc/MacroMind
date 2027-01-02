@@ -1,10 +1,10 @@
 import numpy as np
 
+from macromind_ai.infer.boxes import area
 from macromind_ai.infer.look import load_eyes, load_model, see
 from macromind_ai.infer.predictor import open_image
 from macromind_ai.inside.gate import is_food
 from macromind_ai.inside.values import main_part
-from macromind_ai.meal.parts import area_share
 from macromind_ai.meal.pieces import gather
 from macromind_ai.runtime import setup_device
 from meals import Meals
@@ -31,8 +31,9 @@ class Reader:
             food["top"] = [dict(self.naming.about(p["label"]), **p)
                            for p in food["top"]]
         foods = seen["foods"]
-        shares = area_share(np.array([f["box"] for f in foods]).reshape(
-            -1, 4), np.zeros(len(foods), int))
+        shares = np.array([area(f["box"]) * f.get("free", 1.0)
+                           for f in foods])
+        shares = shares / max(shares.sum(), 1e-9)
         for food, share in zip(foods, shares):
             food.update(full=seen["full"], share=float(share),
                         rank=float(share / shares.max()))

@@ -2134,6 +2134,1066 @@ parts = [[2710707, 1]]
 kind = "recipe"
 parts = [[2705385, 0.89], [169655, 0.07], [169698, 0.03], [170184, 0.01]]
 
+[foods.lychee]
+kind = "exact"
+parts = [[2709240, 1]]
+
+[foods.papaya]
+kind = "exact"
+parts = [[2709246, 1]]
+
+[foods.passion_fruit]
+kind = "exact"
+parts = [[2709248, 1]]
+
+[foods.persimmon]
+kind = "exact"
+parts = [[2709259, 1]]
+
+[foods.dragon_fruit]
+kind = "exact"
+parts = [[2709234, 1]]
+
+[foods.star_fruit]
+kind = "exact"
+parts = [[2709228, 1]]
+
+[foods.coconut]
+kind = "exact"
+parts = [[2707500, 1]]
+
+[foods.lemon]
+kind = "exact"
+parts = [[2709168, 1]]
+
+[foods.lime]
+kind = "exact"
+parts = [[2709170, 1]]
+
+[foods.grapefruit]
+kind = "exact"
+parts = [[2709165, 1]]
+
+[foods.blackberries]
+kind = "exact"
+parts = [[2709273, 1]]
+
+[foods.cranberries]
+kind = "exact"
+parts = [[2709202, 1]]
+
+[foods.mulberries]
+kind = "proxy"
+parts = [[2709273, 1]]
+
+[foods.dried_apricot]
+kind = "exact"
+parts = [[2709197, 1]]
+
+[foods.prunes]
+kind = "exact"
+parts = [[2709211, 1]]
+
+[foods.dried_figs]
+kind = "exact"
+parts = [[2709204, 1]]
+
+[foods.banana_chips]
+kind = "exact"
+parts = [[2709200, 1]]
+
+[foods.lettuce]
+kind = "exact"
+parts = [[2709789, 1]]
+
+[foods.spinach_raw]
+kind = "exact"
+parts = [[2709614, 1]]
+
+[foods.cabbage]
+kind = "exact"
+parts = [[2709773, 1]]
+
+[foods.celery]
+kind = "exact"
+parts = [[2709778, 1]]
+
+[foods.onion]
+kind = "exact"
+parts = [[2709795, 1]]
+
+[foods.fried_onions]
+kind = "exact"
+parts = [[2709951, 1]]
+
+[foods.garlic]
+kind = "exact"
+parts = [[2709786, 1]]
+
+[foods.mushrooms_raw]
+kind = "exact"
+parts = [[2709793, 1]]
+
+[foods.mushrooms_cooked]
+kind = "exact"
+parts = [[2709937, 1]]
+
+[foods.beets]
+kind = "exact"
+parts = [[2709872, 1]]
+
+[foods.turnip]
+kind = "exact"
+parts = [[2710002, 1]]
+
+[foods.pumpkin_cooked]
+kind = "proxy"
+parts = [[2709694, 1]]
+
+[foods.okra]
+kind = "exact"
+parts = [[2709947, 1]]
+
+[foods.brussels_sprouts]
+kind = "exact"
+parts = [[2709884, 1]]
+
+[foods.leek]
+kind = "exact"
+parts = [[2709935, 1]]
+
+[foods.kale]
+kind = "exact"
+parts = [[2709600, 1]]
+
+[foods.bok_choy]
+kind = "exact"
+parts = [[2709888, 1]]
+
+[foods.grilled_vegetables]
+kind = "exact"
+parts = [[2710029, 1]]
+
+[foods.stir_fried_vegetables]
+kind = "exact"
+parts = [[2710036, 1]]
+
+[foods.stuffed_peppers]
+kind = "exact"
+parts = [[2709073, 1]]
+
+[foods.stuffed_mushrooms]
+kind = "exact"
+parts = [[2710052, 1]]
+
+[foods.creamed_spinach]
+kind = "exact"
+parts = [[2709628, 1]]
+
+[foods.sweet_potato_fries]
+kind = "exact"
+parts = [[2709709, 1]]
+
+[foods.baked_potato]
+kind = "exact"
+parts = [[2709383, 1]]
+
+[foods.roasted_potatoes]
+kind = "exact"
+parts = [[2709402, 1]]
+
+[foods.potato_salad]
+kind = "exact"
+parts = [[2709532, 1]]
+
+[foods.potato_pancakes]
+kind = "exact"
+parts = [[2709552, 1]]
+
+[foods.potato_croquettes]
+kind = "proxy"
+parts = [[2709510, 1]]
+
+[foods.black_beans]
+kind = "exact"
+parts = [[2707359, 1]]
+
+[foods.kidney_beans]
+kind = "exact"
+parts = [[2707379, 1]]
+
+[foods.baked_beans]
+kind = "exact"
+parts = [[2707390, 1]]
+
+[foods.refried_beans]
+kind = "exact"
+parts = [[2707396, 1]]
+
+[foods.split_pea_soup]
+kind = "exact"
+parts = [[2707459, 1]]
+
+[foods.tofu]
+kind = "exact"
+parts = [[2707435, 1]]
+
+[foods.bean_salad]
+kind = "exact"
+parts = [[2710009, 1]]
+
+[foods.chili_con_carne]
+kind = "exact"
+parts = [[2706373, 1]]
+
+[foods.rice_noodles]
+kind = "exact"
+parts = [[2708356, 1]]
+
+[foods.pasta_salad]
+kind = "exact"
+parts = [[2708936, 1]]
+
+[foods.pasta_pesto]
+kind = "recipe"
+parts = [[2708357, 0.85], [2710175, 0.15]]
+
+[foods.tortellini]
+kind = "exact"
+parts = [[2708792, 1]]
+
+[foods.chow_mein]
+kind = "exact"
+parts = [[2708799, 1]]
+
+[foods.udon_soup]
+kind = "recipe"
+parts = [[2708352, 0.38], [2707132, 0.56], [2706361, 0.03], [2709950, 0.03]]
+
+[foods.granola]
+kind = "exact"
+parts = [[2708461, 1]]
+
+[foods.granola_bar]
+kind = "exact"
+parts = [[2708101, 1]]
+
+[foods.cornbread]
+kind = "exact"
+parts = [[2707810, 1]]
+
+[foods.bagel]
+kind = "exact"
+parts = [[2707684, 1]]
+
+[foods.english_muffin]
+kind = "exact"
+parts = [[2707698, 1]]
+
+[foods.muffin]
+kind = "exact"
+parts = [[2707829, 1]]
+
+[foods.scones]
+kind = "exact"
+parts = [[2707808, 1]]
+
+[foods.baguette]
+kind = "exact"
+parts = [[2707610, 1]]
+
+[foods.focaccia]
+kind = "proxy"
+parts = [[2707614, 1]]
+
+[foods.brioche]
+kind = "proxy"
+parts = [[2707624, 1]]
+
+[foods.naan]
+kind = "exact"
+parts = [[2707613, 1]]
+
+[foods.paratha]
+kind = "exact"
+parts = [[2707715, 1]]
+
+[foods.chapati]
+kind = "exact"
+parts = [[2707713, 1]]
+
+[foods.injera]
+kind = "exact"
+parts = [[2707796, 1]]
+
+[foods.breadsticks]
+kind = "exact"
+parts = [[2707689, 1]]
+
+[foods.rice_cakes]
+kind = "exact"
+parts = [[170250, 1]]
+
+[foods.roast_beef]
+kind = "exact"
+parts = [[2705847, 1]]
+
+[foods.beef_stew]
+kind = "exact"
+parts = [[2706595, 1]]
+
+[foods.beef_stroganoff]
+kind = "exact"
+parts = [[2706486, 1]]
+
+[foods.meatloaf]
+kind = "exact"
+parts = [[2706579, 1]]
+
+[foods.beef_ribs]
+kind = "exact"
+parts = [[172166, 1]]
+
+[foods.beef_brisket]
+kind = "exact"
+parts = [[2705851, 1]]
+
+[foods.pastrami]
+kind = "exact"
+parts = [[2706183, 1]]
+
+[foods.salami]
+kind = "exact"
+parts = [[2706195, 1]]
+
+[foods.pepperoni]
+kind = "exact"
+parts = [[2706185, 1]]
+
+[foods.beef_bacon]
+kind = "exact"
+parts = [[2705856, 1]]
+
+[foods.roast_turkey]
+kind = "exact"
+parts = [[2706104, 1]]
+
+[foods.turkey_slices]
+kind = "exact"
+parts = [[2706215, 1]]
+
+[foods.roast_duck]
+kind = "exact"
+parts = [[2706137, 1]]
+
+[foods.lamb_shank]
+kind = "exact"
+parts = [[172482, 1]]
+
+[foods.lamb_leg]
+kind = "proxy"
+parts = [[2705905, 1]]
+
+[foods.fried_liver]
+kind = "exact"
+parts = [[2706876, 1]]
+
+[foods.beef_tongue]
+kind = "exact"
+parts = [[2706160, 1]]
+
+[foods.tripe]
+kind = "exact"
+parts = [[2706162, 1]]
+
+[foods.chicken_drumsticks]
+kind = "exact"
+parts = [[2706000, 1]]
+
+[foods.chicken_strips]
+kind = "exact"
+parts = [[2706099, 1]]
+
+[foods.chicken_cordon_bleu]
+kind = "exact"
+parts = [[2706441, 1]]
+
+[foods.chicken_parmesan]
+kind = "exact"
+parts = [[2706442, 1]]
+
+[foods.chicken_schnitzel]
+kind = "proxy"
+parts = [[2705980, 1]]
+
+[foods.butter_chicken]
+kind = "proxy"
+parts = [[2706437, 1]]
+
+[foods.tandoori_chicken]
+kind = "proxy"
+parts = [[2705955, 1]]
+
+[foods.teriyaki_chicken]
+kind = "exact"
+parts = [[2706433, 1]]
+
+[foods.sweet_sour_chicken]
+kind = "exact"
+parts = [[2706435, 1]]
+
+[foods.kung_pao_chicken]
+kind = "exact"
+parts = [[2706796, 1]]
+
+[foods.chicken_fajitas]
+kind = "exact"
+parts = [[2708604, 1]]
+
+[foods.chicken_alfredo]
+kind = "exact"
+parts = [[2708867, 1]]
+
+[foods.chicken_pot_pie]
+kind = "exact"
+parts = [[2706703, 1]]
+
+[foods.chicken_salad]
+kind = "exact"
+parts = [[2706799, 1]]
+
+[foods.sausage]
+kind = "exact"
+parts = [[2706190, 1]]
+
+[foods.tuna_steak]
+kind = "exact"
+parts = [[2706310, 1]]
+
+[foods.sardines]
+kind = "exact"
+parts = [[2706293, 1]]
+
+[foods.mackerel]
+kind = "exact"
+parts = [[2706264, 1]]
+
+[foods.cod_fillet]
+kind = "exact"
+parts = [[2706241, 1]]
+
+[foods.fish_curry]
+kind = "exact"
+parts = [[2706460, 1]]
+
+[foods.crab]
+kind = "exact"
+parts = [[2706344, 1]]
+
+[foods.lobster]
+kind = "exact"
+parts = [[2706349, 1]]
+
+[foods.clams]
+kind = "exact"
+parts = [[2706342, 1]]
+
+[foods.octopus]
+kind = "exact"
+parts = [[174249, 1]]
+
+[foods.fried_shrimp]
+kind = "exact"
+parts = [[2706364, 1]]
+
+[foods.shrimp_pasta]
+kind = "recipe"
+parts = [[2706559, 0.5], [2706556, 0.5]]
+
+[foods.caviar]
+kind = "exact"
+parts = [[2706332, 1]]
+
+[foods.fish_tacos]
+kind = "exact"
+parts = [[2708529, 1]]
+
+[foods.tuna_salad]
+kind = "exact"
+parts = [[2706828, 1]]
+
+[foods.frittata]
+kind = "proxy"
+parts = [[2707238, 1]]
+
+[foods.egg_salad]
+kind = "exact"
+parts = [[2707182, 1]]
+
+[foods.egg_sandwich]
+kind = "exact"
+parts = [[2707327, 1]]
+
+[foods.poached_egg]
+kind = "exact"
+parts = [[2707154, 1]]
+
+[foods.mozzarella]
+kind = "exact"
+parts = [[2705722, 1]]
+
+[foods.parmesan]
+kind = "exact"
+parts = [[2705730, 1]]
+
+[foods.cream_cheese]
+kind = "exact"
+parts = [[2705760, 1]]
+
+[foods.goat_cheese]
+kind = "exact"
+parts = [[2705716, 1]]
+
+[foods.blue_cheese]
+kind = "exact"
+parts = [[2705705, 1]]
+
+[foods.mozzarella_sticks]
+kind = "exact"
+parts = [[2705817, 1]]
+
+[foods.whipped_cream]
+kind = "exact"
+parts = [[2705598, 1]]
+
+[foods.milkshake]
+kind = "exact"
+parts = [[2705509, 1]]
+
+[foods.smoothie]
+kind = "exact"
+parts = [[2705513, 1]]
+
+[foods.smoothie_bowl]
+kind = "recipe"
+parts = [[2705514, 0.72], [2708461, 0.08], [2709213, 0.2]]
+
+[foods.yogurt_parfait]
+kind = "exact"
+parts = [[2705450, 1]]
+
+[foods.fruit_yogurt]
+kind = "exact"
+parts = [[2705425, 1]]
+
+[foods.chocolate_pudding]
+kind = "exact"
+parts = [[2705679, 1]]
+
+[foods.custard]
+kind = "exact"
+parts = [[2705682, 1]]
+
+[foods.sub_sandwich]
+kind = "exact"
+parts = [[2706986, 1]]
+
+[foods.tuna_sandwich]
+kind = "exact"
+parts = [[2707038, 1]]
+
+[foods.philly_cheesesteak]
+kind = "exact"
+parts = [[2706960, 1]]
+
+[foods.panini]
+kind = "proxy"
+parts = [[2707090, 1]]
+
+[foods.chicken_wrap]
+kind = "exact"
+parts = [[2707017, 1]]
+
+[foods.cheeseburger]
+kind = "exact"
+parts = [[2706888, 1]]
+
+[foods.veggie_burger]
+kind = "exact"
+parts = [[2707481, 1]]
+
+[foods.peanut_butter_sandwich]
+kind = "exact"
+parts = [[2707554, 1]]
+
+[foods.steak_sandwich]
+kind = "exact"
+parts = [[2706958, 1]]
+
+[foods.turkey_sandwich]
+kind = "exact"
+parts = [[2706981, 1]]
+
+[foods.avocado_toast]
+kind = "recipe"
+parts = [[2707599, 0.42], [2709223, 0.53], [2710186, 0.02]]
+
+[foods.burrito_bowl]
+kind = "exact"
+parts = [[2708563, 1]]
+
+[foods.enchiladas]
+kind = "exact"
+parts = [[2708565, 1]]
+
+[foods.empanadas]
+kind = "exact"
+parts = [[2708711, 1]]
+
+[foods.calzone]
+kind = "exact"
+parts = [[2708685, 1]]
+
+[foods.corn_dog]
+kind = "exact"
+parts = [[2707044, 1]]
+
+[foods.sausage_rolls]
+kind = "recipe"
+parts = [[2706171, 0.45], [2707678, 0.55]]
+
+[foods.katsu_curry]
+kind = "recipe"
+parts = [[2706438, 0.75], [2705980, 0.25]]
+
+[foods.tempura]
+kind = "exact"
+parts = [[2710065, 1]]
+
+[foods.yakitori]
+kind = "proxy"
+parts = [[2706433, 1]]
+
+[foods.satay]
+kind = "recipe"
+parts = [[2705968, 0.82], [2707546, 0.18]]
+
+[foods.green_curry]
+kind = "proxy"
+parts = [[2706437, 1]]
+
+[foods.tom_yum]
+kind = "proxy"
+parts = [[2707136, 1]]
+
+[foods.summer_rolls]
+kind = "exact"
+parts = [[2708704, 1]]
+
+[foods.bulgogi]
+kind = "proxy"
+parts = [[2706744, 1]]
+
+[foods.kimchi]
+kind = "exact"
+parts = [[2710077, 1]]
+
+[foods.tteokbokki]
+kind = "recipe"
+parts = [[169714, 0.36], [173702, 0.08], [2710258, 0.04]]
+
+[foods.egg_rolls]
+kind = "exact"
+parts = [[2708703, 1]]
+
+[foods.palak_paneer]
+kind = "exact"
+parts = [[2709631, 1]]
+
+[foods.chana_masala]
+kind = "recipe"
+parts = [[2707415, 0.5], [2709719, 0.3], [2710796, 0.12], [2710180, 0.03]]
+
+[foods.dosa]
+kind = "exact"
+parts = [[2708347, 1]]
+
+[foods.pakora]
+kind = "exact"
+parts = [[2710066, 1]]
+
+[foods.korma]
+kind = "recipe"
+parts = [[2706437, 0.9], [2705597, 0.1]]
+
+[foods.poke_bowl]
+kind = "recipe"
+parts = [[2708408, 0.5], [2706308, 0.25], [2709719, 0.1], [2709223, 0.08], [2707442, 0.03], [2710180, 0.02]]
+
+[foods.borscht]
+kind = "exact"
+parts = [[2710105, 1]]
+
+[foods.goulash]
+kind = "proxy"
+parts = [[2706503, 1]]
+
+[foods.pierogi]
+kind = "exact"
+parts = [[2708720, 1]]
+
+[foods.moussaka]
+kind = "exact"
+parts = [[2710144, 1]]
+
+[foods.souvlaki]
+kind = "proxy"
+parts = [[2706783, 1]]
+
+[foods.spanakopita]
+kind = "exact"
+parts = [[2708729, 1]]
+
+[foods.ratatouille]
+kind = "exact"
+parts = [[2710028, 1]]
+
+[foods.beef_bourguignon]
+kind = "exact"
+parts = [[2706371, 1]]
+
+[foods.fondue]
+kind = "exact"
+parts = [[2705791, 1]]
+
+[foods.sauerkraut]
+kind = "exact"
+parts = [[2709982, 1]]
+
+[foods.shepherds_pie]
+kind = "exact"
+parts = [[2706594, 1]]
+
+[foods.minestrone]
+kind = "exact"
+parts = [[2710114, 1]]
+
+[foods.tomato_soup]
+kind = "exact"
+parts = [[2709757, 1]]
+
+[foods.mushroom_soup]
+kind = "exact"
+parts = [[2710107, 1]]
+
+[foods.pumpkin_soup]
+kind = "exact"
+parts = [[2709718, 1]]
+
+[foods.broccoli_soup]
+kind = "exact"
+parts = [[2709659, 1]]
+
+[foods.corn_soup]
+kind = "proxy"
+parts = [[171585, 1]]
+
+[foods.gazpacho]
+kind = "exact"
+parts = [[2710106, 1]]
+
+[foods.charcuterie_board]
+kind = "recipe"
+parts = [[2706195, 0.35], [2706215, 0.25], [2705704, 0.3], [2708132, 0.1]]
+
+[foods.brownies]
+kind = "exact"
+parts = [[2707903, 1]]
+
+[foods.cinnamon_roll]
+kind = "exact"
+parts = [[2707668, 1]]
+
+[foods.danish_pastry]
+kind = "exact"
+parts = [[2708059, 1]]
+
+[foods.eclair]
+kind = "exact"
+parts = [[2708031, 1]]
+
+[foods.cream_puffs]
+kind = "exact"
+parts = [[2708030, 1]]
+
+[foods.pavlova]
+kind = "recipe"
+parts = [[2707297, 0.45], [2705611, 0.3], [2709213, 0.25]]
+
+[foods.meringue]
+kind = "exact"
+parts = [[2707297, 1]]
+
+[foods.tres_leches]
+kind = "recipe"
+parts = [[2707886, 0.5], [2705399, 0.2], [2705402, 0.15], [2705611, 0.15]]
+
+[foods.pound_cake]
+kind = "exact"
+parts = [[2707882, 1]]
+
+[foods.lemon_tart]
+kind = "proxy"
+parts = [[2708014, 1]]
+
+[foods.pecan_pie]
+kind = "exact"
+parts = [[2708015, 1]]
+
+[foods.pumpkin_pie]
+kind = "exact"
+parts = [[2708011, 1]]
+
+[foods.cherry_pie]
+kind = "exact"
+parts = [[2707999, 1]]
+
+[foods.banana_bread]
+kind = "proxy"
+parts = [[2707850, 1]]
+
+[foods.ice_cream_sundae]
+kind = "exact"
+parts = [[2705658, 1]]
+
+[foods.ice_cream_cone]
+kind = "exact"
+parts = [[2705647, 1]]
+
+[foods.sorbet]
+kind = "exact"
+parts = [[2709314, 1]]
+
+[foods.popsicle]
+kind = "exact"
+parts = [[2710319, 1]]
+
+[foods.jello]
+kind = "exact"
+parts = [[2710310, 1]]
+
+[foods.marshmallow]
+kind = "exact"
+parts = [[2710287, 1]]
+
+[foods.gummy_candy]
+kind = "exact"
+parts = [[2710359, 1]]
+
+[foods.hard_candy]
+kind = "exact"
+parts = [[2710360, 1]]
+
+[foods.caramel_candy]
+kind = "exact"
+parts = [[2710354, 1]]
+
+[foods.chocolate_truffles]
+kind = "exact"
+parts = [[169580, 1]]
+
+[foods.chocolate_cookies]
+kind = "proxy"
+parts = [[2707913, 1]]
+
+[foods.sandwich_cookies]
+kind = "exact"
+parts = [[2707920, 1]]
+
+[foods.wafers]
+kind = "exact"
+parts = [[2707981, 1]]
+
+[foods.turkish_delight]
+kind = "proxy"
+parts = [[167989, 0.9]]
+
+[foods.nougat]
+kind = "exact"
+parts = [[2710355, 1]]
+
+[foods.cotton_candy]
+kind = "exact"
+parts = [[2710363, 1]]
+
+[foods.mochi]
+kind = "recipe"
+parts = [[169714, 0.35], [2710258, 0.17], [2705630, 0.2]]
+
+[foods.swiss_roll]
+kind = "exact"
+parts = [[2707878, 1]]
+
+[foods.fruit_cobbler]
+kind = "proxy"
+parts = [[2708023, 1]]
+
+[foods.black_forest_cake]
+kind = "exact"
+parts = [[2707857, 1]]
+
+[foods.petit_fours]
+kind = "proxy"
+parts = [[2707891, 1]]
+
+[foods.shortbread]
+kind = "exact"
+parts = [[2707964, 1]]
+
+[foods.gingerbread]
+kind = "proxy"
+parts = [[2707932, 1]]
+
+[foods.biscotti]
+kind = "exact"
+parts = [[2707902, 1]]
+
+[foods.ladyfingers]
+kind = "exact"
+parts = [[2707934, 1]]
+
+[foods.tortilla_chips]
+kind = "exact"
+parts = [[2708202, 1]]
+
+[foods.cheese_puffs]
+kind = "exact"
+parts = [[2708200, 1]]
+
+[foods.trail_mix]
+kind = "exact"
+parts = [[2707574, 1]]
+
+[foods.protein_bar]
+kind = "proxy"
+parts = [[2708127, 1]]
+
+[foods.fruit_leather]
+kind = "exact"
+parts = [[2710368, 1]]
+
+[foods.sunflower_seeds]
+kind = "exact"
+parts = [[2707585, 1]]
+
+[foods.pumpkin_seeds]
+kind = "exact"
+parts = [[2707579, 1]]
+
+[foods.pecans]
+kind = "exact"
+parts = [[2707521, 1]]
+
+[foods.brazil_nuts]
+kind = "exact"
+parts = [[2707492, 1]]
+
+[foods.macadamia]
+kind = "exact"
+parts = [[2707503, 1]]
+
+[foods.pine_nuts]
+kind = "exact"
+parts = [[2707526, 1]]
+
+[foods.chestnuts]
+kind = "exact"
+parts = [[2707499, 1]]
+
+[foods.coconut_flakes]
+kind = "exact"
+parts = [[170170, 1]]
+
+[foods.apple_juice]
+kind = "exact"
+parts = [[2709320, 1]]
+
+[foods.mango_juice]
+kind = "exact"
+parts = [[2709345, 1]]
+
+[foods.strawberry_juice]
+kind = "exact"
+parts = [[2709332, 1]]
+
+[foods.hot_chocolate]
+kind = "exact"
+parts = [[2705472, 1]]
+
+[foods.iced_coffee]
+kind = "exact"
+parts = [[2710431, 1]]
+
+[foods.iced_tea]
+kind = "exact"
+parts = [[2710515, 1]]
+
+[foods.green_tea]
+kind = "exact"
+parts = [[2710490, 1]]
+
+[foods.salsa]
+kind = "exact"
+parts = [[2709736, 1]]
+
+[foods.pesto]
+kind = "exact"
+parts = [[2710175, 1]]
+
+[foods.tzatziki]
+kind = "exact"
+parts = [[2705448, 1]]
+
+[foods.bbq_sauce]
+kind = "exact"
+parts = [[2709750, 1]]
+
+[foods.mustard]
+kind = "exact"
+parts = [[2710085, 1]]
+
+[foods.soy_sauce]
+kind = "exact"
+parts = [[2707442, 1]]
+
+[foods.gravy]
+kind = "exact"
+parts = [[2707145, 1]]
+
+[foods.tomato_sauce]
+kind = "exact"
+parts = [[2709745, 1]]
+
+[foods.cheese_sauce]
+kind = "exact"
+parts = [[2705808, 1]]
+
+[foods.maple_syrup]
+kind = "proxy"
+parts = [[2710273, 1]]
+
+[foods.peanut_butter]
+kind = "exact"
+parts = [[2707537, 1]]
+
+[foods.mixed_grill]
+kind = "recipe"
+parts = [[2705907, 0.2], [2705854, 0.16], [2705968, 0.38], [174375, 0.14], [2710186, 0.02], [2710029, 0.1]]
+
+[foods.tahini_sauce]
+kind = "recipe"
+parts = [[2707587, 0.45], [2709181, 0.15]]
+
 [sources.lebanon_lab]
 title = "Development of a Lebanese food exchange system, F1000Research 10:12"
 link = "https://f1000research.com/articles/10-12"

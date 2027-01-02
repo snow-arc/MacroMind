@@ -6,7 +6,7 @@ from PIL import Image, ImageOps
 from torch import nn
 
 from macromind_ai.features.extract import SquarePad
-from macromind_ai.infer.foods import cut_foods
+from macromind_ai.infer.words import vote
 from macromind_ai.runtime import mixed
 from macromind_ai.train.head import head_scores
 
@@ -42,8 +42,8 @@ def embed_crop(bundle, crop, cfg):
         return bundle["forward"](x).float().cpu().numpy()
 
 
-def embed_foods(bundle, image, cfg, boxes):
-    boxes, crops = cut_foods(boxes, image, cfg["crop"])
+def embed_foods(bundle, image, cfg, cuts):
+    boxes, crops = cuts
     square = SquarePad(bundle["transform"])
     x = torch.stack([bundle["transform"](crop) for crop in crops]
                     + [square(image)])
@@ -57,9 +57,10 @@ def embed_foods(bundle, image, cfg, boxes):
             boxes, crops, dishes.float().cpu().numpy(), views, patches)]}
 
 
-def top_k(model, feature, cfg, named=()):
-    scores = head_scores(model, feature, cfg)
-    prob = torch.softmax(scores, dim=1).numpy()[0] * model["odds"]
+def top_k(model, food, cfg, named=()):
+    scores = head_scores(model, food["feature"], cfg)
+    prob = torch.softmax(scores, dim=1).numpy()[0] * model["odds"] * vote(
+        model["words"], food["view"][0], cfg["words"]["vote"])
     prob[np.isin(model["classes"], list(named))] *= cfg["familiar"]["told"]
     prob /= prob.sum()
     best = np.argsort(prob)[::-1][:cfg["app"]["top_k"]]

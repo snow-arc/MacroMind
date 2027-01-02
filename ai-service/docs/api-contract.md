@@ -1,6 +1,6 @@
 # AI service API
 
-Version 1.0.0, 417 foods, written from the running service on 2027-01-02.
+Version 1.0.0, 685 foods, written from the running service on 2027-01-02.
 
 One photo in, every food in it out: name, weight, calories, protein, carbohydrates and
 fat. The .NET backend calls this service inside the private network. It has no
@@ -50,9 +50,9 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
   "foods": [
     {
       "id": 0,
-      "box": [0.1628, 0.1321, 0.7311, 0.8208],
-      "boxes": [[0.1628, 0.1321, 0.7311, 0.8208]],
-      "spots": [[0.5823, 0.2796], [0.4431, 0.2232]],
+      "box": [0.1633, 0.1324, 0.73, 0.8211],
+      "boxes": [[0.1633, 0.1324, 0.73, 0.8211]],
+      "spots": [[0.5821, 0.2789], [0.6757, 0.4493]],
       "label": "falafel",
       "name": "فلافل",
       "confident": true,
@@ -61,7 +61,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "falafel",
           "name": "فلافل",
-          "confidence": 0.8815,
+          "confidence": 0.8707,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 333.0, "protein": 13.3, "fat": 17.8, "carbs": 31.8},
@@ -71,21 +71,21 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
       ],
       "estimate": {
         "grams": 213.0,
-        "kcal": 705,
-        "protein": 28.7,
-        "carbs": 68.7,
-        "fat": 35.1,
+        "kcal": 711,
+        "protein": 28.8,
+        "carbs": 68.8,
+        "fat": 35.7,
         "low": 132,
-        "high": 293,
+        "high": 295,
         "pieces": 13.0
       },
       "inside": [
-        {"part": "legumes", "name": "بقوليات", "grams": 184, "protein": 28.7},
-        {"part": "oil", "name": "زيت ودهون", "grams": 29, "protein": 0.0}
+        {"part": "legumes", "name": "بقوليات", "grams": 184, "protein": 28.8},
+        {"part": "oil", "name": "زيت ودهون", "grams": 30, "protein": 0.0}
       ],
       "where": [
         {
-          "box": [0.0776, 0.0288, 0.8163, 0.9241],
+          "box": [0.0783, 0.0291, 0.815, 0.9244],
           "side": 16,
           "cells": ["", "legumes", "legumes"]
         }
@@ -109,8 +109,8 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
     },
     {
       "id": 1,
-      "box": [0.0, 0.0, 0.164, 0.2928],
-      "boxes": [[0.0, 0.0, 0.164, 0.2928]],
+      "box": [0.0, 0.0, 0.1639, 0.2932],
+      "boxes": [[0.0, 0.0, 0.1639, 0.2932]],
       "spots": [],
       "label": "tahini",
       "name": "طحينة",
@@ -120,7 +120,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "tahini",
           "name": "طحينة",
-          "confidence": 0.9959,
+          "confidence": 0.9901,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 697.0, "protein": 19.7, "fat": 62.4, "carbs": 14.2},
@@ -130,16 +130,16 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
       ],
       "estimate": {
         "grams": 83.0,
-        "kcal": 577,
-        "protein": 16.3,
+        "kcal": 582,
+        "protein": 16.4,
         "carbs": 11.8,
-        "fat": 51.7,
-        "low": 51,
-        "high": 114,
+        "fat": 52.1,
+        "low": 52,
+        "high": 115,
         "pieces": null
       },
-      "inside": [{"part": "nuts", "name": "مكسرات", "grams": 83, "protein": 16.3}],
-      "where": [{"box": [0.0, 0.0, 0.1886, 0.3367], "side": 16, "cells": ["", "nuts", "nuts"]}],
+      "inside": [{"part": "nuts", "name": "مكسرات", "grams": 83, "protein": 16.4}],
+      "where": [{"box": [0.0, 0.0, 0.1885, 0.3372], "side": 16, "cells": ["", "nuts", "nuts"]}],
       "used_answers": ["people"],
       "questions": [
         {
@@ -151,9 +151,9 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
     },
     {
       "id": 2,
-      "box": [0.7473, 0.383, 1.0, 0.7815],
-      "boxes": [[0.7473, 0.383, 1.0, 0.7815], [0.4719, 0.0, 0.6567, 0.138]],
-      "spots": [[0.8463, 0.6546], [0.5654, 0.0691]],
+      "box": [0.7478, 0.383, 1.0, 0.782],
+      "boxes": [[0.7478, 0.383, 1.0, 0.782], [0.4726, 0.0, 0.657, 0.1384]],
+      "spots": [[0.8466, 0.6549], [0.5655, 0.0685]],
       "label": "pita_bread",
       "name": "خبز عربي",
       "confident": false,
@@ -162,7 +162,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "pita_bread",
           "name": "خبز عربي",
-          "confidence": 0.7036,
+          "confidence": 0.7822,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 275.0, "protein": 9.1, "fat": 1.2, "carbs": 55.7},
@@ -183,12 +183,12 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
       "inside": [{"part": "bread", "name": "خبز وعجين", "grams": 151, "protein": 13.8}],
       "where": [
         {
-          "box": [0.7094, 0.3232, 1.0, 0.8413],
+          "box": [0.7099, 0.3231, 1.0, 0.8419],
           "side": 16,
           "cells": ["", "bread", "bread"]
         },
         {
-          "box": [0.4442, 0.0, 0.6844, 0.1587],
+          "box": [0.445, 0.0, 0.6847, 0.1592],
           "side": 16,
           "cells": ["", "bread", "bread"]
         }
@@ -211,13 +211,13 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
   "family": false,
   "total": {
     "grams": 447.0,
-    "kcal": 1691,
-    "protein": 58.8,
-    "carbs": 164.8,
-    "fat": 88.6,
-    "low": 343,
-    "high": 551,
-    "per_person": {"grams": 223.5, "kcal": 846, "protein": 29.4, "carbs": 82.4, "fat": 44.3}
+    "kcal": 1702,
+    "protein": 59.0,
+    "carbs": 164.9,
+    "fat": 89.6,
+    "low": 342,
+    "high": 552,
+    "per_person": {"grams": 223.5, "kcal": 851, "protein": 29.5, "carbs": 82.5, "fat": 44.8}
   },
   "questions": [
     {
@@ -349,7 +349,7 @@ The Arabic `detail` of 400 and 404 can be shown to the user as it is.
 
 ## Time and limits
 
-- `/predict` takes about 6 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
+- `/predict` takes about 5 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
   3 GB of memory. Set the client timeout to at least 30 s on a CPU.
 - `/chat` answers in a few milliseconds.
 - The service is ready about 7 s after the start. Call `GET /health` until it answers 200

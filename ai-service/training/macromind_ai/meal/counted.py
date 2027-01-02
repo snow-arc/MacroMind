@@ -9,8 +9,8 @@ def is_counted(meal, dish, label):
 def by_pieces(photo, unit, spec=None):
     seen = max(photo["pieces"], 0.5) * unit
     more = max(photo["grams"] / seen, 1.0)
-    grams = seen * more ** (_hidden(photo["pieces"], spec) if spec
-                            else photo["family"])
+    grams = seen * more ** (max(_hidden(photo["pieces"], spec), photo.get(
+        "heap", 0)) if spec else photo["family"])
     return dict(photo, grams=grams, counted=True, **{
         key: photo[key] * grams / photo["grams"] for key in MACROS})
 

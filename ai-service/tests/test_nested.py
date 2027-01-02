@@ -11,6 +11,9 @@ DISHES = {
 SHIFTED = [0.3, 0.0, 0.8, 1.0]
 WIDE, INNER = [0.0, 0.0, 1.0, 1.0], [0.3, 0.3, 0.7, 0.7]
 LEFT, RIGHT = [0.0, 0.0, 0.45, 1.0], [0.55, 0.0, 1.0, 1.0]
+BOWLS = [[0.1, 0.1, 0.3, 0.3], [0.4, 0.1, 0.6, 0.3], [0.1, 0.6, 0.3, 0.8]]
+TABLE = [("white_rice", BOWLS[0], 0.6), ("dajaj_mashwi", BOWLS[1], 0.5),
+         ("egg", BOWLS[2], 0.5)]
 CASES = (
     ("one dish, two boxes", [("kabsa", WIDE, 0.5), ("kabsa", INNER, 0.9)],
      [("kabsa", INNER)]),
@@ -31,16 +34,24 @@ CASES = (
      [("hash_brown", LEFT)]),
     ("two eggs that touch", [("egg", LEFT, 0.9), ("egg", SHIFTED, 0.5)],
      [("egg", LEFT), ("egg", SHIFTED)]),
-    ("a food without a dish", [("unknown", WIDE, 0.9)], [("unknown", WIDE)]))
+    ("a food without a dish", [("unknown", WIDE, 0.9)], [("unknown", WIDE)]),
+    ("a box around a whole table", [("kabsa", WIDE, 0.4)] + TABLE,
+     [(label, box) for label, box, _ in TABLE]),
+    ("pieces on a sure kabsa", [("kabsa", WIDE, 0.9)] + TABLE,
+     [("kabsa", WIDE)]),
+    ("a sure plate that holds other bowls",
+     [("hash_brown", WIDE, 0.9)] + TABLE, [("hash_brown", WIDE)] + [
+         (label, box) for label, box, _ in TABLE]))
 
 
 def main():
     wrong = 0
     for name, given, want in CASES:
-        foods = [{"label": label, "box": box, "score": score}
+        foods = [{"label": label, "box": box, "score": score, "top": [
+            {"confidence": score, "score": score, "usual": 1.0}]}
                  for label, box, score in given]
         got = [(f["label"], f["box"]) for f in one_each(
-            foods, DISHES, support.SETTINGS_ALL["crop"])]
+            foods, DISHES, support.SETTINGS_ALL)]
         if got != want:
             wrong += 1
             print("   ", name, got)

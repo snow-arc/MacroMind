@@ -3,7 +3,7 @@ import support
 import torch
 from PIL import Image
 
-from macromind_ai.infer import closer, crop
+from macromind_ai.infer import closer, crop, foods
 
 SPEC = support.SETTINGS_ALL["crop"]
 
@@ -27,7 +27,7 @@ def looked(box):
     detector = {"side": 640, "spec": SPEC}
     for module in (closer, crop):
         module.find_boxes = lambda _, seen, drinks: finder(seen)
-    return crop.own_boxes(detector, image), closer.closer_boxes(
+    return foods.own_boxes(detector, image), closer.closer_boxes(
         detector, image)
 
 

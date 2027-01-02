@@ -1,5 +1,3 @@
-import torch
-from torchvision.ops import nms
 from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
 from macromind_ai.detect.model import find_boxes
@@ -17,20 +15,13 @@ def load_detector(spec, device):
             "device": device, "spec": spec}
 
 
-def tidy(found, spec):
-    found = [box for box in found if box[4] >= spec["own_threshold"]]
-    if not found:
-        return []
-    found = torch.tensor(found)
-    boxes = found[nms(found[:, :4], found[:, 4], spec["same"])].tolist()
-    size = [(b[2] - b[0]) * (b[3] - b[1]) for b in boxes]
-    least = spec["smallest"] * max(size)
-    order = sorted(range(len(boxes)), key=lambda k: -size[k])
-    return [boxes[k] for k in order if size[k] >= least][:spec["most"]]
+def is_own(detector):
+    return detector is not None and "side" in detector
 
 
-def own_boxes(detector, image):
-    return tidy(find_boxes(detector, image, drinks=True), detector["spec"])
+def raw_boxes(detector, image):
+    return find_boxes(detector, image, drinks=True) if is_own(
+        detector) else []
 
 
 def window(box, margin):

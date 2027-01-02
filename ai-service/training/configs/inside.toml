@@ -427,3 +427,268 @@ ayran = { water = 0.50, dairy = 0.50 }
 milk = { dairy = 1.00 }
 water = { water = 1.00 }
 sahlab = { dairy = 0.89, sugar = 0.07, water = 0.03, nuts = 0.01 }
+lychee = { fruit = 1.00 }
+papaya = { fruit = 1.00 }
+passion_fruit = { fruit = 1.00 }
+persimmon = { fruit = 1.00 }
+dragon_fruit = { fruit = 1.00 }
+star_fruit = { fruit = 1.00 }
+coconut = { nuts = 1.00 }
+lemon = { fruit = 1.00 }
+lime = { fruit = 1.00 }
+grapefruit = { fruit = 1.00 }
+blackberries = { fruit = 1.00 }
+cranberries = { fruit = 1.00 }
+mulberries = { fruit = 1.00 }
+dried_apricot = { fruit = 1.00 }
+prunes = { fruit = 1.00 }
+dried_figs = { fruit = 1.00 }
+banana_chips = { fruit = 0.68, oil = 0.32 }
+lettuce = { vegetables = 1.00 }
+spinach_raw = { vegetables = 1.00 }
+cabbage = { vegetables = 1.00 }
+celery = { vegetables = 1.00 }
+onion = { vegetables = 1.00 }
+fried_onions = { vegetables = 0.97, oil = 0.03 }
+garlic = { vegetables = 1.00 }
+mushrooms_raw = { vegetables = 1.00 }
+mushrooms_cooked = { vegetables = 1.00 }
+beets = { vegetables = 1.00 }
+turnip = { vegetables = 0.97, oil = 0.03 }
+pumpkin_cooked = { vegetables = 1.00 }
+okra = { vegetables = 0.97, oil = 0.03 }
+brussels_sprouts = { vegetables = 0.97, oil = 0.03 }
+leek = { vegetables = 0.97, oil = 0.03 }
+kale = { vegetables = 1.00 }
+bok_choy = { vegetables = 0.97, oil = 0.03 }
+grilled_vegetables = { vegetables = 0.93, oil = 0.07 }
+stir_fried_vegetables = { vegetables = 0.82, water = 0.15, oil = 0.03 }
+stuffed_peppers = { vegetables = 0.47, grain = 0.20, meat = 0.15, dairy = 0.07, egg = 0.06, oil = 0.05 }
+stuffed_mushrooms = { vegetables = 0.59, bread = 0.20, oil = 0.07, dairy = 0.06, meat = 0.04, fruit = 0.04 }
+creamed_spinach = { vegetables = 0.60, dairy = 0.40 }
+sweet_potato_fries = { potato = 0.88, oil = 0.12 }
+baked_potato = { potato = 1.00 }
+roasted_potatoes = { potato = 0.95, oil = 0.05 }
+potato_salad = { potato = 0.65, vegetables = 0.13, oil = 0.12, egg = 0.10 }
+potato_pancakes = { potato = 0.73, egg = 0.12, oil = 0.07, vegetables = 0.05, bread = 0.03 }
+potato_croquettes = { potato = 0.66, egg = 0.16, oil = 0.06, vegetables = 0.06, bread = 0.05 }
+black_beans = { legumes = 1.00 }
+kidney_beans = { legumes = 1.00 }
+baked_beans = { legumes = 0.70, vegetables = 0.15, sugar = 0.08, water = 0.07 }
+refried_beans = { legumes = 1.00 }
+split_pea_soup = { legumes = 0.40, water = 0.35, vegetables = 0.25 }
+tofu = { legumes = 1.00 }
+bean_salad = { legumes = 0.63, oil = 0.22, vegetables = 0.15 }
+chili_con_carne = { meat = 0.30, vegetables = 0.30, legumes = 0.25, water = 0.12, oil = 0.03 }
+rice_noodles = { pasta = 1.00 }
+pasta_salad = { pasta = 0.57, vegetables = 0.31, oil = 0.12 }
+pasta_pesto = { pasta = 0.85, oil = 0.06, vegetables = 0.03, dairy = 0.03, nuts = 0.03 }
+tortellini = { pasta = 0.65, dairy = 0.25, egg = 0.05, vegetables = 0.05 }
+chow_mein = { pasta = 0.55, vegetables = 0.35, oil = 0.06, water = 0.04 }
+udon_soup = { water = 0.56, pasta = 0.38, vegetables = 0.03, fish = 0.03 }
+granola = { grain = 0.66, sugar = 0.18, oil = 0.06, fruit = 0.05, nuts = 0.05 }
+granola_bar = { grain = 0.55, sugar = 0.25, oil = 0.12, nuts = 0.08 }
+cornbread = { bread = 0.75, oil = 0.12, sugar = 0.08, egg = 0.05 }
+bagel = { bread = 1.00 }
+english_muffin = { bread = 1.00 }
+muffin = { bread = 0.50, sugar = 0.22, oil = 0.15, egg = 0.08, fruit = 0.05 }
+scones = { bread = 0.39, dairy = 0.25, oil = 0.18, sugar = 0.10, egg = 0.05, water = 0.03 }
+baguette = { bread = 1.00 }
+focaccia = { bread = 1.00 }
+brioche = { bread = 0.80, egg = 0.12, oil = 0.08 }
+naan = { bread = 1.00 }
+paratha = { bread = 0.85, oil = 0.15 }
+chapati = { bread = 1.00 }
+injera = { water = 0.77, bread = 0.23 }
+breadsticks = { bread = 1.00 }
+rice_cakes = { grain = 1.00 }
+roast_beef = { meat = 1.00 }
+beef_stew = { potato = 0.30, meat = 0.30, vegetables = 0.25, water = 0.12, oil = 0.03 }
+beef_stroganoff = { meat = 0.30, pasta = 0.30, dairy = 0.15, vegetables = 0.12, water = 0.10, oil = 0.03 }
+meatloaf = { meat = 0.56, dairy = 0.16, bread = 0.11, vegetables = 0.10, egg = 0.07 }
+beef_ribs = { meat = 1.00 }
+beef_brisket = { meat = 1.00 }
+pastrami = { meat = 1.00 }
+salami = { meat = 1.00 }
+pepperoni = { meat = 1.00 }
+beef_bacon = { meat = 1.00 }
+roast_turkey = { chicken = 1.00 }
+turkey_slices = { chicken = 1.00 }
+roast_duck = { chicken = 1.00 }
+lamb_shank = { meat = 1.00 }
+lamb_leg = { meat = 1.00 }
+fried_liver = { meat = 0.62, vegetables = 0.38 }
+beef_tongue = { meat = 1.00 }
+tripe = { meat = 1.00 }
+chicken_drumsticks = { chicken = 1.00 }
+chicken_strips = { chicken = 0.65, bread = 0.25, oil = 0.10 }
+chicken_cordon_bleu = { chicken = 0.60, bread = 0.12, meat = 0.10, dairy = 0.07, egg = 0.04, oil = 0.04, vegetables = 0.01, water = 0.01 }
+chicken_parmesan = { chicken = 0.44, vegetables = 0.27, dairy = 0.12, bread = 0.07, egg = 0.06, oil = 0.03 }
+chicken_schnitzel = { chicken = 0.88, bread = 0.10, oil = 0.02 }
+butter_chicken = { chicken = 0.32, water = 0.27, vegetables = 0.25, dairy = 0.10, oil = 0.06 }
+tandoori_chicken = { chicken = 1.00 }
+teriyaki_chicken = { chicken = 0.90, vegetables = 0.10 }
+sweet_sour_chicken = { chicken = 0.50, vegetables = 0.20, sugar = 0.12, bread = 0.10, oil = 0.08 }
+kung_pao_chicken = { chicken = 0.50, vegetables = 0.33, nuts = 0.08, oil = 0.07, water = 0.02 }
+chicken_fajitas = { chicken = 0.32, vegetables = 0.32, bread = 0.32, oil = 0.05 }
+chicken_alfredo = { pasta = 0.48, chicken = 0.30, dairy = 0.15, oil = 0.07 }
+chicken_pot_pie = { vegetables = 0.40, bread = 0.35, chicken = 0.20, water = 0.05 }
+chicken_salad = { chicken = 0.51, vegetables = 0.28, oil = 0.21 }
+sausage = { meat = 1.00 }
+tuna_steak = { fish = 0.96, oil = 0.04 }
+sardines = { fish = 1.00 }
+mackerel = { fish = 0.96, oil = 0.04 }
+cod_fillet = { fish = 0.96, oil = 0.04 }
+fish_curry = { water = 0.35, fish = 0.30, vegetables = 0.30, oil = 0.05 }
+crab = { fish = 1.00 }
+lobster = { fish = 1.00 }
+clams = { fish = 1.00 }
+octopus = { fish = 0.96, oil = 0.04 }
+fried_shrimp = { fish = 0.65, bread = 0.25, oil = 0.10 }
+shrimp_pasta = { pasta = 0.50, vegetables = 0.25, fish = 0.15, dairy = 0.07, oil = 0.03 }
+caviar = { fish = 1.00 }
+fish_tacos = { fish = 0.60, bread = 0.36, oil = 0.04 }
+tuna_salad = { fish = 0.51, vegetables = 0.28, oil = 0.20 }
+frittata = { egg = 0.82, vegetables = 0.12, oil = 0.06 }
+egg_salad = { egg = 0.80, oil = 0.20 }
+egg_sandwich = { bread = 0.43, egg = 0.34, dairy = 0.13, meat = 0.10 }
+poached_egg = { egg = 1.00 }
+mozzarella = { dairy = 1.00 }
+parmesan = { dairy = 1.00 }
+cream_cheese = { dairy = 1.00 }
+goat_cheese = { dairy = 1.00 }
+blue_cheese = { dairy = 1.00 }
+mozzarella_sticks = { dairy = 0.50, bread = 0.35, oil = 0.15 }
+whipped_cream = { dairy = 0.94, sugar = 0.06 }
+milkshake = { dairy = 0.85, sugar = 0.15 }
+smoothie = { dairy = 0.53, fruit = 0.47 }
+smoothie_bowl = { fruit = 0.54, dairy = 0.39, grain = 0.05, sugar = 0.01, water = 0.01 }
+yogurt_parfait = { dairy = 0.60, fruit = 0.30, grain = 0.10 }
+fruit_yogurt = { dairy = 0.85, sugar = 0.10, fruit = 0.05 }
+chocolate_pudding = { dairy = 0.75, sugar = 0.20, water = 0.05 }
+custard = { dairy = 0.78, egg = 0.16, sugar = 0.06 }
+sub_sandwich = { chicken = 0.44, bread = 0.38, dairy = 0.18 }
+tuna_sandwich = { bread = 0.45, fish = 0.40, oil = 0.10, vegetables = 0.05 }
+philly_cheesesteak = { bread = 0.42, meat = 0.39, dairy = 0.19 }
+panini = { bread = 0.36, chicken = 0.25, meat = 0.25, dairy = 0.13 }
+chicken_wrap = { chicken = 0.52, bread = 0.34, dairy = 0.13, oil = 0.01 }
+cheeseburger = { meat = 0.42, bread = 0.32, vegetables = 0.13, dairy = 0.10, oil = 0.03 }
+veggie_burger = { legumes = 0.54, bread = 0.46 }
+peanut_butter_sandwich = { bread = 0.54, nuts = 0.29, sugar = 0.17 }
+steak_sandwich = { bread = 0.52, meat = 0.48 }
+turkey_sandwich = { bread = 0.52, chicken = 0.48 }
+avocado_toast = { fruit = 0.53, bread = 0.42, water = 0.03, oil = 0.02 }
+burrito_bowl = { chicken = 0.33, grain = 0.25, legumes = 0.25, water = 0.09, dairy = 0.08 }
+enchiladas = { bread = 0.35, chicken = 0.30, vegetables = 0.20, dairy = 0.15 }
+empanadas = { bread = 0.45, meat = 0.30, water = 0.10, potato = 0.10, dairy = 0.05 }
+calzone = { bread = 0.30, dairy = 0.27, water = 0.19, meat = 0.13, oil = 0.07, egg = 0.03 }
+corn_dog = { bread = 0.55, meat = 0.35, oil = 0.10 }
+sausage_rolls = { bread = 0.55, meat = 0.45 }
+katsu_curry = { grain = 0.40, chicken = 0.25, vegetables = 0.15, water = 0.12, oil = 0.05, bread = 0.03 }
+tempura = { vegetables = 0.32, water = 0.26, bread = 0.17, oil = 0.12, legumes = 0.05, potato = 0.05, egg = 0.03 }
+yakitori = { chicken = 0.90, vegetables = 0.10 }
+satay = { chicken = 0.80, nuts = 0.18, oil = 0.02 }
+green_curry = { chicken = 0.32, water = 0.27, vegetables = 0.25, dairy = 0.10, oil = 0.06 }
+tom_yum = { water = 0.65, vegetables = 0.20, fish = 0.12, oil = 0.03 }
+summer_rolls = { vegetables = 0.35, legumes = 0.25, fish = 0.15, grain = 0.14, nuts = 0.04, fruit = 0.04, water = 0.04 }
+bulgogi = { vegetables = 0.38, meat = 0.34, water = 0.12, legumes = 0.11, oil = 0.06 }
+kimchi = { vegetables = 1.00 }
+tteokbokki = { water = 0.52, grain = 0.36, fish = 0.08, sugar = 0.04 }
+egg_rolls = { bread = 0.40, vegetables = 0.35, oil = 0.15, meat = 0.10 }
+palak_paneer = { vegetables = 0.59, dairy = 0.35, oil = 0.05 }
+chana_masala = { legumes = 0.46, vegetables = 0.39, oil = 0.06, water = 0.05, fruit = 0.03 }
+dosa = { water = 0.47, grain = 0.36, legumes = 0.13, oil = 0.04 }
+pakora = { water = 0.58, legumes = 0.23, vegetables = 0.10, potato = 0.05, oil = 0.03 }
+korma = { chicken = 0.32, water = 0.27, vegetables = 0.25, dairy = 0.10, oil = 0.06 }
+poke_bowl = { grain = 0.50, fish = 0.25, vegetables = 0.09, fruit = 0.09, legumes = 0.03, water = 0.02, oil = 0.02 }
+borscht = { water = 0.50, vegetables = 0.50 }
+goulash = { meat = 0.40, water = 0.37, potato = 0.15, vegetables = 0.06, oil = 0.02 }
+pierogi = { pasta = 0.50, potato = 0.30, dairy = 0.12, vegetables = 0.05, oil = 0.03 }
+moussaka = { vegetables = 0.56, meat = 0.17, dairy = 0.13, egg = 0.09, water = 0.04, oil = 0.01 }
+souvlaki = { chicken = 0.85, vegetables = 0.10, oil = 0.05 }
+spanakopita = { vegetables = 0.41, dairy = 0.26, bread = 0.12, egg = 0.11, oil = 0.09 }
+ratatouille = { vegetables = 0.95, oil = 0.05 }
+beef_bourguignon = { meat = 0.64, vegetables = 0.33, oil = 0.01, bread = 0.01 }
+fondue = { dairy = 0.64, water = 0.35, bread = 0.01 }
+sauerkraut = { vegetables = 1.00 }
+shepherds_pie = { potato = 0.42, meat = 0.28, vegetables = 0.25, water = 0.05 }
+minestrone = { water = 0.50, vegetables = 0.35, legumes = 0.10, pasta = 0.05 }
+tomato_soup = { water = 0.50, vegetables = 0.50 }
+mushroom_soup = { vegetables = 0.50, water = 0.35, dairy = 0.12, bread = 0.03 }
+pumpkin_soup = { vegetables = 0.50, water = 0.35, dairy = 0.12, bread = 0.03 }
+broccoli_soup = { vegetables = 0.50, water = 0.35, dairy = 0.12, bread = 0.03 }
+corn_soup = { vegetables = 0.40, water = 0.30, dairy = 0.25, potato = 0.05 }
+gazpacho = { vegetables = 1.00 }
+charcuterie_board = { meat = 0.35, dairy = 0.30, chicken = 0.25, bread = 0.10 }
+brownies = { sugar = 0.40, bread = 0.30, oil = 0.20, egg = 0.10 }
+cinnamon_roll = { bread = 0.65, sugar = 0.20, oil = 0.15 }
+danish_pastry = { bread = 0.65, sugar = 0.20, oil = 0.15 }
+eclair = { dairy = 0.35, bread = 0.25, sugar = 0.20, egg = 0.15, oil = 0.05 }
+cream_puffs = { water = 0.26, dairy = 0.26, egg = 0.22, bread = 0.13, oil = 0.12, sugar = 0.01 }
+pavlova = { sugar = 0.30, dairy = 0.28, fruit = 0.22, egg = 0.20 }
+meringue = { sugar = 0.52, egg = 0.47, water = 0.02 }
+tres_leches = { dairy = 0.45, bread = 0.40, sugar = 0.10, egg = 0.05 }
+pound_cake = { bread = 0.45, sugar = 0.25, oil = 0.18, egg = 0.12 }
+lemon_tart = { bread = 0.33, sugar = 0.25, egg = 0.19, water = 0.19, fruit = 0.04 }
+pecan_pie = { bread = 0.33, sugar = 0.29, egg = 0.19, nuts = 0.15, oil = 0.04 }
+pumpkin_pie = { vegetables = 0.36, dairy = 0.26, bread = 0.19, sugar = 0.09, egg = 0.09, oil = 0.01 }
+cherry_pie = { fruit = 0.45, bread = 0.40, sugar = 0.10, oil = 0.05 }
+banana_bread = { bread = 0.22, dairy = 0.22, sugar = 0.19, fruit = 0.10, oil = 0.10, egg = 0.09, nuts = 0.05, water = 0.02 }
+ice_cream_sundae = { dairy = 0.70, sugar = 0.25, nuts = 0.05 }
+ice_cream_cone = { dairy = 0.70, sugar = 0.18, bread = 0.12 }
+sorbet = { fruit = 0.50, water = 0.50 }
+popsicle = { water = 0.80, sugar = 0.20 }
+jello = { water = 0.85, sugar = 0.15 }
+marshmallow = { sugar = 1.00 }
+gummy_candy = { sugar = 1.00 }
+hard_candy = { sugar = 1.00 }
+caramel_candy = { sugar = 1.00 }
+chocolate_truffles = { sugar = 0.70, dairy = 0.15, oil = 0.15 }
+chocolate_cookies = { bread = 0.50, sugar = 0.33, oil = 0.17 }
+sandwich_cookies = { bread = 0.50, sugar = 0.33, oil = 0.17 }
+wafers = { bread = 0.50, sugar = 0.33, oil = 0.17 }
+turkish_delight = { sugar = 0.90, water = 0.10 }
+nougat = { sugar = 0.70, nuts = 0.25, oil = 0.05 }
+cotton_candy = { sugar = 1.00 }
+mochi = { grain = 0.40, sugar = 0.20, dairy = 0.20, water = 0.20 }
+swiss_roll = { bread = 0.50, sugar = 0.33, egg = 0.09, dairy = 0.08 }
+fruit_cobbler = { fruit = 0.60, grain = 0.20, oil = 0.10, sugar = 0.10 }
+black_forest_cake = { bread = 0.35, sugar = 0.25, dairy = 0.20, fruit = 0.15, oil = 0.05 }
+petit_fours = { sugar = 0.45, bread = 0.35, oil = 0.15, egg = 0.05 }
+shortbread = { bread = 0.50, oil = 0.28, sugar = 0.22 }
+gingerbread = { bread = 0.55, sugar = 0.30, oil = 0.15 }
+biscotti = { bread = 0.47, sugar = 0.27, egg = 0.18, oil = 0.06, water = 0.02 }
+ladyfingers = { bread = 0.50, sugar = 0.28, egg = 0.22 }
+tortilla_chips = { bread = 0.80, oil = 0.20 }
+cheese_puffs = { bread = 0.60, oil = 0.30, dairy = 0.10 }
+trail_mix = { nuts = 0.60, fruit = 0.30, sugar = 0.10 }
+protein_bar = { legumes = 0.30, grain = 0.25, sugar = 0.25, nuts = 0.15, oil = 0.05 }
+fruit_leather = { fruit = 0.80, sugar = 0.20 }
+sunflower_seeds = { nuts = 1.00 }
+pumpkin_seeds = { nuts = 1.00 }
+pecans = { nuts = 1.00 }
+brazil_nuts = { nuts = 1.00 }
+macadamia = { nuts = 1.00 }
+pine_nuts = { nuts = 1.00 }
+chestnuts = { nuts = 1.00 }
+coconut_flakes = { nuts = 1.00 }
+apple_juice = { fruit = 1.00 }
+mango_juice = { fruit = 1.00 }
+strawberry_juice = { fruit = 1.00 }
+hot_chocolate = { dairy = 0.85, sugar = 0.15 }
+iced_coffee = { water = 0.70, dairy = 0.20, sugar = 0.10 }
+iced_tea = { water = 0.90, sugar = 0.10 }
+green_tea = { water = 1.00 }
+salsa = { vegetables = 1.00 }
+pesto = { oil = 0.42, vegetables = 0.20, dairy = 0.19, nuts = 0.17, water = 0.02 }
+tzatziki = { dairy = 0.57, vegetables = 0.38, oil = 0.03, fruit = 0.02 }
+bbq_sauce = { vegetables = 0.50, sugar = 0.35, water = 0.15 }
+mustard = { water = 1.00 }
+soy_sauce = { water = 0.85, legumes = 0.15 }
+gravy = { water = 0.85, meat = 0.05, bread = 0.05, oil = 0.05 }
+tomato_sauce = { vegetables = 0.95, oil = 0.05 }
+cheese_sauce = { water = 0.67, dairy = 0.13, oil = 0.10, bread = 0.10 }
+maple_syrup = { sugar = 1.00 }
+peanut_butter = { nuts = 1.00 }
+mixed_grill = { meat = 0.50, chicken = 0.36, vegetables = 0.10, oil = 0.04 }
+tahini_sauce = { water = 0.50, nuts = 0.45, oil = 0.05 }

@@ -4,7 +4,8 @@ import numpy as np
 import torch
 from torchvision.transforms.functional import pil_to_tensor
 
-from macromind_ai.infer.crop import cut, own_boxes
+from macromind_ai.infer.crop import cut
+from macromind_ai.infer.foods import own_boxes
 from macromind_ai.infer.predictor import open_image
 from macromind_ai.inside.recipe import usual_range
 from macromind_ai.inside.rules import CLASSES

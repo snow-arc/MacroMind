@@ -5,8 +5,8 @@ import numpy as np
 import support
 
 from macromind_ai.config import CONFIG_DIR, load_config
-from macromind_ai.meal.counted import at_least
-from macromind_ai.meal.said import told_sizes
+from macromind_ai.meal.counted import at_least, by_pieces
+from macromind_ai.meal.said import heaped, told_sizes
 from macromind_ai.meal.sizes import best_count
 from macromind_ai.nutrition.dishes import load_dishes
 
@@ -16,10 +16,11 @@ PIECE, WHOLE = np.array([0.0, -1.0]), np.array([-1.0, 0.0])
 
 
 def test_every_size_has_its_words():
-    with open(os.path.join(CONFIG_DIR, SPEC["said"]), "rb") as fh:
+    with open(os.path.join(CONFIG_DIR, CFG["words"]["texts"]), "rb") as fh:
         said = tomllib.load(fh)["said"]
     assert set(said) == {name for name, dish in DISHES.items()
                          if dish["others"]} | {"pizza"}
+    assert DISHES["warak_enab"]["whole"] and "warak_enab" not in said
     for name, sizes in said.items():
         dish = DISHES[name]
         assert len(sizes) == 1 + len(dish["others"]) + (
@@ -51,6 +52,19 @@ def test_what_the_photo_tells():
     even = told_sizes(said, "tomato", np.array([1.0, 1.0, 0.0, 0.0]), SPEC)
     assert np.allclose(even, SPEC["say"] * np.log(0.5))
     assert told_sizes(said, "cucumber", np.ones(4), SPEC) is None
+
+
+def test_a_heap_is_not_one_piece():
+    said = {"heap/falafel": 50.0 * np.eye(4)[:2]}
+    one, many = ({"label": "falafel", "view": [view]} for view in np.eye(
+        4)[:2])
+    assert heaped(said, one, 1, SPEC) == 0
+    assert heaped(said, many, 1, SPEC) == 1
+    assert heaped(said, many, 9, SPEC) == SPEC["heaps"][2]
+    assert heaped(said, dict(many, label="almonds"), 1, SPEC) == 0
+    photo = dict(support.PHOTO, grams=600.0, pieces=1, family=0.0)
+    assert by_pieces(dict(photo, heap=1.0), 90, SPEC)["grams"] == 600
+    assert by_pieces(dict(photo, heap=0.0), 90, SPEC)["grams"] == 90
 
 
 if __name__ == "__main__":

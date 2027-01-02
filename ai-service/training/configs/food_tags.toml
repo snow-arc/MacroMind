@@ -427,3 +427,268 @@ zhug = { meals = ["breakfast", "lunch", "dinner"], groups = ["vegetable"], home 
 znoud_el_sit = { meals = ["snack"], groups = ["gluten", "dairy", "sugar", "nuts", "fried"], home = false, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["زنود الست بالقشطة"] }
 zulbia = { meals = ["snack"], groups = ["gluten", "sugar", "fried"], home = true, quick = true, filling = 1, cheap = true, goes_with = [], aliases = ["مشبك", "زلابيا", "مشبك حلو"] }
 "أرز" = { meals = ["lunch", "dinner"], groups = [], home = true, quick = true, filling = 2, cheap = true, goes_with = [], aliases = ["رز", "رز أبيض", "ارز ابيض", "رز مسلوق", "رز مفلفل", "rice"] }
+lychee = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["lychee fruit"] }
+papaya = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["papaya"] }
+passion_fruit = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["passion fruit"] }
+persimmon = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["persimmon fruit"] }
+dragon_fruit = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["dragon fruit"] }
+star_fruit = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["star fruit carambola"] }
+coconut = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["coconut"] }
+lemon = { meals = ["lunch", "dinner"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["lemons"] }
+lime = { meals = ["lunch", "dinner"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["limes"] }
+grapefruit = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["grapefruit"] }
+blackberries = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["blackberries"] }
+cranberries = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cranberries"] }
+mulberries = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["mulberries"] }
+dried_apricot = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["dried apricots"] }
+prunes = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["prunes"] }
+dried_figs = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["dried figs"] }
+banana_chips = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["banana chips"] }
+lettuce = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["lettuce leaves"] }
+spinach_raw = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fresh spinach leaves"] }
+cabbage = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["raw cabbage"] }
+celery = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["celery sticks"] }
+onion = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["raw onions"] }
+fried_onions = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fried onions"] }
+garlic = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["garlic cloves"] }
+mushrooms_raw = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["raw mushrooms"] }
+mushrooms_cooked = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked mushrooms"] }
+beets = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked beets"] }
+turnip = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["turnips"] }
+pumpkin_cooked = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked pumpkin"] }
+okra = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["okra"] }
+brussels_sprouts = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["brussels sprouts"] }
+leek = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["leeks"] }
+kale = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["kale"] }
+bok_choy = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["bok choy"] }
+grilled_vegetables = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["grilled vegetables"] }
+stir_fried_vegetables = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["stir fried vegetables"] }
+stuffed_peppers = { meals = ["lunch", "dinner"], groups = ["dairy", "eggs", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["stuffed bell peppers"] }
+stuffed_mushrooms = { meals = ["lunch", "dinner"], groups = ["dairy", "fruit", "gluten", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["stuffed mushrooms"] }
+creamed_spinach = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["creamed spinach"] }
+sweet_potato_fries = { meals = ["lunch", "dinner"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sweet potato fries"] }
+baked_potato = { meals = ["lunch", "dinner"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["baked potato in its skin"] }
+roasted_potatoes = { meals = ["lunch", "dinner"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roasted potatoes"] }
+potato_salad = { meals = ["lunch", "dinner"], groups = ["eggs", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["potato salad"] }
+potato_pancakes = { meals = ["lunch", "dinner"], groups = ["eggs", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["potato pancakes"] }
+potato_croquettes = { meals = ["lunch", "dinner"], groups = ["eggs", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["potato croquettes"] }
+black_beans = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["black beans"] }
+kidney_beans = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["red kidney beans"] }
+baked_beans = { meals = ["lunch", "dinner"], groups = ["legumes", "sugar", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["baked beans in tomato sauce"] }
+refried_beans = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["refried beans"] }
+split_pea_soup = { meals = ["lunch", "dinner"], groups = ["legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["split pea soup"] }
+tofu = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tofu"] }
+bean_salad = { meals = ["lunch", "dinner"], groups = ["legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["bean salad"] }
+chili_con_carne = { meals = ["lunch", "dinner"], groups = ["legumes", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chili con carne"] }
+rice_noodles = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["rice noodles"] }
+pasta_salad = { meals = ["lunch", "dinner"], groups = ["gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pasta salad"] }
+pasta_pesto = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pasta with green pesto"] }
+tortellini = { meals = ["lunch", "dinner"], groups = ["dairy", "eggs", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tortellini"] }
+chow_mein = { meals = ["lunch", "dinner"], groups = ["gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["stir fried noodles chow mein"] }
+udon_soup = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["udon noodle soup"] }
+granola = { meals = ["breakfast"], groups = ["fruit", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["granola"] }
+granola_bar = { meals = ["breakfast"], groups = ["nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["granola bar"] }
+cornbread = { meals = ["lunch", "dinner"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cornbread"] }
+bagel = { meals = ["breakfast"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["bagel"] }
+english_muffin = { meals = ["breakfast"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["english muffins"] }
+muffin = { meals = ["breakfast"], groups = ["eggs", "fruit", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["muffin"] }
+scones = { meals = ["breakfast"], groups = ["dairy", "eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["scones"] }
+baguette = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["french baguette"] }
+focaccia = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["focaccia bread"] }
+brioche = { meals = ["breakfast"], groups = ["eggs", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["brioche"] }
+naan = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["naan bread"] }
+paratha = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["paratha flatbread"] }
+chapati = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chapati roti flatbread"] }
+injera = { meals = ["lunch", "dinner"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["injera"] }
+breadsticks = { meals = ["snack"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["breadsticks"] }
+rice_cakes = { meals = ["snack"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["puffed rice cakes"] }
+roast_beef = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roast beef slices"] }
+beef_stew = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef stew with vegetables"] }
+beef_stroganoff = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef stroganoff"] }
+meatloaf = { meals = ["lunch", "dinner"], groups = ["dairy", "eggs", "gluten", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["meatloaf"] }
+beef_ribs = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef ribs"] }
+beef_brisket = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef brisket"] }
+pastrami = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pastrami"] }
+salami = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["salami"] }
+pepperoni = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pepperoni slices"] }
+beef_bacon = { meals = ["breakfast"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["bacon strips"] }
+roast_turkey = { meals = ["lunch", "dinner"], groups = ["chicken"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roast turkey"] }
+turkey_slices = { meals = ["lunch", "dinner"], groups = ["chicken"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sliced turkey cold cut"] }
+roast_duck = { meals = ["lunch", "dinner"], groups = ["chicken"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roast duck"] }
+lamb_shank = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["lamb shank"] }
+lamb_leg = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roast leg of lamb"] }
+fried_liver = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fried liver"] }
+beef_tongue = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef tongue"] }
+tripe = { meals = ["lunch", "dinner"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tripe"] }
+chicken_drumsticks = { meals = ["lunch", "dinner"], groups = ["chicken"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken drumsticks"] }
+chicken_strips = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken strips tenders"] }
+chicken_cordon_bleu = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "eggs", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken cordon bleu"] }
+chicken_parmesan = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "eggs", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken parmesan"] }
+chicken_schnitzel = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["breaded chicken schnitzel"] }
+butter_chicken = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["butter chicken curry"] }
+tandoori_chicken = { meals = ["lunch", "dinner"], groups = ["chicken"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tandoori chicken"] }
+teriyaki_chicken = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["teriyaki chicken"] }
+sweet_sour_chicken = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten", "sugar", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sweet and sour chicken"] }
+kung_pao_chicken = { meals = ["lunch", "dinner"], groups = ["chicken", "nuts", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["kung pao chicken"] }
+chicken_fajitas = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken fajitas"] }
+chicken_alfredo = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken alfredo fettuccine"] }
+chicken_pot_pie = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken pot pie"] }
+chicken_salad = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken salad"] }
+sausage = { meals = ["breakfast"], groups = ["meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked sausages"] }
+tuna_steak = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["grilled tuna steak"] }
+sardines = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sardines"] }
+mackerel = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["mackerel fish"] }
+cod_fillet = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["baked cod fillet"] }
+fish_curry = { meals = ["lunch", "dinner"], groups = ["fish", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fish curry"] }
+crab = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked crab"] }
+lobster = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked lobster"] }
+clams = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked clams"] }
+octopus = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cooked octopus"] }
+fried_shrimp = { meals = ["lunch", "dinner"], groups = ["fish", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fried breaded shrimp"] }
+shrimp_pasta = { meals = ["lunch", "dinner"], groups = ["dairy", "fish", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["shrimp pasta"] }
+caviar = { meals = ["lunch", "dinner"], groups = ["fish"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["caviar"] }
+fish_tacos = { meals = ["lunch", "dinner"], groups = ["fish", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fish tacos"] }
+tuna_salad = { meals = ["lunch", "dinner"], groups = ["fish", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tuna salad"] }
+frittata = { meals = ["breakfast"], groups = ["eggs", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["vegetable frittata"] }
+egg_salad = { meals = ["breakfast"], groups = ["eggs"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["egg salad"] }
+egg_sandwich = { meals = ["breakfast"], groups = ["dairy", "eggs", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["egg sandwich"] }
+poached_egg = { meals = ["breakfast"], groups = ["eggs"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["poached eggs"] }
+mozzarella = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fresh mozzarella"] }
+parmesan = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["parmesan cheese"] }
+cream_cheese = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cream cheese"] }
+goat_cheese = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["goat cheese"] }
+blue_cheese = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["blue cheese"] }
+mozzarella_sticks = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fried mozzarella sticks"] }
+whipped_cream = { meals = ["lunch", "dinner"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["whipped cream"] }
+milkshake = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["milkshake"] }
+smoothie = { meals = ["snack"], groups = ["dairy", "fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fruit smoothie"] }
+smoothie_bowl = { meals = ["breakfast"], groups = ["dairy", "fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["smoothie bowl with fruit"] }
+yogurt_parfait = { meals = ["breakfast"], groups = ["dairy", "fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["yogurt parfait with granola and fruit"] }
+fruit_yogurt = { meals = ["breakfast"], groups = ["dairy", "fruit", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fruit yogurt"] }
+chocolate_pudding = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chocolate pudding"] }
+custard = { meals = ["snack"], groups = ["dairy", "eggs", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["vanilla custard"] }
+sub_sandwich = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["submarine sandwich"] }
+tuna_sandwich = { meals = ["lunch", "dinner"], groups = ["fish", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tuna sandwich"] }
+philly_cheesesteak = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["philly cheesesteak sandwich"] }
+panini = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pressed panini sandwich"] }
+chicken_wrap = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken wrap"] }
+cheeseburger = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cheeseburger"] }
+veggie_burger = { meals = ["lunch", "dinner"], groups = ["gluten", "legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["veggie burger"] }
+peanut_butter_sandwich = { meals = ["breakfast"], groups = ["gluten", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["peanut butter sandwich"] }
+steak_sandwich = { meals = ["lunch", "dinner"], groups = ["gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["steak sandwich"] }
+turkey_sandwich = { meals = ["lunch", "dinner"], groups = ["chicken", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["turkey sandwich"] }
+avocado_toast = { meals = ["breakfast"], groups = ["fruit", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["avocado toast"] }
+burrito_bowl = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["burrito bowl"] }
+enchiladas = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["enchiladas"] }
+empanadas = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["empanadas"] }
+calzone = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["calzone"] }
+corn_dog = { meals = ["lunch", "dinner"], groups = ["gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["corn dog"] }
+sausage_rolls = { meals = ["lunch", "dinner"], groups = ["gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sausage rolls"] }
+katsu_curry = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["katsu curry with rice"] }
+tempura = { meals = ["lunch", "dinner"], groups = ["gluten", "legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tempura"] }
+yakitori = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["yakitori skewers"] }
+satay = { meals = ["lunch", "dinner"], groups = ["chicken", "nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken satay with peanut sauce"] }
+green_curry = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["thai green curry"] }
+tom_yum = { meals = ["lunch", "dinner"], groups = ["fish", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tom yum soup"] }
+summer_rolls = { meals = ["lunch", "dinner"], groups = ["fish", "fruit", "legumes", "nuts", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fresh rice paper summer rolls"] }
+bulgogi = { meals = ["lunch", "dinner"], groups = ["legumes", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["korean bulgogi beef"] }
+kimchi = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["kimchi"] }
+tteokbokki = { meals = ["lunch", "dinner"], groups = ["fish", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tteokbokki"] }
+egg_rolls = { meals = ["lunch", "dinner"], groups = ["gluten", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["egg rolls"] }
+palak_paneer = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["palak paneer"] }
+chana_masala = { meals = ["lunch", "dinner"], groups = ["legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chana masala"] }
+dosa = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["dosa"] }
+pakora = { meals = ["lunch", "dinner"], groups = ["legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pakora fritters"] }
+korma = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chicken korma"] }
+poke_bowl = { meals = ["lunch", "dinner"], groups = ["fish", "fruit", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["poke bowl"] }
+borscht = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["borscht beet soup"] }
+goulash = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["goulash"] }
+pierogi = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pierogi dumplings"] }
+moussaka = { meals = ["lunch", "dinner"], groups = ["dairy", "eggs", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["moussaka"] }
+souvlaki = { meals = ["lunch", "dinner"], groups = ["chicken", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["souvlaki"] }
+spanakopita = { meals = ["lunch", "dinner"], groups = ["dairy", "eggs", "gluten", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["spanakopita"] }
+ratatouille = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["ratatouille"] }
+beef_bourguignon = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["beef bourguignon"] }
+fondue = { meals = ["lunch", "dinner"], groups = ["dairy"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cheese fondue"] }
+sauerkraut = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sauerkraut"] }
+shepherds_pie = { meals = ["lunch", "dinner"], groups = ["meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["shepherds pie"] }
+minestrone = { meals = ["lunch", "dinner"], groups = ["gluten", "legumes", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["minestrone soup"] }
+tomato_soup = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tomato soup"] }
+mushroom_soup = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cream of mushroom soup"] }
+pumpkin_soup = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pumpkin soup"] }
+broccoli_soup = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["broccoli cheese soup"] }
+corn_soup = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["corn chowder"] }
+gazpacho = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["gazpacho"] }
+charcuterie_board = { meals = ["lunch", "dinner"], groups = ["chicken", "dairy", "gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["charcuterie board with cold meats and cheese"] }
+brownies = { meals = ["snack"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chocolate brownies"] }
+cinnamon_roll = { meals = ["breakfast"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cinnamon roll"] }
+danish_pastry = { meals = ["breakfast"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["danish pastry"] }
+eclair = { meals = ["snack"], groups = ["dairy", "eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chocolate eclairs"] }
+cream_puffs = { meals = ["snack"], groups = ["dairy", "eggs", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cream puffs profiteroles"] }
+pavlova = { meals = ["snack"], groups = ["dairy", "eggs", "fruit", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pavlova meringue with fruit"] }
+meringue = { meals = ["snack"], groups = ["eggs", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["meringue cookies"] }
+tres_leches = { meals = ["snack"], groups = ["dairy", "eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tres leches cake"] }
+pound_cake = { meals = ["snack"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pound cake loaf"] }
+lemon_tart = { meals = ["snack"], groups = ["eggs", "fruit", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["lemon tart"] }
+pecan_pie = { meals = ["snack"], groups = ["eggs", "gluten", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pecan pie"] }
+pumpkin_pie = { meals = ["snack"], groups = ["dairy", "eggs", "gluten", "sugar", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pumpkin pie"] }
+cherry_pie = { meals = ["snack"], groups = ["fruit", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cherry pie"] }
+banana_bread = { meals = ["snack"], groups = ["dairy", "eggs", "fruit", "gluten", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["banana bread"] }
+ice_cream_sundae = { meals = ["snack"], groups = ["dairy", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["ice cream sundae"] }
+ice_cream_cone = { meals = ["snack"], groups = ["dairy", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["ice cream cone"] }
+sorbet = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sorbet"] }
+popsicle = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["popsicle ice pop"] }
+jello = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["jello gelatin dessert"] }
+marshmallow = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["marshmallows"] }
+gummy_candy = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["gummy candy"] }
+hard_candy = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["hard candies"] }
+caramel_candy = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["caramel candies"] }
+chocolate_truffles = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chocolate truffles"] }
+chocolate_cookies = { meals = ["snack"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["chocolate cookies"] }
+sandwich_cookies = { meals = ["snack"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cream filled sandwich cookies"] }
+wafers = { meals = ["snack"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["wafer cookies"] }
+turkish_delight = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["turkish delight"] }
+nougat = { meals = ["snack"], groups = ["nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["nougat candy"] }
+cotton_candy = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cotton candy"] }
+mochi = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["mochi"] }
+swiss_roll = { meals = ["snack"], groups = ["dairy", "eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["swiss roll cake"] }
+fruit_cobbler = { meals = ["snack"], groups = ["fruit", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["fruit crumble cobbler"] }
+black_forest_cake = { meals = ["snack"], groups = ["dairy", "fruit", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["black forest cake"] }
+petit_fours = { meals = ["snack"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["petit fours"] }
+shortbread = { meals = ["snack"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["shortbread cookies"] }
+gingerbread = { meals = ["snack"], groups = ["gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["gingerbread"] }
+biscotti = { meals = ["snack"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["biscotti"] }
+ladyfingers = { meals = ["snack"], groups = ["eggs", "gluten", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["ladyfingers biscuits"] }
+tortilla_chips = { meals = ["snack"], groups = ["gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tortilla chips"] }
+cheese_puffs = { meals = ["snack"], groups = ["dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cheese puffs snack"] }
+trail_mix = { meals = ["snack"], groups = ["fruit", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["trail mix"] }
+protein_bar = { meals = ["snack"], groups = ["legumes", "nuts", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["protein bar"] }
+fruit_leather = { meals = ["snack"], groups = ["fruit", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["apricot fruit leather"] }
+sunflower_seeds = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["sunflower seeds"] }
+pumpkin_seeds = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pumpkin seeds"] }
+pecans = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pecans"] }
+brazil_nuts = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["brazil nuts"] }
+macadamia = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["macadamia nuts"] }
+pine_nuts = { meals = ["lunch", "dinner"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pine nuts"] }
+chestnuts = { meals = ["snack"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["roasted chestnuts"] }
+coconut_flakes = { meals = ["lunch", "dinner"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["coconut flakes"] }
+apple_juice = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["glass of apple juice"] }
+mango_juice = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["glass of mango juice"] }
+strawberry_juice = { meals = ["snack"], groups = ["fruit"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["glass of strawberry juice"] }
+hot_chocolate = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["hot chocolate drink"] }
+iced_coffee = { meals = ["snack"], groups = ["dairy", "sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["iced coffee"] }
+iced_tea = { meals = ["snack"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["iced tea"] }
+green_tea = { meals = ["snack"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cup of green tea"] }
+salsa = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tomato salsa"] }
+pesto = { meals = ["lunch", "dinner"], groups = ["dairy", "nuts", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["pesto sauce"] }
+tzatziki = { meals = ["lunch", "dinner"], groups = ["dairy", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tzatziki"] }
+bbq_sauce = { meals = ["lunch", "dinner"], groups = ["sugar", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["barbecue sauce"] }
+mustard = { meals = ["lunch", "dinner"], groups = [], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["mustard"] }
+soy_sauce = { meals = ["lunch", "dinner"], groups = ["legumes"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["soy sauce"] }
+gravy = { meals = ["lunch", "dinner"], groups = ["gluten", "meat"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["brown gravy"] }
+tomato_sauce = { meals = ["lunch", "dinner"], groups = ["vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tomato sauce"] }
+cheese_sauce = { meals = ["lunch", "dinner"], groups = ["dairy", "gluten"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["cheese sauce"] }
+maple_syrup = { meals = ["lunch", "dinner"], groups = ["sugar"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["maple syrup"] }
+peanut_butter = { meals = ["lunch", "dinner"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["peanut butter"] }
+mixed_grill = { meals = ["lunch", "dinner"], groups = ["chicken", "meat", "vegetable"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["arabic mixed grill platter with kebab and shish tawook"] }
+tahini_sauce = { meals = ["lunch", "dinner"], groups = ["nuts"], home = false, quick = true, filling = 1, cheap = false, goes_with = [], aliases = ["tahini sauce in a bowl"] }

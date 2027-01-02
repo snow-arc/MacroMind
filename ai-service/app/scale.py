@@ -1,4 +1,5 @@
 from macromind_ai.infer.known import nearness
+from macromind_ai.inside.firm import firm_parts
 from macromind_ai.meal.pieces import add_up_parts
 from macromind_ai.nutrition.alike import agreement
 from macromind_ai.nutrition.named import one_cup
@@ -38,9 +39,11 @@ class Scale:
             > self.cfg["meal"]["known"]) and (sure or fits(
                 photo, dish, self.cfg["meal"]["far"]))
         about = label, usual if known else None, food["taken"]
+        seen = food["seen"] if known else firm_parts(
+            food["seen"], food["cells"], self.cfg["inside"]["firm"])
         food.update(known=known, sure=known and sure,
                     dish=dish if known else None,
-                    photo=self.meals.values.fill(photo, about, food["seen"]))
+                    photo=self.meals.values.fill(photo, about, seen))
 
     def _agreed(self, top):
         spec = self.cfg["app"]

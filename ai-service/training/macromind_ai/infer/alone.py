@@ -12,6 +12,13 @@ def _touch(a, b):
         and min(a[3], b[3]) > max(a[1], b[1])
 
 
+def cut_rest(image, boxes, place, margin):
+    image = image.copy()
+    for other in boxes[:place] + boxes[place + 1:]:
+        image.paste(GREY, _pixels(other, image.size))
+    return cut(image, boxes[place][:4], margin)
+
+
 def cut_alone(image, boxes, place, margin):
     box = boxes[place]
     around = window(box, margin)

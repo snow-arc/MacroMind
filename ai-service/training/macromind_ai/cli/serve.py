@@ -6,6 +6,7 @@ import sys
 import uvicorn
 
 from macromind_ai.config import DEFAULT_CONFIG, load_config
+from macromind_ai.delivery import update
 
 APP_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "app")
 
@@ -25,6 +26,8 @@ def main():
         "MACROMIND_CONFIG", DEFAULT_CONFIG))
     args = parser.parse_args()
     cfg = load_config(args.config)
+    update(dict(cfg["delivery"], url=os.environ.get(
+        "MACROMIND_MODELS_URL", cfg["delivery"]["url"])))
     os.environ["MACROMIND_CONFIG"] = os.path.abspath(args.config)
     sys.path.insert(0, os.path.abspath(APP_DIR))
     host = os.environ.get("MACROMIND_HOST", cfg["app"]["host"])

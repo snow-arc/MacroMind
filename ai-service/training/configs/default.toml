@@ -34,6 +34,12 @@ holdout = 5
 labels = "crowd_labels.toml"
 root = "/home/sand/macromind-ai/datasets/crowd/photos"
 
+[sources.open]
+layout = "folders"
+split = "train"
+holdout = 5
+root = "/home/sand/macromind-ai/datasets/open"
+
 [sources.food101]
 layout = "food101"
 root = "/home/sand/macromind-ai/datasets/food-101"
@@ -160,6 +166,11 @@ sr_codes = { kcal = "1008", protein = "1003", fat = "1004", carbs = "1005" }
 table = "/home/sand/macromind-ai/models/nutrition.json"
 
 [merge]
+"open/sausage" = "makanek"
+"open/ayran" = "milk"
+"open/rice_pudding" = "shir_birinj"
+"open/cheeseburger" = "hamburger"
+"open/egg_rolls" = "spring_rolls"
 "mena150/bukaj-baklava" = "baklava"
 "mena150/shawarma-egypt" = "shawarma"
 "mena150/maqluba-iraq" = "maqluba"
@@ -198,10 +209,13 @@ sources = [
     "jordanian",
     "everyday",
     "crowd",
+    "open",
     "moderntest",
     "feedback",
 ]
-optional = ["food101web", "food101n", "everyday", "crowd", "feedback"]
+optional = [
+    "food101web", "food101n", "everyday", "crowd", "open", "feedback",
+]
 
 [collect]
 backbone = "siglip_b16"
@@ -480,6 +494,7 @@ faint = 0.2
 food = 0.5
 unnamed = 0.8
 weak = 0.4
+firm = { meat = 0.18, egg = 0.15 }
 shown = 0.18
 noise = 0.08
 gone = 0.2
@@ -820,15 +835,35 @@ margin = 0.15
 joined = 0.5
 own_threshold = 0.5
 filled = 0.9
+covered = 0.5
 glimpse = 0.15
 glimpses = 3
 zoom = 0.5
+quarter = 0.6
+edge = 0.01
+large = 0.5
 same = 0.5
 nested = 0.8
 twice = 0.3
+part = 0.5
+dishes = 3
+crowd = 4
+crowd_threshold = 0.4
+faint = 0.25
+many = 12
+crumb = 0.006
+told = 0.7
+inner = 0.67
+parts = 2
+cover = 0.3
 side = 0.1
 smallest = 0.03
-most = 6
+most = 12
+
+[words]
+texts = "words.toml"
+file = "/home/sand/macromind-ai/models/words.npz"
+vote = 0.1
 
 [pieces]
 model = "/home/sand/macromind-ai/models/pieces.pt"
@@ -842,10 +877,10 @@ heap = 40
 under = 0.6
 usual = 0.35
 side = 0.7
-said = "said_sizes.toml"
-sizes = "/home/sand/macromind-ai/models/sizes.npz"
 say = 0.3
 doubt = 4.0
+heaps = [2.0, 4.0, 0.8]
+lost = 2
 
 [pieces.train]
 base = "ustc-community/dfine-small-coco"
@@ -944,7 +979,7 @@ model = "/home/sand/macromind-ai/models/current.pt"
 history = "/home/sand/macromind-ai/models/history"
 names = "names_ar.toml"
 confident = 0.5
-usual = 0.72
+usual = 0.68
 alike = 0.25
 top_k = 3
 pending = 200
@@ -1008,3 +1043,8 @@ variety = 0.5
 aim_cost = 2.0
 aim = { breakfast = 450, lunch = 700, dinner = 500, snack = 180, any = 500 }
 turn = { light = 0.7, filling = 1.25 }
+
+[delivery]
+url = ""
+list = "models.json"
+folder = "/home/sand/macromind-ai/models"

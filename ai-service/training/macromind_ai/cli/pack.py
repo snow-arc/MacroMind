@@ -7,6 +7,7 @@ import torch
 from macromind_ai.backbones.packed import pack_vision
 from macromind_ai.backbones.registry import load_backbone
 from macromind_ai.config import DEFAULT_CONFIG, load_config
+from macromind_ai.delivery import write_list
 
 
 def main():
@@ -21,12 +22,18 @@ def main():
                            cfg["tune"]["model"])
     print("saved " + pack_vision(bundle["forward"], os.path.join(
         args.folder, os.path.basename(cfg["tune"]["packed"]))))
+    names = [os.path.basename(cfg["tune"]["packed"])]
     for path in (cfg["crop"]["model"], cfg["pieces"]["model"],
-                 cfg["pieces"]["sizes"],
+                 cfg["words"]["file"],
                  cfg["app"]["model"], cfg["meal"]["model"],
                  cfg["inside"]["model"],
                  cfg["nutrition"]["table"], cfg["assistant"]["intents"]):
-        print("copied " + shutil.copy(path, args.folder))
+        names.append(os.path.basename(path))
+        print("copied " + shutil.copyfile(path, os.path.join(
+            args.folder, names[-1])))
+    rows = write_list(args.folder, names, cfg["delivery"]["list"])
+    print("%d files, %d MB" % (len(rows), sum(
+        row["bytes"] for row in rows) >> 20))
 
 
 if __name__ == "__main__":

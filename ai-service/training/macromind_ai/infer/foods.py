@@ -1,20 +1,10 @@
 from macromind_ai.infer.alone import cut_alone
-from macromind_ai.infer.crop import cut, own_boxes
+from macromind_ai.infer.boxes import area, shared
+from macromind_ai.infer.crop import cut, is_own, raw_boxes
 from macromind_ai.infer.dino import find_food
+from macromind_ai.infer.tidy import tidy
 
 WHOLE = [0.0, 0.0, 1.0, 1.0, 1.0]
-
-
-def area(box):
-    return max(0.0, box[2] - box[0]) * max(0.0, box[3] - box[1])
-
-
-def shared(box, other):
-    both = [max(box[0], other[0]), max(box[1], other[1]),
-            min(box[2], other[2]), min(box[3], other[3])]
-    if both[2] <= both[0] or both[3] <= both[1]:
-        return 0.0
-    return area(both) / max(min(area(box), area(other)), 1e-9)
 
 
 def split_foods(boxes, spec):
@@ -31,11 +21,15 @@ def split_foods(boxes, spec):
     return [f for f in foods if area(f) >= least][:spec["most"]]
 
 
-def find_foods(detector, image):
+def own_boxes(detector, image):
+    return tidy(raw_boxes(detector, image), detector["spec"])
+
+
+def find_foods(detector, image, raw):
     if detector is None:
         return []
-    if "side" in detector:
-        return own_boxes(detector, image)
+    if is_own(detector):
+        return tidy(raw, detector["spec"])
     return [[*box, 1.0] for box in split_foods(
         find_food(detector, image), detector["spec"])]
 

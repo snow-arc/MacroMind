@@ -26,7 +26,7 @@ def test_crumbs_and_crowds():
     assert split_foods([], SPEC) == []
     crumb = split_foods(boxes((10, 10, 90, 90), (95, 95, 97, 97)), SPEC)
     assert len(crumb) == 1
-    row = [(k * 10, 10, k * 10 + 8, 30) for k in range(9)]
+    row = [(k * 5, 10, k * 5 + 4, 30) for k in range(19)]
     assert len(split_foods(boxes(*row), SPEC)) == SPEC["most"]
 
 

@@ -2,7 +2,7 @@ from macromind_ai.detect.alike import main_kind
 from macromind_ai.detect.pieces import find_pieces, load_counter
 from macromind_ai.infer.crop import window
 from macromind_ai.meal.counted import at_least, by_pieces, side_share
-from macromind_ai.meal.said import load_said, told_sizes
+from macromind_ai.meal.said import heaped, load_said, told_sizes
 from macromind_ai.meal.sizes import best_count
 
 
@@ -10,7 +10,7 @@ class Pieces:
     def __init__(self, cfg, device):
         self.spec, self.margin = cfg["pieces"], cfg["crop"]["margin"]
         self.counter = load_counter(self.spec, device)
-        self.said = load_said(self.spec["sizes"])
+        self.said = load_said(cfg["words"]["file"])
 
     def _groups(self, crop):
         boxes = find_pieces(self.counter, crop)
@@ -34,7 +34,9 @@ class Pieces:
         if dish["whole"] and size >= dish["whole"]:
             return at_least(photo, size)
         food["counted"] = groups[count]
-        return by_pieces(dict(photo, pieces=count), size, self.spec)
+        heap = heaped(self.said, food, count, self.spec)
+        return by_pieces(dict(photo, pieces=count, heap=heap), size,
+                         self.spec)
 
     def spots(self, food):
         left, top, right, low = window(food["box"], self.margin)
