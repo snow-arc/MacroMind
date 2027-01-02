@@ -434,7 +434,66 @@ doubled. Training went on from the first model for 4 passes of 16 minutes.
 The right boxes of the Arab tables were picked from boxes that the detectors
 had drawn, mostly Grounding DINO, so that column is kind to it.
 
+## Counting every piece
+
+The line that guessed the number of pieces from the features was fine for the
+foods it was taught and wrong elsewhere: 17 almonds came out as 141 g. A second
+D-FINE was trained to draw a box around every piece, on LVIS photos in which
+people marked every piece and on boxes of Grounding DINO that agree with a
+count by a larger model. 133 photos were counted by eye before any model had
+seen them.
+
+| foods eaten by the piece       | count within 25% | weight, accuracy |
+|--------------------------------|------------------|------------------|
+| one linear line                | 34% to 48%       | 34% to 36%       |
+| box around every piece         | 51% to 62%       | 75%              |
+
+## Values that are facts, not guesses
+
+The meal model used to guess protein, carbohydrates and fat from the photo, and
+the nutrition table pulled the guess towards the known food by at most 70%. On
+the plates it was trained on this looked very good. With real photos the rest
+of the guess was enough to give pineapple nine grams of protein per 100 g.
+
+Three ways were compared on 237 weighed plates from four kitchens. For the
+guess the kitchen of the plate was always left out of the training.
+
+| values per 100 g, close to the truth        | protein | carbohydrates | fat |
+|---------------------------------------------|---------|---------------|-----|
+| guess from the photo                        | 40%     | 38%           | 28% |
+| table, moved by the ingredients seen        | 56%     | 51%           | 39% |
+
+Close means within 25%, or 1 g of protein, 2 g of carbohydrates and 1 g of fat.
+
+The ingredient head is trained on FoodSeg103. Its mistakes are steady: it
+calls falafel meat in most photos. So a dish is not compared with its recipe
+directly but with what the head usually sees in 24 photos of the same dish.
+Looking at the photos gave the rest of the rules. Meat is taken out of rice
+dishes and stews when it is not seen, but not out of bread, wraps and dishes
+covered by tahini. Meat is added to rice, pasta, salads and pizza, but not to
+sweets and soups.
+
+On the way two errors of the data were found. In NutritionVerse-Real one
+chicken item has 64% carbohydrates, so its plates look wrong for every honest
+model. And 37 foods of our own table were poor matches in USDA data: kabsa had
+5.7 g of protein instead of 8.2 g, and a chicken sandwich 21.8 g instead of 17 g.
+Now the table and the sum of the ingredients differ by 0.9 g of protein per
+100 g for half of the 428 foods.
+
+## What is not food
+
+A linear layer on the original SigLIP features was trained with 31,000 foods
+and 25,000 cut-outs of COCO photos without food. On 101 new photos of people,
+pets, maps, soap and rooms one keeps an answer. At the same limit 0.0% of the
+Jordanian dishes, 0.02% of MENA-150 and 0.4% of the everyday foods are refused.
+
 ## What did not help
+
+- Teaching the ingredient head with the names of 12,000 of our own photos,
+  where each dish only says which ingredients are possible. It stopped calling
+  falafel meat, and it also stopped seeing the chicken in maqluba.
+- Adding 789 single foods cut out of phone photos to the meal model: accuracy
+  for weight on hidden kitchens fell from 74% to 72%.
 
 - Shrinking the vision model to 8 bits on a CPU makes it 1.5 times faster and
   ruins the names: none of 20 photos kept its first name. Shrinking only the

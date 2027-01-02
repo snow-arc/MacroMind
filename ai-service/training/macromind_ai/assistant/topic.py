@@ -43,6 +43,9 @@ def by_topic(slots, found, memory, best):
     if best != "ask_compare" and _asked_again(found, memory, words) \
             or _how_much(found, memory, words, named):
         return "ask_values"
+    if memory.topic == "values" and memory.about and "avoid" in found \
+            and not named and not memory.offered and len(words) <= 4:
+        return "ask_values"
     if found & {"avoid", "vegetarian"} and not named:
         return "tell_amount" if memory.foods and not memory.offered \
             else "ask_suggestion"

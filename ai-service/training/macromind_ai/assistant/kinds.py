@@ -9,10 +9,10 @@ TOPPED = {"chicken": "chicken_pieces", "meat": "beef_pieces",
           "fish": "canned_tuna"}
 
 
-def topped_with(desk, slots):
-    foods = slots.get("foods", [])
-    said = {group_of(word) for word in slots["items"]
-            if word.startswith("بال")}
+def topped_with(desk, slots, near=None):
+    foods, items = slots.get("foods", []), slots["items"]
+    said = {group_of(word) for before, word in zip(["", *items], items)
+            if word.startswith("بال") or near and before == near}
     return [label for group, label in TOPPED.items() if group in said
             and foods and not any(group in desk.pantry.tags[x]["groups"]
                                   for x in foods)]

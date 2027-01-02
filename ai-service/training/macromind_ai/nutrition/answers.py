@@ -30,9 +30,12 @@ def solve(photo, dish, answers, spec):
     if "grams" in answers:
         scale(state, answers["grams"])
         used.append("grams")
+    state["grams"] = max(state["grams"], float(spec["minimum"]))
     for key in MACROS:
         state[key] = max(state[key], 0.0)
-    state["grams"] = max(state["grams"], float(spec["minimum"]))
+    whole = sum(state[key] for key in MACROS)
+    for key in MACROS:
+        state[key] *= min(1.0, state["grams"] / max(whole, 1e-9))
     return state, used
 
 

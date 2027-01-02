@@ -686,6 +686,7 @@ most_guessed = 12
 band = 1.75
 people_band = 4.0
 unit_band = 4.0
+mostly = 0.6
 minimum = 10
 spreads = [[0, 0.45], [1, 0.38], [2, 0.32]]
 trust = { size = 0.55, people = 0.75, pieces = 0.75, cups = 0.5, oil = 0.5 }

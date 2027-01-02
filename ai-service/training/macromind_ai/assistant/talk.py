@@ -17,6 +17,7 @@ from macromind_ai.assistant.memory import look_at, restore
 from macromind_ai.assistant.negate import group_of
 from macromind_ai.assistant.need_talk import need, wants_need
 from macromind_ai.assistant.order import chosen
+from macromind_ai.assistant.part_talk import asked_part, part_of
 from macromind_ai.assistant.photo_talk import about_photo, photo_topic
 from macromind_ai.assistant.slots import read_slots
 from macromind_ai.assistant.small_talk import day, health, simple
@@ -28,7 +29,7 @@ HANDLERS = {
     "start": go_on, "yes": agree, "choose": choose, "correct": correct,
     "ask_values": values, "ask_compare": compare, "ask_suggestion": ideas,
     "ask_need": need, "tip": tip, "about_photo": about_photo,
-    "remove": remove, "ask_inside": inside,
+    "remove": remove, "ask_inside": inside, "ask_part": part_of,
     "ask_day": day, "health": health, "ask_app": simple("app"),
     "greet": simple("greet"), "thanks": simple("thanks"),
     "bye": simple("bye"), "off_topic": simple("off_topic"),
@@ -62,6 +63,8 @@ class Assistant:
                 return "ask_need"
             if asks_inside(slots["items"], memory, slots):
                 return "ask_inside"
+            if slots["part"]:
+                return "ask_part"
             special = after_photo(memory, slots)
             if special:
                 return special
@@ -94,10 +97,16 @@ class Assistant:
         if memory.offered and limit:
             slots.setdefault("most_kcal", limit)
         slots["place"] = chosen(items, len(memory.offered))
-        ate = slots.get("told") and slots["foods"]
-        if SWAP.intersection(items) and not ate:
+        if SWAP.intersection(items) and not (slots.get("told")
+                                             and slots["foods"]):
             slots["avoid"] = slots.get("avoid", []) + slots.pop("foods", [])
+        return self.questions(slots, items, memory, today)
+
+    def questions(self, slots, items, memory, today):
+        ate = slots.get("told") and slots["foods"]
         slots["nutrient"] = asked_nutrient(items)
+        slots["part"] = None if slots.get("told") or slots["nutrient"] \
+            else asked_part(items, memory, slots)
         slots["tip"] = None if ate else find_tip(
             items, self.desk.say.texts["tips"])
         goal = (today or {}).get("goal_kcal")

@@ -19,7 +19,8 @@ export function insideMeal(data) {
   data.foods.flatMap((food) => food.inside || []).forEach((part) => {
     const sum = parts.get(part.name) || { grams: 0, protein: 0 };
     parts.set(part.name, {
-      name: part.name, grams: sum.grams + mine * part.grams,
+      part: part.part, name: part.name,
+      grams: sum.grams + mine * part.grams,
       protein: sum.protein + mine * part.protein,
     });
   });

@@ -1572,6 +1572,12 @@
       },
       "SeenPart": {
         "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Part",
+            "default": ""
+          },
           "name": {
             "type": "string",
             "maxLength": 40,

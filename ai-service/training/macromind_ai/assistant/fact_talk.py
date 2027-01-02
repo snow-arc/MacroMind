@@ -1,5 +1,5 @@
 from macromind_ai.assistant.arabic import forms
-from macromind_ai.assistant.kinds import left_out
+from macromind_ai.assistant.kinds import left_out, topped_with
 from macromind_ai.assistant.known import MACROS
 from macromind_ai.assistant.portion import (amount_of, plates_said,
                                             said_of)
@@ -54,8 +54,8 @@ def values(desk, memory, slots):
             and set(memory.about) <= set(memory.foods):
         return _meal(desk, memory, slots["nutrient"])
     lost = slots.get("unknown_foods", [])
-    labels = slots.get("foods") or usual_kind(desk, lost) \
-        or memory.about or memory.foods
+    labels = slots.get("foods", []) + topped_with(desk, slots, "مع") \
+        or usual_kind(desk, lost) or memory.about or memory.foods
     if not labels:
         said = desk.say.pick("unknown", what="، ".join(lost)) if lost \
             else desk.say.pick("which_food")

@@ -42,6 +42,7 @@ class Need(BaseModel):
 
 
 class SeenPart(BaseModel):
+    part: str = Field("", max_length=20)
     name: str = Field(max_length=40)
     grams: float = Field(0, ge=0, le=50000)
     protein: float = Field(0, ge=0, le=5000)

@@ -40,6 +40,9 @@ def apply_pieces(state, dish, answers, spec):
 def apply_oil(state, level, spec):
     free = max(state["fat"] - state.get("meat_fat", 0.0), 0.0)
     more = free * (spec["oils"][level] ** spec["trust"]["oil"] - 1)
+    if state["inside"]:
+        oil = state["inside"].get("oil", 0.0)
+        more = max(more, -oil)
+        state["inside"]["oil"] = oil + more
     state["fat"] += more
-    if "oil" in state["inside"]:
-        state["inside"]["oil"] = max(state["inside"]["oil"] + more, 0.0)
+    state["grams"] += more

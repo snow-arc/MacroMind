@@ -1,4 +1,5 @@
-from macromind_ai.nutrition.answer_math import piece_grams, pull, swap
+from macromind_ai.nutrition.answer_math import (piece_grams, pull, scale,
+                                                swap)
 
 
 def _inside(state, parts):
@@ -10,13 +11,14 @@ def _inside(state, parts):
 
 def change_meat(state, row, count, spec):
     part, meat = _inside(state, row["parts"])
-    if count is not None:
+    if count == 0 and meat > spec["mostly"] * state["grams"]:
+        scale(state, 1e-6)
+    elif count is not None:
         told = count * row["piece_g"]
         new = pull(told, max(meat, told / 2), spec["trust"]["pieces"],
                    spec["band"]) if count > 0 else 0.0
         swap(state, (part, meat, new), row)
-        meat = new
-    state["meat_fat"] = meat * row["fat"] / 100
+    state["meat_fat"] = state["inside"][part] * row["fat"] / 100
 
 
 def apply_cups(state, dish, answers, spec):
