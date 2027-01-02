@@ -18,10 +18,11 @@ def test_fixed_foods_follow_the_table():
     rng = random.Random(1)
     moving = set(SPEC["bases"]) | set(SPEC["moves"])
     fixed = [label for label, row in RECIPES.items()
-             if label not in SPEC["topped"]
+             if label not in SPEC["topped"] + SPEC["sides"]
+             + SPEC["over_rice"]
              and PARTS[int(row.argmax())] not in moving
              and not any(row[PARTS.index(p)] for p in SPEC["moves"])]
-    assert {"pineapple", "almonds", "olives", "labneh", "daheen",
+    assert {"pineapple", "almonds", "falafel", "labneh", "daheen",
             "kunafah", "french_onion_soup"} <= set(fixed)
     for label in fixed:
         for seen in looks(rng):

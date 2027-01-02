@@ -31,13 +31,16 @@ def split_foods(boxes, spec):
     return [f for f in foods if area(f) >= least][:spec["most"]]
 
 
-def cut_foods(detector, image):
+def find_foods(detector, image):
     if detector is None:
-        return [WHOLE], [image]
-    spec = detector["spec"]
-    boxes = own_boxes(detector, image) if "side" in detector \
-        else [[*box, 1.0] for box in split_foods(
-            find_food(detector, image), spec)]
+        return []
+    if "side" in detector:
+        return own_boxes(detector, image)
+    return [[*box, 1.0] for box in split_foods(
+        find_food(detector, image), detector["spec"])]
+
+
+def cut_foods(boxes, image, spec):
     boxes = boxes or [WHOLE]
     largest = max(range(len(boxes)), key=lambda place: area(boxes[place]))
     return boxes, [cut(image, box, spec["margin"]) if place == largest

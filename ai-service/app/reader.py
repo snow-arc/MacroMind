@@ -2,6 +2,8 @@ import numpy as np
 
 from macromind_ai.infer.look import load_eyes, load_model, see
 from macromind_ai.infer.predictor import open_image
+from macromind_ai.inside.gate import is_food
+from macromind_ai.inside.values import main_part
 from macromind_ai.meal.parts import area_share
 from macromind_ai.meal.pieces import gather
 from macromind_ai.runtime import setup_device
@@ -35,12 +37,12 @@ class Reader:
             food.update(full=seen["full"], share=float(share),
                         rank=float(share / shares.max()))
         foods = gather(foods, self.naming.dishes)
-        mains = [self.meals.values.main_part(f["label"]) for f in foods]
+        mains = [main_part(self.meals.values.recipes, f["label"])
+                 for f in foods]
         for place, food in enumerate(foods):
             for part in food["parts"]:
                 part["taken"] = mains[:place] + mains[place + 1:]
             self.scale.weigh(food)
-        least = self.cfg["inside"]["unnamed"]
-        return sorted((food for food in foods if food["known"]
-                       or food["chance"] >= least),
+        return sorted((food for food in foods
+                       if is_food(food, self.cfg["inside"])),
                       key=lambda food: -food["photo"]["grams"])

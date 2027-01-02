@@ -15,7 +15,8 @@ def load_dishes(cfg):
     rows = _read(cfg["nutrition"]["dishes"])["dishes"]
     dry = set(_read(cfg["nutrition"]["dry"])["labels"])
     bits = _read(cfg["nutrition"]["bits"])["bits"]
-    others = _read(cfg["nutrition"]["parts"])["others"]
+    sizes = _read(cfg["nutrition"]["parts"])
     return {name: {**EMPTY, "oil": name not in dry, "bit": bits.get(name),
-                   "others": others.get(name, []), **row}
+                   "others": sizes["others"].get(name, []),
+                   "whole": sizes["whole"].get(name), **row}
             for name, row in rows.items()}

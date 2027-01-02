@@ -1,11 +1,14 @@
 import support
 from macromind_ai.infer.choose import one_each, worth_showing
 
+PLAIN = {"protein": None, "starch": None, "drink": False, "unit": None}
 DISHES = {
-    "kabsa": {"protein": "chicken", "starch": "rice", "drink": False},
-    "white_rice": {"protein": None, "starch": "rice", "drink": False},
-    "dajaj_mashwi": {"protein": "chicken", "starch": None, "drink": False},
-    "cola": {"protein": None, "starch": None, "drink": True}}
+    "hash_brown": PLAIN, "egg": dict(PLAIN, unit={"grams": 50}),
+    "kabsa": dict(PLAIN, protein="chicken", starch="rice"),
+    "white_rice": dict(PLAIN, starch="rice"),
+    "dajaj_mashwi": dict(PLAIN, protein="chicken"),
+    "cola": dict(PLAIN, drink=True)}
+SHIFTED = [0.3, 0.0, 0.8, 1.0]
 WIDE, INNER = [0.0, 0.0, 1.0, 1.0], [0.3, 0.3, 0.7, 0.7]
 LEFT, RIGHT = [0.0, 0.0, 0.45, 1.0], [0.55, 0.0, 1.0, 1.0]
 CASES = (
@@ -23,6 +26,11 @@ CASES = (
     ("a drink in front of the dish", [("kabsa", WIDE, 0.9),
                                       ("cola", INNER, 0.5)],
      [("kabsa", WIDE), ("cola", INNER)]),
+    ("one heap in two boxes that overlap",
+     [("hash_brown", LEFT, 0.9), ("hash_brown", SHIFTED, 0.5)],
+     [("hash_brown", LEFT)]),
+    ("two eggs that touch", [("egg", LEFT, 0.9), ("egg", SHIFTED, 0.5)],
+     [("egg", LEFT), ("egg", SHIFTED)]),
     ("a food without a dish", [("unknown", WIDE, 0.9)], [("unknown", WIDE)]))
 
 
@@ -32,7 +40,7 @@ def main():
         foods = [{"label": label, "box": box, "score": score}
                  for label, box, score in given]
         got = [(f["label"], f["box"]) for f in one_each(
-            foods, DISHES, support.SETTINGS_ALL["crop"]["nested"])]
+            foods, DISHES, support.SETTINGS_ALL["crop"])]
         if got != want:
             wrong += 1
             print("   ", name, got)

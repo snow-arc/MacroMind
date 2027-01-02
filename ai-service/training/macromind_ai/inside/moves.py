@@ -26,6 +26,17 @@ def added_parts(seen, usual, spec, parts):
     return found
 
 
+def right_kind(kept, seen, spec):
+    meat, hen = SEEN.index("meat"), SEEN.index("chicken")
+    both = seen[meat] + seen[hen]
+    if both < spec["kind_seen"]:
+        return kept
+    kept, whole = kept.copy(), kept[meat] + kept[hen]
+    lamb = seen[meat] >= spec["kind"] * both
+    kept[meat], kept[hen] = (whole, 0) if lamb else (0, whole)
+    return kept
+
+
 def kind_of_meat(seen):
     share, animal = np.ones(len(SEEN)), np.asarray(seen)[ANIMAL]
     share[ANIMAL] = animal / max(animal.sum(), 1e-9)

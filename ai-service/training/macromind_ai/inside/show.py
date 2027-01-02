@@ -1,33 +1,13 @@
 import numpy as np
 
-from macromind_ai.infer.crop import window
-from macromind_ai.inside.parts import PARTS, SEEN, read_facts
+from macromind_ai.inside.parts import PARTS, read_facts
 
-NOTHING = ""
-
-
-def _places(side, view, box):
-    middle = (np.arange(side) + 0.5) / side
-    across = view[0] + middle * (view[2] - view[0])
-    down = view[1] + middle * (view[3] - view[1])
-    return ((down >= box[1]) & (down <= box[3]))[:, None] \
-        & ((across >= box[0]) & (across <= box[2]))[None]
+RICE = {"starch": "rice"}
 
 
-def where_it_is(parts, inside, margin):
-    shown, found = {row["part"] for row in inside}, []
-    names = [NOTHING] + [part if part in shown else NOTHING for part in SEEN]
-    for part in parts:
-        if part["cells"] is None:
-            continue
-        view, side = window(part["box"], margin), round(
-            len(part["cells"]) ** 0.5)
-        kept = _places(side, view, part["box"]).ravel()
-        found.append({"box": [round(edge, 4) for edge in view], "side": side,
-                      "cells": [names[place] if inner else NOTHING
-                                for place, inner in zip(part["cells"],
-                                                        kept)]})
-    return found
+def full_name(name, beside, spec):
+    added = " و".join(_name(part, RICE, spec["names"]) for part in beside)
+    return "%s مع %s" % (name, added) if added else name
 
 
 def _name(part, dish, names):

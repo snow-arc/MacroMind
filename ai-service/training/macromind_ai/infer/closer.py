@@ -1,0 +1,28 @@
+import torch
+from torchvision.ops import nms
+
+from macromind_ai.detect.model import find_boxes
+from macromind_ai.infer.crop import cut, tidy, window
+
+
+def _glimpses(detector, image):
+    spec = detector["spec"]
+    found = torch.tensor(find_boxes(detector, image, drinks=True))
+    found = found[found[:, 4] >= spec["glimpse"]]
+    keep = nms(found[:, :4], found[:, 4], spec["same"])
+    return found[keep][:spec["glimpses"]].tolist()
+
+
+def _zoomed(detector, image, box):
+    margin = detector["spec"]["zoom"]
+    left, top, right, low = window(box, margin)
+    wide, tall = right - left, low - top
+    return [[left + b[0] * wide, top + b[1] * tall, left + b[2] * wide,
+             top + b[3] * tall, b[4]] for b in find_boxes(
+                 detector, cut(image, box, margin), drinks=True)]
+
+
+def closer_boxes(detector, image):
+    found = [near for box in _glimpses(detector, image)
+             for near in _zoomed(detector, image, box)]
+    return tidy(found, detector["spec"])

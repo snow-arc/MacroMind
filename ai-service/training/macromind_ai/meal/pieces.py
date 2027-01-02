@@ -15,7 +15,8 @@ def gather(foods, dishes):
 
 def _as_one(group):
     first = group[0]
-    return dict(first, parts=group, boxes=[food["box"] for food in group])
+    return dict(first, parts=group, boxes=[food["box"] for food in group],
+                chance=max(food.get("chance", 1.0) for food in group))
 
 
 def add_up_parts(parts):
@@ -27,6 +28,8 @@ def add_up_parts(parts):
     photo["inside"] = {name: sum(one.get(name, 0.0) for one in inside)
                        for name in dict.fromkeys(
                            name for one in inside for name in one)}
+    photo["beside"] = list(dict.fromkeys(
+        name for part in parts for name in part["photo"].get("beside", ())))
     if "family" in photo:
         photo["family"] = max(part["photo"].get("family", 0)
                               for part in parts)

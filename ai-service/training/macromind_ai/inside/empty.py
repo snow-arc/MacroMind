@@ -1,48 +1,36 @@
-import collections
-import io
+import json
 import os
 import random
-from concurrent.futures import ThreadPoolExecutor
 
-import requests
-from PIL import Image
-
-from macromind_ai.detect.lvis import read_lvis
+from macromind_ai.infer.foods import area
+from macromind_ai.inside.things import save_photos
 
 
-def _without_food(url, foods, tables):
-    data = read_lvis(url)
-    names = {c["id"]: c["name"] for c in data["categories"]}
-    seen = collections.defaultdict(set)
-    for note in data["annotations"]:
-        seen[note["image_id"]].add(names[note["category_id"]])
-    for row in data["images"]:
-        things = seen[row["id"]]
-        if things and not things & foods:
-            yield bool(things & tables), row["coco_url"]
-
-
-def fetch_empty(spec, pieces):
-    rng, by = random.Random(spec["seed"]), {True: [], False: []}
-    for laid, url in _without_food(spec["list"], set(
-            spec["foods"]) | set(pieces), set(spec["tables"])):
-        by[laid].append(url)
+def fetch_empty(rows, spec, pieces):
+    foods, tables = set(spec["foods"]) | set(pieces), set(spec["tables"])
+    by, rng = {True: [], False: []}, random.Random(spec["seed"])
+    for url, things in rows:
+        names = {name for name, _ in things}
+        if names and not names & foods:
+            by[bool(names & tables)].append(url)
     picked = rng.sample(by[False], spec["plain"]) \
         + rng.sample(by[True], min(spec["laid"], len(by[True])))
-    os.makedirs(spec["root"], exist_ok=True)
+    saved = save_photos(picked, spec["root"], spec)
+    return "%d photos without food in %s" % (
+        sum(map(bool, saved)), spec["root"])
 
-    def saved(job):
-        place, url = job
-        try:
-            image = Image.open(io.BytesIO(requests.get(
-                url, timeout=20).content)).convert("RGB")
-        except (OSError, requests.RequestException):
-            return False
-        image.thumbnail((spec["photo"], spec["photo"]))
-        image.save(os.path.join(spec["root"], "no_%05d.jpg" % place),
-                   quality=82)
-        return True
 
-    with ThreadPoolExecutor(spec["workers"]) as pool:
-        done = sum(pool.map(saved, enumerate(picked)))
-    return "%d photos without food in %s" % (done, spec["root"])
+def fetch_meals(rows, spec, pieces):
+    meals, foods = spec["meals"], set(spec["meals"]["foods"]) | set(pieces)
+    found = [(url, [box for name, box in things if name in foods])
+             for url, things in rows]
+    found = [(url, boxes) for url, boxes in found
+             if max(map(area, boxes), default=0) >= meals["least"]]
+    picked = random.Random(spec["seed"]).sample(
+        found, min(meals["count"], len(found)))
+    saved = save_photos([url for url, _ in picked], meals["root"], spec)
+    kept = {name: boxes for name, (_, boxes) in zip(saved, picked) if name}
+    with open(os.path.join(meals["root"], "boxes.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(kept, fh)
+    return "%d photos with food in %s" % (len(kept), meals["root"])

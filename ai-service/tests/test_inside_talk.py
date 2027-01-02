@@ -7,6 +7,7 @@ ASKED = (
     ("من شو معمولة الكنافة؟", "ask_inside", ("كنافة", "سكر")),
     ("وين البروتين بالأناناس؟", "ask_inside", ("مكوّن واحد",)),
     ("شو في عشا خفيف؟", "ask_suggestion", ()),
+    ("ليش البروتين عالي بالمنسف؟", "ask_inside", ("لحم",)),
     ("كم غرام لحم بالمنسف؟", "ask_part", ("لحم", "منسف", "192")),
     ("كم رز بالمقلوبة؟", "ask_part", ("أرز", "مقلوبة")),
     ("كم دجاج بالفتوش؟", "ask_part", ("ما فيها دجاج",)),
@@ -54,7 +55,8 @@ def pictured(assistant):
                   "protein": 7},
                  {"part": "vegetables", "name": "خضار", "grams": 130,
                   "protein": 2}]}
-    for text in ("شو جواتها؟", "من وين البروتين؟", "شو فيها المقلوبة؟"):
+    for text in ("شو جواتها؟", "من وين البروتين؟", "شو فيها المقلوبة؟",
+                 "ليش البروتين قليل؟"):
         got = assistant.reply(text, None, None, photo)
         if "دجاج" in got["text"] or "أرز 260 غ" not in got["text"]:
             yield "%s -> %s" % (text, got["text"])
@@ -67,4 +69,4 @@ def pictured(assistant):
 
 if __name__ == "__main__":
     talker = helper()
-    report("inside", 27, [*asked(talker), *told(talker), *pictured(talker)])
+    report("inside", 29, [*asked(talker), *told(talker), *pictured(talker)])

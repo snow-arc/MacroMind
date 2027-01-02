@@ -5,11 +5,16 @@ def _is_meal(dish):
     return bool(dish and dish["protein"] and dish["starch"])
 
 
-def one_each(foods, dishes, nested):
-    kept = []
+def _again(food, kept, dish, spec):
+    least = spec["nested"] if dish and dish["unit"] else spec["twice"]
+    return any(one["label"] == food["label"] and shared(
+        one["box"], food["box"]) >= least for one in kept)
+
+
+def one_each(foods, dishes, spec):
+    kept, nested = [], spec["nested"]
     for food in sorted(foods, key=lambda f: -f["score"]):
-        if not any(k["label"] == food["label"] and shared(
-                k["box"], food["box"]) >= nested for k in kept):
+        if not _again(food, kept, dishes.get(food["label"]), spec):
             kept.append(food)
     meals = [f for f in kept if _is_meal(dishes.get(f["label"]))]
     return [f for f in kept if (dishes.get(f["label"]) or {}).get("drink")

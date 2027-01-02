@@ -2,7 +2,7 @@ import numpy as np
 import support
 
 from macromind_ai.inside.eye import look_inside
-from macromind_ai.inside.gate import fit_gate, food_chance, unit
+from macromind_ai.inside.gate import fit_gate, food_chance, is_food, unit
 from macromind_ai.inside.rules import CLASSES, read_rules
 
 SPEC = support.SETTINGS_ALL["inside"]["gate"]
@@ -17,7 +17,9 @@ def clouds(seed):
 
 
 def test_food_and_other_things_are_told_apart():
-    gate = fit_gate(*clouds(1), SPEC)
+    food, other = clouds(1)
+    gate = fit_gate([(food[:200], True, 0.6), (food[200:], True, 0.4),
+                     (other, False, 1.0)], SPEC)
     food, other = clouds(2)
     assert (food_chance(gate, food) >= 0.5).mean() > 0.98
     assert (food_chance(gate, other) >= 0.5).mean() < 0.02
@@ -31,6 +33,17 @@ def test_without_the_model_nothing_is_refused():
     look_inside(None, foods)
     assert all(food["chance"] == 1 and food["seen"] is None
                and "patches" not in food for food in foods)
+
+
+def test_a_sure_name_needs_less_proof():
+    spec = support.SETTINGS_ALL["inside"]
+    cases = ((True, True, 0.3, 1.0, True), (False, True, 0.3, 0.5, False),
+             (False, True, 0.6, 0.5, True), (False, True, 0.6, 0.3, False),
+             (False, False, 0.6, 0.5, False), (False, False, 0.9, 0.3, True))
+    for sure, known, chance, score, want in cases:
+        assert is_food({"sure": sure, "known": known, "chance": chance,
+                        "top": [{"score": score, "usual": 1.0}]},
+                       spec) == want
 
 
 def test_what_a_dish_may_hold():

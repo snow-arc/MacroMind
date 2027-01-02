@@ -83,10 +83,13 @@ restart to change it.
 
 1. Our own detector (D-FINE small) draws a box around every food and drink, up to six. It is
    trained on 12,290 phone photos of MyFoodRepo with a box around every food, and on 9,990
-   photos of our own sources where Grounding DINO drew the boxes.
-2. A linear layer on the vision model decides whether a box holds food at all. A photo of a
-   person, a pet or a bar of soap gets an empty answer and no suggestions. A box without a
-   clear name has to look even more like food to stay.
+   photos of our own sources where Grounding DINO drew the boxes. When it finds nothing
+   clear in a scene, such as a man who eats a donut, it looks again and closer at the three
+   places that looked most like food.
+2. A linear layer on the vision model decides whether a box holds food at all. People in the
+   photo do not matter, but a photo with only a person, a pet or a bar of soap gets an empty
+   answer and no suggestions. A box without a clear name has to look even more like food to
+   stay.
 3. SigLIP 2 So400m looks at every food. Its last four blocks were trained twice on our
    photos, the second time with many more everyday foods. Both versions are kept as two eyes
    on the same model: each has its own linear layer, and the average of their scores names
@@ -129,9 +132,14 @@ food is found when its box overlaps the true one by half.
 | Grounding DINO tiny, "food."   | 67%         | 61%         | 64 | 1.5 s         |
 | ours                           | 78%         | 86%         | 82 | 0.2 s         |
 
-With the rest of the service on top, 86% of the foods in these photos are found and 73% are
+With the rest of the service on top, 86% of the foods in these photos are found and 74% are
 found with the right name. With Grounding DINO these were 65% and 54%. On 54 photos of Arab
-tables with several dishes it finds 93% of the dishes, and 88% of its boxes are right.
+tables with several dishes the service finds 92% of the dishes, and 92% of its boxes are
+right.
+
+On 420 COCO photos with food among people and things, 395 get an answer. What is left are
+mostly photos that nobody would take to count calories: a cat in a fridge, a wedding cake in
+a black and white photo, a bag of vegetables.
 
 ### Names
 
@@ -141,16 +149,16 @@ tables with several dishes it finds 93% of the dishes, and 88% of its boxes are 
 | MENA-150 test                                 | 7500   | 91%   | 98%                |
 | Everyday foods, photos kept out of training   | 1354   | 94%   | 99%                |
 | Foods cut out of phone photos of whole meals  | 3650   | 85%   | 96%                |
-| New web photos of our ten Jordanian dishes    | 188    | 94%   | 99%                |
-| Web scenes, the food among other things       | 200    | 85%   | 94%                |
-| Web photos, the food fills the frame          | 99     | 91%   | 98%                |
+| New web photos of our ten Jordanian dishes    | 188    | 92%   | 97%                |
+| Web scenes, the food among other things       | 200    | 83%   | 91%                |
+| Web photos, the food fills the frame          | 99     | 90%   | 99%                |
 
 The fourth row is the closest to daily use and the hardest: small pieces of food cut out of
 real plates. In 90% of them the name was right or the calories per gram were within 20%.
 Food and drink are told apart in 99.5% of them. In the last three rows the whole service
-reads the photo, and the largest food it finds is compared with the true name. No model has
-learned from these photos, but they helped to choose between versions, so the three rows are
-a little optimistic.
+reads the photo, and the largest food it finds is compared with the true name. When any food
+of the photo may match, they are 93%, 89% and 90%. No model has learned from these photos,
+but they helped to choose between versions, so the three rows are a little optimistic.
 
 The model prefers foods that are common in Jordan when two look alike. This helps our own
 dishes and costs a little on the public sets, where MENA-150 reaches 93% without it.
@@ -219,17 +227,19 @@ them:
 
 | what the eye sees | photos | meat in the answer, share of the weight | protein per 100 g |
 |-------------------|--------|-----------------------------------------|-------------------|
-| no meat           | 72     | 0%, more than 5% in four photos         | 2.8 g             |
-| a little          | 18     | 12%                                     | 10.8 g            |
-| a lot             | 51     | 37%                                     | 11.1 g            |
+| no meat           | 72     | 0%, more than 5% in four photos         | 2.7 g             |
+| a little          | 18     | 14%                                     | 9.4 g             |
+| a lot             | 51     | 37%                                     | 11.3 g            |
 
 The whole service was compared with the earlier design, a model that guessed the values from
 the photo, on 237 weighed plates from kitchens that design had not seen. The protein is
 close to the true value (within 25% or 1 g per 100 g) in 56% of the plates instead of 40%,
 the carbohydrates in 51% instead of 38% and the fat in 39% instead of 28%.
 
-Of 101 photos of people, pets, maps, medicine, shoes, soap and empty rooms, 100 get an empty
-answer. Of 14,000 test photos of food the same rule refuses 0.1%.
+Of 91 web photos of people, pets, medicine, shoes, soap and empty rooms, 90 get an empty
+answer, and of 605 COCO photos without food 604. Every photo that got an answer was looked
+at. The two are a soap package with oats and nuts printed on it and a man who presses a bag
+of malt.
 
 ### Assistant
 
@@ -264,9 +274,9 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.build_weighed
 ../.venv/bin/python -m macromind_ai.cli.extract_weighed
 ../.venv/bin/python -m macromind_ai.cli.extract_singles
+../.venv/bin/python -m macromind_ai.cli.meal
 ../.venv/bin/python -m macromind_ai.cli.fetch_inside
 ../.venv/bin/python -m macromind_ai.cli.inside
-../.venv/bin/python -m macromind_ai.cli.meal
 ../.venv/bin/python -m macromind_ai.cli.assistant
 ```
 

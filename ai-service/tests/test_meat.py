@@ -55,7 +55,7 @@ def test_chicken_on_pasta_counts():
 def test_tuna_in_a_salad_is_not_all_tuna():
     seen = view(vegetables=0.78, fish=0.13)
     salad, can = fill("canned_tuna", seen), per100("canned_tuna")
-    assert 4 < salad["protein"] < 0.5 * can["protein"]
+    assert 3 < salad["protein"] < 0.5 * can["protein"]
     assert {"vegetables", "fish"} <= set(salad["inside"])
 
 

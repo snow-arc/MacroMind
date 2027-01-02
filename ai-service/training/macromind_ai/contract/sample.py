@@ -20,6 +20,11 @@ def shorten(reply):
     reply = dict(reply, token=TOKEN)
     for food in reply["foods"]:
         food["predictions"] = food["predictions"][:1]
+        if "spots" in food:
+            food["spots"] = food["spots"][:2]
+        for view in food.get("where", []):
+            shown = [cell for cell in view["cells"] if cell][:2]
+            view["cells"] = ["", *shown]
         for asked in food["questions"]:
             if "choices" in asked:
                 asked["choices"] = asked["choices"][:1]

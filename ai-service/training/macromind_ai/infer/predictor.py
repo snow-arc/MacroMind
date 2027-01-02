@@ -42,8 +42,8 @@ def embed_crop(bundle, crop, cfg):
         return bundle["forward"](x).float().cpu().numpy()
 
 
-def embed_foods(bundle, image, cfg, detector):
-    boxes, crops = cut_foods(detector, image)
+def embed_foods(bundle, image, cfg, boxes):
+    boxes, crops = cut_foods(boxes, image, cfg["crop"])
     square = SquarePad(bundle["transform"])
     x = torch.stack([bundle["transform"](crop) for crop in crops]
                     + [square(image)])

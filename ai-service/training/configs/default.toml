@@ -476,8 +476,10 @@ beta = 0.2
 [inside]
 model = "/home/sand/macromind-ai/models/inside.pt"
 recipes = "inside.toml"
+faint = 0.2
 food = 0.5
 unnamed = 0.8
+weak = 0.4
 shown = 0.18
 noise = 0.08
 gone = 0.2
@@ -487,6 +489,11 @@ extra = 0.04
 leaves = 3
 least = 0.04
 hold = 0.02
+own = 0.4
+oily = 0.02
+greasy = [0.4, 2.5]
+fat_power = 0.5
+fat_share = 0.4
 open = [0.0, 2.5]
 stew = [0.0, 2.0]
 wrapped = [0.5, 1.3]
@@ -497,6 +504,30 @@ wraps = ["bread", "vegetables", "dairy"]
 topped = ["green_salad", "caesar_salad", "greek_salad", "fattoush", "pizza",
           "shirazi_salad", "tortilla_bread", "pita_bread", "toast_bread",
           "white_bread", "brown_bread", "khobz", "manakish", "avocado"]
+sides = ["corn", "pickles", "carrots", "sweet_pepper", "broccoli", "hummus",
+         "green_beans", "asparagus", "peas_carrots", "olives",
+         "cooked_zucchini", "green_peas", "lentils", "chickpeas",
+         "vegetable_stew",
+         "tomato", "cucumber", "rocket", "mechouia", "houria",
+         "grilled_eggplant", "fried_eggplant"]
+side_least = 0.1
+over_rice = ["peas_carrot_stew", "spinach_stew", "potato_stew", "mulukhiyah",
+             "vegetable_stew", "khoresh_bamieh", "khoresh_bademjan",
+             "khoresh_gheimeh", "khoresh_kadu", "khoresh_karafs",
+             "khoresh_lubia_sabz", "khoresh_qarch", "kamounia_tunisia",
+             "loubia", "chicken_curry", "saloona", "mrouzia", "dal_adas",
+             "kofta_tahini", "kofta_tomato_potato", "kousa_mahshi",
+             "tepsi_baytinijan", "green_peas", "chickpeas", "lentils"]
+kinds = ["mandi", "kabsa", "quzi", "machboos_laham", "biryani", "maqluba",
+         "freekeh_dish", "couscous_algeria", "maftoul", "mathrooba",
+         "harees_oman", "mulukhiyah", "saloona", "maraq", "tashreeb",
+         "khoresh_bamieh", "khoresh_bademjan", "khoresh_gheimeh",
+         "khoresh_karafs", "khoresh_lubia_sabz", "peas_carrot_stew",
+         "potato_stew", "spinach_stew", "tajin_mahshi"]
+kind = 0.36
+kind_seen = 0.12
+most_added = 0.9
+worth_saying = 0.15
 light = ["green_salad", "caesar_salad", "greek_salad", "fattoush"]
 hides = ["shawarma", "hot_dog", "kibbeh", "lasagna", "ravioli", "gyoza",
          "chicken_curry", "pastilla", "tashreeb", "rfissa",
@@ -640,9 +671,15 @@ seed = 2
 
 [inside.gate]
 foods = 35000
+meals = 0.4
 steps = 300
 decay = 0.00002
 seed = 5
+threshold = 0.2
+others = [
+    { root = "/home/sand/macromind-ai/datasets/not-food/photos", share = 0.7 },
+    { root = "/home/sand/macromind-ai/datasets/not-food/web_train", share = 0.3 },
+]
 
 [inside.empty]
 list = "https://dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip"
@@ -652,7 +689,6 @@ plain = 3200
 laid = 900
 photo = 640
 workers = 16
-threshold = 0.2
 tables = [
     "plate", "bowl", "cup", "dining_table", "fork", "spoon", "knife", "mug",
     "tray", "saucer", "teacup", "napkin", "pot", "frying_pan", "saucepan",
@@ -677,6 +713,21 @@ foods = [
     "turkey_(food)", "vinegar", "whipped_cream", "yogurt", "eggnog",
     "cappuccino", "alcohol", "liquor", "pop_(soda)", "wineglass",
     "beer_bottle", "shrimp", "kiwi_fruit", "mushroom", "pizza",
+]
+
+[inside.empty.meals]
+root = "/home/sand/macromind-ai/datasets/not-food/meals"
+count = 3000
+least = 0.01
+held = 0.35
+foods = [
+    "salad", "soup", "omelet", "lasagna", "casserole", "mashed_potato",
+    "pudding", "coffee", "tea", "milk", "yogurt", "hummus", "icecream",
+    "turkey_(food)", "ham", "beef_(food)", "lettuce", "green_bean",
+    "pea_(food)", "onion", "celery", "salmon_(food)", "lobster", "quiche",
+    "nachos", "popcorn", "coleslaw", "cabbage", "garlic", "smoothie",
+    "milkshake", "fruit_juice", "cappuccino", "jam", "peanut_butter",
+    "butter", "honey", "biscuit", "artichoke",
 ]
 
 [answers]
@@ -768,8 +819,13 @@ max_side = 800
 margin = 0.15
 joined = 0.5
 own_threshold = 0.5
+filled = 0.9
+glimpse = 0.15
+glimpses = 3
+zoom = 0.5
 same = 0.5
 nested = 0.8
+twice = 0.3
 side = 0.1
 smallest = 0.03
 most = 6
@@ -785,6 +841,7 @@ size = 3.0
 heap = 40
 under = 0.6
 usual = 0.35
+side = 0.7
 
 [pieces.train]
 base = "ustc-community/dfine-small-coco"

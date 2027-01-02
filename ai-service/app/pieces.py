@@ -1,7 +1,8 @@
 from macromind_ai.detect.alike import main_kind
 from macromind_ai.detect.pieces import find_pieces, load_counter
 from macromind_ai.infer.crop import window
-from macromind_ai.meal.counted import best_count, by_pieces
+from macromind_ai.meal.counted import (best_count, by_pieces,
+                                        side_share)
 
 
 class Pieces:
@@ -24,7 +25,8 @@ class Pieces:
         groups = self._groups(food["crop"])
         if not groups:
             return None
-        count, size = best_count(photo["grams"], dish, groups, self.spec)
+        guess = photo["grams"] * side_share(food["rank"], self.spec)
+        count, size = best_count(guess, dish, groups, self.spec)
         food["counted"] = groups[count]
         return by_pieces(dict(photo, pieces=count), size, self.spec)
 

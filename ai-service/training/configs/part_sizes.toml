@@ -1,5 +1,8 @@
+[whole]
+pizza = 300
+warak_enab = 250
+
 [others]
-pizza = [800]
 apple_pie = [900]
 fruit_tart = [900]
 quiche = [900]

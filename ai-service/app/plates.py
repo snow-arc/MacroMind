@@ -1,10 +1,11 @@
 from threading import Lock
 
 from macromind_ai.infer.look import NOT_FOOD
-from macromind_ai.inside.show import what_is_inside, where_it_is
+from macromind_ai.inside.show import RICE, full_name, what_is_inside
+from macromind_ai.inside.where import where_it_is
 from macromind_ai.nutrition.answer_input import read_answers
 from macromind_ai.nutrition.answers import adjust
-from macromind_ai.nutrition.answer_parts import count_meat
+from macromind_ai.nutrition.answer_parts import count_meat, with_kind
 from macromind_ai.nutrition.named import (count_pieces, guess_people,
                                           read_named, share_answers)
 from macromind_ai.nutrition.questions import meal_questions, questions
@@ -70,16 +71,19 @@ class Plates:
     def show(self, place, food, people):
         answers = dict(food["answers"], **(
             {"people": people} if people else {}))
-        dish = food["dish"]
+        dish = with_kind(food["dish"], food["photo"]["inside"])
         estimate, used = adjust(food["photo"], dish, answers, self.spec)
         pieces = count_pieces(estimate["grams"], dish, answers.get("pieces"))
-        meat = count_meat(food["photo"].get("inside", {}), dish, self.spec)
-        inside = what_is_inside(estimate, dish, self.inside)
+        meat = count_meat(food["photo"]["inside"], dish, self.spec)
+        beside = food["photo"]["beside"]
+        inside = what_is_inside(
+            estimate, RICE if "grain" in beside else dish, self.inside)
         return {"id": place, "label": food["label"],
                 "box": edges(food["box"]),
                 "boxes": [edges(box) for box in food["boxes"]],
                 "spots": [edges(spot) for spot in food["spots"]],
-                "name": self.reader.naming.show(food["label"]),
+                "name": full_name(self.reader.naming.show(food["label"]),
+                                  beside, self.inside),
                 "confident": food["sure"], "known": food["known"],
                 "predictions": [dict(guess, confidence=round(
                     guess["confidence"], 4)) for guess in food["top"]],

@@ -1,7 +1,7 @@
 import numpy as np
 
 from macromind_ai.inside.moves import (added_parts, kind_of_meat,
-                                       ratio_alone, ratio_seen)
+                                       ratio_alone, ratio_seen, right_kind)
 from macromind_ai.inside.parts import ANIMAL, PARTS, SEEN
 
 
@@ -30,8 +30,15 @@ def changed(recipe, seen, usual, rules):
     ratio = ratio_alone if together(mine)[moves].max() >= spec["alone"] \
         else ratio_seen
     found = np.clip(ratio(joined, usual, spec), *habit["limits"])
-    extra = kind_of_meat(seen) * np.minimum(habit["gain"] * added_parts(
-        joined, usual, spec, _may_add(recipe, habit["parts"], taken)), 1)
-    return np.append(np.where(moves, mine * found, mine),
-                     recipe[len(SEEN):]), np.append(
-                         extra, np.zeros(len(PARTS) - len(SEEN)))
+    extra = habit["gain"] * added_parts(
+        joined, usual, spec, _may_add(recipe, habit["parts"], taken))
+    extra = np.where(extra >= habit["least"], np.minimum(extra, 1), 0) \
+        * kind_of_meat(seen)
+    mine = np.where(moves, mine * found, mine)
+    if habit["kinds"]:
+        mine = right_kind(mine, seen, spec)
+    kept = np.append(mine, recipe[len(SEEN):])
+    extra = np.append(extra, np.zeros(len(PARTS) - len(SEEN)))
+    share = min(extra.sum(), spec["most_added"])
+    return kept * (1 - share) / max(kept.sum(), 1e-9), \
+        extra * share / max(extra.sum(), 1e-9)

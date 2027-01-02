@@ -434,6 +434,20 @@ doubled. Training went on from the first model for 4 passes of 16 minutes.
 The right boxes of the Arab tables were picked from boxes that the detectors
 had drawn, mostly Grounding DINO, so that column is kind to it.
 
+The third round was for plates with many small foods, such as a mezze board,
+that stayed one box. A 9B vision model drew and named boxes on 393 of them, 60
+were kept for the test, and training went on for 5 passes. The boxes of this
+model are not exact, so the last column is a comparison and not a true score.
+
+| detector, limit 0.5    | phone photos, F1 | Arab tables, F1 | tables all right | mixed plates, F1 |
+|------------------------|------------------|-----------------|------------------|------------------|
+| second round           | 82               | 85              | 35 of 54         | 57               |
+| third round            | 83               | 89              | 38 of 54         | 60               |
+
+On our web photos of single dishes the third round names two or three fewer
+photos in a hundred when only the largest box counts, and as many as before
+when every box counts: it now finds the rice beside the salmon as well.
+
 ## Counting every piece
 
 The line that guessed the number of pieces from the features was fine for the
@@ -482,10 +496,35 @@ Now the table and the sum of the ingredients differ by 0.9 g of protein per
 
 ## What is not food
 
-A linear layer on the original SigLIP features was trained with 31,000 foods
-and 25,000 cut-outs of COCO photos without food. On 101 new photos of people,
-pets, maps, soap and rooms one keeps an answer. At the same limit 0.0% of the
-Jordanian dishes, 0.02% of MENA-150 and 0.4% of the everyday foods are refused.
+A linear layer on the original SigLIP features decides it. The first one was
+trained with 31,000 foods of our sources against 25,000 cut-outs of COCO
+photos without food, and it looked perfect: no answer for 91 new web photos of
+people, pets, soap and rooms. Then we looked at the photos it had refused. A
+pizza in front of a man had a chance of 9%, a hot dog in a hand 5%. Every photo
+without food had come from COCO, so the layer had learned the look of COCO
+photos and not the look of food.
+
+2,073 COCO photos with food among people and things were added on the other
+side, with a share of 40%. The 420 photos with food and 605 photos without
+food below are COCO photos that no version has learned from. Every photo that
+got an answer was looked at, and 15 of the 620 photos listed as empty turned
+out to hold food.
+
+| what is refused or answered by mistake        | COCO only as "no food" | with COCO foods |
+|-----------------------------------------------|------------------------|-----------------|
+| foods in COCO photos refused by the layer     | 41%                    | 1.7%            |
+| photos without food that get an answer, COCO  | 0 of 605               | 1 of 605        |
+| photos without food that get an answer, web   | 0 of 91                | 1 of 91         |
+
+The COCO photo shows a man who presses a bag of malt, the web photo a soap
+package with oats and nuts printed on it. A name that is sure needs little
+proof from this layer, a food without a name needs much more.
+
+Small foods in large scenes had a second problem: the detector found nothing
+clear and the whole photo became the box. Now it looks again at the three
+places that looked most like food, 1.5 times as wide as the faint box. A donut
+in the mouth of a man went from a box around the whole photo to a box around
+the donut.
 
 ## What did not help
 
@@ -494,7 +533,15 @@ Jordanian dishes, 0.02% of MENA-150 and 0.4% of the everyday foods are refused.
   falafel meat, and it also stopped seeing the chicken in maqluba.
 - Adding 789 single foods cut out of phone photos to the meal model: accuracy
   for weight on hidden kitchens fell from 74% to 72%.
-
+- Teaching the meal model with 3,064 tray photos of the lab where every food
+  has its own weight. Side foods on new trays of the same lab went from 51% to
+  69%, and on phone photos of a kitchen it had not seen from 54% to 35%. It
+  had learned the trays. Phone photos used the same way made the lab worse.
+- Pulling the grams per area of the foods in one photo towards each other: no
+  strength and no power of the area helped on the lab trays or on the phone
+  photos.
+- Letting the ingredients choose between names that are not sure: on 1,554
+  photos the first name stayed right in 50%. Both look at the same features.
 - Shrinking the vision model to 8 bits on a CPU makes it 1.5 times faster and
   ruins the names: none of 20 photos kept its first name. Shrinking only the
   attention inputs keeps the names and saves 10%.

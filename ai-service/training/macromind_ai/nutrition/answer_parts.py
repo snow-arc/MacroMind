@@ -34,6 +34,14 @@ def apply_cups(state, dish, answers, spec):
     return True
 
 
+def with_kind(dish, inside):
+    found = {kind: inside.get(kind, 0) for kind in ("chicken", "meat")}
+    if dish is None or dish["protein"] not in found \
+            or not any(found.values()):
+        return dish
+    return dict(dish, protein=max(found, key=found.get))
+
+
 def count_meat(inside, dish, spec):
     if dish is None or dish["unit"] or not dish["protein"]:
         return None

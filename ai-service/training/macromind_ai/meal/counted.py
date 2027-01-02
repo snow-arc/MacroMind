@@ -26,6 +26,10 @@ def best_count(grams, dish, counts, spec):
         count * size[0] / grams)))[0]
 
 
+def side_share(rank, spec):
+    return spec["side"] if rank < 1 else 1.0
+
+
 def _hidden(pieces, spec):
     return min(max(pieces - spec["few"], 0) / spec["heap"], 1.0) \
         * spec["under"]
