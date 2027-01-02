@@ -5,7 +5,7 @@ Arabic, and its weight, calories, protein, carbohydrates and fat. A small Arabic
 asks a few optional questions before the photo, gives the values of a food and suggests
 meals.
 
-It knows 684 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
+It knows 685 foods and drinks: Jordanian and Middle Eastern dishes, dishes from the rest of
 the world, everyday food such as eggs, bread, chicken, salad and fruit, and common drinks,
 which are counted by the cup.
 

@@ -3,11 +3,18 @@ import numpy as np
 CLASS = "class/"
 
 
+def without_words(said, classes):
+    return [str(name) for name in classes if CLASS + str(name) not in said]
+
+
 def class_words(said, classes):
-    known = [said.get(CLASS + str(name)) for name in classes]
-    if any(words is None for words in known):
+    found = [said[CLASS + str(name)] for name in classes
+             if CLASS + str(name) in said]
+    if not found:
         return None
-    return np.concatenate(known)
+    usual = np.mean(found, axis=0)
+    return np.concatenate([said.get(CLASS + str(name), usual)
+                           for name in classes])
 
 
 def vote(words, view, strength):

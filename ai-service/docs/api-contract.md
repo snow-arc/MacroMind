@@ -61,7 +61,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "falafel",
           "name": "فلافل",
-          "confidence": 0.8707,
+          "confidence": 0.8983,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 333.0, "protein": 13.3, "fat": 17.8, "carbs": 31.8},
@@ -120,7 +120,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "tahini",
           "name": "طحينة",
-          "confidence": 0.9901,
+          "confidence": 0.9944,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 697.0, "protein": 19.7, "fat": 62.4, "carbs": 14.2},
@@ -162,7 +162,7 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
         {
           "label": "pita_bread",
           "name": "خبز عربي",
-          "confidence": 0.7822,
+          "confidence": 0.8609,
           "nutrition": {
             "kind": "exact",
             "per100": {"kcal": 275.0, "protein": 9.1, "fat": 1.2, "carbs": 55.7},
