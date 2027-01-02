@@ -56,6 +56,21 @@ files with the list of the release, `models.json`, and downloads only what chang
 we improve a model, `docker restart` is all it takes. Without internet the service starts
 with the files it has.
 
+In a compose file next to the backend:
+
+```yaml
+services:
+  ai-service:
+    build: ./ai-service
+    volumes: ["ai-data:/data"]
+    expose: ["8800"]
+volumes:
+  ai-data:
+```
+
+The backend then calls `http://ai-service:8800`. The service needs 4 GB of memory and 5 GB
+of disk.
+
 Without Docker the same variable turns the download on:
 
 ```

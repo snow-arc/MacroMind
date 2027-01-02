@@ -349,8 +349,8 @@ The Arabic `detail` of 400 and 404 can be shown to the user as it is.
 
 ## Time and limits
 
-- `/predict` takes about 5 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
-  3 GB of memory. Set the client timeout to at least 30 s on a CPU.
+- `/predict` takes about 5 s on a desktop CPU (i7-10700F, 8 threads), and up to 15 s for a
+  table with many dishes. The service uses 4 GB of memory. Set the client timeout to 60 s.
 - `/chat` answers in a few milliseconds.
 - The service is ready about 7 s after the start. Call `GET /health` until it answers 200
   before sending traffic: the models load first.
