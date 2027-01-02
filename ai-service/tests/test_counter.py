@@ -1,7 +1,8 @@
 import support
 
 from macromind_ai.config import load_config
-from macromind_ai.meal.counted import best_count, by_pieces, side_share
+from macromind_ai.meal.counted import by_pieces, side_share
+from macromind_ai.meal.sizes import best_count
 from macromind_ai.nutrition.dishes import load_dishes
 
 CFG = load_config(str(support.SETTINGS))
@@ -10,8 +11,8 @@ SPEC, DISHES = CFG["pieces"], load_dishes(CFG)
 
 def weigh(name, pieces, grams, rank=1.0):
     counts = pieces if isinstance(pieces, tuple) else (pieces,)
-    count, size = best_count(grams * side_share(rank, SPEC), DISHES[name],
-                             counts, SPEC)
+    count, size = best_count((grams * side_share(rank, SPEC), None),
+                             DISHES[name], counts, SPEC)
     return by_pieces(dict(support.PHOTO, pieces=count, grams=grams,
                           family=0.0), size, SPEC)["grams"]
 

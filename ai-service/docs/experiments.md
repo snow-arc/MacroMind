@@ -462,6 +462,29 @@ seen them.
 | one linear line                | 34% to 48%       | 34% to 36%       |
 | box around every piece         | 51% to 62%       | 75%              |
 
+## Words for the size of a piece
+
+A whole pizza in front of a man far from the camera was counted as one slice
+of 90 g, and two cherry tomatoes as two large ones of 250 g. The image side of
+SigLIP was trained together with a text side, so a photo can be compared with
+words without any training. On 68 pizzas sorted by eye, all 12 photos with one
+or two slices were closer to "a slice of pizza" than any of the 56 others.
+
+Words alone were worse than the estimate of the weight on foods where the
+sizes differ less, so they only add a small cost. Measured on weights that we
+had estimated by eye:
+
+| foods with several sizes                | accuracy | wrong by more than 3 times |
+|-----------------------------------------|----------|----------------------------|
+| counted foods, estimate only            | 79%      | 6%                         |
+| counted foods, estimate and words       | 79%      | 4%                         |
+| side foods, estimate only               | 75%      | 17%                        |
+| side foods, smaller sizes more likely   | 79%      | 5%                         |
+
+The last row is the rule that food beside the main dish is usually small or
+cut: 70% of the estimate is used to choose its size. The main dish as a ruler
+for the size of side foods was tried first and was much worse.
+
 ## Values that are facts, not guesses
 
 The meal model used to guess protein, carbohydrates and fat from the photo, and

@@ -109,62 +109,6 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
     },
     {
       "id": 1,
-      "box": [0.7473, 0.383, 1.0, 0.7815],
-      "boxes": [[0.7473, 0.383, 1.0, 0.7815], [0.4719, 0.0, 0.6567, 0.138]],
-      "spots": [[0.8463, 0.6546], [0.5654, 0.0691]],
-      "label": "pita_bread",
-      "name": "خبز عربي",
-      "confident": false,
-      "known": true,
-      "predictions": [
-        {
-          "label": "pita_bread",
-          "name": "خبز عربي",
-          "confidence": 0.7036,
-          "nutrition": {
-            "kind": "exact",
-            "per100": {"kcal": 275.0, "protein": 9.1, "fat": 1.2, "carbs": 55.7},
-            "serving_g": 90
-          }
-        }
-      ],
-      "estimate": {
-        "grams": 168.0,
-        "kcal": 452,
-        "protein": 15.2,
-        "carbs": 93.3,
-        "fat": 2.0,
-        "low": 104,
-        "high": 231,
-        "pieces": 2.0
-      },
-      "inside": [{"part": "bread", "name": "خبز وعجين", "grams": 168, "protein": 15.2}],
-      "where": [
-        {
-          "box": [0.7094, 0.3232, 1.0, 0.8413],
-          "side": 16,
-          "cells": ["", "bread", "bread"]
-        },
-        {
-          "box": [0.4442, 0.0, 0.6844, 0.1587],
-          "side": 16,
-          "cells": ["", "bread", "bread"]
-        }
-      ],
-      "used_answers": ["people"],
-      "questions": [
-        {
-          "field": "pieces",
-          "text": "كم رغيف في الصحن؟ (نحو 90 غ لكل رغيف)",
-          "min": 0.0,
-          "max": 20.0,
-          "step": 0.5,
-          "start": 2.0
-        }
-      ]
-    },
-    {
-      "id": 2,
       "box": [0.0, 0.0, 0.164, 0.2928],
       "boxes": [[0.0, 0.0, 0.164, 0.2928]],
       "spots": [],
@@ -204,20 +148,76 @@ curl -F "file=@plate.jpg" -F "people=2" http://127.0.0.1:8800/predict
           "choices": [{"value": "very_small", "label": "صغيرة جداً"}]
         }
       ]
+    },
+    {
+      "id": 2,
+      "box": [0.7473, 0.383, 1.0, 0.7815],
+      "boxes": [[0.7473, 0.383, 1.0, 0.7815], [0.4719, 0.0, 0.6567, 0.138]],
+      "spots": [[0.8463, 0.6546], [0.5654, 0.0691]],
+      "label": "pita_bread",
+      "name": "خبز عربي",
+      "confident": false,
+      "known": true,
+      "predictions": [
+        {
+          "label": "pita_bread",
+          "name": "خبز عربي",
+          "confidence": 0.7036,
+          "nutrition": {
+            "kind": "exact",
+            "per100": {"kcal": 275.0, "protein": 9.1, "fat": 1.2, "carbs": 55.7},
+            "serving_g": 90
+          }
+        }
+      ],
+      "estimate": {
+        "grams": 151.0,
+        "kcal": 409,
+        "protein": 13.8,
+        "carbs": 84.3,
+        "fat": 1.8,
+        "low": 94,
+        "high": 209,
+        "pieces": 1.5
+      },
+      "inside": [{"part": "bread", "name": "خبز وعجين", "grams": 151, "protein": 13.8}],
+      "where": [
+        {
+          "box": [0.7094, 0.3232, 1.0, 0.8413],
+          "side": 16,
+          "cells": ["", "bread", "bread"]
+        },
+        {
+          "box": [0.4442, 0.0, 0.6844, 0.1587],
+          "side": 16,
+          "cells": ["", "bread", "bread"]
+        }
+      ],
+      "used_answers": ["people"],
+      "questions": [
+        {
+          "field": "pieces",
+          "text": "كم رغيف في الصحن؟ (نحو 90 غ لكل رغيف)",
+          "min": 0.0,
+          "max": 20.0,
+          "step": 0.5,
+          "start": 1.5
+        }
+      ]
     }
   ],
   "people": 2,
   "eaten": null,
   "family": false,
   "total": {
-    "grams": 464.0,
-    "kcal": 1734,
-    "protein": 60.2,
-    "carbs": 173.8,
-    "fat": 88.8,
-    "low": 358,
-    "high": 570,
-    "per_person": {"grams": 232.0, "kcal": 867, "protein": 30.1, "carbs": 86.9, "fat": 44.4}
+    "grams": 447.0,
+    "kcal": 1691,
+    "protein": 58.8,
+    "carbs": 164.8,
+    "fat": 88.6,
+    "low": 343,
+    "high": 551,
+    "per_person": {"grams": 223.5, "kcal": 846, "protein": 29.4, "carbs": 82.4, "fat": 44.3}
   },
   "questions": [
     {
@@ -349,7 +349,7 @@ The Arabic `detail` of 400 and 404 can be shown to the user as it is.
 
 ## Time and limits
 
-- `/predict` takes about 4 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
+- `/predict` takes about 6 s on a desktop CPU (i7-10700F, 8 threads), and the service uses
   3 GB of memory. Set the client timeout to at least 30 s on a CPU.
 - `/chat` answers in a few milliseconds.
 - The service is ready about 7 s after the start. Call `GET /health` until it answers 200

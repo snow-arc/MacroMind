@@ -25,7 +25,8 @@ class Meals:
         beside = self.cfg["meal"]["beside"] * math.log(food["rank"])
         photo = read_photo(self.model, views, food["share"], beside)
         food["raw"], food["counted"] = photo, []
-        if dish and dish["whole"] and photo["grams"] >= dish["whole"]:
+        if dish and dish["whole"] and food["label"] not in self.pieces.said \
+                and photo["grams"] >= dish["whole"]:
             return photo
         counted = self.pieces.weigh(food, dish, photo) if dish else None
         far = self.cfg["meal"]["far"]

@@ -50,7 +50,7 @@ docker build -t macromind-ai .
 docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
 ```
 
-`/data/models` needs eight files: `vision.pt`, `detector.pt`, `pieces.pt`, `inside.pt`,
+`/data/models` needs nine files: `vision.pt`, `detector.pt`, `pieces.pt`, `sizes.npz`, `inside.pt`,
 `current.pt`, `meal.pt`, `nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is
 downloaded at the start. This command collects them on the machine that trained the models:
 
@@ -103,8 +103,10 @@ restart to change it.
    plate of one person and a family tray, because trays have their own line.
 5. Foods that are eaten by the piece (falafel, eggs, bread, fruit, nuts) are counted by a
    second detector that draws a box around every piece. The weight is the count times the
-   weight of one piece. When a piece can have several sizes (a slice or a whole pizza, a half
-   or a whole sandwich), the size that fits the estimate of the meal model best is taken.
+   weight of one piece. When a piece can have several sizes (a slice or a whole pizza, cherry
+   or large tomatoes), two things choose: the estimate of the meal model, and words. SigLIP
+   was trained with text, so "a slice of pizza" and "a whole pizza" are compared with the
+   photo. The words are turned into vectors once, when the models are built.
 6. Protein, carbohydrates and fat are not guessed from the photo. A food that looks like its
    class gets the values of the nutrition table. The recipe of the dish is then compared with
    what is seen: a small head on the same vision model names the ingredient in each of the
@@ -265,6 +267,7 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.detector
 ../.venv/bin/python -m macromind_ai.cli.fetch_pieces
 ../.venv/bin/python -m macromind_ai.cli.detector --pieces
+../.venv/bin/python -m macromind_ai.cli.said
 ../.venv/bin/python -m macromind_ai.cli.extract --backbones siglip2_so400m
 ../.venv/bin/python -m macromind_ai.cli.doubtful
 ../.venv/bin/python -m macromind_ai.cli.tune
@@ -287,6 +290,7 @@ cd training
 | detector        | trains the model that finds the foods in a photo                     |
 | fetch_pieces    | downloads photos with a box around every piece, adds our own         |
 | detector --pieces | trains the model that counts the pieces                            |
+| said            | turns the words for every size of a piece into vectors               |
 | extract         | computes the image features of every photo                           |
 | doubtful        | lists training photos whose label looks wrong, training skips them   |
 | tune            | trains the last blocks of the vision model on our photos             |
@@ -299,7 +303,7 @@ cd training
 | inside          | trains the parts that see ingredients and refuse what is not food    |
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
-| pack            | collects the eight model files that serving needs in one folder      |
+| pack            | collects the nine model files that serving needs in one folder       |
 | describe        | writes the pages in `docs/` from the running service, see below      |
 
 `describe` keeps the contract for the backend true: it asks the running service for a photo,

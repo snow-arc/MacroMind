@@ -22,6 +22,7 @@ def main():
     print("saved " + pack_vision(bundle["forward"], os.path.join(
         args.folder, os.path.basename(cfg["tune"]["packed"]))))
     for path in (cfg["crop"]["model"], cfg["pieces"]["model"],
+                 cfg["pieces"]["sizes"],
                  cfg["app"]["model"], cfg["meal"]["model"],
                  cfg["inside"]["model"],
                  cfg["nutrition"]["table"], cfg["assistant"]["intents"]):

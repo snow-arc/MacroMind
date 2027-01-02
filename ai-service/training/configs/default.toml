@@ -842,6 +842,10 @@ heap = 40
 under = 0.6
 usual = 0.35
 side = 0.7
+said = "said_sizes.toml"
+sizes = "/home/sand/macromind-ai/models/sizes.npz"
+say = 0.3
+doubt = 4.0
 
 [pieces.train]
 base = "ustc-community/dfine-small-coco"

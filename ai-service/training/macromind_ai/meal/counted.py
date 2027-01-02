@@ -1,5 +1,3 @@
-import math
-
 from macromind_ai.meal.estimate import MACROS
 
 
@@ -17,13 +15,10 @@ def by_pieces(photo, unit, spec=None):
         key: photo[key] * grams / photo["grams"] for key in MACROS})
 
 
-def best_count(grams, dish, counts, spec):
-    usual = dish["unit"]["grams"] if dish["unit"] else dish["bit"]
-    count = min(counts, key=lambda n: abs(math.log(
-        n * usual / (spec["lean"] * grams))))
-    sizes = [(usual, 0.0)] + [(g, spec["usual"]) for g in dish["others"]]
-    return count, min(sizes, key=lambda size: size[1] + abs(math.log(
-        count * size[0] / grams)))[0]
+def at_least(photo, grams):
+    times = max(grams / photo["grams"], 1.0)
+    return dict(photo, **{key: photo[key] * times
+                          for key in ("grams",) + MACROS})
 
 
 def side_share(rank, spec):
