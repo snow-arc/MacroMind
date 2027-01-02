@@ -1,6 +1,7 @@
 from macromind_ai.assistant.foods import name_index
 from macromind_ai.assistant.intent import Intents
-from macromind_ai.assistant.known import Pantry, read_config
+from macromind_ai.assistant.known import (MACROS, SUMS, Pantry,
+                                          read_config)
 from macromind_ai.assistant.plan import Plan
 from macromind_ai.assistant.say import Say
 from macromind_ai.data.names import display
@@ -42,9 +43,9 @@ class Desk:
         shown = [label for label, _ in table.get(kind, [])]
         return [*shown, table["skip"]]
 
-    def card(self, labels, share=1.0, note=""):
-        value = self.pantry.total(labels, share)
+    def card(self, labels, share=1.0, note="", value=None):
+        value = value or self.pantry.total(labels, share)
         return {"foods": [{"label": label, "name": self.say.show(label)}
                           for label in labels], "share": share, "note": note,
-                **{key: round(v, 1 if key in ("protein", "carbs", "fat")
-                              else None) for key, v in value.items()}}
+                **{key: round(value[key], 1 if key in MACROS else None)
+                   for key in SUMS}}

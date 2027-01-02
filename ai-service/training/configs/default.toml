@@ -458,7 +458,8 @@ album = { grams = 0.6, macros = 0.45 }
 family = { people = 4, ridge = 30.0, soft = 1.0 }
 pieces = { ridge = 10.0, most = 45 }
 user = { rows = 1000, least = 10, most = 60 }
-known = { low = 0.864, high = 0.943, most = 0.7 }
+known = 0.864
+far = 5
 
 [meal.net]
 count = 3
@@ -472,6 +473,212 @@ decay = 0.05
 noise = 0.05
 beta = 0.2
 
+[inside]
+model = "/home/sand/macromind-ai/models/inside.pt"
+recipes = "inside.toml"
+food = 0.5
+unnamed = 0.8
+shown = 0.18
+noise = 0.08
+gone = 0.2
+alone = 0.6
+sauce = 0.15
+extra = 0.04
+leaves = 3
+least = 0.04
+hold = 0.02
+open = [0.0, 2.5]
+stew = [0.0, 2.0]
+wrapped = [0.5, 1.3]
+moves = ["meat", "chicken", "fish", "egg"]
+under = ["grain", "bread", "pasta", "potato", "vegetables"]
+bases = ["grain", "pasta", "potato"]
+wraps = ["bread", "vegetables", "dairy"]
+topped = ["green_salad", "caesar_salad", "greek_salad", "fattoush", "pizza",
+          "shirazi_salad", "tortilla_bread", "pita_bread", "toast_bread",
+          "white_bread", "brown_bread", "khobz", "manakish", "avocado"]
+light = ["green_salad", "caesar_salad", "greek_salad", "fattoush"]
+hides = ["shawarma", "hot_dog", "kibbeh", "lasagna", "ravioli", "gyoza",
+         "chicken_curry", "pastilla", "tashreeb", "rfissa",
+         "potato_stew", "ceviche", "mumawwash", "eggs_benedict", "musakhan",
+         "kofta_tahini", "kofta_tomato_potato", "chelow_kebab", "sayadieh",
+         "gheymeh_nesar", "fish_and_chips", "dumplings", "sushi",
+         "tacos", "arayes", "hawawshi"]
+
+[inside.names]
+grain = "أرز أو حبوب"
+rice = "أرز"
+bulgur = "برغل"
+couscous = "كسكس"
+bread = "خبز وعجين"
+pasta = "معكرونة"
+potato = "بطاطا"
+meat = "لحم"
+chicken = "دجاج"
+fish = "سمك وبحريات"
+egg = "بيض"
+dairy = "ألبان وأجبان"
+legumes = "بقوليات"
+vegetables = "خضار"
+fruit = "فواكه"
+nuts = "مكسرات"
+sweets = "حلوى"
+sauce = "صلصة"
+drink = "شراب"
+sugar = "سكر"
+oil = "زيت ودهون"
+
+[inside.facts]
+grain = [2.7, 28.2, 0.5]
+bread = [9.1, 52.0, 3.0]
+pasta = [5.8, 30.7, 0.9]
+potato = [2.2, 20.5, 2.0]
+meat = [25.0, 1.0, 15.0]
+chicken = [27.0, 1.0, 9.0]
+fish = [21.0, 2.0, 6.0]
+egg = [12.5, 1.1, 11.0]
+dairy = [8.0, 5.0, 9.0]
+legumes = [8.7, 20.0, 2.5]
+vegetables = [1.5, 6.0, 0.6]
+fruit = [0.8, 14.0, 0.3]
+nuts = [19.0, 21.0, 52.0]
+sweets = [5.0, 50.0, 17.0]
+sauce = [1.8, 7.0, 6.0]
+drink = [1.0, 8.0, 0.5]
+sugar = [0.0, 95.0, 0.0]
+oil = [0.0, 0.0, 97.0]
+water = [0.0, 0.0, 0.0]
+
+[inside.segments]
+repo = "EduardoPacheco/FoodSeg103"
+root = "/home/sand/macromind-ai/datasets/foodseg"
+photo = 448
+mask = 96
+size = 224
+grid = 16
+
+[inside.segments.shards]
+validation = ["data/validation-00000-of-00001.parquet"]
+train = [
+    "data/train-00000-of-00003.parquet",
+    "data/train-00001-of-00003.parquet",
+    "data/train-00002-of-00003.parquet",
+]
+
+[inside.segments.classes]
+grain = [66]
+bread = [58, 60, 61, 62, 67]
+pasta = [63, 64, 65]
+potato = [3, 70]
+meat = [46, 47, 49, 50, 51]
+chicken = [48]
+fish = [53, 54, 55, 56]
+egg = [24]
+dairy = [9]
+legumes = [18, 21, 68]
+vegetables = [
+    35, 59, 69, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86,
+    87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102,
+]
+fruit = [
+    20, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43,
+    44, 45,
+]
+nuts = [17, 19, 22, 23]
+sweets = [1, 2, 4, 5, 6, 7, 8, 10]
+sauce = [52, 57]
+drink = [11, 12, 13, 14, 15, 16]
+
+[inside.rules]
+always = ["none", "bread", "vegetables", "sauce"]
+least = 0.02
+alone = 0.78
+drinks = ["drink", "fruit", "dairy"]
+either = [
+    "maqluba", "mansaf", "kabsa", "mandi", "zarb", "quzi", "machboos_laham",
+    "biryani", "shawarma", "couscous_algeria", "maftoul", "freekeh_dish",
+    "mathrooba", "khoresh_bademjan", "khoresh_bamieh", "khoresh_gheimeh",
+    "saloona", "maraq", "mulukhiyah", "tajin_mahshi", "tashreeb", "haleem",
+    "harees_oman", "samosa", "sfiha", "pizza", "nachos", "tacos", "hot_dog",
+    "stuffed_chicken_rice", "fried_rice", "ramen", "pho", "pad_thai", "paella",
+    "chelow_kebab",
+]
+
+[inside.rules.sweet]
+sugar = 0.1
+parts = ["sweets", "nuts", "fruit", "dairy"]
+labels = [
+    "baklava", "basbousa", "kunafah", "qatayef", "maamoul_saudi_arabia",
+    "warbat", "halawet_el_jeben", "umm_ali", "znoud_el_sit", "kalb_el_louz",
+]
+
+[inside.rules.main]
+oatmeal = "grain"
+cornflakes_milk = "grain"
+muesli = "grain"
+kabab_torsh = "meat"
+ketchup = "sauce"
+mayonnaise = "sauce"
+toum = "sauce"
+tahini = "sauce"
+zaatar_oil = "sauce"
+
+[inside.teach]
+named = { per_class = 45, repeat = 1, batch_size = 40, scale = [0.5, 1.0] }
+batch = 40
+passes = 4
+lr = 0.001
+decay = 0.02
+weight = 0.5
+push = 0.3
+seed = 2
+
+[inside.usual]
+each = 24
+most = 90
+seed = 2
+
+[inside.gate]
+foods = 35000
+steps = 300
+decay = 0.00002
+seed = 5
+
+[inside.empty]
+list = "https://dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip"
+root = "/home/sand/macromind-ai/datasets/not-food/photos"
+seed = 15
+plain = 3200
+laid = 900
+photo = 640
+workers = 16
+threshold = 0.2
+tables = [
+    "plate", "bowl", "cup", "dining_table", "fork", "spoon", "knife", "mug",
+    "tray", "saucer", "teacup", "napkin", "pot", "frying_pan", "saucepan",
+    "kettle", "glass_(drink_container)", "chopping_board",
+]
+foods = [
+    "applesauce", "artichoke", "batter_(food)", "beef_(food)", "biscuit",
+    "blackberry", "bread-bin", "butter", "cabbage", "candy_cane", "casserole",
+    "cayenne_(spice)", "celery", "chili_(vegetable)", "chocolate_milk",
+    "chocolate_mousse", "cider", "cocoa_(beverage)", "coconut", "coffee",
+    "coleslaw", "condiment", "crab_(animal)", "crape", "cream", "crumb",
+    "edible_corn", "egg_yolk", "escargot", "fruit_juice", "fudge", "garlic",
+    "gelatin", "ginger", "gourd", "gravy_boat", "green_bean", "green_onion",
+    "grits", "ham", "hamburger", "hot_sauce", "honey", "hummus", "icecream",
+    "jam", "jelly_bean", "kimchi", "lasagna", "legume", "lettuce", "lollipop",
+    "lobster", "mammal", "mashed_potato", "meat", "meatball", "milk",
+    "milkshake", "mint_candy", "nachos", "olive_oil", "omelet", "onion",
+    "oregano", "pea_(food)", "peanut_butter", "pepper", "persimmon", "popcorn",
+    "popsicle", "pudding", "pumpkin", "quiche", "salad", "salmon_(food)",
+    "salsa", "sherbert", "shredded_wheat", "smoothie", "soup", "sour_cream",
+    "soya_milk", "sugarcane_(plant)", "syrup", "tartar_sauce", "tea",
+    "turkey_(food)", "vinegar", "whipped_cream", "yogurt", "eggnog",
+    "cappuccino", "alcohol", "liquor", "pop_(soda)", "wineglass",
+    "beer_bottle", "shrimp", "kiwi_fruit", "mushroom", "pizza",
+]
+
 [answers]
 family = 0.5
 meal = 150
@@ -479,8 +686,6 @@ most_guessed = 12
 band = 1.75
 people_band = 4.0
 unit_band = 4.0
-meat_share = 0.9
-starch_share = 0.9
 minimum = 10
 spreads = [[0, 0.45], [1, 0.38], [2, 0.32]]
 trust = { size = 0.55, people = 0.75, pieces = 0.75, cups = 0.5, oil = 0.5 }
@@ -490,17 +695,17 @@ limits = { pieces = 20, cups = 10, people = 20, grams = 5000, eaten = 4 }
 known_spread = 0.05
 
 [answers.proteins]
-chicken = { piece_g = 80, protein = 27.0, carbs = 1.0, fat = 9.0 }
-meat = { piece_g = 70, protein = 25.0, carbs = 2.0, fat = 14.0 }
-fish = { piece_g = 100, protein = 21.0, carbs = 3.0, fat = 6.0 }
-egg = { piece_g = 50, protein = 12.5, carbs = 1.5, fat = 11.0 }
-shrimp = { piece_g = 12, protein = 22.0, carbs = 1.0, fat = 1.5 }
+chicken = { parts = ["chicken", "meat"], piece_g = 80, protein = 27.0, carbs = 1.0, fat = 9.0 }
+meat = { parts = ["meat", "chicken"], piece_g = 70, protein = 25.0, carbs = 2.0, fat = 14.0 }
+fish = { parts = ["fish"], piece_g = 100, protein = 21.0, carbs = 3.0, fat = 6.0 }
+egg = { parts = ["egg"], piece_g = 50, protein = 12.5, carbs = 1.5, fat = 11.0 }
+shrimp = { parts = ["fish"], piece_g = 12, protein = 22.0, carbs = 1.0, fat = 1.5 }
 
 [answers.starches]
-rice = { cup_g = 158, protein = 2.7, carbs = 28.0, fat = 0.3 }
-pasta = { cup_g = 140, protein = 5.8, carbs = 30.9, fat = 0.9 }
-bulgur = { cup_g = 182, protein = 3.1, carbs = 18.6, fat = 0.2 }
-couscous = { cup_g = 157, protein = 3.8, carbs = 23.2, fat = 0.2 }
+rice = { parts = ["grain"], cup_g = 158, protein = 2.7, carbs = 28.0, fat = 0.3 }
+pasta = { parts = ["pasta", "grain"], cup_g = 140, protein = 5.8, carbs = 30.9, fat = 0.9 }
+bulgur = { parts = ["grain"], cup_g = 182, protein = 3.1, carbs = 18.6, fat = 0.2 }
+couscous = { parts = ["grain"], cup_g = 157, protein = 3.8, carbs = 23.2, fat = 0.2 }
 
 [answers.cups]
 other = 200
@@ -537,6 +742,13 @@ meat = "كم قطعة لحم في الصحن؟ (القطعة نحو {grams} غ)"
 fish = "كم قطعة سمك في الصحن؟ (القطعة نحو {grams} غ)"
 egg = "كم بيضة في الصحن؟ (البيضة نحو {grams} غ)"
 shrimp = "كم حبة روبيان في الصحن؟ (الحبة نحو {grams} غ)"
+
+[answers.texts.unseen]
+chicken = "لا أرى دجاجاً في الصورة. كم قطعة فيه إن وُجد؟ (نحو {grams} غ)"
+meat = "لا أرى لحماً في الصورة. كم قطعة فيه إن وُجد؟ (نحو {grams} غ)"
+fish = "لا أرى سمكاً في الصورة. كم قطعة فيه إن وُجد؟ (نحو {grams} غ)"
+egg = "لا أرى بيضاً في الصورة. كم بيضة فيه إن وُجد؟ (نحو {grams} غ)"
+shrimp = "لا أرى روبياناً في الصورة. كم حبة فيه إن وُجد؟ (نحو {grams} غ)"
 
 [answers.texts.cups]
 rice = "كم كوب رز مطبوخ في الصحن؟ (الكوب نحو {grams} غ)"

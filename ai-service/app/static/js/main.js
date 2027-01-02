@@ -5,7 +5,7 @@ import { answer, choose, rename, setPeople } from "./edits.js";
 import { guard } from "./guard.js";
 import { imageFrom } from "./input.js";
 import { watchMarks } from "./marks.js";
-import { setHandlers } from "./render.js";
+import { draw, setHandlers } from "./render.js";
 import { meal } from "./state.js";
 import { showAdmin, showStats } from "./view.js";
 
@@ -97,6 +97,11 @@ function init() {
     answer: (field, value) => guard(() => answer(field, value)),
     people: (value) => guard(() => setPeople(value)),
     rename: (label, shown) => guard(() => rename(label, shown)),
+    where: () => {
+      meal.where = !meal.where;
+      draw();
+      byId("frame").scrollIntoView({ behavior: "smooth", block: "center" });
+    },
   });
   bindPick();
   bindDrop();

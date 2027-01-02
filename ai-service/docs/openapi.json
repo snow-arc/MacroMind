@@ -494,6 +494,22 @@
           "estimate": {
             "$ref": "#/components/schemas/Portion"
           },
+          "inside": {
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "type": "array",
+            "title": "Inside",
+            "description": "what the food is made of: the known recipe, changed by what is seen in the photo and by the answers"
+          },
+          "where": {
+            "items": {
+              "$ref": "#/components/schemas/Where"
+            },
+            "type": "array",
+            "title": "Where",
+            "description": "maps to colour the ingredients on the photo, optional to use"
+          },
           "used_answers": {
             "items": {
               "type": "string"
@@ -521,6 +537,8 @@
           "known",
           "predictions",
           "estimate",
+          "inside",
+          "where",
           "used_answers",
           "questions"
         ],
@@ -1101,6 +1119,37 @@
         ],
         "title": "Offer"
       },
+      "Part": {
+        "properties": {
+          "part": {
+            "type": "string",
+            "title": "Part",
+            "description": "grain, bread, pasta, potato, meat, chicken, fish, egg, dairy, legumes, vegetables, fruit, nuts, sweets, sauce, drink, sugar or oil"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Arabic name"
+          },
+          "grams": {
+            "type": "integer",
+            "title": "Grams"
+          },
+          "protein": {
+            "type": "number",
+            "title": "Protein",
+            "description": "protein that comes from this part, grams"
+          }
+        },
+        "type": "object",
+        "required": [
+          "part",
+          "name",
+          "grams",
+          "protein"
+        ],
+        "title": "Part"
+      },
       "Per100": {
         "properties": {
           "kcal": {
@@ -1309,6 +1358,15 @@
               }
             ],
             "title": "Guess"
+          },
+          "inside": {
+            "items": {
+              "$ref": "#/components/schemas/SeenPart"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "title": "Inside",
+            "default": []
           }
         },
         "type": "object",
@@ -1511,6 +1569,34 @@
           "text"
         ],
         "title": "Said"
+      },
+      "SeenPart": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Name"
+          },
+          "grams": {
+            "type": "number",
+            "maximum": 50000.0,
+            "minimum": 0.0,
+            "title": "Grams",
+            "default": 0
+          },
+          "protein": {
+            "type": "number",
+            "maximum": 5000.0,
+            "minimum": 0.0,
+            "title": "Protein",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "SeenPart"
       },
       "Talk": {
         "properties": {
@@ -1829,6 +1915,38 @@
         },
         "type": "object",
         "title": "Wants"
+      },
+      "Where": {
+        "properties": {
+          "box": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Box",
+            "description": "the part of the photo this map covers: left, top, right, bottom, 0 to 1"
+          },
+          "side": {
+            "type": "integer",
+            "title": "Side",
+            "description": "rows and columns of the map"
+          },
+          "cells": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cells",
+            "description": "what is seen at each place, row by row: a part of `inside`, or empty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "box",
+          "side",
+          "cells"
+        ],
+        "title": "Where"
       }
     }
   }

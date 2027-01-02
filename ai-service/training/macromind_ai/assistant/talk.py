@@ -9,6 +9,8 @@ from macromind_ai.assistant.fact_talk import asked_nutrient, values
 from macromind_ai.assistant.fit import in_context
 from macromind_ai.assistant.idea_talk import choose, ideas
 from macromind_ai.assistant.illness import speaks_of_illness
+from macromind_ai.assistant.inside_talk import inside
+from macromind_ai.assistant.inside_words import asks_inside
 from macromind_ai.assistant.meal_talk import (agree, correct, go_on, skip,
                                               tell)
 from macromind_ai.assistant.memory import look_at, restore
@@ -26,7 +28,7 @@ HANDLERS = {
     "start": go_on, "yes": agree, "choose": choose, "correct": correct,
     "ask_values": values, "ask_compare": compare, "ask_suggestion": ideas,
     "ask_need": need, "tip": tip, "about_photo": about_photo,
-    "remove": remove,
+    "remove": remove, "ask_inside": inside,
     "ask_day": day, "health": health, "ask_app": simple("app"),
     "greet": simple("greet"), "thanks": simple("thanks"),
     "bye": simple("bye"), "off_topic": simple("off_topic"),
@@ -58,6 +60,8 @@ class Assistant:
         if not speaks_of_illness(slots["items"]):
             if wants_need(memory, slots):
                 return "ask_need"
+            if asks_inside(slots["items"], memory, slots):
+                return "ask_inside"
             special = after_photo(memory, slots)
             if special:
                 return special
@@ -90,10 +94,11 @@ class Assistant:
         if memory.offered and limit:
             slots.setdefault("most_kcal", limit)
         slots["place"] = chosen(items, len(memory.offered))
-        if SWAP.intersection(items):
+        ate = slots.get("told") and slots["foods"]
+        if SWAP.intersection(items) and not ate:
             slots["avoid"] = slots.get("avoid", []) + slots.pop("foods", [])
         slots["nutrient"] = asked_nutrient(items)
-        slots["tip"] = None if slots.get("told") else find_tip(
+        slots["tip"] = None if ate else find_tip(
             items, self.desk.say.texts["tips"])
         goal = (today or {}).get("goal_kcal")
         slots["left"] = goal - (today.get("kcal") or 0) if goal else None

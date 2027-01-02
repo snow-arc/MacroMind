@@ -23,6 +23,7 @@ def main():
         args.folder, os.path.basename(cfg["tune"]["packed"]))))
     for path in (cfg["crop"]["model"], cfg["pieces"]["model"],
                  cfg["app"]["model"], cfg["meal"]["model"],
+                 cfg["inside"]["model"],
                  cfg["nutrition"]["table"], cfg["assistant"]["intents"]):
         print("copied " + shutil.copy(path, args.folder))
 

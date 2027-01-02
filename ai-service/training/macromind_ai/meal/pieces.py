@@ -23,6 +23,10 @@ def add_up_parts(parts):
     for key in SUMS:
         if key in photo:
             photo[key] = sum(part["photo"].get(key, 0) for part in parts)
+    inside = [part["photo"].get("inside", {}) for part in parts]
+    photo["inside"] = {name: sum(one.get(name, 0.0) for one in inside)
+                       for name in dict.fromkeys(
+                           name for one in inside for name in one)}
     if "family" in photo:
         photo["family"] = max(part["photo"].get("family", 0)
                               for part in parts)

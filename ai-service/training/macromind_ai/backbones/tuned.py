@@ -19,6 +19,17 @@ def split_last(forward):
     return run
 
 
+def patches_of(tokens, late):
+    return torch.cat([nn.functional.layer_norm(t.float(), t.shape[-1:])
+                      for t in (tokens, late)], dim=-1)
+
+
+def read_patches(tower, x):
+    tokens, late = tower.layers(x)
+    return (tower.look(tokens[:-1]), tower.trunk.attn_pool(late),
+            patches_of(tokens[:-1], late[:-1]))
+
+
 class TunedTower(nn.Module):
     def __init__(self, vision, saved):
         super().__init__()
@@ -37,7 +48,11 @@ class TunedTower(nn.Module):
     def forward(self, x):
         return self.look(first_layers(self.trunk, self.depth, x))
 
-    def pair(self, x):
+    def layers(self, x):
         tokens = first_layers(self.trunk, self.depth, x)
-        plain = last_layers(self.trunk, self.depth)
-        return self.look(tokens[:-1]), plain(tokens)
+        return tokens, self.trunk.norm(
+            self.trunk.blocks[-self.depth:](tokens))
+
+    def pair(self, x):
+        tokens, late = self.layers(x)
+        return self.look(tokens[:-1]), self.trunk.attn_pool(late)

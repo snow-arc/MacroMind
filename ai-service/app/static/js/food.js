@@ -1,8 +1,9 @@
 import { byId } from "./api.js";
 import { button, el } from "./dom.js";
+import { inside } from "./inside.js";
 import { numbers } from "./numbers.js";
 import { question } from "./questions.js";
-import { titleOf } from "./state.js";
+import { meal, titleOf } from "./state.js";
 
 function head(food) {
   const box = el("div", "head", el("h2", "", titleOf(food)));
@@ -29,9 +30,10 @@ function asks(questions, answers, onAnswer) {
     el("h3", "", "أجب عمّا تعرف ليصير التقدير أدقّ"), ...rows)];
 }
 
-export function drawFood(food, single, answers, onAnswer) {
+export function drawFood(food, single, answers, handlers) {
   byId("food").replaceChildren(head(food), ...values(food, single),
-    ...asks(food.questions, answers, onAnswer));
+    ...inside(food, meal.where, handlers.where),
+    ...asks(food.questions, answers, handlers.answer));
 }
 
 export function drawChips(foods, chosen, onChoose) {

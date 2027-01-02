@@ -9,6 +9,7 @@ export const meal = {
   role: "admin",
   told: {},
   running: 0,
+  where: false,
   first: new Map(),
   memory: new Map(),
 };

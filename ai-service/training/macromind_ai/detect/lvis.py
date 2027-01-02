@@ -13,7 +13,7 @@ from macromind_ai.detect.shapes import clusters, cut_out, overlap, union
 from macromind_ai.infer.foods import area
 
 
-def _notes(url):
+def read_lvis(url):
     raw = requests.get(url, timeout=300)
     raw.raise_for_status()
     with zipfile.ZipFile(io.BytesIO(raw.content)) as packed:
@@ -51,7 +51,7 @@ def _groups(data, spec):
 def _picked(spec):
     rng, by = random.Random(spec["seed"]), collections.defaultdict(list)
     for url in spec["lists"]:
-        for row in _groups(_notes(url), spec):
+        for row in _groups(read_lvis(url), spec):
             by[row[0]].append(row)
     for _, rows in sorted(by.items()):
         rng.shuffle(rows)

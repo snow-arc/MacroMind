@@ -2,13 +2,16 @@ from macromind_ai.assistant.needs import (ASKS, FIELDS, daily,
                                           read_needs)
 
 
+BODY = {"age", "height", "weight"}
+
+
 def wants_need(memory, slots):
-    text = " ".join(slots["items"])
-    if memory.asked in FIELDS and (read_needs(slots["items"], memory.asked)
-                                   or not slots.get("foods")
-                                   and len(slots["items"]) <= 3):
+    items = slots["items"]
+    told = read_needs(items, memory.asked)
+    if memory.asked in FIELDS and (told or not slots.get("foods")
+                                   and len(items) <= 3):
         return True
-    return bool(ASKS.search(text))
+    return len(BODY & set(told)) >= 2 or bool(ASKS.search(" ".join(items)))
 
 
 def need(desk, memory, slots):

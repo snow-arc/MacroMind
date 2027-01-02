@@ -1,11 +1,12 @@
 import os
+from functools import partial
 
 import timm
 import torch
 from torch import nn
 from torchvision import transforms
 
-from macromind_ai.backbones.tuned import TunedTower
+from macromind_ai.backbones.tuned import TunedTower, read_patches
 
 ARCH = "vit_so400m_patch14_siglip_224"
 SIZE, MIDDLE = 224, [0.5, 0.5, 0.5]
@@ -35,7 +36,8 @@ def load_packed(path, device):
     tower = TunedTower(Vision(saved["trunk"], device.type == "cuda"), saved)
     tower.to(device).eval()
     return {"name": "siglip2_food", "device": device, "forward": tower,
-            "pair": tower.pair, "transform": transforms.Compose([
+            "pair": tower.pair, "deep": partial(read_patches, tower),
+            "transform": transforms.Compose([
                 transforms.Resize((SIZE, SIZE),
                                   transforms.InterpolationMode.BICUBIC),
                 transforms.ToTensor(),

@@ -1,6 +1,7 @@
 from macromind_ai.assistant.illness import speaks_of_illness
 
 OTHER = frozenset("غير غيره غيرها غيرهم كمان غيرو".split())
+HOME = frozenset("عندي عنا بالبيت بالتلاجه بالثلاجه متوفر موجود".split())
 SUM = frozenset("المجموع مجموع كلها الكل كله مجموعهم".split())
 AGAINST = frozenset("لا مش مو غلط قصدي".split())
 AMOUNTS = ("count", "counts", "cups", "people", "plates", "size", "oil",
@@ -35,6 +36,9 @@ def by_topic(slots, found, memory, best):
     if memory.offered and found & {"denied", "wish", "most_kcal"} \
             or "foods" not in found and (
                 "plea" in found or memory.seen and words & OTHER):
+        return "ask_suggestion"
+    if words & HOME and "foods" in found and "told" not in found \
+            and not found & {*AMOUNTS}:
         return "ask_suggestion"
     if best != "ask_compare" and _asked_again(found, memory, words) \
             or _how_much(found, memory, words, named):

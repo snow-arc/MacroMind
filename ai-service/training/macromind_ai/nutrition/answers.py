@@ -1,6 +1,7 @@
 from macromind_ai.nutrition.answer_math import MACROS, scale
-from macromind_ai.nutrition.answer_steps import (apply_cups, apply_oil,
-                                                 apply_pieces, apply_portion)
+from macromind_ai.nutrition.answer_parts import apply_cups
+from macromind_ai.nutrition.answer_steps import (apply_oil, apply_pieces,
+                                                 apply_portion)
 
 
 def adjust(photo, dish, answers, spec):
@@ -14,6 +15,7 @@ def solve(photo, dish, answers, spec):
     state = {key: float(photo[key]) for key in ("grams", *MACROS)}
     state["grams"] = max(state["grams"], 1e-6)
     state["counted"] = bool(photo.get("counted"))
+    state["inside"] = dict(photo.get("inside", {}))
     apply_portion(state, dish, answers, spec)
     used = ["size"] if "size" in answers else []
     if apply_pieces(state, dish, answers, spec):
@@ -43,4 +45,4 @@ def _totals(state, spread):
     out = {"grams": round(grams), "low": round(grams * (1 - spread)),
            "high": round(grams * (1 + spread)), "kcal": round(_kcal(state))}
     out.update({key: round(state[key], 1) for key in MACROS})
-    return out
+    return dict(out, inside=state["inside"])

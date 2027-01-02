@@ -18,12 +18,13 @@ def candidates(pantry, meal):
                 yield [label, *tags["goes_with"][:2]], ""
 
 
-def allowed(pantry, labels, wants):
+def allowed(pantry, labels, wants, least):
     banned = set(wants.get("avoid", [])) | set(wants.get("seen", []))
     if wants.get("vegetarian"):
         banned |= MEATS
     parts = pantry.groups(labels) | set(labels)
-    return set(wants.get("include", [])) <= parts and not banned & parts
+    return len(set(wants.get("include", [])) & parts) >= least \
+        and not banned & parts
 
 
 def fitting(pantry, labels, wants, spec):
@@ -38,9 +39,18 @@ def fitting(pantry, labels, wants, spec):
 
 
 def suggest(pantry, wants, spec, seed):
-    rng, found = random.Random(seed), []
+    asked, out = len(set(wants.get("include", []))), []
+    for least in range(asked, min(asked, 1) - 1, -1):
+        used = {label for idea in out for label in idea["foods"]}
+        out += [idea for idea in _ideas(pantry, wants, spec, (seed, least))
+                if not used & set(idea["foods"])]
+    return out[:spec["count"]]
+
+
+def _ideas(pantry, wants, spec, job):
+    rng, found = random.Random(job[0]), []
     for labels, note in candidates(pantry, meal_of(wants)):
-        if not allowed(pantry, labels, wants):
+        if not allowed(pantry, labels, wants, job[1]):
             continue
         share, value = fitting(pantry, labels, wants, spec)
         if share:

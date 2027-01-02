@@ -1,6 +1,6 @@
 import math
 
-from support import ALL, DISHES, PHOTO, SPEC, run, subsets
+from support import ALL, DISHES, NUMBERS, PHOTO, SPEC, run, subsets
 
 from macromind_ai.nutrition.answers import adjust, solve
 
@@ -50,7 +50,7 @@ def test_zero_is_an_answer():
     assert state["grams"] == SPEC["minimum"] and state["protein"] < 1e-3
     state, used = solve(PHOTO, mixed, {"cups": 0.0}, SPEC)
     assert used == ["cups"] and state["carbs"] < PHOTO["carbs"]
-    bare = dict(PHOTO, carbs=1.0)
+    bare = dict(PHOTO, carbs=1.0, inside={})
     state, used = solve(bare, mixed, {"cups": 0.0}, SPEC)
     assert used == ["cups"] and state["carbs"] == 1.0
     state, used = solve(bare, mixed, {"cups": 0.5}, SPEC)
@@ -62,8 +62,9 @@ def test_finite_positive_not_mutated():
     answers, keep = dict(ALL), dict(row)
     out = adjust(photo, row, answers, SPEC)[0]
     assert (photo, row, answers) == (PHOTO, keep, ALL)
-    for value in out.values():
-        assert math.isfinite(value) and value >= 0
+    for key in NUMBERS:
+        assert math.isfinite(out[key]) and out[key] >= 0
+    assert all(grams >= 0 for grams in out["inside"].values())
     state = solve(PHOTO, row, ALL, SPEC)[0]
     macro = 4 * state["protein"] + 4 * state["carbs"] + 9 * state["fat"]
     assert out["kcal"] == round(macro)

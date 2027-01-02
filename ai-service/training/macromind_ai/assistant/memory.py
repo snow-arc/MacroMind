@@ -41,6 +41,12 @@ class Need(BaseModel):
     move: Literal["low", "light", "medium", "high"] | None = None
 
 
+class SeenPart(BaseModel):
+    name: str = Field(max_length=40)
+    grams: float = Field(0, ge=0, le=50000)
+    protein: float = Field(0, ge=0, le=5000)
+
+
 class Pictured(BaseModel):
     foods: list[Label] = Field([], max_length=8)
     kcal: float = Field(0, ge=0, le=50000)
@@ -48,6 +54,7 @@ class Pictured(BaseModel):
     carbs: float = Field(0, ge=0, le=5000)
     fat: float = Field(0, ge=0, le=5000)
     guess: int | None = Field(None, ge=1, le=20)
+    inside: list[SeenPart] = Field([], max_length=24)
 
 
 class Memory(BaseModel):

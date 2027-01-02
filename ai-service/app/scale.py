@@ -4,6 +4,10 @@ from macromind_ai.nutrition.alike import agreement
 from macromind_ai.nutrition.named import one_cup
 
 
+def fits(photo, dish, far):
+    return not dish or photo["grams"] <= far * dish["portion_g"]
+
+
 class Scale:
     def __init__(self, cfg, naming, models):
         self.cfg, self.naming = cfg, naming
@@ -20,18 +24,23 @@ class Scale:
                     photo=add_up_parts(food["parts"]))
 
     def _part(self, food):
-        label, best = food["label"], food["top"][0]
-        chosen = label != best["label"]
-        near = 1.0 if chosen else nearness(self.eyes["model"],
-                                           food["feature"], label)
+        label = food["label"]
         dish, usual = self.naming.dishes.get(label), self.naming.usual(label)
+        chosen = label != food["top"][0]["label"]
+        sure = chosen or self._agreed(food["top"])
         if dish and dish["drink"] and usual:
-            food["photo"], food["known"] = one_cup(dish, usual), True
-        else:
-            food["photo"], food["known"] = self.meals.look(
-                food, near, (dish, usual))
-        food["dish"] = dish if food["known"] else None
-        food["sure"] = food["known"] and (chosen or self._agreed(food["top"]))
+            food.update(known=True, sure=sure, dish=dish,
+                        photo=one_cup(dish, usual))
+            return
+        photo = self.meals.weigh(food, dish, sure)
+        known = bool(usual) and (chosen or nearness(
+            self.eyes["model"], food["feature"], label)
+            > self.cfg["meal"]["known"]) and (sure or fits(
+                photo, dish, self.cfg["meal"]["far"]))
+        about = label, usual if known else None, food["taken"]
+        food.update(known=known, sure=known and sure,
+                    dish=dish if known else None,
+                    photo=self.meals.values.fill(photo, about, food["seen"]))
 
     def _agreed(self, top):
         spec = self.cfg["app"]

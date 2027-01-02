@@ -46,7 +46,7 @@ def amount_of(desk, label, said, share):
     if count is not None and dish["protein"]:
         value, _ = adjust(pantry.values(label), dish, {"pieces": count},
                           desk.plan.spec)
-        return "meat", count, value
+        return "meat" if count else "none", count, value
     if share or count:
         return "plates", share or count, pantry.values(label, share or count)
     return "portion", 1, pantry.values(label)

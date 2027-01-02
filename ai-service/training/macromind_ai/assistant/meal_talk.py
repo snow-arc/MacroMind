@@ -1,5 +1,6 @@
 from macromind_ai.assistant.beside import beside, named_foods
 from macromind_ai.assistant.changes import wrong_food
+from macromind_ai.assistant.kinds import still_lost
 from macromind_ai.assistant.memory import new_meal, photo_fields
 from macromind_ai.assistant.say import ask
 from macromind_ai.assistant.take import take_amounts
@@ -39,7 +40,8 @@ def tell(desk, memory, slots):
     said = [desk.say.pick("changed" if memory.pictured else "noted",
                           memory.turn, what="، ".join(what))
             if what else "", beside(desk, extra)]
-    lost = [] if memory.pictured and what else lost
+    lost = [] if memory.pictured and what else still_lost(
+        desk, memory, lost)
     which = which_kind(desk, memory, lost, said[0])
     if which:
         return which

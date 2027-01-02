@@ -3,6 +3,7 @@ import { ideaCard } from "./ideas.js";
 import { button, el } from "./dom.js";
 import { applyChanges } from "./edits.js";
 import { guard } from "./guard.js";
+import { insideMeal } from "./inside.js";
 import { chosenFood, meal } from "./state.js";
 
 const HELLO = {
@@ -38,7 +39,10 @@ function seenPhoto() {
   const first = chosenFood()?.label ?? data.foods[0].label;
   const foods = new Set([first, ...data.foods.map((food) => food.label)]);
   const guess = data.family ? data.questions[0].start : null;
-  return { foods: [...foods].slice(0, 8), kcal, protein, carbs, fat, guess };
+  return {
+    foods: [...foods].slice(0, 8), kcal, protein, carbs, fat, guess,
+    inside: insideMeal(data),
+  };
 }
 
 async function send(text) {
@@ -72,6 +76,12 @@ function forPeople(count) {
   return few[count] || `لـ${count} ${count > 10 ? "شخصاً" : "أشخاص"}`;
 }
 
+function notSeen(data) {
+  const asked = data.foods.flatMap((food) => food.questions)
+    .find((one) => one.field === "pieces" && one.text.startsWith("لا أرى"));
+  return asked ? `${asked.text.split(" (")[0]} ` : "";
+}
+
 export function greetPhoto(data) {
   if (!data.total) {
     return;
@@ -79,7 +89,7 @@ export function greetPhoto(data) {
   const sure = data.foods.filter((food) => food.confident)
     .map((food) => food.name).join(" و");
   const text = `وصلت الصورة${sure ? `: ${sure}` : ""}.`
-    + ` تقريباً ${perPerson(data)}. `;
+    + ` تقريباً ${perPerson(data)}. ${notSeen(data)}`;
   const guess = data.questions[0]?.start;
   show(data.family
     ? { text: `${text}شكلها ${forPeople(guess)}. صح؟`,

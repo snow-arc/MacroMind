@@ -48,13 +48,13 @@ def embed_foods(bundle, image, cfg, detector):
     x = torch.stack([bundle["transform"](crop) for crop in crops]
                     + [square(image)])
     with torch.no_grad(), mixed(bundle["device"], cfg):
-        dishes, views = bundle["pair"](x.to(bundle["device"]))
+        dishes, views, patches = bundle["deep"](x.to(bundle["device"]))
     views = views.float().cpu().numpy()
     return {"full": views[-1:], "foods": [
         {"box": box[:4], "score": box[4], "crop": crop,
-         "feature": feature[None], "view": view[None]}
-        for box, crop, feature, view in zip(
-            boxes, crops, dishes.float().cpu().numpy(), views)]}
+         "feature": feature[None], "view": view[None], "patches": patch}
+        for box, crop, feature, view, patch in zip(
+            boxes, crops, dishes.float().cpu().numpy(), views, patches)]}
 
 
 def top_k(model, feature, cfg, named=()):

@@ -12,7 +12,11 @@ SPEC = SETTINGS_ALL["answers"]
 FIELDS = ("size", "pieces", "cups", "oil", "people")
 ALL = {"size": "large", "pieces": 2.5, "cups": 1.0, "oil": "high",
        "people": 3}
-PHOTO = {"grams": 400.0, "protein": 30.0, "carbs": 50.0, "fat": 15.0}
+INSIDE = {"grain": 150.0, "chicken": 80.0, "vegetables": 150.0,
+          "oil": 8.0}
+PHOTO = {"grams": 400.0, "protein": 30.0, "carbs": 50.0, "fat": 15.0,
+         "inside": INSIDE}
+NUMBERS = ("grams", "low", "high", "kcal", "protein", "carbs", "fat")
 
 
 def dish(protein=None, starch=None, unit=None):

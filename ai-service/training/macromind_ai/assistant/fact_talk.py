@@ -1,4 +1,5 @@
 from macromind_ai.assistant.arabic import forms
+from macromind_ai.assistant.kinds import left_out
 from macromind_ai.assistant.known import MACROS
 from macromind_ai.assistant.portion import (amount_of, plates_said,
                                             said_of)
@@ -20,10 +21,11 @@ def asked_nutrient(items):
 
 def _one(desk, label, amount, nutrient):
     key, count, value = amount
-    unit = desk.pantry.dishes[label]["unit"]
+    dish = desk.pantry.dishes[label]
+    unit = desk.say.texts["without"][dish["protein"]] if key == "none" \
+        else dish["unit"]["ar"] if dish["unit"] else ""
     shown = desk.say.texts["shown"][key].format(
-        value=f"{count:g}", unit=unit["ar"] if unit else "",
-        grams=round(value["grams"]))
+        value=f"{count:g}", unit=unit, grams=round(value["grams"]))
     numbers = {k: round(value[k]) for k in (*MACROS, "kcal")}
     if nutrient in MACROS:
         return desk.say.pick(
@@ -37,7 +39,7 @@ def _one(desk, label, amount, nutrient):
 def _meal(desk, memory, nutrient):
     seen = memory.pictured
     found = {k: round(v) for k, v in (
-        seen.model_dump(exclude={"foods", "guess"}) if seen
+        seen.model_dump(exclude={"foods", "guess", "inside"}) if seen
         else desk.plan.guess(memory)).items()}
     if nutrient not in MACROS:
         return desk.reply(memory, desk.say.pick(
@@ -63,6 +65,8 @@ def values(desk, memory, slots):
 
 def _told(desk, memory, labels, slots):
     weights, counts = said_of(desk, slots, labels)
+    counts.update({x: 0 for x in labels if left_out(
+        desk.pantry.dishes[x]["protein"], slots.get("avoid", []))})
     memory.before = [x for x in memory.about if x not in labels]
     memory.about, memory.topic = labels, "values"
     share = plates_said(slots, desk.cfg["answers"]["sizes"])
@@ -77,5 +81,5 @@ def _told(desk, memory, labels, slots):
     lines.append(desk.care(memory, labels))
     return desk.reply(memory, "\n".join(filter(None, lines)),
                       cards=[desk.card([x], amounts[x][2]["grams"]
-                             / desk.pantry.dishes[x]["portion_g"])
-                             for x in labels])
+                             / desk.pantry.dishes[x]["portion_g"],
+                             value=amounts[x][2]) for x in labels])

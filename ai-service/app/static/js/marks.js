@@ -1,7 +1,8 @@
 import { byId } from "./api.js";
 import { button, el } from "./dom.js";
 import { placeTags } from "./tags.js";
-import { guessOf, titleOf } from "./state.js";
+import { guessOf, meal, titleOf } from "./state.js";
+import { whereLayer } from "./where.js";
 
 function area(food) {
   const [left, top, right, bottom] = food.box;
@@ -43,6 +44,7 @@ export function drawMarks(foods, chosen, onChoose) {
     .sort((a, b) => area(b) - area(a));
   layer.classList.toggle("fresh", !layer.childElementCount);
   layer.replaceChildren(
+    ...whereLayer(foods.find((food) => food.id === chosen), meal.where),
     ...boxed.flatMap((food) => (food.boxes || [food.box]).map(
       (box) => frame(food, box, food.id === chosen, onChoose))),
     ...boxed.flatMap((food) => spots(food, food.id === chosen)),

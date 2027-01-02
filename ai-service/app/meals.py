@@ -3,38 +3,36 @@ import math
 import torch
 
 from macromind_ai.feedback.calibration import read_weights, store_weight
+from macromind_ai.inside.values import Values
 from macromind_ai.meal.counted import by_pieces, is_counted
-from macromind_ai.meal.estimate import (dish_trust, lean_on_table,
-                                        read_photo)
+from macromind_ai.meal.estimate import read_photo
 from macromind_ai.meal.model import load_meal
 from macromind_ai.meal.train import train_meal
 from pieces import Pieces
 
 
 class Meals:
-    def __init__(self, cfg, device):
+    def __init__(self, cfg, device, inside):
         self.cfg = cfg
         self.device = device
         self.model = load_meal(cfg["meal"]["model"], device)
         self.pieces = Pieces(cfg, device)
+        self.values = Values(cfg, inside)
 
-    def look(self, food, near, about):
-        dish, per100 = about
+    def weigh(self, food, dish, sure):
         views = [torch.tensor(food[v], device=self.device)
                  for v in ("view", "full")]
         beside = self.cfg["meal"]["beside"] * math.log(food["rank"])
         photo = read_photo(self.model, views, food["share"], beside)
         food["raw"] = photo
         counted = self.pieces.weigh(food, dish, photo) if dish else None
-        if counted:
-            photo = counted
-        elif is_counted(self.model, dish, food["label"]):
-            photo = by_pieces(photo, dish["unit"]["grams"])
-        trust = dish_trust(near, self.cfg["meal"]["known"])
-        if per100 is None or trust == 0:
-            return photo, False
-        soft = self.cfg["meal"]["soft"]["macros"]
-        return lean_on_table(photo, per100, trust, soft), True
+        far = self.cfg["meal"]["far"]
+        times = counted["grams"] / photo["grams"] if counted else 0
+        if counted and times < far and (sure or times > 1 / far):
+            return counted
+        if is_counted(self.model, dish, food["label"]):
+            return by_pieces(photo, dish["unit"]["grams"])
+        return photo
 
     def calibrate(self, food, grams):
         store_weight(self.cfg, food, {

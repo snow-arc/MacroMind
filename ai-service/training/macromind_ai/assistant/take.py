@@ -1,17 +1,17 @@
-KINDS = {"chicken": "chicken", "meat": "meat", "fish": "fish", "egg": "eggs",
-         "shrimp": "fish"}
+from macromind_ai.assistant.kinds import left_out
+
 LOOSE = {"chicken_pieces": "chicken", "beef_pieces": "meat"}
 STARCH = {"أرز": "rice", "brown_rice": "rice", "yellow_rice": "rice",
           "vermicelli_rice": "rice", "plain_spaghetti": "pasta",
           "plain_short_pasta": "pasta", "bulgur": "bulgur"}
 
 
-def same_food(desk, memory, label):
+def same_food(desk, foods, label):
     kind, starch = LOOSE.get(label), STARCH.get(label)
-    for food in memory.foods if starch and label not in memory.foods else ():
+    for food in foods if starch and label not in foods else ():
         if desk.pantry.dishes[food]["starch"] == starch:
             return food
-    for food in memory.foods if kind else ():
+    for food in [x for x in foods if x != label] if kind else ():
         if desk.pantry.dishes[food]["protein"] == kind \
                 or kind in desk.pantry.tags[food]["groups"]:
             return food
@@ -36,7 +36,7 @@ def _without(desk, memory, slots):
     noted = []
     for label in memory.foods:
         kind = desk.pantry.dishes[label]["protein"]
-        if kind and KINDS[kind] in slots.get("avoid", []):
+        if left_out(kind, slots.get("avoid", [])):
             memory.counts[label] = 0.0
             noted.append(desk.say.texts["without"][kind])
     return noted

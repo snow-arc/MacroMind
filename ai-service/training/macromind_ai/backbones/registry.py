@@ -1,8 +1,11 @@
+from functools import partial
+
 import open_clip
 import timm
 import torch
 
-from macromind_ai.backbones.tuned import TunedTower, split_last
+from macromind_ai.backbones.tuned import (TunedTower, read_patches,
+                                          split_last)
 
 SPECS = {
     "effnet_b3": ("timm", "efficientnet_b3.ra2_in1k", {}),
@@ -59,5 +62,5 @@ def load_backbone(name, device, tail=None):
         model, transform, forward = _clip(arch, extra)
     model.to(device).eval()
     return {"name": name, "device": device, "transform": transform,
-            "forward": forward,
+            "forward": forward, "deep": partial(read_patches, model),
             "pair": getattr(model, "pair", split_last(forward))}

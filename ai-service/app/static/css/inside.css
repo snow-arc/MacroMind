@@ -1,0 +1,60 @@
+.inside h3 {
+  font-size: 15px;
+}
+
+.inside ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inside li {
+  display: grid;
+  grid-template-columns: 92px 1fr 52px 78px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.inside li b {
+  text-align: start;
+}
+
+.inside li small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.inside .line {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.inside .level {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #c9b79c;
+  transition: width 0.3s;
+}
+
+.inside-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+
+.inside-head h3 {
+  margin: 0;
+}
+
+.where {
+  position: absolute;
+  border-radius: 14px;
+  opacity: 0.6;
+}

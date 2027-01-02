@@ -1,6 +1,7 @@
 from macromind_ai.assistant.amounts import read_amounts
 from macromind_ai.assistant.arabic import tokens
 from macromind_ai.assistant.foods import find_foods
+from macromind_ai.assistant.loaves import filled_loaves
 from macromind_ai.assistant.link import counted, weighed
 from macromind_ai.assistant.manner import size_and_oil
 from macromind_ai.assistant.meals import read_meals
@@ -41,7 +42,8 @@ def _manner(items, meals):
 
 def read_slots(text, index):
     raw, items = tokens(text)
-    foods, unknown = settle(items, raw, find_foods(items, index))
+    foods, unknown = settle(items, raw, filled_loaves(
+        items, find_foods(items, index)))
     avoid, denied = negations(items, foods)
     kept = latest([f for f in foods if f["place"] not in denied], items)
     meals = [m for m in read_meals(items) if m["place"] not in denied]

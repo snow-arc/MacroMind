@@ -62,6 +62,24 @@ class Question(BaseModel):
                                 "show it as a guess and step from it")
 
 
+class Part(BaseModel):
+    part: str = Field(description="grain, bread, pasta, potato, meat, "
+                      "chicken, fish, egg, dairy, legumes, vegetables, "
+                      "fruit, nuts, sweets, sauce, drink, sugar or oil")
+    name: str = Field(description="Arabic name")
+    grams: int
+    protein: float = Field(description="protein that comes from this part, "
+                           "grams")
+
+
+class Where(BaseModel):
+    box: list[float] = Field(description="the part of the photo this map "
+                             "covers: left, top, right, bottom, 0 to 1")
+    side: int = Field(description="rows and columns of the map")
+    cells: list[str] = Field(description="what is seen at each place, row "
+                             "by row: a part of `inside`, or empty")
+
+
 class Food(BaseModel):
     id: int = Field(description="send it back as food in /estimate")
     box: list[float] = Field(description="left, top, right, bottom as "
@@ -77,6 +95,11 @@ class Food(BaseModel):
                         "values come from the photo alone")
     predictions: list[Guess]
     estimate: Portion
+    inside: list[Part] = Field(description="what the food is made of: the "
+                               "known recipe, changed by what is seen in "
+                               "the photo and by the answers")
+    where: list[Where] = Field(description="maps to colour the ingredients "
+                               "on the photo, optional to use")
     used_answers: list[str]
     questions: list[Question]
 

@@ -16,7 +16,7 @@ class Reader:
         self.naming = Naming(cfg)
         self.device = setup_device(cfg)
         self.eyes = load_eyes(cfg, self.device)
-        self.meals = Meals(cfg, self.device)
+        self.meals = Meals(cfg, self.device, self.eyes["inside"])
         self.scale = Scale(cfg, self.naming, (self.eyes, self.meals))
 
     def reload(self):
@@ -35,6 +35,12 @@ class Reader:
             food.update(full=seen["full"], share=float(share),
                         rank=float(share / shares.max()))
         foods = gather(foods, self.naming.dishes)
-        for food in foods:
+        mains = [self.meals.values.main_part(f["label"]) for f in foods]
+        for place, food in enumerate(foods):
+            for part in food["parts"]:
+                part["taken"] = mains[:place] + mains[place + 1:]
             self.scale.weigh(food)
-        return sorted(foods, key=lambda f: -f["photo"]["grams"])
+        least = self.cfg["inside"]["unnamed"]
+        return sorted((food for food in foods if food["known"]
+                       or food["chance"] >= least),
+                      key=lambda food: -food["photo"]["grams"])

@@ -1,4 +1,5 @@
-from macromind_ai.assistant.take import same_food
+from macromind_ai.assistant.kinds import topped_with
+from macromind_ai.assistant.take import LOOSE, STARCH, same_food
 from macromind_ai.assistant.topic import AMOUNTS
 
 THIS = frozenset("هاي هاد هادا هاذا هذا هذه هذي هيه هي هو".split())
@@ -17,7 +18,10 @@ def points_at(memory, slots):
 
 
 def named_foods(desk, memory, slots):
-    same = {x: same_food(desk, memory, x) for x in slots.get("foods", [])}
+    said = slots.get("foods", []) + topped_with(desk, slots)
+    near = [*memory.foods, *(x for x in said if x in LOOSE or x not in STARCH)]
+    same = {x: same_food(desk, memory.foods if x in STARCH else near, x)
+            for x in said}
     seen = memory.pictured
     extra = [x for x in same.values() if seen and x not in seen.foods]
     for owner, amount in (("count_of", "count"), ("cups_of", "cups")):
@@ -29,8 +33,9 @@ def named_foods(desk, memory, slots):
         "weights", {}).items() if k is None or k in same}
     memory.foods = [x for x in dict.fromkeys([
         *memory.foods, *same.values()]) if x not in slots.get("avoid", [])][:8]
-    memory.about = list(same.values())[:4] or memory.about
-    return list(same.values()), extra
+    here = list(dict.fromkeys(same.values()))
+    memory.about = here[:4] or memory.about
+    return here, extra
 
 
 def remove(desk, memory, slots):

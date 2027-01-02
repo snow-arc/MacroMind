@@ -14,13 +14,17 @@ def scale(state, grams):
     ratio = grams / state["grams"]
     for key in MACROS:
         state[key] *= ratio
+    state["inside"] = {part: value * ratio
+                       for part, value in state["inside"].items()}
     state["grams"] = grams
 
 
-def swap(state, old, new, row):
+def swap(state, change, row):
+    part, old, new = change
     for key in MACROS:
         state[key] += (new - old) * row[key] / 100
     state["grams"] += new - old
+    state["inside"][part] = new
 
 
 def piece_grams(dish, spec):

@@ -9,8 +9,8 @@ def meal_questions(spec, guess=None):
 
 
 def questions(dish, spec, seen=None):
-    texts, pieces = spec["texts"], _pieces(dish, spec)
-    if pieces is not None and dish["unit"] and seen is not None:
+    texts, pieces = spec["texts"], _pieces(dish, spec, seen)
+    if pieces is not None and seen:
         pieces = dict(pieces, start=seen)
     if dish is not None and dish["drink"]:
         return [pieces]
@@ -30,15 +30,15 @@ def _size(dish, spec):
     return choices("size", text, spec["sizes"], texts["sizes"])
 
 
-def _pieces(dish, spec):
+def _pieces(dish, spec, seen):
     if dish is None or not (dish["unit"] or dish["protein"]):
         return None
     if dish["unit"]:
         text = spec["texts"]["cup" if dish["drink"] else "unit"].format(
             unit=dish["unit"]["ar"], grams=f"{dish['unit']['grams']:g}")
     else:
-        text = spec["texts"]["pieces"][dish["protein"]].format(
-            grams=f"{piece_grams(dish, spec):g}")
+        text = spec["texts"]["unseen" if seen == 0 else "pieces"][
+            dish["protein"]].format(grams=f"{piece_grams(dish, spec):g}")
     return number("pieces", text, spec["limits"]["pieces"])
 
 

@@ -1,0 +1,40 @@
+from macromind_ai.nutrition.answer_math import piece_grams, pull, swap
+
+
+def _inside(state, parts):
+    found = {part: state["inside"].pop(part, 0.0) for part in parts}
+    main, total = max(found, key=found.get), sum(found.values())
+    state["inside"][main] = total
+    return main, total
+
+
+def change_meat(state, row, count, spec):
+    part, meat = _inside(state, row["parts"])
+    if count is not None:
+        told = count * row["piece_g"]
+        new = pull(told, max(meat, told / 2), spec["trust"]["pieces"],
+                   spec["band"]) if count > 0 else 0.0
+        swap(state, (part, meat, new), row)
+        meat = new
+    state["meat_fat"] = meat * row["fat"] / 100
+
+
+def apply_cups(state, dish, answers, spec):
+    cups = answers.get("cups")
+    if dish is None or not dish["starch"] or cups is None:
+        return False
+    row = spec["starches"][dish["starch"]]
+    part, starch = _inside(state, row["parts"])
+    told = cups * row["cup_g"]
+    new = pull(told, max(starch, told / 2), spec["trust"]["cups"],
+               spec["band"]) if cups > 0 else 0.0
+    swap(state, (part, starch, new), row)
+    return True
+
+
+def count_meat(inside, dish, spec):
+    if dish is None or dish["unit"] or not dish["protein"]:
+        return None
+    grams = sum(inside.get(part, 0) for part in spec["proteins"][
+        dish["protein"]]["parts"])
+    return round(2 * grams / piece_grams(dish, spec)) / 2

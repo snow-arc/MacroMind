@@ -1,8 +1,10 @@
 from threading import Lock
 
 from macromind_ai.infer.look import NOT_FOOD
+from macromind_ai.inside.show import what_is_inside, where_it_is
 from macromind_ai.nutrition.answer_input import read_answers
 from macromind_ai.nutrition.answers import adjust
+from macromind_ai.nutrition.answer_parts import count_meat
 from macromind_ai.nutrition.named import (count_pieces, guess_people,
                                           read_named, share_answers)
 from macromind_ai.nutrition.questions import meal_questions, questions
@@ -20,7 +22,7 @@ def edges(box):
 
 class Plates:
     def __init__(self, cfg):
-        self.spec = cfg["answers"]
+        self.spec, self.inside = cfg["answers"], cfg["inside"]
         self.reader = Reader(cfg)
         self.pending = Pending(cfg["app"]["pending"])
         self.turn, self.change = Lock(), Lock()
@@ -71,6 +73,8 @@ class Plates:
         dish = food["dish"]
         estimate, used = adjust(food["photo"], dish, answers, self.spec)
         pieces = count_pieces(estimate["grams"], dish, answers.get("pieces"))
+        meat = count_meat(food["photo"].get("inside", {}), dish, self.spec)
+        inside = what_is_inside(estimate, dish, self.inside)
         return {"id": place, "label": food["label"],
                 "box": edges(food["box"]),
                 "boxes": [edges(box) for box in food["boxes"]],
@@ -80,5 +84,8 @@ class Plates:
                 "predictions": [dict(guess, confidence=round(
                     guess["confidence"], 4)) for guess in food["top"]],
                 "estimate": dict(estimate, pieces=pieces),
+                "inside": inside, "where": where_it_is(
+                    food["parts"], inside, self.reader.cfg["crop"]["margin"]),
                 "used_answers": used,
-                "questions": questions(dish, self.spec, pieces)}
+                "questions": questions(dish, self.spec, meat
+                                       if pieces is None else pieces)}

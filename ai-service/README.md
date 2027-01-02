@@ -50,9 +50,9 @@ docker build -t macromind-ai .
 docker run -p 8800:8800 -v /path/to/macromind-data:/data macromind-ai
 ```
 
-`/data/models` needs seven files: `vision.pt`, `detector.pt`, `pieces.pt`, `current.pt`,
-`meal.pt`, `nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is downloaded at the
-start. This command collects them on the machine that trained the models:
+`/data/models` needs eight files: `vision.pt`, `detector.pt`, `pieces.pt`, `inside.pt`,
+`current.pt`, `meal.pt`, `nutrition.json` and `intents.npz`, together 1.2 GB. Nothing is
+downloaded at the start. This command collects them on the machine that trained the models:
 
 ```
 .venv/bin/python -m macromind_ai.cli.pack /path/to/macromind-data/models
@@ -84,7 +84,10 @@ restart to change it.
 1. Our own detector (D-FINE small) draws a box around every food and drink, up to six. It is
    trained on 12,290 phone photos of MyFoodRepo with a box around every food, and on 9,990
    photos of our own sources where Grounding DINO drew the boxes.
-2. SigLIP 2 So400m looks at every food. Its last four blocks were trained twice on our
+2. A linear layer on the vision model decides whether a box holds food at all. A photo of a
+   person, a pet or a bar of soap gets an empty answer and no suggestions. A box without a
+   clear name has to look even more like food to stay.
+3. SigLIP 2 So400m looks at every food. Its last four blocks were trained twice on our
    photos, the second time with many more everyday foods. Both versions are kept as two eyes
    on the same model: each has its own linear layer, and the average of their scores names
    the food. Foods that are rare in Jordan need more evidence, and foods the user named
@@ -92,18 +95,23 @@ restart to change it.
    of a kabsa is a part of the kabsa, small things without a clear name are left out, and
    pieces of one food that lie apart are added up. When a side dish is cut out, the dishes
    around it are painted grey: without this, bread beside a soup was called soup.
-3. The meal model reads the original SigLIP features of the food and of the whole photo, and
-   the share of the photo the food covers. It gives the weight and the protein,
-   carbohydrates and fat per gram. It first decides between the plate of one person and a
-   family tray, because trays have their own line.
-4. Foods that are eaten by the piece (falafel, eggs, bread, fruit, nuts) are counted by a
+4. The meal model reads the original SigLIP features of the food and of the whole photo, and
+   the share of the photo the food covers. It gives the weight. It first decides between the
+   plate of one person and a family tray, because trays have their own line.
+5. Foods that are eaten by the piece (falafel, eggs, bread, fruit, nuts) are counted by a
    second detector that draws a box around every piece. The weight is the count times the
    weight of one piece. When a piece can have several sizes (a slice or a whole pizza, a half
    or a whole sandwich), the size that fits the estimate of the meal model best is taken.
-5. The service says it is not sure when the name has less than half of the probability or
-   scores far below the usual score of its class. For a food that looks like its class the
-   values per gram lean on the nutrition table.
-6. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
+6. Protein, carbohydrates and fat are not guessed from the photo. A food that looks like its
+   class gets the values of the nutrition table. The recipe of the dish is then compared with
+   what is seen: a small head on the same vision model names the ingredient in each of the
+   256 patches of the food, so a maqluba without chicken loses the protein of the chicken and
+   a plate with much more of it gains. What is usually hidden, such as the meat in stuffed
+   zucchini, stays as in the recipe. A food without a known name is added up from the
+   ingredients that are seen. `inside` in the reply lists them with their weight.
+7. The service says it is not sure when the name has less than half of the probability or
+   scores far below the usual score of its class.
+8. The answers of the user move the estimate: size of the portion, pieces, cups, oil and how
    many people share the plate. For a tray the service guesses the number of people, and the
    user accepts or corrects it.
 
@@ -192,6 +200,37 @@ here. The first half helped to choose the limits of the counter, the second half
 | first half                         | 78     | 36%             | 75%                       |
 | second half                        | 79     | 34%             | 75%                       |
 
+### Ingredients, and what is not food
+
+The ingredient head names the right ingredient in 84% of the patches of 2,135 photos that it
+did not learn from. Adding up what it sees with fixed values for each ingredient, without
+any training on weighed food, gives the protein of 5,614 plates with known values:
+
+| dataset    | plates | typical error, protein per 100 g | error when every plate gets the same value |
+|------------|--------|----------------------------------|--------------------------------------------|
+| cafeteria  | 1,567  | 1.6 g                            | 4.5 g                                      |
+| phone      | 885    | 3.6 g                            | 9.9 g                                      |
+| acetada    | 708    | 1.3 g                            | 1.9 g                                      |
+| china      | 2,454  | 1.4 g                            | 4.9 g                                      |
+
+On 141 web photos of maqluba, kabsa, biryani, mansaf, couscous, pasta, salad, pizza, stews
+and sandwiches, sorted by eye into photos with and without meat before any model had seen
+them:
+
+| what the eye sees | photos | meat in the answer, share of the weight | protein per 100 g |
+|-------------------|--------|-----------------------------------------|-------------------|
+| no meat           | 72     | 0%, more than 5% in four photos         | 2.8 g             |
+| a little          | 18     | 12%                                     | 10.8 g            |
+| a lot             | 51     | 37%                                     | 11.1 g            |
+
+The whole service was compared with the earlier design, a model that guessed the values from
+the photo, on 237 weighed plates from kitchens that design had not seen. The protein is
+close to the true value (within 25% or 1 g per 100 g) in 56% of the plates instead of 40%,
+the carbohydrates in 51% instead of 38% and the fat in 39% instead of 28%.
+
+Of 101 photos of people, pets, maps, medicine, shoes, soap and empty rooms, 100 get an empty
+answer. Of 14,000 test photos of food the same rule refuses 0.1%.
+
 ### Assistant
 
 | part                                                    | size          | right |
@@ -225,6 +264,8 @@ cd training
 ../.venv/bin/python -m macromind_ai.cli.build_weighed
 ../.venv/bin/python -m macromind_ai.cli.extract_weighed
 ../.venv/bin/python -m macromind_ai.cli.extract_singles
+../.venv/bin/python -m macromind_ai.cli.fetch_inside
+../.venv/bin/python -m macromind_ai.cli.inside
 ../.venv/bin/python -m macromind_ai.cli.meal
 ../.venv/bin/python -m macromind_ai.cli.assistant
 ```
@@ -244,9 +285,11 @@ cd training
 | build_weighed   | reads the weighed datasets into one list                             |
 | extract_weighed | finds the foods in new weighed photos and computes their features    |
 | extract_singles | the same for single foods on full plates                             |
+| fetch_inside    | downloads photos with a mask of every ingredient, and without food   |
+| inside          | trains the parts that see ingredients and refuse what is not food    |
 | meal            | trains the meal model, `--evaluate` prints the table above           |
 | assistant       | trains the part of the assistant that understands what the user wants |
-| pack            | collects the seven model files that serving needs in one folder      |
+| pack            | collects the eight model files that serving needs in one folder      |
 | describe        | writes the pages in `docs/` from the running service, see below      |
 
 `describe` keeps the contract for the backend true: it asks the running service for a photo,
@@ -268,6 +311,8 @@ for test in tests/test_*.py; do .venv/bin/python "$test"; done
 | Food-101N, checked labels  | 46,686  | research use                  |
 | MyFoodRepo (AIcrowd 2022)  | 16,848  | CC BY 4.0                     |
 | LVIS, every piece in a box | 4,632   | CC BY 4.0, photos from COCO   |
+| LVIS, photos without food  | 4,061   | CC BY 4.0, photos from COCO   |
+| FoodSeg103, ingredients    | 7,118   | Apache-2.0                    |
 | web photos collected by us | 12,896  | used here, not redistributed  |
 
 | weights                              | photos | licence         |

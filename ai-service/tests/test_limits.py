@@ -1,6 +1,6 @@
 import math
 
-from support import ALL, DISHES, PHOTO, SPEC, run
+from support import ALL, DISHES, NUMBERS, PHOTO, SPEC, run
 
 from macromind_ai.nutrition.answers import adjust
 from macromind_ai.nutrition.total import add_up
@@ -9,7 +9,7 @@ TOL = {"kcal": 1.0, "grams": 0.1, "protein": 0.1, "carbs": 0.1, "fat": 0.1}
 
 
 def sane(out):
-    assert all(math.isfinite(v) and v >= 0 for v in out.values())
+    assert all(math.isfinite(out[k]) and out[k] >= 0 for k in NUMBERS)
     assert out["low"] <= out["grams"] <= out["high"]
     macro = 4 * out["protein"] + 4 * out["carbs"] + 9 * out["fat"]
     assert abs(macro - out["kcal"]) <= 2

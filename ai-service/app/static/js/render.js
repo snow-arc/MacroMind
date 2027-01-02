@@ -19,7 +19,7 @@ export function hideMeal() {
 function drawChosen(data) {
   const food = chosenFood();
   const memory = meal.memory.get(food.id);
-  drawFood(food, data.foods.length < 2, memory.answers, handlers.answer);
+  drawFood(food, data.foods.length < 2, memory.answers, handlers);
   drawNames(meal.first.get(food.id), memory.label, meal.token,
     handlers.rename);
 }
@@ -41,7 +41,7 @@ export function draw() {
   byId("meal").classList.toggle("busy", meal.running > 0);
   if (!data.total || !data.foods.length) {
     hideMeal();
-    setMessage("لم أجد طعاماً في الصورة");
+    setMessage("لا أرى طعاماً في هذه الصورة. صوّر الطبق من قريب وبإضاءة جيدة");
     return;
   }
   const focused = document.activeElement?.dataset.key;
